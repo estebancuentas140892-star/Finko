@@ -4,23 +4,33 @@ import path from 'node:path';
 import { sembrar, estadoBase } from '../../../tests/e2e/helpers/estado.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const sale = path.resolve(process.argv[2]), URL_ = process.env.FK_URL ?? 'http://localhost:8123';
-const IDEAS = { tarjeta: 'La tarjeta mate' };
+const IDEAS = { tarjeta: 'La tarjeta de crédito', cuenta: 'Ahorros y corriente' };
 const pedidas = Object.keys(IDEAS);
 const nequi = { tipo: 'cuenta', banco: 'Nequi', que: 'Billetera digital', saldo: 420000, gmf: 'Exenta' };
-const ahorros = { tipo: 'cuenta', banco: 'Bancolombia', que: 'Cuenta de ahorros', saldo: 1350000, gmf: 'Exenta' };
+const ahorros = { tipo: 'cuenta', banco: 'Bancolombia', que: 'Cuenta de ahorros', saldo: 1350000, gmf: 'Exenta', recibe: 'Tu sueldo' };
+const corriente = { tipo: 'cuenta', banco: 'Banco de Bogotá', que: 'Cuenta corriente', saldo: 860000, gmf: 'Lo paga', sobregiro: 500000 };
 const bc = { tipo: 'credito', banco: 'Bancolombia', que: 'Tarjeta de crédito', pago: 162000, debe: 1944000, cupo: 4000000 };
 const dv = { tipo: 'credito', banco: 'Davivienda', que: 'Tarjeta de crédito', pago: 85000, debe: 620000, cupo: 3000000 };
 const bg = { tipo: 'credito', banco: 'Banco de Bogotá', que: 'Tarjeta de crédito', pago: 310000, debe: 2150000, cupo: 5000000 };
 const a = (x, o = {}) => ({ ...x, abierta: true, ...o });
-const CASOS = [
-  ['Guardadas', 'light', 393, [nequi, ahorros], [dv, bc]],
-  ['Sale una tarjeta', 'light', 393, [nequi, ahorros], [a(bc), dv, bg]],
-  ['Sale una cuenta', 'light', 393, [a(nequi), ahorros], [bc, bg]],
-  ['Sale la última cuenta', 'light', 393, [nequi, a(ahorros)], [bc, bg]],
-  ['De noche: sale la última', 'dark', 393, [nequi, ahorros], [bc, a(dv)]],
-  ['De noche: faltan datos', 'dark', 393, [nequi, ahorros], [dv, a(bc, { cara: 1, falta: 1 })]],
-  ['Celular pequeño, vencida', 'light', 320, [nequi, ahorros], [a(bg, { vencida: true })]],
-];
+const CASOS = {
+  tarjeta: [
+    ['Guardadas', 'light', 393, [nequi, ahorros], [dv, bc]],
+    ['Sale una tarjeta', 'light', 393, [nequi, ahorros], [a(bc), dv, bg]],
+    ['De noche: sale la última', 'dark', 393, [nequi, ahorros], [bc, a(dv)]],
+    ['De noche: faltan datos', 'dark', 393, [nequi, ahorros], [dv, a(bc, { cara: 1, falta: 1 })]],
+    ['Celular pequeño, vencida', 'light', 320, [nequi, ahorros], [a(bg, { vencida: true })]],
+  ],
+  cuenta: [
+    ['Ahorros: Mi dinero', 'light', 393, [corriente, a(ahorros)], [dv]],
+    ['Ahorros: Mi cuenta', 'light', 393, [corriente, a(ahorros, { cara: 1 })], [dv]],
+    ['Falta un dato', 'light', 393, [corriente, a(ahorros, { gmf: undefined })], [dv]],
+    ['Corriente: Mi cuenta', 'light', 393, [a(corriente, { cara: 1 }), ahorros], [dv]],
+    ['Usando el sobregiro', 'light', 393, [a(corriente, { saldo: 0, usado: 80000 }), ahorros], [dv]],
+    ['De noche', 'dark', 393, [ahorros, a(nequi)], [dv]],
+    ['Celular pequeño', 'light', 320, [ahorros, a(corriente, { cara: 1 })], [dv]],
+  ],
+};
 const nav = await chromium.launch();
 async function foto(idea, [, tema, w, cuentas, tarjetas], letra) {
   const c = await nav.newContext({ viewport: { width: w, height: 930 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
@@ -45,12 +55,12 @@ async function foto(idea, [, tema, w, cuentas, tarjetas], letra) {
   const src = `data:image/png;base64,${(await p.screenshot()).toString('base64')}`; await c.close(); return { src, w };
 }
 await Promise.all(pedidas.map(async (idea) => {
-  const f = []; for (const x of CASOS) f.push(await foto(idea, x));
+  const f = []; for (const x of CASOS[idea]) f.push(await foto(idea, x));
   
-  if (process.env.FK_LETRA) { const g = await foto(idea, [0, 'light', 360, [nequi, ahorros], [bc]], 130); await (await import('node:fs/promises')).writeFile(path.join(sale, `letra-${idea}.png`), Buffer.from(g.src.split(',')[1], 'base64')); }
-  const p = await nav.newPage({ viewport: { width: 2100, height: 1000 }, deviceScaleFactor: 1.5 });
+  if (process.env.FK_LETRA) { const g = await foto(idea, [0, 'light', 360, idea === 'cuenta' ? [ahorros, a(corriente, { cara: 1 })] : [nequi, ahorros], [bc]], 130); await (await import('node:fs/promises')).writeFile(path.join(sale, `letra-${idea}.png`), Buffer.from(g.src.split(',')[1], 'base64')); }
+  const p = await nav.newPage({ viewport: { width: 2900, height: 1000 }, deviceScaleFactor: 1.5 });
   await p.goto(`${URL_}/docs/relevo/tarjetas-ideas/`);
-  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><h1 style="margin:0 0 14px;font-size:40px">${IDEAS[idea]}</h1><div style="display:flex;gap:22px">${f.map((x, i) => `<div style="width:${x.w}px"><p style="margin:0 0 8px;font-size:21px;font-weight:600">${CASOS[i][0]}</p><img src="${x.src}" style="width:${x.w}px;display:block;border-radius:30px;box-shadow:0 4px 14px #0005"></div>`).join('')}</div></body>`);
+  await p.setContent(`<style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:100 900}</style><body style="margin:0;padding:24px 28px;background:#dfe8e2;color:#0b331d;font-family:Onest,Arial;width:max-content"><h1 style="margin:0 0 14px;font-size:40px">${IDEAS[idea]}</h1><div style="display:flex;gap:22px">${f.map((x, i) => `<div style="width:${x.w}px"><p style="margin:0 0 8px;font-size:21px;font-weight:600">${CASOS[idea][i][0]}</p><img src="${x.src}" style="width:${x.w}px;display:block;border-radius:30px;box-shadow:0 4px 14px #0005"></div>`).join('')}</div></body>`);
   await p.evaluate(() => document.fonts.ready);
   await (await p.$('body')).screenshot({ path: path.join(sale, `${idea}.jpg`), type: 'jpeg', quality: 88 });
 }));

@@ -7,7 +7,7 @@
 
 - Finko **sugiere** la cuota de manejo oficial, con el banco y la fecha, y **la persona la confirma**.
 - Todo dato tiene que ser verídico. Sin fuente oficial, el campo queda vacío.
-- A mano van solo los datos que cambian una vez al año. Los demás llegan por una API o los escribe la persona, según su nivel.
+- **Solo se ponen datos que cambian una vez al año, y comprobado** (Esteban, 2026-12-30). Los demás llegan por una API o los escribe la persona.
 - La app avisa que sus valores son aproximados: el dólar, la cuota de manejo y otros cambian.
 - **Es regla permanente,** para las cuatro cuentas: [METODO](../METODO.md), sección 3.
 - Los detalles los decide Claude.
@@ -36,10 +36,10 @@
 - **El 4x1000, revisado el 2026-12-30** (corrige lo que se dijo ese día):
   - **Una sola cuenta exenta: la app está bien.** La ley permite varias desde el 13 de diciembre de 2024, pero falta el sistema que une a los bancos, y se sigue marcando una. Lo dicen [la DIAN en abril de 2026](https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_6727_2026.htm), [Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/como-desmarcar-cuenta-ahorros-del-4-por-mil), [BBVA](https://www.bbva.com.co/personas/blog/educacion-financiera/cuentas/4xmil.html) y [AV Villas](https://www.avvillas.com.co/blog/4x1000). Solo [Banco de Bogotá](https://www.bancodebogota.com/atencion-al-cliente/preguntas-frecuentes/cuatro-por-mil) dice que ya es automático. El Consejo de Estado [suspendió](https://legalytributarioenlinea.co.pwc.com/Repositorio%20PwC/PDF/Jurisprudencia/Consejo%20de%20Estado/Autos/2026/AUTO-029421-26.pdf) la respuesta de la DIAN que decía que ya no hacía falta marcar una. Sin página oficial leída: Davivienda, Nu, Lulo, Occidente, Popular.
   - **Lo que sí cambia en 2027:** entre cuentas propias ya no se paga. Ya está en la app (ADR 403).
-  - **La renta** (Esteban pidió que esos traslados sigan sumando): el [artículo 594-3](https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm) cuenta el total de consignaciones, tope de 1.400 UVT. La DIAN dijo en 2006, para otro tope con las mismas palabras, que los traslados entre cuentas propias [no se suman](https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_76452_2006.htm). No se encontró un concepto para la renta. Hoy Finko no los suma: la persona escribe sus consignaciones en Ajustes. Se le dijo; se espera que decida. El tope nuevo, 1.040 UVT desde 2027, está listo sin publicar: PR 329, ADR 404.
+  - **La renta** (Esteban pidió que esos traslados sigan sumando): el [artículo 594-3](https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm) cuenta el total de consignaciones, tope de 1.400 UVT. La DIAN dijo en 2006, para otro tope con las mismas palabras, que los traslados entre cuentas propias [no se suman](https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_76452_2006.htm). No se encontró un concepto para la renta. Hoy Finko no los suma: la persona escribe sus consignaciones en Ajustes. Se le dijo; se espera que decida. El tope nuevo, 1.040 UVT desde 2027, ya está en la app (ADR 404).
 - **La llave de Bre-B,** en la cuenta abierta: tapada en parte, se ve al tocarla y se copia. La app ya la guarda ([ADR 170](../DECISIONS/170-tus-llaves-a-un-toque.md)), escondida en la hoja de la cuenta. No va en la tarjeta de crédito: el Banco de la República solo lista [cuentas y depósitos](https://www.banrep.gov.co/es/bre-b/preguntas-frecuentes/que-medios-de-pagos-participan-en-bre-b).
 - **Descartado:** los cobros por su nombre en tres pasos, y una sola lista que se abre (obliga a deslizar).
-- **Para rehacerlo:** [`pantallas.js`](cobros-diseno/pantallas.js) lo dibuja sobre la app y [`tablero.mjs`](cobros-diseno/tablero.mjs) arma los dos cuadros del lienzo.
+- **Para rehacerlo:** [`pantallas.js`](cobros-diseno/pantallas.js) lo dibuja sobre la app y [`tablero.mjs`](cobros-diseno/tablero.mjs) arma los tres cuadros del lienzo.
 - **Al programarlo:** en Inicio, Deudas y Calendario "vence" se usa para el pago de una deuda; para la tarjeta se cambia por "paga hasta". El vencimiento va en la deuda de la tarjeta: viaja en la copia de seguridad y, con cuenta de Finko, a la nube.
 - **Privacidad** (para el [PR 303](https://github.com/estebancuentas140892-star/Finko/pull/303), de Astrid): "Lo que anotas" no nombra las llaves de Bre-B ni el número de cuenta, que hoy ya se guardan y se sincronizan. Propuesta: "Si los escribes: tus llaves de Bre-B y tu número de cuenta. Nunca te pedimos claves, los números de tus tarjetas ni el código de seguridad". Al publicar esto se suma cuándo vence la tarjeta.
 - **Falta escoger:** el ícono del seguro, entre varias ideas. La sombrilla es provisional.
@@ -96,15 +96,17 @@ Pedida por Esteban el 2026-12-30, para Principiante e Intermedio: de qué trata,
 
 *Qué se podía entender mal:* que solo pasa al viajar.
 
-### Sacar efectivo con la tarjeta de crédito
+### Pasar dinero de la tarjeta de crédito a tu cuenta
 
-- **Qué es:** los bancos lo llaman "avance". No es dinero tuyo: es un préstamo, y se suma a lo que debes.
-- **Qué te cobran:** intereses desde el primer día. Muchos bancos cobran además un valor por cada retiro.
-- **Quién recibe el dinero:** los billetes, tú. El cobro y los intereses, el banco.
-- **Ejemplo:** sacas $200.000. Tu banco cobra $7.000 por el retiro y, si pagas al mes, $4.000 de intereses. Devuelves $211.000.
-- **Ten en cuenta:** sacar dinero con la tarjeta débito es distinto: ese sí es el dinero de tu cuenta.
+Cambió el 2026-12-30 ([cómo funciona](tarjetas-ideas/avances.md)).
 
-*Qué se podía entender mal:* que es como retirar de una cuenta, o que a una sola cuota no tiene intereses.
+- **Qué es:** el banco te presta dinero del cupo de tu tarjeta. Puede llegar a tu cuenta o salir en efectivo por un cajero. Los bancos lo llaman "avance".
+- **Qué te cobran:** intereses desde el primer día, aunque sea a una cuota. Muchos bancos cobran además un valor fijo por cada avance.
+- **Quién recibe el dinero:** el préstamo, tú. El cobro y los intereses, el banco.
+- **Ejemplo con cifras inventadas:** pasas $200.000 a tu cuenta. El banco cobra $10.000 por el avance y, si pagas todo al mes, $4.000 de intereses. Devuelves $214.000.
+- **Ten en cuenta:** algunos bancos lo ponen solos a muchas cuotas. Entre más cuotas, más intereses pagas. Antes de aceptar, pregúntale a tu banco cuánto cobra.
+
+*Qué se podía entender mal:* que es dinero tuyo porque aparece en tu cuenta, o que a una cuota no tiene intereses.
 
 **Dónde verlo, igual en los cinco:** "Lo que te cobraron está en tu extracto, el resumen que el banco te entrega cada mes. Si no entiendes un cobro, pregúntale al banco por qué te lo hizo." El nombre exacto de cada cobro en el extracto de cada banco está sin comprobar: no se escribe.
 
@@ -122,11 +124,25 @@ Pedida por Esteban el 2026-12-30, para Principiante e Intermedio: de qué trata,
 | Seguro de vida deudor | [BBVA](https://www.bbva.com.co/personas/productos/seguros/deudores/tarjeta-de-credito.html): cubre muerte o incapacidad, por el saldo de la deuda, y acepta un seguro propio. [Corte Constitucional, T-025 de 2024](https://www.corteconstitucional.gov.co/relatoria/2024/T-025-24.htm): recibe el banco, afecta la herencia y pueden negarse a pagar |
 | Intereses | [Bancolombia](https://www.bancolombia.com/educacion-financiera/finanzas-personales/como-saber-interes-tarjetas-de-credito) y sus [excepciones](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito) |
 | Otra moneda | [Nu](https://blog.nu.com.co/comision-por-compras-internacionales/): también al comprar por internet, y la cobra Mastercard. [Banco de Bogotá](https://www.bancodebogota.com/s/banco-de-bogota/pdf/productos-para-ti/tarifas/tarifas-tarjeta-credito-internacional.pdf) |
-| Sacar efectivo | [Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito): intereses desde el primer día. El valor por retiro: tarifarios de Bancolombia, Nu y DAVIbank |
+| Avance | [los bancos comparados](tarjetas-ideas/avances.md); [Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito): intereses desde el primer día. El valor por retiro: tarifarios de Bancolombia, Nu y DAVIbank |
 
 ## Banco por banco
 
-Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** quiere decir que la tarjeta y su valor están en el mismo renglón. Esteban aprueba los valores antes de que entren a la app: **todavía no los ha aprobado,** se le muestran con los diseños. **Lo que tenga una duda no se carga** y lo escribe la persona.
+### Qué se sugiere y qué escribe la persona
+
+Regla de Esteban, 2026-12-30: la cuota de manejo se sugiere solo si está comprobado que ese banco la cambia una vez al año. Comparado con las listas anteriores de cada banco:
+
+| Banco | Qué se vio | Qué se hace |
+|---|---|---|
+| Popular | Clásica: $29.500 en [enero de 2025](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/70aa3ad5-f241-407d-b563-68573a4d7e86/Tarifario-2025.pdf?MOD=AJPERES&CVID=pcNEZWr), $30.000 en [julio de 2025](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/c300083f-dfa2-4226-8a3b-a0e6cb74937b/Tarifario-2025-V-01072025.pdf?MOD=AJPERES&CVID=prkVbyy) y $32.000 en [enero de 2026](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/c86f2b1b-e940-4c68-ba44-61d83b01dacb/Tarifario-2026.pdf?MOD=AJPERES&CVID=pGsZhQX): cambió dos veces en doce meses | **la escribe la persona** |
+| AV Villas | Clásica por trimestre: $118.800 en [septiembre de 2025](https://www.avvillas.com.co/documents/2920580/42180407/TARIFAS+04+SEPTIEMBREv1.pdf/866337e4-b90a-3bdd-efda-a27682734be6?t=1756931695335), $125.000 en [diciembre de 2025](https://www.avvillas.com.co/documents/2920580/42180407/TARIFAS+17+DICIEMBRE+2025.pdf/9d654ace-26dd-edab-6615-826b44e8c020?t=1765989091623) y en [enero de 2026](https://www.avvillas.com.co/documents/2920580/51181844/TARIFAS+12+ENERO+2026v1.pdf/46ce3442-b528-b8d7-9410-f9286b201c75?t=1770905732946), $130.000 en noviembre de 2026 | parece una vez al año. **Falta** ver las listas de febrero a octubre de 2026 |
+| Bancolombia, Banco de Bogotá, DAVIbank, Nu, Lulo, BBVA, Occidente, Davivienda | sin comparar con sus listas anteriores | **falta.** Mientras tanto, la escribe la persona |
+
+**El seguro de vida deudor lo escribe siempre la persona:** el del Popular subió a mitad de 2026, y en otros depende de la deuda.
+
+### Los valores leídos
+
+Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** quiere decir que la tarjeta y su valor están en el mismo renglón. **Manda la tabla de arriba:** hoy ninguno se sugiere todavía. Esteban aprueba los valores antes de que entren a la app: **todavía no los ha aprobado,** se le muestran con los diseños. **Lo que tenga una duda no se carga** y lo escribe la persona.
 
 | Banco | Cuota de manejo | Seguro de vida deudor | Rige desde |
 |---|---|---|---|

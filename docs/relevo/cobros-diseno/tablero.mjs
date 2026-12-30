@@ -21,11 +21,11 @@ const FILAS = [
     ['mis', 'No pagó a tiempo', 'Dice qué día venció, en rojo.', { vencida: true }],
     ['mis', 'Celular muy pequeño', 'Cada dato cabe en su lugar.', { w: 320 }],
     ['mis', 'Celular muy pequeño, "Mi tarjeta"', 'Los cuatro datos caben sin cortarse.', { w: 320, cara: 1 }]]],
-  ['billetera', 'Tarjetas de varios bancos, con Pagar y Mis compras', [
+  ['billetera', 'Tarjetas de varios bancos, con Pagar deuda y Ver compras', [
     ['mis', 'Tiene tres tarjetas', 'Montadas en la misma billetera. Cada una dice cuánto debe.', { bancos: true, cerrada: true, baja: true }],
     ['mis', 'Abre la de Davivienda', 'Sale con sus puntas redondas, por detrás de la siguiente.', { bancos: true, abre: 0, baja: true }],
-    ['pagar', 'Toca "Pagar"', 'Con varias tarjetas, pregunta cuál. Con una sola, sigue directo.', { bancos: true, cerrada: true }],
-    ['compras', 'Toca "Mis compras"', 'Pregunta de cuál. Después abre Movimientos solo con lo de esa tarjeta.', { bancos: true, cerrada: true }],
+    ['pagar', 'Toca "Pagar deuda"', 'Con varias tarjetas, pregunta cuál. Con una sola, sigue directo.', { bancos: true, cerrada: true }],
+    ['compras', 'Toca "Ver compras"', 'Pregunta de cuál. Después abre Movimientos solo con lo de esa tarjeta.', { bancos: true, cerrada: true }],
     ['mis', 'Celular muy pequeño', 'Las tres y la billetera caben sin cortarse.', { bancos: true, cerrada: true, w: 320, baja: true }],
     ['mis', 'Celular muy pequeño, abierta', 'Cada dato cabe en su lugar.', { bancos: true, abre: 1, w: 320, baja: true }]]],
   ['aviso', 'Completar sus datos y saber que está por vencer', [
@@ -35,6 +35,18 @@ const FILAS = [
     ['nueva', 'Toca "Ya la tengo"', 'Escribe la fecha de la nueva y el aviso se va.'],
     ['mis', 'Dos tarjetas del mismo banco', 'Las distingue el nombre que la persona les puso.', { dos: true, cerrada: true }],
     ['mis', 'Abre una de las dos', 'Los dos botones van en la tarjeta que abrió, con su color.', { dos: true, abre: 1 }]]],
+  ['cuentas', 'Abrir una cuenta de ahorros o corriente', [
+    ['mis', 'Abre su cuenta de ahorros', 'En "Mi dinero", cuánto tiene y su llave.', { corriente: {}, cuenta: 2, llaves: 1, gmf: true, recibe: 'Tu sueldo' }],
+    ['mis', 'Toca "Mi cuenta"', 'Lo que cobra el banco y si ahí le pagan.', { corriente: {}, cuenta: 2, cara: 1, gmf: true, recibe: 'Tu sueldo' }],
+    ['mis', 'Falta un dato', 'Lo dice el botón. Toca "¿Es exenta?" y responde. Ya no hay un cuadro aparte.', { corriente: {}, cuenta: 2, cara: 1 }],
+    ['mis', 'Una cuenta corriente', 'Suma el sobregiro: lo que el banco le presta si se acaba el dinero.', { corriente: {}, cuenta: 1, cara: 1 }],
+    ['mis', 'Está usando el sobregiro', 'Tiene $0 y dice cuánto debe. Es prestado: no suma a su dinero.', { corriente: { saldo: 0, usado: 80000 }, cuenta: 1, llaves: 1 }],
+    ['mis', 'Celular muy pequeño', 'Los datos caben sin cortarse.', { corriente: {}, cuenta: 1, cara: 1, w: 320 }]]],
+  ['crear', 'Lo que se pregunta al crear una cuenta', [
+    ['recibe', '¿Aquí le pagan?', 'Si dice que sí, al guardar Finko le ofrece anotar ese ingreso.', { cerrada: true }],
+    ['exenta', 'Si es de ahorros', 'Tres respuestas y ninguna viene puesta. La ayuda sale si dijo que ahí le pagan.', { cerrada: true }],
+    ['mis', 'Toca "No sé, lo miro después"', 'Queda "¿Es exenta?" en su cuenta. Mientras tanto, Finko no le descuenta el 4x1000.', { cuenta: 1, cara: 1 }],
+    ['tienesobregiro', 'Si es corriente', 'Pregunta por el sobregiro. Si dice que sí, escribe cuánto.', { cerrada: true }]]],
   ['llave', 'Tener la llave de Bre-B a la mano', [
     ['mis', 'Abre su cuenta', 'La llave sale tapada en parte.', { cuenta: 0, llaves: 1 }],
     ['mis', 'Toca "Copiar"', 'Queda lista para pegarla en un mensaje.', { cuenta: 0, llaves: 1, toca: '.tj .zz-copia' }],
@@ -45,12 +57,13 @@ const FILAS = [
   ['signos', 'Los signos de pregunta, según su nivel', [
     ['mis', 'Principiante, "Mi pago"', 'Lleva signo toda palabra que no se usa a diario.', { nivel: 'principiante' }],
     ['mis', 'Principiante, "Mi tarjeta"', 'Fecha de corte y cuota de manejo.', { nivel: 'principiante', cara: 1 }],
-    ['mis', 'Principiante, su cuenta', '4x1000, cuota de manejo y llave de Bre-B.', { nivel: 'principiante', cuenta: 0, llaves: 1 }],
+    ['mis', 'Principiante, su cuenta', '4x1000 y cuota de manejo. En "Mi dinero", la llave.', { nivel: 'principiante', cuenta: 0, cara: 1 }],
     ['mis', 'Intermedio', 'Solo las que más se confunden: fecha de corte y, en sus cuentas, 4x1000.', { cara: 1 }],
     ['mis', 'Avanzado', 'Ninguno: ya las conoce y no le estorban.', { nivel: 'avanzado', cara: 1 }],
     ['mis', 'Principiante, celular muy pequeño', 'Cada signo cabe al lado de su palabra.', { nivel: 'principiante', cara: 1, w: 320 }]]],
   ['palabras', 'Tocar un signo de pregunta', [
     ['cupo', 'Cupo', 'Qué es, con los números de su tarjeta.', { nivel: 'principiante' }],
+    ['sobregiro', 'Sobregiro', 'Es un préstamo, no su dinero.', { nivel: 'principiante' }],
     ['gmf', '4x1000', 'Qué es y cuánto le quitan en un ejemplo.', { nivel: 'principiante' }],
     ['llave', 'Llave de Bre-B', 'Qué es, cuál puede ser y qué nunca debe dar.', { nivel: 'principiante' }],
     ['manejo', 'Cuota de manejo de la cuenta', 'Una frase. La de la tarjeta trae su ejemplo, en el cuadro de abajo.', { nivel: 'principiante' }]]],
@@ -66,13 +79,13 @@ const FILAS = [
     ['C-manejo', 'No usa la tarjeta', 'Una frase y un ejemplo con la suma.'],
     ['C-interes', 'Paga a cuotas', 'Ve cuánto paga de más.'],
     ['C-moneda', 'Compra en dólares', 'Ve cuánto le suman por pasarla a pesos.'],
-    ['C-avance', 'Saca efectivo', 'Ve que es un préstamo, no su dinero.'],
+    ['C-avance', 'Pasa dinero a su cuenta', 'Ve que es un préstamo, no su dinero.'],
     ['C-seguro', 'Le pasa algo grave', 'Ve qué cubre el seguro y quién recibe el dinero.']]],
   ['mas', 'Toca "Saber más"', [
     ['C-manejo-mas', 'Cuota de manejo', 'El texto completo que aprobó Esteban.'],
     ['C-interes-mas', 'Intereses', 'Cuándo los cobran y qué pasa si se atrasa.'],
     ['C-moneda-mas', 'Comprar en otra moneda', 'También pasa comprando desde Colombia.'],
-    ['C-avance-mas', 'Sacar efectivo', 'Lo distingue de la tarjeta débito.'],
+    ['C-avance-mas', 'Pasar dinero a tu cuenta', 'Qué es un avance y qué preguntar antes.'],
     ['C-seguro-mas', 'Seguro de vida deudor', 'Qué cubre y qué no hace.']]],
   ['otros', 'En Avanzado, y en otros celulares', [
     ['V', 'Avanzado', 'Ve sus valores y cuánto le cuesta la tarjeta en un año.'],
@@ -82,15 +95,18 @@ const FILAS = [
     ['C', 'Letra grande', 'La lista crece y sigue cabiendo.', { letra: 130 }],
     ['C-seguro', 'Letra grande, un ejemplo', 'Ninguna cifra se corta.', { letra: 130 }]]],
 ];
-/* Dos cuadros: el lienzo no dibuja más de 8.000 px de alto. */
+/* Tres cuadros: el lienzo no dibuja más de 8.000 px de alto. */
 const TABLEROS = [
   /* Oscuro primero: alguien lo dejó así a mano en el lienzo el 2026-12-30. */
-  { archivo: 'Q-tarjeta.dc.html', orden: ['oscuro', 'claro'], titulo: 'La tarjeta y tu llave', filas: ['fechas', 'billetera', 'aviso', 'llave', 'signos'], encontre: [
+  { archivo: 'Q-tarjeta.dc.html', orden: ['oscuro', 'claro'], titulo: 'La tarjeta de crédito', filas: ['fechas', 'billetera', 'aviso', 'signos'], encontre: [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
-    ['El aviso solo se ve en Inicio.', 'Con la app cerrada, Finko no puede avisar.'], ['Los íconos de Pagar y Mis compras son propuesta.', 'También, que una tarjeta vencida lo diga en rojo sobre blanco.']] },
+    ['El aviso solo se ve en Inicio.', 'Con la app cerrada, Finko no puede avisar.'], ['Los íconos de Pagar deuda y Ver compras son propuesta.', 'También, que una tarjeta vencida lo diga en rojo sobre blanco.']] },
+  { archivo: 'Q-cuentas.dc.html', orden: ['oscuro', 'claro'], titulo: 'Tus cuentas y tu llave', filas: ['cuentas', 'crear', 'llave'], encontre: [
+    ['El sobregiro toca otras partes.', 'Lo que deba sale solo en Deudas, Inicio lo recuerda y, antes de gastar, Finko pide confirmar. Es propuesta y se dibuja aparte.'],
+    ['Falta lo que cobra una cuenta.', '"¿Qué me cobra esta cuenta?" todavía no tiene su lista. La armo con fuentes oficiales, como la de la tarjeta.']] },
   { archivo: 'Q-cobros.dc.html', titulo: 'Los cobros de la tarjeta', filas: ['palabras', 'cuota', 'cobros', 'mas', 'otros'], encontre: [
     ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
-    ['Hay bancos sin valor comprobado.', 'Ahí Finko no sugiere nada: la persona escribe su cuota de manejo.'],
+    ['Solo se sugiere lo que cambia una vez al año.', 'Si no está comprobado en ese banco, la persona escribe su cuota. El Banco Popular la cambió dos veces en 2025: no se sugiere.'],
     ['Los demás valores son inventados.', 'Solo es real la cuota de Bancolombia Clásica. Los de otros bancos esperan tu visto.']] },
 ];
 
@@ -98,12 +114,12 @@ const servidor = await levantarServidor();
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, nivel = 'intermedio' } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio' } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const conLlave = (i) => (i === cuenta && llaves ? { datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Correo', valor: 'laura@ejemplo.com' }, { tipo: 'Alfanumérica', valor: '@laura123' }].slice(0, llaves) } } : {});
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : nivel, tema },
-    cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true, ...conLlave(0) }, { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'ahorros', saldo: 1350000, activa: true, ...conLlave(1) }],
+    cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true, ...conLlave(0) }, ...(corriente ? [{ id: 'c3', nombre: 'Banco de Bogotá', banco: 'Banco de Bogotá', tipo: 'Corriente', saldo: 860000, activa: true, sinCuotaManejo: true, sobregiro: 500000, ...corriente, ...conLlave(1) }] : []), { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 1350000, activa: true, sinCuotaManejo: true, exenta4x1000: gmf, recibe, ...conLlave(corriente ? 2 : 1) }],
     compromisos: [...(bancos ? [['t3', 'Davivienda', 3000000, 85000, 620000], ['t4', 'Banco de Bogotá', 5000000, 310000, 2150000]].map(([i, b, cupoTotal, v, saldoTotal]) => ({ id: i, tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: b, acreedor: b, cupoTotal, saldoTotal, valorCuota: v, cuotaMensual: v, monto: v, diaPago: 12, diaCorte: 22, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-12-20' })) : []), ...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : corte, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
     gastos: vencida ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: id === 'ini' ? '2026-12-02' : '2026-12-10', cuentaId: 'c2' }] }));
   const ini = id === 'ini';

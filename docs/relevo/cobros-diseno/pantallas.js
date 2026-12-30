@@ -1,7 +1,7 @@
 /* Muestra, no es código de la app: se monta encima de Mis cuentas para ver cómo quedaría.
    Los textos son los aprobados el 2026-12-30 (docs/relevo/cobros-de-la-tarjeta.md). */
 import { resolverMarca } from '/modules/infra/marcas.js';
-import { CSS as TARJETA, CHIP, logo, bolsillo, tonos } from '../tarjetas-ideas/ideas.js';
+import { CSS as TARJETA, CHIP, logo, bolsillo, tonos, copiar } from '../tarjetas-ideas/ideas.js';
 
 export const COBROS = [
   { id: 'manejo', n: 'Cuota de manejo', si: 'No uso la tarjeta', ico: 'i-deudas',
@@ -19,10 +19,10 @@ export const COBROS = [
     ojo: [['Ten en cuenta', 'el valor del dólar cambia. Lo que te cobran puede ser distinto de lo que viste al comprar.']],
     cuenta: [['Tu compra, en pesos', '$200.000'], ['El banco cobra el 3 %', '$6.000'], ['Pagas en total', '$206.000']],
     una: 'Es lo que algunos bancos cobran por pasar tu compra a pesos.' },
-  { id: 'avance', n: 'Sacar efectivo', si: 'Saco efectivo', ico: 'i-retire',
-    que: [['Qué es', 'los bancos lo llaman "avance". No es dinero tuyo: es un préstamo, y se suma a lo que debes.'], ['Qué te cobran', 'intereses desde el primer día. Muchos bancos cobran además un valor por cada retiro.'], ['Quién recibe el dinero', 'los billetes, tú. El cobro y los intereses, el banco.']],
-    ojo: [['Ten en cuenta', 'sacar dinero con la tarjeta débito es distinto: ese sí es el dinero de tu cuenta.']],
-    cuenta: [['Sacas', '$200.000'], ['Por el retiro', '$7.000'], ['Intereses de un mes', '$4.000'], ['Devuelves', '$211.000']],
+  { id: 'avance', n: 'Pasar dinero de la tarjeta a tu cuenta', si: 'Paso dinero a mi cuenta o saco efectivo', ico: 'i-retire',
+    que: [['Qué es', 'el banco te presta dinero del cupo de tu tarjeta. Puede llegar a tu cuenta o salir en efectivo por un cajero. Los bancos lo llaman "avance".'], ['Qué te cobran', 'intereses desde el primer día, aunque sea a una cuota. Muchos bancos cobran además un valor fijo por cada avance.'], ['Quién recibe el dinero', 'el préstamo, tú. El cobro y los intereses, el banco.']],
+    ojo: [['Ten en cuenta', 'algunos bancos lo ponen solos a muchas cuotas. Entre más cuotas, más intereses pagas. Antes de aceptar, pregúntale a tu banco cuánto cobra.']],
+    cuenta: [['Pasas a tu cuenta', '$200.000'], ['Por el avance', '$10.000'], ['Intereses de un mes', '$4.000'], ['Devuelves', '$214.000']],
     una: 'No es dinero tuyo: es un préstamo, con intereses desde el primer día.' },
   { id: 'seguro', n: 'Seguro de vida deudor', si: 'Me pasa algo grave', ico: 'zz-sombrilla',
     que: [['Qué es', 'un seguro que cubre lo que debes en la tarjeta. Si tu banco lo cobra, lo pagas cada mes junto con la tarjeta.'], ['Cuándo sirve', 'si mueres, o si una enfermedad o un accidente te deja con una incapacidad total y permanente, ya certificada.'], ['Quién recibe el dinero', 'el banco. La aseguradora le paga lo que debías, según las condiciones del seguro.']],
@@ -86,7 +86,7 @@ const CSS = `
 .tj b button:not(.zz-copia),.tj .tj-cob{position:relative;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:700}
 .tj b button::before,.tj .tj-cob::before,.tj .zz-signo::before{content:"";position:absolute;inset:-14px -10px}
 .tj .zz-signo{position:relative}.tj .tj-dat .zz-signo .icon{margin:0}
-.tj .tj-llave .zz-copia{min-height:44px;padding:0 18px;border-radius:22px;background:color-mix(in srgb,currentColor,transparent 86%);font-size:.9375rem;font-weight:700}
+.tj .tj-llave .zz-copia{flex:none;min-height:44px}
 .tj-llave small{margin-left:8px;font-size:.875rem;font-weight:500}
 .tj.credito.ab .tj-cu{display:flex;flex-direction:column;justify-content:center;min-height:138px}
 @container (max-width:19rem){.tj .tj-dat{gap:10px 8px;font-size:.8125rem}.tj .tj-dat>div{white-space:nowrap}.tj .zz-signo{gap:3px}}
@@ -106,10 +106,11 @@ const ir = (a) => `data-ir="${a}"`;
 const fila = (c, titulo, sub, a, va = ico('i-chevron-right', 'zz-ch')) => `<button class="zz-fila" ${ir(a)}>${ico(c.ico)}<span><b>${titulo}</b>${sub ? `<small>${sub}</small>` : ''}</span>${va}</button>`;
 const suma = (c) => `<div class="zz-cuenta">${c.cuenta.map(([k, v]) => `<p><span>${k}</span><b>${v}</b></p>`).join('')}</div>`;
 const lista = (h) => `<div class="zz-lista">${h}</div>`;
+const opciones = (...l) => lista(l.map((t) => `<button class="zz-fila" ${ir('mis')}><span><b>${t}</b></span></button>`).join(''));
 const listo = (a = 'mis') => `<button class="btn btn-primary" ${ir(a)}>Entendido</button>`;
 
 /* Qué palabras llevan signo de pregunta en cada nivel (Esteban, 2026-12-30). La misma palabra, una vez por tarjeta. */
-const SIGNOS = { principiante: ['cupo', 'fechas', 'C-manejo', 'gmf', 'manejo', 'llave'], intermedio: ['fechas', 'gmf'], avanzado: [] };
+const SIGNOS = { principiante: ['cupo', 'fechas', 'C-manejo', 'gmf', 'manejo', 'llave', 'sobregiro'], intermedio: ['fechas', 'gmf', 'sobregiro'], avanzado: [] };
 let nivel = 'intermedio';
 const signo = (texto, a) => (SIGNOS[nivel].includes(a) ? `<button type="button" class="zz-signo" ${ir(a)} aria-label="Qué es: ${texto}">${texto} ${ico('i-ayuda')}</button>` : texto);
 
@@ -121,6 +122,10 @@ export function pantalla(id) {
   if (id === 'pagar' || id === 'compras') return { t: id === 'pagar' ? '¿Cuál vas a pagar?' : '¿De cuál tarjeta?', c: `<div class="zz-lista">${[...document.querySelectorAll('.tj.credito')].map((t) => `<button class="zz-fila" ${ir('mis')}><span><b>${t.querySelector('h3').textContent}</b><small>Debes ${t.querySelector('.tj-cab>b').lastChild.data}</small></span>${ico('i-chevron-right', 'zz-ch')}</button>`).join('')}</div>` };
   if (id === 'cupo') return { t: '¿Qué es el cupo?', c: `<p class="zz-t" style="margin:0 6px 2px">Es lo máximo que el banco te presta con esta tarjeta. No es dinero tuyo: lo que uses, lo debes.</p><p class="zz-rot">En tu tarjeta</p>${suma({ cuenta: [['Cupo total', '$4.000.000'], ['Debes', '$1.944.000'], ['Te queda', '$2.056.000']] })}`, p: listo() };
   if (id === 'gmf') return { t: '¿Qué es el 4x1000?', c: `<p class="zz-t" style="margin:0 6px 2px">Es un impuesto: $4 por cada $1.000 que sacas o transfieres.</p><p class="zz-rot">Ejemplo</p>${suma({ cuenta: [['Sacas', '$500.000'], ['El impuesto', '$2.000'], ['Sale de tu cuenta', '$502.000']] })}<p class="zz-t" style="margin:2px 6px 0">Si tu cuenta dice "Exenta", no lo pagas hasta cierto monto al mes.</p>`, p: listo() };
+  if (id === 'sobregiro') return { t: '¿Qué es el sobregiro?', c: '<p class="zz-t" style="margin:0 6px 2px">Dinero que algunos bancos te prestan cuando se acaba el de tu cuenta corriente. Lo debes, y casi siempre cobra intereses.</p>', p: listo() };
+  if (id === 'recibe') return { t: '¿Aquí recibes tu sueldo o tu pensión?', c: opciones('Sí', 'No') };
+  if (id === 'exenta') return { t: '¿Está exenta del 4x1000?', atras: 'recibe', c: `${opciones('Sí, está exenta', 'No está exenta', 'No sé, lo miro después')}<p class="zz-t" style="margin:4px 6px 0;text-align:center;text-wrap:balance">Casi siempre es la cuenta donde te pagan, pero no es automático: se lo pides al banco</p>` };
+  if (id === 'tienesobregiro') return { t: '¿Tu banco te deja usar más de lo que tienes?', atras: 'recibe', c: opciones('Sí', 'No', 'No sé, lo miro después') };
   if (id === 'llave') return { t: '¿Qué es una llave?', s: 'La usas en Bre-B', c: `<div class="zz-paso">${parr([['Qué es', 'el dato que das para que te envíen dinero, aunque la otra persona use otro banco.'], ['Cuál puede ser', 'tu celular, tu documento, tu correo o un código que empieza con @.'], ['Ten en cuenta', 'para recibir dinero nunca tienes que dar tu clave.']])}</div>`, p: listo() };
   if (id === 'manejo') return { t: '¿Qué es la cuota de manejo?', c: '<p class="zz-t" style="margin:0 6px 2px">Lo que el banco te descuenta cada mes por tener la cuenta. Algunas cuentas no la cobran.</p>', p: listo() };
   if (id === 'fechas') return { t: 'Son dos fechas distintas', c: `<div class="zz-lista"><div class="zz-fecha"><p><span>Fecha de corte</span><span>Día 20</span></p><p>El banco cierra la cuenta del mes y suma lo que compraste.</p></div><div class="zz-fecha"><p><span>Paga hasta</span><span>10 de enero</span></p><p>Es el último día para pagar sin atrasarte.</p></div></div><p class="zz-t" style="margin:2px 6px 0">Lo que compres después del corte pasa, casi siempre, a la cuenta del mes siguiente.</p>`, p: listo() };
@@ -129,10 +134,10 @@ export function pantalla(id) {
     c: `<div class="zz-cifra"><strong>$32.900</strong><span>al mes</span><p>Es la de Bancolombia Clásica desde el 1 de diciembre de 2026, sin IVA. Compárala con tu extracto.</p></div><button class="zz-que" ${ir('C-manejo')}>¿Qué es la cuota de manejo?</button>`,
     p: `<button class="btn btn-primary" ${ir('mis')}>Sí, me cobran eso</button><div class="zz-dos"><button ${ir('otro')}>Es otro valor</button><button ${ir('gratis')}>No me la cobran</button></div>` };
   if (op === 'C' && !cual) return { t: '¿Qué me cobran si...?', s: 'Escoge lo que haces con tu tarjeta', c: lista(COBROS.map((x) => fila(x, x.si, '', `C-${x.id}`)).join('')) };
-  if (op === 'C' && !paso) return { t: c.id === 'seguro' ? 'Si te pasa algo grave' : ({ manejo: 'Si no usas la tarjeta', interes: 'Si pagas a cuotas', moneda: 'Si compras en dólares', avance: 'Si sacas efectivo' })[c.id], s: `Se llama: ${c.id === 'avance' ? 'avance' : c.id === 'moneda' ? 'comisión por compra en otra moneda' : c.n.toLowerCase()}`, atras: 'C',
+  if (op === 'C' && !paso) return { t: c.id === 'seguro' ? 'Si te pasa algo grave' : ({ manejo: 'Si no usas la tarjeta', interes: 'Si pagas a cuotas', moneda: 'Si compras en dólares', avance: 'Si pasas dinero a tu cuenta' })[c.id], s: `Se llama: ${c.id === 'avance' ? 'avance' : c.id === 'moneda' ? 'comisión por compra en otra moneda' : c.n.toLowerCase()}`, atras: 'C',
     c: `<p class="zz-t" style="margin:0 6px 2px">${c.una}</p><p class="zz-rot">Ejemplo</p>${suma(c)}`, p: `${listo('C')}<button class="zz-solo" ${ir(`C-${cual}-mas`)}>Saber más</button>` };
   if (op === 'C') return { t: c.n, atras: `C-${cual}`, c: `<div class="zz-paso">${parr([...c.que, ...c.ojo])}</div>`, p: listo('C') };
-  if (op === 'V') return { t: 'Qué te puede cobrar', s: 'Con los valores de tu tarjeta', c: `<div class="zz-total"><span>Tenerla un año te cuesta</span><b>$454.800</b></div>${lista([['$32.900', 'Al mes'], ['2,1 %', 'Al mes. Desde la segunda cuota'], ['3 %', 'De cada compra. Lo escribiste tú'], ['$7.400', 'Por cada retiro en la app'], ['$5.000', 'Al mes. Lo escribiste tú']].map(([v, s], i) => fila(COBROS[i], ['Cuota de manejo', 'Intereses', 'Otra moneda', 'Sacar efectivo', 'Seguro de vida'][i], s, `C-${COBROS[i].id}`, `<span class="zz-va">${v}</span>`)).join(''))}<p class="zz-rot" style="margin-top:2px">Es la cuota más el seguro, por 12 meses. No cuenta intereses ni compras.</p>`, p: listo() };
+  if (op === 'V') return { t: 'Qué te puede cobrar', s: 'Con los valores de tu tarjeta', c: `<div class="zz-total"><span>Tenerla un año te cuesta</span><b>$454.800</b></div>${lista([['$32.900', 'Al mes'], ['2,1 %', 'Al mes. Lo escribiste tú'], ['3 %', 'De cada compra. Lo escribiste tú'], ['$10.000', 'Por cada uno. Lo escribiste tú'], ['$5.000', 'Al mes. Lo escribiste tú']].map(([v, s], i) => fila(COBROS[i], ['Cuota de manejo', 'Intereses', 'Otra moneda', 'Avance', 'Seguro de vida'][i], s, `C-${COBROS[i].id}`, `<span class="zz-va">${v}</span>`)).join(''))}<p class="zz-rot" style="margin-top:2px">Es la cuota más el seguro, por 12 meses. No cuenta intereses ni compras.</p>`, p: listo() };
 }
 
 /** El aviso en Inicio, montado sobre un pago pendiente: sale desde un mes antes de que venza la tarjeta. */
@@ -150,9 +155,13 @@ const pide = (texto) => `<button type="button" class="cuenta-card__pide">${texto
 const pares = (l) => `<div class="tj-dos">${l.map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>`;
 const leer = (a) => [...a.querySelectorAll('.cuenta-card__dato')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').innerHTML]);
 
-function marco({ marca, nombre, que, abierta, credito, fin, dentro = '' }) {
+const pesos = (n) => `$${n.toLocaleString('es-CO')}`;
+const faltanEn = (filas) => filas.filter(([, v]) => v.includes('cuenta-card__pide')).length;
+const dosCaras = (una, otra, n) => `<div class="tj-bot"><button type="button" class="si" aria-pressed="true">${una}</button><button type="button" class="no" aria-pressed="false">${otra}${n ? `<small>${n === 1 ? 'Falta 1 dato' : `Faltan ${n} datos`}</small>` : ''}</button></div>`;
+
+function marco({ marca, nombre, que, abierta, credito, fin, dentro = '', botones = '' }) {
   const cab = `<div class="tj-cab"><span class="tj-logo">${logo(marca)}</span><div><h3>${nombre}</h3><p>${que}</p></div>${fin}</div>`;
-  return `<article class="tj ${credito ? 'credito' : 'cuenta'}${abierta ? ' ab' : ''}" style="${tonos(marca)}">${cab}${dentro}</article>`;
+  return `<article class="tj ${credito ? 'credito' : 'cuenta'}${abierta ? ' ab' : ''}" style="${tonos(marca)}">${abierta ? `<div class="tj-frente">${cab}${dentro}</div>${botones}` : cab}</article>`;
 }
 
 /** Una tarjeta de crédito, con lo que la app ya calcula. */
@@ -165,35 +174,39 @@ function credito(a, S) {
   const [cuando, pago] = de(/^(Paga|Venció)/), queda = de(/Cupo/)[1], sinVence = document.documentElement.dataset.sinVence;
   const total = [debe, queda].reduce((s, v) => s + Number(v.replace(/\D/g, '')), 0).toLocaleString('es-CO');
   const filas = [['Cupo total', `$${total}`], [signo('Fecha de corte', 'fechas'), de(/corte/)[1] || pide('Agrégala')], [signo('Cuota de manejo', 'C-manejo'), de(/Cuota/)[1] || pide('Agrégala')], ['Vence la tarjeta', sinVence ? pide('Agrégalo') : '10/28']];
-  const faltan = filas.filter(([, v]) => v.includes('cuenta-card__pide')).length;
   const uso = a.querySelector('.cuenta-card__barra-uso').dataset.pct;
   const k = /^Venció/.test(cuando) ? `<span class="tj-venc">${cuando}</span>` : cuando.replace(/^Paga el/, 'Paga hasta el');
   const caras = `<div class="tj-cu" data-cara="0"><div class="tj-pago"><p class="tj-k">${k}</p><p class="tj-c">${pago}</p></div>${pares([['Debes', debe], [signo('Cupo que te queda', 'cupo'), queda]])}<div class="tj-bar"><i style="width:${uso}%"></i></div></div>`
     + `<div class="tj-cu" data-cara="1" style="display:none"><div class="tj-dat">${filas.map(([c, v]) => `<div>${c}<b>${v}</b></div>`).join('')}<button type="button" class="tj-cob" ${ir('C')}>¿Qué me cobra esta tarjeta?</button></div></div>`;
-  const botones = `<div class="tj-bot"><button type="button" class="si" aria-pressed="true">Mi pago</button><button type="button" class="no" aria-pressed="false">Mi tarjeta${faltan ? `<small>${faltan === 1 ? 'Falta 1 dato' : `Faltan ${faltan} datos`}</small>` : ''}</button></div>`;
-  return marco({ ...comun, fin: CHIP, dentro: caras + botones });
+  return marco({ ...comun, fin: CHIP, dentro: caras, botones: dosCaras('Mi pago', 'Mi tarjeta', faltanEn(filas)) });
 }
 
 /** Una cuenta. Copiar la llave es la acción que la app ya tiene. */
 function cuenta(a, S) {
   const c = S.cuentas.find((x) => x.id === a.dataset.id), abierta = a.classList.contains('cuenta-card--abierta'), saldo = `$${c.saldo.toLocaleString('es-CO')}`;
-  const comun = { marca: resolverMarca(c.banco), nombre: c.nombre, que: c.tipo === 'billetera' ? 'Billetera digital' : 'Cuenta de ahorros', abierta };
+  const comun = { marca: resolverMarca(c.banco), nombre: c.nombre, que: c.tipo === 'billetera' ? 'Billetera digital' : c.tipo === 'Corriente' ? 'Cuenta corriente' : 'Cuenta de ahorros', abierta };
   if (!abierta) return marco({ ...comun, fin: `<b>${saldo}</b>` });
   const l = c.datosTransferencia?.llaves ?? [], v = String(l[0]?.valor ?? '');
   const filas = leer(a).map(([k, x]) => [k === '4x1000' ? signo(k, 'gmf') : k === 'Cuota de manejo' ? signo(k, 'manejo') : k, x]);
-  const llave = `<div class="tj-dat"><div class="tj-llave"><div>${signo('Tu llave de Bre-B', 'llave')}<b>${v ? `<button type="button" class="zz-ver" data-v="${v}" aria-label="Ver la llave completa">•••• ${v.slice(-4)}</button>${l.length > 1 ? `<small>y ${l.length - 1} más</small>` : ''}` : pide('Agrégala')}</b></div>${v ? `<button type="button" class="zz-copia" data-action="cuenta-llave-copiar" data-cuenta-id="${c.id}" data-llave="0">Copiar</button>` : ''}</div></div>`;
-  return marco({ ...comun, fin: '', dentro: `<div class="tj-cu"><div class="tj-pago"><p class="tj-k">Tienes</p><p class="tj-c">${saldo}</p></div>${pares(filas)}${llave}</div>` });
+  if (c.recibe) filas.push(['Aquí recibes', c.recibe]);
+  if (c.tipo === 'Corriente') filas.push([signo('Cupo de sobregiro', 'sobregiro'), c.sobregiro ? pesos(c.sobregiro) : pide('¿Tienes?')]);
+  const llave = `<div class="tj-dat"><div class="tj-llave"><div>${signo('Tu llave de Bre-B', 'llave')}<b>${v ? `<button type="button" class="zz-ver" data-v="${v}" aria-label="Ver la llave completa">•••• ${v.slice(-4)}</button>${l.length > 1 ? `<small>y ${l.length - 1} más</small>` : ''}` : pide('Agrégala')}</b></div>${v ? `<button type="button" class="zz-copia" data-action="cuenta-llave-copiar" data-cuenta-id="${c.id}" data-llave="0">${copiar()}</button>` : ''}</div></div>`;
+  const usado = c.usado ? `${pares([['Debes de sobregiro', pesos(c.usado)], ['Te queda', pesos(c.sobregiro - c.usado)]])}<div class="tj-bar"><i style="width:${(100 * c.usado) / c.sobregiro}%"></i></div>` : '';
+  const caras = `<div class="tj-cu" data-cara="0"><div class="tj-pago"><p class="tj-k">Tienes</p><p class="tj-c">${saldo}</p></div>${usado}${llave}</div>`
+    + `<div class="tj-cu" data-cara="1" style="display:none"><div class="tj-dat">${filas.map(([k, x], i) => `<div${i > 1 ? ' class="tj-ancha"' : ''}>${k}<b>${x}</b></div>`).join('')}<button type="button" class="tj-cob" ${ir('mis')}>¿Qué me cobra esta cuenta?</button></div></div>`;
+  return marco({ ...comun, fin: c.tipo === 'billetera' ? '' : CHIP, dentro: caras, botones: dosCaras('Mi dinero', 'Mi cuenta', faltanEn(filas)) });
 }
 
 /** Cambia las tarjetas de la app por las que escogió Esteban, cada grupo en su billetera. */
 function montar(S) {
-  for (const [sel, hacer, dos] of [['.cuenta-card:not(.cuenta-card--tarjeta)', cuenta, [['transferir', 'Transferir'], ['retirar', 'Retirar']]], ['.cuenta-card--tarjeta', credito, [['pagar', 'Pagar'], ['compras', 'Mis compras']]]]) {
+  for (const [sel, hacer, dos] of [['.cuenta-card:not(.cuenta-card--tarjeta)', cuenta, [['transferir', 'Transferir'], ['retirar', 'Retirar']]], ['.cuenta-card--tarjeta', credito, [['pagar', 'Pagar deuda'], ['compras', 'Ver compras']]]]) {
     const viejas = [...document.querySelectorAll(sel)];
     if (!viejas.length) continue;
     viejas[0].insertAdjacentHTML('beforebegin', `<div class="zz-caja"><div class="zz">${viejas.map((a) => hacer(a, S)).join('')}${bolsillo(dos)}</div></div>`);
     viejas.forEach((a) => a.remove());
   }
   document.getElementById('tesoreria-transferir')?.remove();
+  document.getElementById('tesoreria-gmf-marcada')?.remove(); /* La pregunta va en su cuenta. */
   document.querySelectorAll('.tj-bot button').forEach((b, i) => b.addEventListener('click', () => {
     const n = i % 2;
     [...b.parentNode.children].forEach((x, j) => { x.className = j === n ? 'si' : 'no'; x.setAttribute('aria-pressed', j === n); });
