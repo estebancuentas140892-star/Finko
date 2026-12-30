@@ -6,8 +6,8 @@ export const ICO={
 detalle:['pizarra',`<path d="M10 13h44a5 5 0 0 1 5 5v26L43 61H10a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" ${W}/><path d="M59 44H47a4 4 0 0 0-4 4v13" ${k(2.800)}/><path d="M15 31h34M15 40h20M15 49h14" ${k(3.200)}/><circle cx="32" cy="12" r="12" ${K}/><circle cx="32" cy="10" r="9" ${W}/><path d="M32 19v7" ${w(3.600)}/><circle cx="29" cy="7" r="2.400" ${K}/>`],
 foto:['ocre',`<path d="M8 11h9l3.500-6a4 4 0 0 1 3.500-2h16a4 4 0 0 1 3.500 2l3.500 6h9a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V17a6 6 0 0 1 6-6z" ${W}/><circle cx="32" cy="20" r="11" ${K}/><circle cx="32" cy="20" r="7.500" ${W}/><circle cx="29.500" cy="17.500" r="2.200" ${K}/><circle cx="53" cy="18.500" r="2.600" ${K}/><path d="M10 34.500h44v7H10z" ${K}/><path d="M15 37h34v22l-4.250 4-4.250-4-4.250 4-4.250-4-4.250 4-4.250-4-4.250 4L15 59z" ${W}/><path d="M22 44.500h20M22 51.500h12" ${k(3)}/>`],
 cambiar:['cobre',`<path d="M57.500 37A26 26 0 1 1 49.500 13.500" ${w(6.500)}/><path d="M59.500 2.500v18a2.500 2.500 0 0 1-2.500 2.500H39z" ${W} stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/>${lapiz('translate(31 36) rotate(-45) scale(.62)')}`]};
-// Escogidos el 2026-12-30: 3, 5 y 5 de algo-mas-ideas.mjs.
-const ELEGIDOS={detalle:2,foto:17,cambiar:4};
+// Escogidos el 2026-12-30: 3 y 5 de algo-mas-ideas.mjs, y 22 (mochila) de recibo-ideas.mjs.
+const ELEGIDOS={detalle:2,foto:21,cambiar:4};
 export const iconos=async(L,z=96)=>{const {IC}=await import('./algo-mas-ideas.mjs'),{IC:F}=await import('./recibo-ideas.mjs');return Object.fromEntries(Object.entries(ELEGIDOS).map(([n,i])=>[n,pinta((n==='foto'?F:IC)[n].ideas[i][1],IC[n].color,L,z)]))};
 const claro='background:linear-gradient(180deg,#fff,#f7faf8 50%,#d6e1db)!important;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgb(13 74 56/.2),0 0 6px rgb(13 60 44/.2),0 2px 3px rgb(13 60 44/.2),0 10px 18px -3px rgb(13 60 44/.42)!important;color:#0d3327!important',
 piedra='background:linear-gradient(165deg,#4d565f,#3a424a 50%,#2b3239)!important;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.2),inset 0 -2px 0 rgb(0 0 0/.28),0 0 8px rgb(0 0 0/.35),0 7px 14px rgb(0 0 0/.42)!important;color:#f3f7f5!important';
