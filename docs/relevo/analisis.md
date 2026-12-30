@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Análisis, con las estadísticas de Avanzado
 
-> Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
+> Revisado: 2026-12-24. **Estado: por dibujar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
 > **Se pega con** `hoy-17-analisis` y `hoy-17-analisis-al-tocar` (la app de hoy con datos inventados). Es la ventana 17 del lienzo.
 > **De dónde sale:** la pestaña "Estadísticas" está aprobada en [`estadisticas-avanzado.md`](estadisticas-avanzado.md); el resto es lo que Análisis ya hace.
 > **Ya en la app:** la salud del dinero se mide con meses completos ([ADR 303](../DECISIONS/303-la-salud-se-mide-con-meses-completos.md)).

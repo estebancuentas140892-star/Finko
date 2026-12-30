@@ -19,6 +19,20 @@ SW v1192. [ADR 402](DECISIONS/402-el-calendario-cuenta-lo-atrasado.md).
 - "Te falta en..." y "Sale" suman lo que quedó sin pagar de antes, solo en el mes en curso. Otro mes dice lo suyo.
 - Un mes sin fechas ya no dice "despejado" si hay algo atrasado.
 
+### docs(metodo): Claude Code dibuja en el lienzo · 2026-12-30
+
+Regla de Esteban, para las cuatro cuentas. [METODO](METODO.md), sección 4. Reemplaza la del 2026-12-24.
+
+- Claude Design queda para cuando el usuario lo pida. Los diez pedidos ya no se pegan: dicen qué debe llevar cada ventana.
+
+### docs(metodo): lo importante queda como regla, y en `main` ese día · 2026-12-30
+
+Regla de Esteban, para las cuatro cuentas. [METODO](METODO.md), sección 6.
+
+- Varias reglas de Astrid y Carlos Mario solo estaban en la rama de un diseño: pasan a [DISENO](DISENO.md) los íconos sueltos, deshacer en azul, claro y oscuro siempre, nada dudoso ya puesto, sin ayudas que sobran y cada apartado con lo suyo.
+- `pnpm run relevo` dice qué reglas cambió una rama y `main` no tiene.
+- Dos frases viejas de METODO pedían "aprobar" preguntando: se escoge con tarjeta, se aprueba sin que se le pida.
+
 ### docs(metodo): dos cuentas en el mismo diseño, se avisa · 2026-12-30
 
 Regla de Astrid, para las cuatro cuentas. [METODO](METODO.md), sección 8.

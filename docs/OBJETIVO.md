@@ -1,6 +1,6 @@
 # Qué buscamos con Finko
 
-> Este archivo responde **una sola pregunta: qué quiere lograr el usuario, y qué ya decidió.** Es la síntesis de todo lo que pidió en las cuentas, en el chat y en Claude Design. **Quien lo lee no le pide que lo repita.**
+> **Qué quiere lograr el usuario, y qué ya decidió.** Es la síntesis de lo que pidió. **Quien lo lee no le pide que lo repita.**
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), cómo trabajamos ([METODO](METODO.md)) ni qué se hace hoy ([RELEVO](RELEVO.md)). Techo: 9 KB.
 > Revisado: 2026-12-28.
 
@@ -40,7 +40,7 @@ Una pantalla o una función está lista cuando cumple esto:
 
 **La regla de todas** ([DISENO](DISENO.md), sección 4): Inicio alerta, la sección guarda su historial y ahí se paga o se corrige, y el + anota lo nuevo.
 
-*En cursiva, lo que propone Claude y el usuario no ha confirmado.* Lo demás lo dijo él. No se le pregunta aparte: el pedido de cada sección lleva su línea, y al aprobar ese diseño queda confirmada y sin cursiva.
+*En cursiva, lo que propone Claude y falta confirmar.* No se le pregunta aparte: al aprobar el diseño de esa sección queda sin cursiva.
 
 | Lugar | Qué responde | Qué va | Qué no va |
 |---|---|---|---|
@@ -97,7 +97,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 
 ## 5. Qué está aprobado y qué falta
 
-Ventana por ventana, con su imagen, en qué va y qué sigue: [**APROBADO**](APROBADO.md). Una con `sin dibujo` funciona sobre un diseño anterior: **no se copia su forma**, diga lo que diga el tablero.
+Ventana por ventana: [**APROBADO**](APROBADO.md). Una con `sin dibujo` tiene un diseño anterior: **no se copia su forma**.
 
 ---
 
@@ -109,10 +109,10 @@ Ventana por ventana, con su imagen, en qué va y qué sigue: [**APROBADO**](APRO
 | "Va muy bien, corrige esto" | Solo eso. Lo demás no se toca |
 | "Muéstrame solo esto" | Se entrega y se espera |
 | "Haz lo que consideres mejor" | Claude decide, lo hace y cuenta qué escogió |
-| Algo que contradice lo anterior | Vale lo último. Se corrige acá y se le dice qué más cambia |
+| Algo que contradice lo anterior | Vale lo último. Se corrige acá y se le dice qué cambia |
 
-- Un diseño lo escoge viendo tres opciones, con la recomendada marcada.
-- Prefiere rehacer un dibujo a quedarse con una solución regular.
-- Quiere una muestra primero, no todo de una vez.
+- Escoge viendo tres opciones, con la recomendada marcada.
+- Prefiere rehacer un dibujo a dejarlo regular.
+- Primero una muestra, no todo junto.
 
-**Este archivo se corrige el mismo día** en que el usuario decide algo que lo cambia. Se escribe la síntesis, nunca su mensaje copiado.
+**Se corrige el mismo día** en que decide algo que lo cambia: la síntesis, nunca su mensaje copiado.

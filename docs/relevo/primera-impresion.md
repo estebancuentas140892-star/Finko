@@ -40,6 +40,8 @@
 - "Agregar otro lugar" y "Otro lugar" son el mismo botón. Propuesta: "Otro lugar" en los dos.
 - En Inicio sin cuentas, "Toca un lugar y dime cuánto hay" y "¿Dónde tienes tu dinero?". En el turno de Inicio.
 
+**Dos reglas que chocan, para escoger en el turno de Inicio:** Astrid quitó la línea dorada bajo el verde en Privacidad y términos (PR 303, 398 D9), y [DISENO](../DISENO.md) la mantiene en la portada. Se muestran las dos en el lienzo, una al lado de la otra. Mientras tanto, cada una queda como está.
+
 ## Pasos, en orden
 
 1. **Cada dibujo que llegue** se mide y va al lienzo; con el visto ahí, a la app ([cómo](dibujos-de-tino.md)).

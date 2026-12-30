@@ -1,6 +1,6 @@
 # Relevo - Finko
 
-> Este archivo responde **una sola pregunta: qué está haciendo cada cuenta y qué se acordó fuera del repositorio.**
+> **Qué está haciendo cada cuenta y qué se acordó fuera del repositorio.**
 > Se trabaja desde cuatro cuentas de Claude: Esteban, Astrid, Carlos Mario y Linay. **Lo que no queda acá, las demás no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
@@ -25,10 +25,10 @@
 
 Regla del usuario, 2026-12-29. **Nunca se le pide a la persona que lleve el mensaje.** Se deja en su bloque de acá, en `main`; en un comentario de su PR; y en "Cómo van", en el lienzo. **Cada cuenta mira los tres lugares al empezar y antes de publicar.**
 
-### Al pedirle algo a Claude Design
+### En el lienzo, y si se le pide algo a Claude Design
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
-2. Mover su estado: `por pegar`, `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
+2. Mover su estado: `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
 3. **En el lienzo, cada cuenta cambia solo el diseño que lleva,** sin esperar turno ([cómo](relevo/lienzo-al-dia.md)).
 4. En cada página, **"Cambios" es del usuario:** se lee y nadie la borra ([cómo](relevo/cambios-en-el-lienzo.md)). Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
@@ -69,7 +69,7 @@ Escogido no es aprobado
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
-- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
+- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`: la prensa dice que ya salió ([dato](relevo/cobros-de-la-tarjeta.md)), falta en la DIAN; el 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
 - En la app desde el PR 298 (SW v1188, [396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
@@ -79,12 +79,12 @@ Escogido no es aprobado
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
-- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** pegar su pedido, después de Mis cuentas.
+- **Adjuntar la foto o el documento** (PR 122, ADR 296): solo está el aviso. **Siguiente paso:** dibujarla, después de Mis cuentas.
 
 ### Poner al día lo viejo (cuenta de Astrid)
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. **Se espera de Astrid:** su visto a privacidad y términos.
 
-### Cómo se distribuye el texto (cuenta de Astrid)
+### Cómo se distribuye el texto (Astrid)
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.
 
 ### Las ventanas de consejos (cuenta de Linay)
@@ -96,7 +96,7 @@ Escogido no es aprobado
 - **Siguiente paso, en su turno:** ajustarlo a lo del 27, probarlo todo y publicarlo.
 
 ### La factura de papel térmico (cuenta de Linay)
-- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
 
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
@@ -108,11 +108,8 @@ Escogido no es aprobado
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
-### Los prompts para Claude Design (cuenta de Esteban)
-- **En pausa:** los diez están escritos.
-
 ### Los cobros de la tarjeta (cuenta de Esteban)
-- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. **Se espera** su visto.
+- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. **Sigue:** el diseño, después de Primera impresión.
 
 ---
 
@@ -120,20 +117,20 @@ Escogido no es aprobado
 
 **Lienzo:** ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp). La página "Contexto" es la copia de [DISENO](DISENO.md) que lee Claude Design. Qué cuenta lleva cada página: su nota "Cómo van".
 
-**El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). **Desde el 2026-12-28 cada ventana se vuelve a crear en su turno:** los pedidos de abajo esperan a que llegue la suya.
+**El estilo aprobado el 2026-12-24** nació en ["Finko · Tres diseños"](https://claude.ai/artifact/L6xhgqnbANG678imEM2R1S), que queda de referencia. Qué se aprobó: [`tres-disenos.md`](relevo/tres-disenos.md). Cómo se ve: [`estilo/`](relevo/estilo/README.md). **Desde el 2026-12-28 cada ventana se vuelve a crear en su turno:** la dibuja Claude Code (2026-12-30), y el texto de abajo le dice qué debe llevar. No se pega.
 
-| Orden | Pedido | Estado | Texto |
+| Orden | Ventana | Estado | Texto |
 |---|---|---|---|
 | 1b | Fijos en dos cuadros (cuenta de Linay) | pedido el 2026-12-27 | [`fijos-correcciones.md`](relevo/fijos-correcciones.md) |
-| 2 | Tarjeta de crédito como medio de pago | por pegar, en su turno | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
-| 3 | Ahorro (ventanas 8 a 11) | por pegar, en su turno | [`ahorro.md`](relevo/ahorro.md) |
-| 4 | Mis cuentas (13) | por pegar, después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
-| 5 | Movimientos (14) | por pegar, después del 2 | [`movimientos.md`](relevo/movimientos.md) |
-| 6 | Me deben (15) | por pegar, en su turno | [`me-deben.md`](relevo/me-deben.md) |
-| 7 | Calendario (16) | por pegar, en su turno | [`calendario.md`](relevo/calendario.md) |
-| 8 | Análisis, con las estadísticas de Avanzado (17) | por pegar, en su turno | [`analisis.md`](relevo/analisis.md) |
-| 9 | Ajustes (18) | por pegar, en su turno | [`ajustes.md`](relevo/ajustes.md) |
-| 10 | Adjuntar la foto o el documento (MEJ.7) | por pegar, después del 4 | [`adjuntos.md`](relevo/adjuntos.md) |
+| 2 | Tarjeta de crédito como medio de pago | en su turno | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
+| 3 | Ahorro (ventanas 8 a 11) | en su turno | [`ahorro.md`](relevo/ahorro.md) |
+| 4 | Mis cuentas (13) | después del 2 | [`mis-cuentas.md`](relevo/mis-cuentas.md) |
+| 5 | Movimientos (14) | después del 2 | [`movimientos.md`](relevo/movimientos.md) |
+| 6 | Me deben (15) | en su turno | [`me-deben.md`](relevo/me-deben.md) |
+| 7 | Calendario (16) | en su turno | [`calendario.md`](relevo/calendario.md) |
+| 8 | Análisis, con las estadísticas de Avanzado (17) | en su turno | [`analisis.md`](relevo/analisis.md) |
+| 9 | Ajustes (18) | en su turno | [`ajustes.md`](relevo/ajustes.md) |
+| 10 | Adjuntar la foto o el documento (MEJ.7) | después del 4 | [`adjuntos.md`](relevo/adjuntos.md) |
 
 ---
 
@@ -141,5 +138,5 @@ Escogido no es aprobado
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente. No quiere copia de prueba: lo mira en el lienzo.
-- **2026-12-25, diseñar y programar van a la par.** Si la app queda distinta, el lienzo se corrige.
+- **2026-12-25.** Se publica antes de abrir el siguiente. No quiere copia de prueba: lo mira en el lienzo.
+- **2026-12-25.** Si la app queda distinta, el lienzo se corrige.

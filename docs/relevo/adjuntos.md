@@ -1,6 +1,6 @@
 # Pedido a Claude Design: adjuntar la foto o el documento
 
-> Revisado: 2026-12-24. **Estado: por pegar, sin dibujar.** Va después de los que ya esperan en el lienzo (orden en [RELEVO](../RELEVO.md), sección 3).
+> Revisado: 2026-12-24. **Estado: por dibujar.** Va después de los que ya esperan en el lienzo (orden en [RELEVO](../RELEVO.md), sección 3).
 > **Qué cambió hoy:** el detalle de un gasto y el de un pago fijo ya tienen "Factura", y el de una deuda, "Extracto", dibujados y aprobados. Los documentos entran por ahí, no por un bloque nuevo.
 > Tarjeta MEJ.7, ADR 296 reservado, [PR 122](https://github.com/estebancuentas140892-star/Finko/pull/122). Plan elegido: varios documentos por gasto, deuda o cuenta, guardados sin leerlos.
 > Base: el almacén del lector de recibos ([ADR 232](../DECISIONS/232-guardar-documentos-en-el-telefono.md)). Ese ADR borra un documento con una confirmación; este pedido usa Deshacer, como manda [DISENO](../DISENO.md), sección 3.
