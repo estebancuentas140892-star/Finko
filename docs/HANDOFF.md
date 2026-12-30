@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9283/9283 de unidad (2026-12-30, SW v1188) |
-| Tests E2E | 1.571/1.571 y 1 omitida (SW v1188). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9283/9283 de unidad (2026-12-30, SW v1189) |
+| Tests E2E | 1.580/1.580 y 1 omitida (SW v1189). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |

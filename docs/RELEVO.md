@@ -49,6 +49,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
+### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 7:40 a. m.)
+Escogido no es aprobado.
+- **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** que revise Gasté en el lienzo y lo apruebe; después, los otros cuatro.
+- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares se acomodan a cada celular, "Otro lugar" va en "Curvas y puntas" (397) y el lienzo corta lo que pase de 8.000 px.
+
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
 - **"Decir tu nombre"** completa (394), en la app: SW v1187. **Falta** probar "Entra con tu familia" con dos teléfonos.
@@ -57,21 +62,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera** su visto: las otras cinco funciones de la ventana 1, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
-### Primera impresión, segunda ronda (cuenta de Carlos Mario)
-- **En la app** (PR 253, ADR 385), con el saludo de Tino.
-- **Se espera:** el responsable y el correo de los textos legales.
-
-### Finko abre como el celular (cuenta de Carlos Mario)
-- Rama `claude/project-thread-h8ubtn`, [ADR 399](DECISIONS/399-finko-abre-como-el-celular.md). 2026-12-30, 7:00 a. m.
-- **Qué es:** quien nunca escogió tema ve el de su aparato, ya no el de la hora. **Cambia** el 392 D6, de Astrid.
-- **Siguiente paso:** publicarlo, con el visto de Carlos Mario.
-
-### El nivel en el perfil, publicado (cuenta de Carlos Mario)
-- En la app (ADR 384). **Se espera:** él dice cuándo y qué cambiar.
-
-### El teclado de los valores, publicado (cuenta de Carlos Mario)
-- En la app desde el PR 266 (ADR 387).
-- **Se espera:** que lo pruebe en su celular. Falta oírlo con un lector de pantalla.
+### Lo publicado (cuenta de Carlos Mario)
+- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
@@ -113,7 +105,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban, no el repositorio.
+- **En pausa:** los diez están escritos y se ajustan cuando le toque a su ventana. Las imágenes las tiene Esteban.
 
 ---
 
@@ -125,7 +117,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | Orden | Pedido | Estado | Texto |
 |---|---|---|---|
-| 1 | El lienzo ordenado como la app | no se pega: lo reemplazó el lienzo nuevo | [`correcciones-del-lienzo.md`](relevo/correcciones-del-lienzo.md) |
 | 1b | Fijos en dos cuadros (cuenta de Linay) | pedido el 2026-12-27 | [`fijos-correcciones.md`](relevo/fijos-correcciones.md) |
 | 2 | Tarjeta de crédito como medio de pago | por pegar, en su turno | [`tarjeta-de-credito.md`](relevo/tarjeta-de-credito.md) |
 | 3 | Ahorro (ventanas 8 a 11) | por pegar, en su turno | [`ahorro.md`](relevo/ahorro.md) |
