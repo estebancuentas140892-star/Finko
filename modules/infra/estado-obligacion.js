@@ -256,6 +256,28 @@ function _pagosPendientesDelMes(compromisos, gastos, prefijoMes, hoyISO) {
 }
 
 /**
+ * Lo atrasado de meses anteriores que se suma a lo del mes en curso (ADR 402):
+ * lo que falta pagar hasta fin de mes, como lo cuenta Inicio, menos lo que es
+ * de este mes. Con él, "Sale" del Calendario cuadra con Inicio.
+ *
+ * @param {import('../core/state.js').Compromiso[]} compromisos
+ * @param {import('../core/state.js').Gasto[]} gastos
+ * @param {string} hoyISO 'YYYY-MM-DD'
+ * @returns {number}
+ */
+export function atrasoDeOtrosMeses(compromisos, gastos, hoyISO) {
+  const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(hoyISO ?? '');
+  if (!m) return 0;
+  const prefijo = `${m[1]}-${m[2]}`;
+  const finDeMes = `${prefijo}-${String(new Date(+m[1], +m[2], 0).getDate()).padStart(2, '0')}`;
+  const lista = Array.isArray(compromisos) ? compromisos : [];
+  const delMes = new Map(pendientesDePagoDelMes(eventosDelMes(lista, +m[1], +m[2] - 1), gastos, prefijo, finDeMes)
+    .map(p => [p.id, Number(p.monto) || 0]));
+  return pagosPendientesDelMes(lista, gastos, prefijo, finDeMes)
+    .reduce((a, p) => a + Math.max(0, (Number(p.monto) || 0) - (delMes.get(p.id) ?? 0)), 0);
+}
+
+/**
  * Cuánto puedes gastar hasta fin de mes (ADR 230 D15): el dinero que se puede
  * gastar (sin el fondo desde el ADR 270 D1: `dineroDeInicio()`) menos
  * lo que falta pagar del mes (lo vencido y lo que vence de aquí al último día,

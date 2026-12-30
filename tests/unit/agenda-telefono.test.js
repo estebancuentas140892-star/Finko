@@ -229,6 +229,41 @@ describe('Calendario en el teléfono (ADR 211)', () => {
   });
 });
 
+describe('la cifra de arriba cuenta lo atrasado de otros meses (ADR 402)', () => {
+  const matchMediaReal = window.matchMedia;
+  const texto = (q) => document.querySelector(`#panel-agenda ${q}`)?.textContent.replace(/\s+/g, ' ').trim();
+
+  beforeEach(() => {
+    document.body.innerHTML = '<div id="panel-agenda"></div>';
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 30, 10));
+    S.cuentas = []; S.ingresos = []; S.metas = []; S.gastos = []; S.config = {};
+    S.compromisos = [comp({ id: 'a', tipo: 'fijo', descripcion: 'Arriendo', monto: 1_200_000, diaPago: 1, fechaCreacion: '2026-10-01' })];
+    resetearVistaAlMesActual();
+  });
+  afterEach(() => { vi.useRealTimers(); window.matchMedia = matchMediaReal; S.config = {}; });
+
+  for (const [donde, telefono] of [['teléfono', true], ['computador', false]]) {
+    it(`${donde}: tres meses sin pagar son tres pagos; otro mes solo dice lo suyo`, () => {
+      window.matchMedia = () => ({ matches: telefono });
+      renderAgenda();
+      expect(texto('.hero-agenda__label')).toBe('Te falta en diciembre');
+      expect(texto('.hero-agenda__valor')).toBe('$3.600.000');
+      navegarMes(1);
+      renderAgenda();
+      expect(texto('.hero-agenda__valor')).toBe('$1.200.000');
+    });
+
+    it(`${donde}: un mes sin fechas pero con algo atrasado no está despejado`, () => {
+      window.matchMedia = () => ({ matches: telefono });
+      S.compromisos = [comp({ id: 'b', tipo: 'fijo', descripcion: 'Agua', monto: 90_000, frecuencia: 'Bimestral', diaPago: 5, fechaCreacion: '2026-11-01' })];
+      renderAgenda();
+      expect(texto('.hero-agenda__valor')).toBe('$90.000');
+      expect(texto('.cal-despejado, .cal-empty')).toBeUndefined();
+    });
+  }
+});
+
 describe('piezas del Calendario del teléfono (ADR 211)', () => {
   it('cuantos() dice hasta diez en palabras', () => {
     expect(cuantos(1, 'pago', 'pagos')).toBe('un pago');

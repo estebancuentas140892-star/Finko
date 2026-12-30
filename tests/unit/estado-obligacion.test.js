@@ -18,6 +18,8 @@ import {
   detalleObligaciones,
   tituloObligaciones,
   pagosPendientesDelMes,
+  atrasoDeOtrosMeses,
+  cuantoPuedesGastar,
 } from '../../modules/infra/estado-obligacion.js';
 import { DIAS_COMPROMISO_PROXIMO } from '../../modules/infra/avisos.js';
 
@@ -207,5 +209,38 @@ describe('pagosPendientesDelMes()', () => {
     expect(pagosPendientesDelMes(null, null, '2026-11', HOY)).toEqual([]);
     expect(pagosPendientesDelMes([fijo()], [], 'noviembre', HOY)).toEqual([]);
     expect(pagosPendientesDelMes([fijo()], [], '2026-11', '16/11/2026')).toEqual([]);
+  });
+});
+
+// ── LO ATRASADO DE OTROS MESES (ADR 402) ─────────────────────────
+
+describe('atrasoDeOtrosMeses()', () => {
+  const VIEJO = '2026-09-01T15:00:00.000Z';
+
+  it('un fijo suma cada mes anterior sin pagar, y no el de este mes', () => {
+    expect(atrasoDeOtrosMeses([fijo({ fechaCreacion: VIEJO })], [], HOY)).toBe(89_800);
+    expect(atrasoDeOtrosMeses([fijo()], [], HOY)).toBe(0);
+  });
+
+  it('pagar lo viejo lo baja; al día queda en cero', () => {
+    const c = fijo({ fechaCreacion: VIEJO });
+    const pago = (id, fecha) => ({ id, compromisoId: 'f1', monto: 44_900, fecha });
+    expect(atrasoDeOtrosMeses([c], [pago('a', '2026-11-15')], HOY)).toBe(44_900);
+    expect(atrasoDeOtrosMeses([c], [pago('a', '2026-09-10'), pago('b', '2026-10-10')], HOY)).toBe(0);
+  });
+
+  it('lo que no vence este mes entra completo', () => {
+    const anual = fijo({ frecuencia: 'Anual', diaPago: 5, fechaCreacion: '2026-10-01T15:00:00.000Z', monto: 600_000 });
+    const pagos = cuantoPuedesGastar({ disponible: 0, compromisos: [anual], hoyISO: HOY }).pagos;
+    expect(atrasoDeOtrosMeses([anual], [], HOY)).toBe(pagos);
+  });
+
+  it('una deuda cuenta una cuota, igual que en Inicio', () => {
+    expect(atrasoDeOtrosMeses([deuda({ fechaCreacion: VIEJO })], [], HOY)).toBe(0);
+  });
+
+  it('sin fecha o sin lista, cero', () => {
+    expect(atrasoDeOtrosMeses(null, null, HOY)).toBe(0);
+    expect(atrasoDeOtrosMeses([fijo()], [], 'x')).toBe(0);
   });
 });
