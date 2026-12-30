@@ -9,7 +9,7 @@ ${P} .cua{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 ${P} .op{border:0;height:var(--a,74px);padding:6px 12px;font:600 19px/1.15 Onest!important;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center}
 ${L}${P} .op{${claro}}${D}${P} .op{${piedra}}
 ${P} .op.i{border-radius:28px 14px 14px 14px}${P} .op.d{border-radius:14px 28px 14px 14px}
-${P}[data-v=A] .op{--a:112px;font-size:21px!important}${P}[data-v=B] .op{--a:88px;font-size:20px!important}
+${P}[data-v=A] .op{--a:104px;font-size:21px!important}${P}[data-v=B] .op{--a:88px;font-size:20px!important}
 ${P}[data-v=C] .op{--a:67px;font-size:21px!important}${P}[data-v=C] .op.i{border-radius:28px 28px 14px 14px}
 ${P} .otra{border:0;height:70px;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:14px 14px 28px 28px;font:600 21px Onest!important;color:#ffe28c!important;background:linear-gradient(180deg,#612d11,#3e1a07);box-shadow:inset 0 1.5px 0 rgb(255 226 140/.25),0 6px 12px rgb(0 0 0/.35)}
 ${P} .campo{height:74px;border-radius:28px 28px 14px 14px;display:flex;align-items:center;padding:0 22px;font:600 21px Onest;background:#fff;color:#5d6f67;box-shadow:inset 0 3px 7px rgb(13 60 44/.35),inset 0 0 0 1px rgb(13 60 44/.1)}
@@ -19,6 +19,10 @@ ${P}[data-v=B] .op{border-radius:14px!important}
 .mano:has(.diez) #mano-pie button{border-radius:14px 14px 28px 28px!important}
 .mano:has(.diez[data-v=C]) #mano-pie{display:none!important}
 .mano:has(.diez[data-v=K]) #mano-pie{display:none!important}
+.mano[data-pantalla="preguntas"]:has(.diez):not(:has(.diez[data-v=K])) .mano-arriba{flex:1 1 0!important;height:auto!important;min-height:0!important}
+body:not(.kid) .mano[data-pantalla="preguntas"]:has(.diez) .anotar__resto{flex:none!important;padding-bottom:4px!important}
+body .mano[data-pantalla="preguntas"]:has(.diez) .anotar__cuerpo{overflow:visible!important}
+body .mano[data-pantalla="preguntas"]:has(.diez) #mano-pie{background:none!important;box-shadow:none!important;padding-top:4px!important}.mano:has(.diez) #mano-pie button{width:calc(100% + 4px)!important;margin-inline:-2px!important;min-height:66px!important}
 .mano:has(.diez) #preg-sub{display:none!important}
 .mano .preg-turno.escribe{display:grid!important;grid-template-columns:minmax(0,1fr) 50px!important;gap:8px;align-items:end;margin-top:10px;width:100%}
 .mano .escribe .preg-yo.preg-yo{grid-column:1!important;grid-row:1!important;justify-self:stretch!important;max-width:none!important;min-height:74px;margin:0!important;display:flex;align-items:center;justify-content:flex-start;font-size:21px!important;padding:10px 20px!important;color:#ffe9b0!important}
