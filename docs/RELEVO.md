@@ -49,14 +49,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
-### PARA ASTRID: la cuenta de Carlos Mario se queda sin uso (2026-12-29, 11 p. m.)
-**Puedes tomarlo todo.** Nada está aprobado ni en la app: escogido no es aprobado. [Detalle y pasos](relevo/para-astrid.md).
-1. **Tu ventana 1:** la lista de "Otro lugar" pasa a "Curvas y puntas" (ADR 397).
-2. **Registrar,** PR 281, rama `claude/registrar-me-llego`: "Anotar un gasto". Falta "Cambiar una respuesta" y los errores. Después, los otros cuatro.
-3. **Íconos y manual,** PR 298, rama `claude/project-thread-e1z3gw`: faltan Arriendo, el grupo 4 y los siguientes.
-4. **Reglas,** PR 300.
-
-**Esperan a Carlos Mario:** su visto a "Anotar un gasto", esos íconos y unir los PR 298 y 300.
+### Lo que lleva la cuenta de Carlos Mario (2026-12-29, 11:10 p. m.)
+Ya tiene uso otra vez y sigue lo suyo. Escogido no es aprobado: nada está en la app.
+- **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** "Cambiar una respuesta" y los errores de Gasté; después, los otros cuatro.
+- **Íconos y manual,** PR 298, rama `claude/project-thread-e1z3gw`. **Siguiente paso:** Arriendo y el grupo 4.
+- **Reglas,** PR 300: falta unirlo.
+- **Para la cuenta de Astrid, en la ventana 1:** la lista de "Otro lugar" pasa a "Curvas y puntas" (ADR 397, [detalle](relevo/para-astrid.md)).
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
