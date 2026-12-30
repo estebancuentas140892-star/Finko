@@ -13,7 +13,7 @@ deshacer:{t:'Deshacer',color:'pizarra',rec:0,ideas:[
 ['Recibo rasgado',`<path d="M10 1h44a3 3 0 0 1 3 3v18l-8.500 7-8.500-7-8 7-8-7-8.500 7L7 22V4a3 3 0 0 1 3-3z" ${W}/><g transform="rotate(10 32 48) translate(1 0)"><path d="M7 33l8.500 7 8.500-7 8 7 8-7 8.500 7 8.500-7v26l-6.250-4-6.250 4-6.250-4-6.250 4-6.250-4-6.250 4-6.250-4L7 59z" ${W}/><path d="M18 48h27" ${k(4)}/></g><path d="M17 11h30" ${k(4)}/>`],
 ['Reloj que retrocede',`<path d="M9.500 19A27 27 0 1 1 5 34" ${w(6)}/><path d="M4 4.500v17A2.500 2.500 0 0 0 6.500 24h17z" ${W} stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><path d="M32 19v14.500l10 6.500" ${w(5.500)}/>`],
 ['Sello tachado',`<circle cx="32" cy="32" r="29" ${W}/><circle cx="32" cy="32" r="22.500" ${k(2.600)}/><path d="M22.500 22.500l19 19M41.500 22.500l-19 19" ${k(6)}/>`]]},
-otro:{t:'Anotar otro',color:'ocre',rec:0,ideas:[
+otro:{t:'Anotar otro',color:'cobre',rec:0,ideas:[
 ['Recibo con más',`${recibo(6,2,42,60)}<path d="M15 14h24M15 24h24M15 34h11" ${k(3.600)}/>${mas(47,46,15)}`],
 ['Rollo de recibos',`<path d="M14 4h34a13 13 0 0 1 0 26H14a13 13 0 0 1 0-26z" ${W}/><circle cx="14" cy="17" r="7.500" ${k(2.800)}/><circle cx="14" cy="17" r="2.300" ${K}/><path d="M22 34h36v27l-6-4.500-6 4.500-6-4.500-6 4.500-6-4.500-6 4.500z" ${W}/><path d="M26 25h22" ${k(0)}/><path d="M30 41h20M30 49h12" ${k(3.200)}/>`],
 ['Dos recibos',`<g transform="translate(16 0)">${recibo(4,2,38,48)}</g><path d="M3 12h46v56H3z" ${K}/>${recibo(6,15,38,47)}<path d="M14 27h22M14 36h22M14 45h12" ${k(3.400)}/>`],
