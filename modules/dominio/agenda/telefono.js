@@ -80,9 +80,9 @@ export function tiempoDelMes(year, month, hoyISO) {
  * diciembre" (o "Te falta"), Entra y Sale en dos pastillas y la frase de lo
  * próximo. En un mes por venir dice "Te quedaría"; en uno pasado, "Te quedó".
  */
-function _htmlBanda({ eventos, year, month, hoyISO }) {
+function _htmlBanda({ eventos, year, month, hoyISO, atraso }) {
   const { cuando } = tiempoDelMes(year, month, hoyISO);
-  const { entra, sale, queda, diaPrimeraSalida, diaPrimerIngreso } = flujoDelMes(eventos);
+  const { entra, sale, queda, diaPrimeraSalida, diaPrimerIngreso } = flujoDelMes(eventos, atraso);
   if (entra <= 0 && sale <= 0) return '';
   const oculto = montosOcultos('agenda');
   const mes = _MESES[month];
@@ -541,7 +541,7 @@ function _htmlSemanaVacia(year, month, hoyISO) {
  *   pendientes: Array<{ id: string, monto: number, dia: number, tipo?: string, descripcion?: string }> }} p
  * @returns {string}
  */
-export function htmlCalendarioTelefono({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, lote, pendientes, sinNada = false, recordatorios = {}, listaRecordatorios = [] }) {
+export function htmlCalendarioTelefono({ eventos, year, month, hoyISO, diaSel, vencidosPorDia, lote, atraso = 0, pendientes, sinNada = false, recordatorios = {}, listaRecordatorios = [] }) {
   const oculto = montosOcultos('agenda');
   const m = (n) => (oculto ? SALDO_MASCARA_CUENTA : f(n));
   const prefijo = _iso(year, month, 1).slice(0, 7);
@@ -553,8 +553,9 @@ export function htmlCalendarioTelefono({ eventos, year, month, hoyISO, diaSel, v
   const tuyos = htmlTusRecordatorios(listaRecordatorios, hoyISO);
 
   if (sinNada) return `${_htmlVacio()}${_htmlSemanaVacia(year, month, hoyISO)}${tuyos}`;
-  if (totalEventosDelMes(eventos) === 0) {
-    // D9: un mes despejado conserva la rejilla y lo dice.
+  if (totalEventosDelMes(eventos) === 0 && !(atraso > 0)) {
+    // D9: un mes despejado conserva la rejilla y lo dice. Con algo atrasado de
+    // antes no está despejado (ADR 402).
     return `${mes}
     <p class="cal-despejado"><span class="cal-pasado__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><strong>${_cap(_MESES[month])} está despejado.</strong> No hay pagos ni ingresos con fecha este mes.</span></p>${tuyos}`;
   }
@@ -567,7 +568,7 @@ export function htmlCalendarioTelefono({ eventos, year, month, hoyISO, diaSel, v
       : [];
 
   return `
-    ${_htmlBanda({ eventos, year, month, hoyISO })}
+    ${_htmlBanda({ eventos, year, month, hoyISO, atraso })}
     ${mes}
     <div class="cal-agenda">
       ${_htmlVencido({ vencidos, prefijo, m, cuando, diaHoy, year, month })}

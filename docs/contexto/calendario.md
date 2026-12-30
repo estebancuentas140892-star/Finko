@@ -1,6 +1,6 @@
 # Ficha de contexto: Calendario
 
-> Revisado: 2026-12-23 (MEJ.6c).
+> Revisado: 2026-12-30 (ADR 402).
 
 > Ver reglas de uso y plantilla en [`README.md`](README.md).
 
@@ -10,7 +10,7 @@
 
 - **Objetivo**          : vista calendario mensual sobre `S.compromisos` y `S.ingresos` (no agrega datos nuevos): mapea cada compromiso activo y cada ingreso activo a los días del mes en que cae, respetando su frecuencia. No importa de otros dominios (ADN 10); duplica deliberadamente lo mínimo que necesita (ej. `totalDia`) en vez de importar `compromisos/logic.js`.
 - **Estado actual**     : estable, tablero de consulta del mes (desde la ficha 05, [ADR 069](../DECISIONS/069-bloque-gastos-en-la-barra-movil.md): el alta de gasto fijo y el pago en lote viven en "Por pagar", ver [`contexto/deudas.md`](deudas.md)). **CYA.1 (2026-12-03, [ADR 211](../DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D1 a D9)**: bajo 1024px lo dibuja `agenda/telefono.js`: la banda del bosque, el mes con marcas, la agenda (vencido, lo que viene partido por el ingreso, lo pagado plegado), el día como hoja de taco y el vacío de Tino; reemplaza las listas de MV2.30 y el contenido de la hoja de MV2.3. **MV2.30 (2026-11-13, [ADR 134](../DECISIONS/134-consultar-del-adulto-en-el-telefono.md) D2 a D4)**: la tarjeta del mes dice entra y sale en una pastilla y lo próximo en frase (`fraseLoProximo()`); lo que vence hoy no se marca vencido; bajo 1024px, "Vencido", "Lo que falta este mes" y "Lo que entró" en tarjetas que abren su día (salieron con CYA.1). **MV2.3 tanda 3 ([ADR 118](../DECISIONS/118-el-dia-en-hoja-y-las-hojas-se-cierran-de-tres-formas.md))**: en el teléfono el día abre en hoja (`#modal-dia-calendario`). **MV2.27 ([ADR 111](../DECISIONS/111-calendario-el-mes-entero-en-el-telefono.md))**: el mes entra entero bajo 1024px. **Ficha 08 ([ADR 081](../DECISIONS/081-calendario-la-forma-del-mes-entradas-incluidas.md))**: el hero mide las dos direcciones (`flujoDelMes()`), el día ofrece una sola salida a "Por pagar" y el día de ingreso se marca (`cal-day--ingreso`); el progreso pagado/falta del ADR 037 D1 vive en "Por pagar" a propósito. **DSK.2 ([ADR 071](../DECISIONS/071-calendario-como-mapa-del-mes-en-escritorio.md))**: desde 1024px mes `span 8` y día `span 4`; sin eventos hoy, abre el próximo día con eventos (D7, en JavaScript). **AH.7a ([ADR 065](../DECISIONS/065-ahorro-en-la-barra-inferior.md))**: en móvil es teja de "Más". Historia anterior (CAL.1 a CAL.5b, DIS.11, IV.2c, FORM.1c, Calendario v2 del [ADR 037](../DECISIONS/037-calendario-v2-visual.md)): una línea por hito en "Cambios realizados" y el detalle en el CHANGELOG.
-- **Verificado contra** : LEC.4c, commit `28d592f` (2026-12-18), solo `_marcarPagadoGastoFijo()`. Antes: CYA.1 (2026-12-03, ADR 211). Antes: MV2.3 tanda 3 (2026-11-03, ADR 118). Antes: MV2.27, commit `cd17b46` (2026-11-03, ADR 111). Antes: HF.0e (2026-10-17, BUG-025), el ciclo de las frecuencias largas. Antes: ficha 08 de la auditoría móvil, commit `ace1a45` (2026-08-21).
+- **Verificado contra** : ADR 402 (2026-12-30). Antes: LEC.4c, commit `28d592f` (2026-12-18), solo `_marcarPagadoGastoFijo()`. Antes: CYA.1 (2026-12-03, ADR 211).
 
 **Dónde vive**
 
@@ -23,6 +23,7 @@
 | Tipos de evento presentes en el mes (CAL.2, leyenda dinámica) | `modules/dominio/agenda/logic.js` | `tiposPresentesEnMes()` | ~186 |
 | Total a pagar de un día (AG.5) | `modules/dominio/agenda/logic.js` | `totalDia()` | ~204 |
 | Totales del mes para el hero (CAL.4a: total adeudado + pagado con tope por compromiso) | `modules/dominio/agenda/logic.js` | `totalesDelMes()` | ~245 |
+| Lo atrasado de otros meses en "Sale" (ADR 402) | `modules/infra/estado-obligacion.js` | `atrasoDeOtrosMeses()` | |
 | Hero del mes (CAL.4a, ADR 037 D1/D7: total + progreso + ojo) | `modules/dominio/agenda/view.js` | `_renderHeroMes()` | ~230 |
 | Vencidos y sin cubrir del mes (motor puro; se queda acá y lo consume "Por pagar") | `modules/dominio/agenda/logic.js` | `pendientesDePagoDelMes()` | ~230 |
 | Marca de día vencido en la grilla (único consumidor local del motor de arriba) | `modules/dominio/agenda/view.js` | `renderAgenda()`, mapa `vencidosPorDia` | ~178 |
@@ -80,6 +81,7 @@ Lo que **DIS.11 dejó abierto**, con su medición: (1) **el alto del formulario 
 
 **Cambios realizados** (una línea por hito; el detalle vive en el [CHANGELOG](../CHANGELOG.md)):
 
+- 2026-12-30 ([ADR 402](../DECISIONS/402-el-calendario-cuenta-lo-atrasado.md)): la cifra de arriba suma lo atrasado de otros meses.
 - 2026-12-18 (**LEC.5b**, [ADR 232](../DECISIONS/232-guardar-documentos-en-el-telefono.md) D6): el pago de un fijo desde un recibo guarda el `adjuntoId` de su documento.
 - 2026-12-18 (**LEC.4c**, [ADR 228](../DECISIONS/228-lector-de-documentos-en-el-telefono.md) D9): "Marcar pagado" de un fijo acepta el valor y la fecha de un recibo escaneado.
 - 2026-12-03 (**CYA.1**, [ADR 211](../DECISIONS/211-calendario-y-analisis-en-el-telefono.md) D1 a D9): el Calendario del teléfono del lienzo "Calendario y Análisis" (`agenda/telefono.js`); sale `htmlListasMes()` y su CSS. Escritorio no cambia.

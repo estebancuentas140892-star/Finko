@@ -19,7 +19,7 @@ import { tejaMarca } from '../../infra/marcas.js';
 import { CATEGORIA_INGRESO_ICONO, iconoDeCategoriaGasto } from '../../core/constants.js';
 import { SALDO_MASCARA, SALDO_MASCARA_CUENTA } from '../../infra/render.js';
 import { LABEL_TIPO, ICONO_TIPO, calcularAbonosDelMes, estadoPagoMes } from '../compromisos/logic.js';
-import { pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
+import { atrasoDeOtrosMeses, pagosPendientesDelMes, resumenObligaciones, tituloObligaciones } from '../../infra/estado-obligacion.js';
 import { eventosDelMes, eventosIngresosDelMes, eventosMetasDelMes, totalEventosDelMes, totalDia, tiposPresentesEnMes, flujoDelMes, pendientesDePagoDelMes } from './logic.js';
 import { avisosDelMes, hayVencimientos } from './recordatorios.js';
 import { htmlRecordatorioDelDiaEscritorio, htmlNuevoRecordatorioDelDia, htmlTusRecordatorios } from './hoja-recordatorio.js';
@@ -284,13 +284,6 @@ export function renderAgenda() {
   // pagar y el progreso pagado/falta del mes visible.
   const prefijoMes = `${_viewYear}-${String(_viewMonth + 1).padStart(2, '0')}`;
 
-  // CAL.4b (ADR 037 D6): mes sin ningún evento → card de guía a la acción
-  // bajo el calendario. La grilla sigue visible (se puede navegar) y los
-  // días vacíos siguen clickeables (CAL.3 intacta).
-  const emptyMesHtml = totalEventosDelMes(eventos) === 0
-    ? _renderEmptyMes(_viewMonth)
-    : '';
-
   // Gastos fijos y deudas ya vencidos y sin pagar del mes visible (para
   // marcar cada día de la grilla con el punto de "vencido", DIS.11 C2/V-5).
   // El pago en lote es de "Por pagar" desde la ficha 05 (ADR 069): Agenda ya
@@ -321,6 +314,15 @@ export function renderAgenda() {
   const hoyD = new Date();
   const esMesEnCurso = _viewYear === hoyD.getFullYear() && _viewMonth === hoyD.getMonth();
   const vencidosBanda = esMesEnCurso ? pagosPendientesDelMes(compromisos, gastosS, prefijoMes, hoy()) : [];
+  // ADR 402: en el mes en curso también sale lo atrasado de antes, como en Inicio.
+  const atraso = esMesEnCurso ? atrasoDeOtrosMeses(compromisos, gastosS, hoy()) : 0;
+
+  // CAL.4b (ADR 037 D6): mes sin ningún evento → card de guía a la acción
+  // bajo el calendario. La grilla sigue visible (se puede navegar) y los
+  // días vacíos siguen clickeables (CAL.3 intacta).
+  const emptyMesHtml = totalEventosDelMes(eventos) === 0 && !(atraso > 0)
+    ? _renderEmptyMes(_viewMonth)
+    : '';
   // ADR 211: el teléfono tiene su propia pantalla (agenda/telefono.js): la
   // banda en el bosque, el mes con cuatro marcas y la agenda partida por tu
   // próximo ingreso. Mismos mapas y el mismo lote; el día sigue en su hoja.
@@ -329,7 +331,7 @@ export function renderAgenda() {
       && listaRecs.length === 0 && !hayVencimientos(inversiones);
     el.innerHTML = htmlCalendarioTelefono({
       eventos, year: _viewYear, month: _viewMonth, hoyISO: hoy(), diaSel: _diaSeleccionado,
-      vencidosPorDia, lote: vencidosBanda, pendientes, sinNada, recordatorios, listaRecordatorios: listaRecs,
+      vencidosPorDia, lote: vencidosBanda, atraso, pendientes, sinNada, recordatorios, listaRecordatorios: listaRecs,
     });
     return;
   }
@@ -339,7 +341,7 @@ export function renderAgenda() {
   // el hero con lo vencido en una superficie, y la fila reparte el mes (8) y
   // el día (4).
   el.innerHTML = `
-    ${_renderBandaMes(eventos, _viewYear, _viewMonth, prefijoMes, vencidosBanda)}
+    ${_renderBandaMes(eventos, _viewYear, _viewMonth, prefijoMes, vencidosBanda, atraso)}
     <div class="cal-fila">
       <article class="cal-card">
         ${_renderCabecera(_viewYear, _viewMonth, eventosComp, eventosIng, eventosMeta, nRecsMes)}
@@ -420,12 +422,12 @@ export function diaSeleccionado() {
  * @param {Record<number, any[]>} eventos Mapa día → eventos ya mergeado.
  * @param {number} year
  * @param {number} month 0-indexed.
- * @param {string} prefijoMes 'YYYY-MM' del mes visible.
+ * @param {number} atraso Lo que falta pagar de meses anteriores (ADR 402).
  * @returns {string}
  */
-function _renderHeroMes(eventos, year, month) {
+function _renderHeroMes(eventos, year, month, atraso) {
   const oculto = montosOcultos('agenda');
-  const { entra, sale, queda, diaPrimeraSalida, diaPrimerIngreso } = flujoDelMes(eventos);
+  const { entra, sale, queda, diaPrimeraSalida, diaPrimerIngreso } = flujoDelMes(eventos, atraso);
 
   // El mes sin ninguna cifra: o no tiene nada (lo dice `_renderEmptyMes`) o
   // solo tiene aportes de meta, que son recordatorios y no dinero movido.
@@ -504,10 +506,11 @@ function _renderHeroMes(eventos, year, month) {
  * @param {number} month 0-indexed.
  * @param {string} prefijoMes 'YYYY-MM' del mes visible.
  * @param {Array<{dia:number, monto:number}>} pendientes Vencidos y sin cubrir.
+ * @param {number} atraso Lo que falta pagar de meses anteriores (ADR 402).
  * @returns {string}
  */
-function _renderBandaMes(eventos, year, month, prefijoMes, pendientes) {
-  const heroHtml = _renderHeroMes(eventos, year, month);
+function _renderBandaMes(eventos, year, month, prefijoMes, pendientes, atraso) {
+  const heroHtml = _renderHeroMes(eventos, year, month, atraso);
   const vencHtml = _renderVencidosMes(pendientes, prefijoMes);
   if (!heroHtml && !vencHtml) return '';
   return `<div class="banda-agenda">${heroHtml}${vencHtml}</div>`;
