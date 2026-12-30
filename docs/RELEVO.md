@@ -111,7 +111,10 @@ Escogido no es aprobado
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
 - [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. **Sigue:** el diseño, después de Primera impresión.
-- **Aspecto:** escogido: [mate, por renglones, con billetera](relevo/tarjetas-ideas/README.md) (PR 328). [Los avances](relevo/tarjetas-ideas/avances.md), comprobados y con texto, sin cifras de bancos. [Ahorros y corriente](relevo/tarjetas-ideas/ahorros-y-corriente.md), con sobregiro y "¿Aquí te pagan?": escogido. **Sigue:** montarlo en el lienzo, con el PR 322.
+- **El aspecto de Mis cuentas,** PR 328, rama `claude/project-thread-rw8g45`, última subida 2026-12-30, 5:45 p. m. **En pausa.** Es solo muestra, sin programar.
+  - **Escogido, sin aprobar:** [tarjeta mate y billetera](relevo/tarjetas-ideas/README.md), [ahorros y corriente](relevo/tarjetas-ideas/ahorros-y-corriente.md), y el texto de [los avances](relevo/tarjetas-ideas/avances.md).
+  - **Escrito, sin dibujar:** las preguntas al crear la cuenta y qué cambia con el sobregiro. **Error de hoy:** BUG-071.
+  - **Siguiente paso:** montarlo en el lienzo, ventana 13, con el PR 322; después, dibujar esas preguntas.
 
 ---
 

@@ -30,7 +30,7 @@
 **Falta o está mal:**
 
 1. **No existe el sobregiro** (sección 4). Ninguna cuenta baja de $0 ([ADR 163](../../DECISIONS/163-ninguna-cuenta-por-debajo-de-cero.md)). Quien lo usa de verdad no puede anotarlo.
-2. **Una corriente de un banco que no está en la lista** queda como "Otro": Finko le pregunta si es exenta del 4x1000 y no debería (`TIPOS_POR_CLASE.otro`, `core/constants.js`). Riesgo: si dice que sí, no se lo descuenta. Arreglo: sumar "Corriente" a "Otro".
+2. **BUG-071. Una corriente de un banco que no está en la lista** queda como "Otro": Finko le pregunta si es exenta del 4x1000 y no debería (`TIPOS_POR_CLASE.otro`, `core/constants.js`). Riesgo: si dice que sí, no se lo descuenta. Arreglo: sumar "Corriente" a "Otro".
 
 3. **La cuenta de nómina quedó sin entrada.** El código que la guarda y ofrece anotar el salario sigue ahí (`_ofrecerSalario()`, `tesoreria/acciones/cuentas.js`), pero ninguna pantalla la escoge desde que cambió la primera vez.
 
@@ -54,6 +54,8 @@ Lo pidió Esteban el 2026-12-30: preguntarlo al crear la cuenta, porque casi sie
 **Sin comprobar:** si los pensionados conservan hoy una segunda cuenta exenta. La [página de la Superfinanciera](https://www.superfinanciera.gov.co/publicaciones/11272/consumidor-financieroinformacion-generalinformacion-al-consumidor-financierolo-que-usted-debe-saberpensionesgravamen-a-movimientos-financieros-gmf-en-cuentas-de-pensionados-11272/) que lo dice es de 2015. No se escribe en la app.
 
 ## 4. El sobregiro
+
+**Falta dibujar,** igual que las preguntas de la sección 3.
 
 **Aceptado por Esteban el 2026-12-30:** se anota solo en una corriente y solo si la persona dice que lo tiene. Es una excepción al [ADR 163](../../DECISIONS/163-ninguna-cuenta-por-debajo-de-cero.md): al programarlo lleva su propio ADR.
 
