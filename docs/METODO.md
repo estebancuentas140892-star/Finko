@@ -97,7 +97,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 - Listas y tablas cortas, no párrafos largos.
 - Lo que falló o no se probó, se dice.
 
-**Cómo se le entrega algo** (2026-12-24: explicar todo otra vez es lo que quiere evitar):
+**Cómo se le entrega algo**:
 
 1. **Completo.** Antes de darle algo, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte.
 2. **Listo para usar.** Un pedido para Claude Design se entrega entero, para copiar y pegar una sola vez, con las imágenes que necesite.
@@ -117,8 +117,7 @@ La norma completa está en [CLAUDE.md](../CLAUDE.md), sección 2. Lo que más im
 1. Una viñeta con fecha en su ventana de [APROBADO](APROBADO.md), con su estado y el "Sigue:" al día. Sin visto bueno: "Falta su visto".
 2. La imagen que escogió, en `docs/aprobado/`, con datos inventados. La muestra para tocar, en `relevo/`.
 3. Commit y `git push`. `pnpm run relevo` ya lo muestra, aunque el PR siga abierto.
-4. Se sigue el orden de la sección 3: lienzo, su aprobación, pruebas y app.
-5. Con su visto bueno, un PR de solo documentos se une sin preguntar.
+4. Con su visto bueno, un PR de solo documentos se une sin preguntar.
 
 Cada regla vive en **un solo lugar**.
 
@@ -145,8 +144,6 @@ Para que cualquier persona lo entienda de un vistazo (ORD.2):
 4. Con más de 5 secciones, una lista **"Contenido"** al principio.
 5. La historia (qué cambió y cuándo) va al CHANGELOG, nunca al encabezado.
 
-ADR, CHANGELOG y fichas de contexto conservan su plantilla.
-
 ---
 
 ## 8. Que otra cuenta pueda seguir
@@ -162,6 +159,8 @@ Una sesión se queda sin uso **sin avisar**: lo último que subió es todo lo qu
    Sin el "Sigue:" no deja guardar. No espera las pruebas del navegador (las rápidas de lo que se tocó, sí) ni sirve en `main`; el commit que cierra la tarea las pide todas.
 2. El bloque del [RELEVO](RELEVO.md) dice lo que no cabe ahí: lo decidido, lo que se espera y lo que falta probar.
 3. **La copia de prueba** de Vercel no se crea sola: gasta el cupo del día. Si el usuario va a mirar algo, en `vercel.json`, dentro de `deploymentEnabled`, se agrega `"<tu rama>": true`. Se quita antes de unir.
+
+**Un hilo abierto es algo pendiente** (2026-12-30). Solo queda abierto si se está trabajando en él o si espera una fecha, como el IPC. Lo demás se anota en el RELEVO y el hilo se cierra; se reabre si hace falta.
 
 **Para seguir lo que dejó otra cuenta**
 
