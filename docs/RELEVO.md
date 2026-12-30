@@ -54,6 +54,9 @@ Escogido no es aprobado
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
+### El total del Calendario (cuenta de Esteban)
+- Rama `claude/project-thread-uwsi2g`, ADR 402.: la cifra de arriba suma lo atrasado. **Se espera:** su visto.
+
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
 - **"Decir tu nombre"** y **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
@@ -89,9 +92,8 @@ Escogido no es aprobado
 - **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
-- **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
-- **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
+- **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago.
+- **Siguiente paso, en su turno:** ajustarlo a lo del 27, probarlo todo y publicarlo.
 
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
