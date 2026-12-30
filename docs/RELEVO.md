@@ -49,10 +49,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
-### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 7:10 a. m.)
+### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 7:40 a. m.)
 Escogido no es aprobado.
-- **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** que apruebe Gasté, ya con sus casos; después, los otros cuatro.
-- **Reglas,** PR 300: falta unirlo.
+- **Registrar,** PR 281, rama `claude/registrar-me-llego`. **Siguiente paso:** que revise Gasté en el lienzo y lo apruebe; después, los otros cuatro.
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares se acomodan a cada celular, "Otro lugar" va en "Curvas y puntas" (397) y el lienzo corta lo que pase de 8.000 px.
 
 ### La pantalla de los lugares (cuenta de Astrid)

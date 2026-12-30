@@ -31,6 +31,5 @@ Si ya habías empezado algo de esto, déjalo escrito en el PR para que no se hag
 |---|---|---|
 | Registrar | PR 281, `claude/registrar-me-llego` | Gasté ya tiene sus casos dibujados y falta su visto; después, Recibí, Presté, Retiré y Transferí |
 | Íconos y manual | PR 298 | en la app desde el 2026-12-30 (SW v1188) |
-| Reglas | PR 300, `claude/project-thread-9fkvli` | falta unirlo |
 
 Lo escogido en Registrar no está aprobado. De esta lista, solo los íconos están en la app.
