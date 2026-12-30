@@ -61,6 +61,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
 - Su recorrido pasa a la ventana 1. **Se espera:** el responsable y el correo de los textos legales.
 
+### Finko abre como el celular (cuenta de Carlos Mario)
+- Rama `claude/project-thread-h8ubtn`, [ADR 399](DECISIONS/399-finko-abre-como-el-celular.md). 2026-12-30, 7:00 a. m.
+- **Qué es:** quien nunca escogió tema ve el de su aparato, ya no el de la hora. **Cambia** el 392 D6, de Astrid.
+- **Siguiente paso:** pasar las pruebas y publicarlo.
+
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.
 
