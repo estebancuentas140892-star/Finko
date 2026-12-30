@@ -190,7 +190,7 @@ body:not(.kid) .primer-uso .pu-lugar > .logo-suelto { width: min(0.74 * var(--lo
    detrás de las teclas va un tono más hondo que ellas, para que se vea el borde de todas. */
 body:not(.kid) #onboarding[data-open] ~ .bandeja--flotante { --fk-metal-esmeralda: var(--fk-selva); --fk-tecla-sombra: var(--fk-tecla-borde); padding-top: 18px; background: var(--fk-teclas-hueco); box-shadow: var(--fk-teclas-luz); }
 #onboarding[data-open] ~ .bandeja--flotante .kp__k--palabra { --fk-tecla-signo: var(--fk-azul-noche); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-sombra: var(--fk-tecla-azul-borde); font-weight: var(--fk-font-semibold); }
-body.light-theme:not(.kid) #onboarding[data-open] ~ .bandeja--flotante { --fk-metal-esmeralda: var(--fk-listo-vivo); --fk-tecla-bg: var(--fk-tecla-serena); }
+body.light-theme:not(.kid) #onboarding[data-open] ~ .bandeja--flotante { --fk-tecla-bg: var(--fk-tecla-serena); --fk-tecla-signo: var(--fk-tecla-loma); }
 html[data-teclado="finko"] body:not(.kid) :is(#onboarding, .primer-uso > .modal--onboarding) { background: var(--fk-teclas-separa); }
 html[data-teclado="finko"] #onboarding::before { background: inherit; }
 html[data-teclado="finko"] body:not(.kid) #onboarding::after { content: none; }

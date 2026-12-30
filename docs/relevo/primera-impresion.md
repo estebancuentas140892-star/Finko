@@ -9,7 +9,7 @@
 
 **En la rama `claude/project-thread-qj7g1a` (PR 309, en borrador), sin publicar.** Trae `main` del 2026-12-30, 9:12 a. m.:
 
-- "Decir dónde está tu dinero", "Decir cuánto hay", "Agregar otro lugar" y "Llegar a Inicio", con el teclado nuevo de día y de noche.
+- "Decir dónde está tu dinero", "Decir cuánto hay", "Agregar otro lugar" y "Llegar a Inicio", con el teclado nuevo: de día, sobre el [verde de las lomas](../aprobado/teclado-lomas.jpg), que escogieron Carlos Mario y Astrid; de noche, sobre el azul. "Entrar con tu familia" ya está en la app con el verde de los botones: cambia al publicar esto.
 - **Los avisos** ([imagen](../aprobado/avisos-al-centro.jpg), [391](../DECISIONS/391-el-aviso-del-color-del-lugar.md) D8 y D9): dibujo suelto, "Deshacer" como botón azul y el texto al centro. Pasarse de un límite va en ámbar.
 - **Probado:** las 9.299 pruebas internas y las 474 del navegador que miran avisos. **Sin correr:** la prueba completa del navegador y los tres niveles; van después del visto.
 
