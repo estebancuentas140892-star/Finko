@@ -53,6 +53,15 @@ import * as P6 from './gaste-logos.mjs';
 const piedra='linear-gradient(165deg,#4d565f,#3a424a 50%,#2b3239)',pborde='inset 0 1.5px 0 rgb(255 255 255/.2),inset 0 -2px 0 rgb(0 0 0/.28),0 0 8px rgb(0 0 0/.35),0 7px 14px rgb(0 0 0/.42)';
 const alto=n=>'data:image/webp;base64,'+readFileSync('/tmp/t/fondo-alto'+n+'.webp').toString('base64');
 const TEC='body:not(.light-theme) .mano[data-pantalla="preguntas"] .kp .kp__k{background:linear-gradient(165deg,#4d565f,#3a424a 50%,#2b3239)!important;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.2),inset 0 -2px 0 rgb(0 0 0/.28),0 3px 7px rgb(0 0 0/.4)!important}body:not(.light-theme) .mano[data-pantalla="preguntas"] .kp :is(.kp__k--op,.kp__k--ii,.kp__k--id,.kp__k--ed){background:linear-gradient(165deg,#2d343b,#1d2328)!important}';
+// CAS=1: las casillas y el titulo de "Mucho gusto" (ADR 394) en 7.1 y 7.2, sin tocar los fondos.
+const cssC=!process.env.CAS?'':`
+body.light-theme .ent-cuadro:not(.ent-cuadro--gasto){background:linear-gradient(180deg,#fff,#f7faf8 50%,#d6e1db)!important;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgb(13 74 56/.2),0 0 6px rgb(13 60 44/.2),0 2px 3px rgb(13 60 44/.2),0 10px 18px -3px rgb(13 60 44/.42)!important}
+.ent-cuadros>.ent-cuadro:nth-child(1){border-radius:28px 14px!important}.ent-cuadros>.ent-cuadro:nth-child(2){border-radius:14px 28px!important}
+.ent-cuadros>.ent-cuadro:nth-child(3){border-radius:14px 28px 28px 14px!important}.ent-cuadros>.ent-cuadro:nth-child(4){border-radius:28px 14px 14px 28px!important}
+.ent-cuadros--como>.ent-cuadro:nth-child(3){border-radius:14px 28px!important}.ent-cuadros--como>.ent-cuadro:nth-child(4){border-radius:28px 14px!important}
+.ent-cuadros>.ent-cuadro--gasto{border-radius:14px 14px 28px 28px!important}
+.ent__titulo{background:linear-gradient(180deg,#fff3c4,#f6cb50 48%,#e0a62c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 2px 3px rgb(0 0 0/.45))}
+body.light-theme .ent__titulo{background:linear-gradient(180deg,#127a52,#0a4a33)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:none}`;
 const cssT=`
 body.light-theme .ent__cab{background:${FO}!important;color:#0d3527!important}
 body:not(.light-theme) .ent__cab{background:url(data:image/webp;base64,${readFileSync('/tmp/t/fondo-b-l.webp').toString('base64')}) center bottom/cover no-repeat!important}
@@ -152,7 +161,7 @@ const b=await chromium.launch();
 await Promise.all(temas.split(',').map(async tema=>{const x=await b.newContext({viewport:{width:+w,height:+h},deviceScaleFactor:2});const q=await x.newPage();q.setDefaultTimeout(12000);await x.route(u=>!/localhost/.test(u.host),r=>r.abort());q.on('pageerror',e=>console.log('ERR',e.message));
 await q.clock.setFixedTime(new Date(fecha+'T10:00:00'));await q.addInitScript(t=>localStorage.setItem('fk_theme',t),tema);
 await sembrar(q,estadoBase({perfil:{nombre:'Laura'},config:{nivel:'principiante'},compromisos:process.env.SEIS?[P6.tarjeta]:[],cuentas:(process.env.SEIS?[['Bancolombia',1e6],['Nequi',2e5],['Davivienda',3e5],['Daviplata',45e4],['Efectivo',8e4]]:[['Bancolombia',1e6],['Nequi',2e5],['Efectivo',8e4]]).map(([n,s],i)=>cta(n,s,i))}));
-await q.goto('http://localhost:8081/');await q.waitForTimeout(900);await q.addStyleTag({content:css+P6.cssL+P6.cssB+cssT+(zoom==='1'?'':`html{font-size:${zoom*100}%!important}`)});
+await q.goto('http://localhost:8081/');await q.waitForTimeout(900);await q.addStyleTag({content:css+P6.cssL+P6.cssB+cssT+cssC+(zoom==='1'?'':`html{font-size:${zoom*100}%!important}`)});
 const c=async s=>{await q.click(s);await q.waitForTimeout(400)};
 const mal=()=>[...document.querySelectorAll('.ent-cuadro,.preg-rejilla>button,.preg-lista>button,.preg-otra,.preg-opciones>button,.preg__q,.ent__titulo,#mano-teclas button')].filter(b=>b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1).map(b=>b.textContent.trim().slice(0,20)+' '+b.scrollWidth+'/'+b.clientWidth+' '+b.scrollHeight+'/'+b.clientHeight);
 const f=async n=>{await q.evaluate(()=>{const b=document.querySelector('.preg-rejilla [data-valor^="Bus"]')||[...document.querySelectorAll('.preg-rejilla button')].find(b=>/^Bus/.test(b.textContent));if(b){const s=b.lastElementChild;s.textContent='Transporte';s.style.setProperty('--letras',10)}});await q.evaluate(metales);await q.waitForTimeout(250);const m=await q.evaluate(mal);if(m.length)console.log(n,tema,w,m);await q.screenshot({path:`/tmp/t/g-${tag}-${n}-${tema}.png`})};
