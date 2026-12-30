@@ -113,6 +113,6 @@ Ventana por ventana: [**APROBADO**](APROBADO.md). Una con `sin dibujo` tiene un 
 
 - Escoge viendo tres opciones, con la recomendada marcada.
 - Prefiere rehacer un dibujo a dejarlo regular.
-- Quiere una muestra primero, no todo junto.
+- Primero una muestra, no todo junto.
 
 **Se corrige el mismo día** en que decide algo que lo cambia: la síntesis, nunca su mensaje copiado.

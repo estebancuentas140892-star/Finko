@@ -1,7 +1,7 @@
 # Qué está aprobado y dónde seguir
 
 > **Qué aprobó el usuario en cada ventana, en qué va y qué sigue.**
-> Se escribe **cuando lo dice** ([METODO](METODO.md), 6).
+> Va **cuando lo dice** ([METODO](METODO.md), 6).
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), lo descartado para toda la app ([OBJETIVO](OBJETIVO.md), sección 4), quién trabaja en qué ([RELEVO](RELEVO.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 14 KB.
 > Revisado: 2026-12-30.
 
@@ -27,7 +27,7 @@
   - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)).
   - 2026-12-23. Principiante: guía y consejos. Intermedio: pagar en otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
-  - 2026-12-29. Las secciones no llevan flecha. Solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
+  - 2026-12-29. Flecha, solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
   - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)). El de letras se quita.
@@ -145,7 +145,7 @@
   - 2026-12-27. Cada cuenta y tarjeta, con los colores de su banco, montadas como en una billetera ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
   - 2026-12-29. Efectivo, adelante y como un billete con el vueltiao: cerrado asoma igual; abierto, completo ([imagen](aprobado/mis-cuentas-billete.jpg), [dibujo](relevo/billete/colombiano.mjs)).
   - 2026-12-23. La tarjeta de crédito es un medio de pago ([pedido](relevo/tarjeta-de-credito.md)).
-  - 2026-12-30. La cuota de manejo se sugiere y la persona confirma ([detalle](relevo/cobros-de-la-tarjeta.md)).
+  - 2026-12-30. La cuota de manejo se sugiere y la persona confirma. Textos de los cinco cobros; falta dibujo ([detalle](relevo/cobros-de-la-tarjeta.md)).
 - **Sigue:** su turno. El pedido: [`mis-cuentas.md`](relevo/mis-cuentas.md).
 
 ## 14. Movimientos

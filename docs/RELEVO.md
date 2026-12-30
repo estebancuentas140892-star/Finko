@@ -94,7 +94,7 @@ Escogido no es aprobado
 - **Siguiente paso:** pasar todas las pruebas de Fijos y publicarlo; después, los bancos
 
 ### La factura de papel térmico (cuenta de Linay)
-- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar, ya en la app: hablar (338), Registrar (324), Día a día (327).
+- Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
 
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
@@ -107,10 +107,10 @@ Escogido no es aprobado
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los prompts para Claude Design (cuenta de Esteban)
-- **En pausa:** los diez están escritos.
+- **En pausa:** los diez, escritos.
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
-- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. **Se espera** su visto.
+- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. **Sigue:** el diseño, después de Primera impresión.
 
 ---
 
@@ -139,5 +139,5 @@ Escogido no es aprobado
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-25, un apartado a la vez.** Se publica antes de abrir el siguiente. No quiere copia de prueba: lo mira en el lienzo.
-- **2026-12-25, diseñar y programar van a la par.** Si la app queda distinta, el lienzo se corrige.
+- **2026-12-25.** Se publica antes de abrir el siguiente. No quiere copia de prueba: lo mira en el lienzo.
+- **2026-12-25.** Si la app queda distinta, el lienzo se corrige.

@@ -21,24 +21,125 @@
 - **Solo en Avanzado:** seguro de vida deudor, comisión por comprar en otra moneda, si cobra interés desde la primera cuota y, calculado, cuánto cuesta al año tener la tarjeta.
 - El aviso, en Ajustes con los valores al día. En los términos, dentro del PR 303.
 
+## La explicación de cada cobro
+
+Pedida por Esteban el 2026-12-30, para Principiante e Intermedio: de qué trata, cómo se consulta y por qué se cobra. El lugar es propuesta de Claude: **falta su visto.**
+
+- **Dónde:** en Mis cuentas, dentro de la tarjeta de crédito, una fila "Qué te puede cobrar". Abre una lista; al tocar un cobro sale su explicación con Tino (la mini-hoja del [ADR 219](../DECISIONS/219-captura-guiada.md) D9).
+- La misma explicación se abre con la ⓘ junto a la cuota de manejo y desde "Ver por qué" del consejo de Inicio. Un solo texto para los tres lugares.
+- En Avanzado queda solo la ⓘ junto a cada dato.
+
+**2026-12-30: Esteban no aprobó los primeros textos.** El del seguro confundía: hablaba de la muerte y enseguida decía "usa un seguro que ya tengas". **Aprobó los nuevos ese mismo día,** con dos condiciones: todo verídico, y no aplicar lo que afecte el diseño. Después de su visto se revisó frase por frase y se corrigieron tres, que se le contaron. Las cifras de los ejemplos son inventadas.
+
+### Cuota de manejo
+
+- **Qué es:** lo que el banco te cobra por tener la tarjeta. En muchos bancos la pagas cada mes, aunque ese mes no compres nada.
+- **Quién recibe el dinero:** el banco. No baja tu deuda ni sirve para comprar.
+- **Ejemplo:** si es de $30.000 al mes, en un año pagas $360.000 solo por tener la tarjeta.
+- **Ten en cuenta:** algunas tarjetas no la cobran, y algunos bancos la quitan si compras cierta cantidad al mes. Las condiciones te las dice tu banco.
+
+*Qué se podía entender mal:* que es la cuota de una compra, que abona a la deuda o que sin usar la tarjeta no se cobra.
+
+### Seguro de vida deudor
+
+- **Qué es:** un seguro que cubre lo que debes en la tarjeta. Si tu banco lo cobra, lo pagas cada mes junto con la tarjeta.
+- **Cuándo sirve:** si mueres, o si una enfermedad o un accidente te deja con una incapacidad total y permanente, ya certificada.
+- **Quién recibe el dinero:** el banco. La aseguradora le paga lo que debías, según las condiciones del seguro.
+- **Ejemplo:** Marta debe $2.000.000 y muere. Si el seguro aprueba el caso, la aseguradora le paga esa deuda al banco. Así no se cobra de lo que Marta le dejó a su familia.
+- **Qué no hace:** no es dinero para ti. Tampoco paga tus cuotas si te quedas sin trabajo.
+- **Ten en cuenta:** responde con la verdad lo que te pregunten sobre tu salud. Si no, la aseguradora puede negarse a pagar.
+
+*Qué se podía entender mal:* que la persona lo puede usar en vida, que es un ahorro o que cubre quedarse sin trabajo.
+
+**Aparte, solo al tocar "Ya pago otro seguro de vida":** "Algunos bancos aceptan que el seguro de vida que ya pagas cubra también la deuda de la tarjeta, en lugar del seguro del banco. No es cobrar tu seguro: es cambiar cuál de los dos cubre la deuda. Tu banco te dice si lo acepta y qué debe cubrir. No canceles ninguno antes de que te lo confirme."
+
+### Intereses
+
+- **Qué son:** lo que pagas de más porque el banco te prestó el dinero de la compra.
+- **Cuándo te los cobran:** casi siempre, al pagar una compra en dos cuotas o más. En la mayoría de las tarjetas, una compra a una sola cuota, pagada a tiempo, no los tiene. Hay tarjetas que los cobran desde la primera.
+- **Quién recibe el dinero:** el banco.
+- **Ejemplo:** compras algo de $300.000 a tres cuotas, con un interés del 2 % cada mes. Pagas $300.000 de la compra y $12.000 de intereses: $312.000 en total.
+- **Ten en cuenta:** si te atrasas en un pago, se suman otros intereses, llamados "de mora".
+
+*Qué se podía entender mal:* que toda compra los tiene, que son lo mismo que la cuota de manejo o que "una cuota" es pagar una parte.
+
+### Comprar en otra moneda
+
+- **Qué es:** lo que algunos bancos cobran por pasar a pesos una compra hecha en dólares o en otra moneda.
+- **Cuándo te lo cobran:** al comprar en otro país o en una página que cobra en otra moneda, aunque estés en Colombia.
+- **Quién recibe el dinero:** el banco o la marca de la tarjeta, como Visa o Mastercard. No es parte del precio.
+- **Ejemplo:** tu compra equivale a $200.000 y el banco cobra el 3 %. Pagas $6.000 más: $206.000 en total.
+- **Ten en cuenta:** el valor del dólar cambia. Lo que te cobran puede ser distinto de lo que viste al comprar.
+
+*Qué se podía entender mal:* que solo pasa al viajar.
+
+### Sacar efectivo con la tarjeta de crédito
+
+- **Qué es:** los bancos lo llaman "avance". No es dinero tuyo: es un préstamo, y se suma a lo que debes.
+- **Qué te cobran:** intereses desde el primer día. Muchos bancos cobran además un valor por cada retiro.
+- **Quién recibe el dinero:** los billetes, tú. El cobro y los intereses, el banco.
+- **Ejemplo:** sacas $200.000. Tu banco cobra $7.000 por el retiro y, si pagas al mes, $4.000 de intereses. Devuelves $211.000.
+- **Ten en cuenta:** sacar dinero con la tarjeta débito es distinto: ese sí es el dinero de tu cuenta.
+
+*Qué se podía entender mal:* que es como retirar de una cuenta, o que a una sola cuota no tiene intereses.
+
+**Dónde verlo, igual en los cinco:** "Lo que te cobraron está en tu extracto, el resumen que el banco te entrega cada mes. Si no entiendes un cobro, pregúntale al banco por qué te lo hizo." El nombre exacto de cada cobro en el extracto de cada banco está sin comprobar: no se escribe.
+
+**Si cabe en el diseño** (medido el 2026-12-30 en la ventana de ayuda de hoy, en 320, 360, 393 y 430 px):
+
+- Completos caben en un celular mediano con letra normal. En uno pequeño, o con la letra al 130 %, casi todos obligan a deslizar.
+- **Propuesta, falta su visto:** las mismas palabras en tres pasos cortos: "Qué es", "Un ejemplo" y "Ten en cuenta" ("Qué no hace" va en el tercero). Con letra normal caben en los cuatro tamaños. Con la letra al 130 %, el primer paso todavía desliza en 320 y 360 px.
+- En el seguro no va Tino: hoy sale sonriendo encima de un texto sobre la muerte.
+
+**De dónde sale cada texto** (leído el 2026-12-30):
+
+| Cobro | Fuente |
+|---|---|
+| Cuota de manejo | [Superintendencia Financiera](https://www.superfinanciera.gov.co/preguntas-frecuentes/6/6-tarifas-servicios-financieros/): se cobra por tener el cupo disponible. Que se quita al comprar un mínimo: tarifario del Banco Popular |
+| Seguro de vida deudor | [BBVA](https://www.bbva.com.co/personas/productos/seguros/deudores/tarjeta-de-credito.html): cubre muerte o incapacidad, por el saldo de la deuda, y acepta un seguro propio. [Corte Constitucional, T-025 de 2024](https://www.corteconstitucional.gov.co/relatoria/2024/T-025-24.htm): recibe el banco, afecta la herencia y pueden negarse a pagar |
+| Intereses | [Bancolombia](https://www.bancolombia.com/educacion-financiera/finanzas-personales/como-saber-interes-tarjetas-de-credito) y sus [excepciones](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito) |
+| Otra moneda | [Nu](https://blog.nu.com.co/comision-por-compras-internacionales/): también al comprar por internet, y la cobra Mastercard. [Banco de Bogotá](https://www.bancodebogota.com/s/banco-de-bogota/pdf/productos-para-ti/tarifas/tarifas-tarjeta-credito-internacional.pdf) |
+| Sacar efectivo | [Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito): intereses desde el primer día. El valor por retiro: tarifarios de Bancolombia, Nu y DAVIbank |
+
 ## Banco por banco
 
-Leído el 2026-12-30 con una herramienta que resume. **Antes de cargar un valor se compara con el documento original.**
+Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** quiere decir que la tarjeta y su valor están en el mismo renglón. Esteban aprueba los valores antes de que entren a la app: **todavía no los ha aprobado,** se le muestran con los diseños. **Lo que tenga una duda no se carga** y lo escribe la persona.
 
-| Banco | Cuota de manejo | Seguro de vida deudor |
-|---|---|---|
-| [Banco de Bogotá](https://www.bancodebogota.com/documents/d/guest/tarifas-personas-2026-2027) | publicada, desde el 1 de noviembre de 2026 | sin encontrar |
-| [BBVA](https://www.bbva.com.co/personas/informacion-practica/tasas-y-tarifas.html) | publicada la de 2027 | [fijo](https://www.bbva.com.co/content/dam/public-web/colombia/documents/personas/seguros/Condiciones-Vigentes-Tarjetas-No-Congeladas.pdf) desde $50.000 de deuda; regía hasta noviembre de 2026 |
-| [DAVIbank](https://cdn.aglty.io/scotiabank-colombia/davibank/pdf/tasas-y-tarifas/segmento-persona-natural.pdf) (Scotiabank Colpatria) | publicada, desde el 1 de noviembre de 2026; las compartidas, sin unir a su nombre | según la deuda |
-| [Nu](https://cdn.nubank.com.br/colombia/tarjeta_credito_tarifas_y_costos.pdf) | $0, dato de octubre de 2026 | $0 en sus ejemplos |
-| [Banco Popular](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/8cd0b76f-9493-4724-8ad7-31e3459c3a63/Tarifario-2026-Actualizado-Vigencia-15-de-mayo.pdf?MOD=AJPERES&CVID=pT-a5ux) | la de 2026; falta la de 2027 | fijo por tarjeta, salvo la Exprés en enero |
-| [Bancolombia](https://chrdivulgar.org/2026/MARZO/04/Republica-04-03-26-03.pdf) | la lista encontrada venció en noviembre de 2026 | sin encontrar |
-| [AV Villas](https://www.avvillas.com.co/documents/d/productos-en-oficina/tarifas-1-de-noviembre-2026) | publicada, sin poder unir valor y tarjeta | parece fijo por tarjeta |
-| [Davivienda](https://federaciondecafeteros.org/wp-content/uploads/2026/08/TASAS-TARIFAS-DAVIVIENDA-31-07-2026.pdf) | publicada, sin poder unir valor y tarjeta | según la deuda |
-| Banco de Occidente y Lulo | sin comprobar | sin comprobar |
+| Banco | Cuota de manejo | Seguro de vida deudor | Rige desde |
+|---|---|---|---|
+| [Bancolombia](https://www.bancolombia.com/personas/tarifario/tarjeta-de-credito) | se puede sugerir | no aparece en su lista | 1 de diciembre de 2026 |
+| [Banco de Bogotá](https://www.bancodebogota.com/documents/d/guest/tarifas-personas-2026-2027) | **no se carga todavía:** falta confirmar que es al mes | no aparece en su lista | 1 de noviembre de 2026 |
+| [DAVIbank](https://cdn.aglty.io/scotiabank-colombia/davibank/pdf/tasas-y-tarifas/segmento-persona-natural.pdf) (Scotiabank Colpatria) | se puede sugerir | según la deuda: lo escribe la persona | 1 de noviembre de 2026 |
+| [AV Villas](https://www.avvillas.com.co/documents/d/productos-en-oficina/tarifas-1-de-noviembre-2026) | se puede sugerir la de cada mes; también cobra por trimestre | fijo por tarjeta | 1 de noviembre de 2026 |
+| [Banco Popular](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/57ef2648-fdb7-435d-b803-055931d9805d/Tarifario-2027.pdf?MOD=AJPERES&CVID=q9CztKI) | se puede sugerir | fijo por tarjeta | 1 de enero de 2027 |
+| [Nu](https://cdn.nubank.com.br/colombia/tarjeta_credito_tarifas_y_costos.pdf) | $0 | $0 | 30 de septiembre de 2026 |
+| [Lulo](https://ayuda.lulobank.com/hc/es/articles/55556751597460--Qu%C3%A9-es-la-Tarjeta-de-Cr%C3%A9dito-Lulo-y-qu%C3%A9-beneficios-me-ofrece) | **no se carga todavía:** $0 en su página de ayuda, sin ver el original | según la deuda: $340 por millón | página del 11 de noviembre de 2026 |
+| [BBVA](https://www.bbva.com.co/personas/informacion-practica/tasas-y-tarifas.html) | publicada la de 2027, **sin comparar:** su sitio no deja abrir el documento desde acá | fijo; la lista encontrada regía hasta noviembre de 2026 | 2027 |
+| Banco de Occidente | **sin comprobar:** su sitio no deja abrir el documento | sin comprobar | |
+| Davivienda | **sin comprobar:** su sitio no permite lectores automáticos | según la deuda, en una lista de julio | |
 
+**Los valores comprobados,** sin IVA, por tarjeta principal. Las tarjetas de almacenes y aerolíneas tienen su propio valor, en el mismo documento.
+
+| Tarjeta | Bancolombia | Bogotá | DAVIbank (ONE) | AV Villas | Popular |
+|---|---|---|---|---|---|
+| Clásica | $32.900 | $35.590 | $33.700 | $38.990 | $37.000 |
+| Oro | $39.990 | $41.110 | $39.500 | $44.990 | $39.000 |
+| Platinum | $43.650 | $45.890 | $43.800 | $45.990 | $44.000 |
+| Black | $54.300 | $56.510 | $55.000 | $53.000 | $57.000 |
+| Signature | | $56.510 | $55.000 | | |
+| Infinite | $54.300 | $57.360 | $59.400 | | |
+
+- **Bancolombia:** Clásica, Oro y Platinum son las de Visa y MasterCard. En Amex cambia: Azul $32.900, Verde $39.990, Oro $43.650, Platinum e ICON $54.300, Platinum Metal $125.000, Libre $0. Otras: Única $9.900, Joven $18.400, Ideal $19.700, Agro $20.100, Selección $32.900, World Legend $125.000, E-Card y CTA $0.
+- **Banco de Bogotá:** su lista no dice cada cuánto la cobra; falta confirmar que es al mes. Joven $21.140, Aliada y Economía $35.170, ON Clásica $36.110, ON Gold $42.490, Compras y Combustibles $22.100, Crecer $32.920, Logros $27.610.
+- **DAVIbank:** Básica y ONE Cashback $33.700, Metal $137.900. ONE Light cobra $18.500 solo si pasa más de 12 meses sin uso.
+- **Popular:** Más Puntos, Más Cashback, Exprés, Zafiro, Auténtica y Claro $37.000; Más Destinos $57.000; Más Propósito y Posible $18.000; Cero $0; Visa Hogar $37.000, gratis con el crédito de vivienda vigente. No la cobra si la persona compra o debe un mínimo.
+- **Seguro al mes, Popular:** $3.626 Clásica y parecidas; $5.309 Oro; $5.854 Platinum, Black y Más Destinos.
+- **Seguro al mes, AV Villas:** $4.179 Clásica, $4.230 Gold, $4.593 Platinum, $4.812 Black, $3.294 Facilísima, $7.346 Dinero Extra.
+- **Seguro al mes, DAVIbank:** $0 hasta $50.000 de deuda; $3.290 hasta $500.000; $4.390 hasta $2.500.000; $5.490 hasta $5.000.000; $6.290 de ahí en adelante.
+- **Una tarjeta adicional** (amparada) vale la mitad en Bogotá, DAVIbank y Popular. En AV Villas tiene su propio valor.
+- **No siempre cambia una sola vez al año:** el seguro del Popular subió entre mayo y octubre de 2026. Por eso se guarda la fecha de cada valor y, si vence, no se muestra.
 - Un banco puede subir una tarifa si [avisa 45 días antes](https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=45054). La norma no dice cada cuánto.
 - No se encontró una API de cuotas de manejo.
 - **UVT de 2027:** varios medios dicen que la DIAN la fijó en $55.673, el valor que ya tiene la app, con la Resolución 000045 del 23 de diciembre de 2026 ([Infobae](https://www.infobae.com/colombia/2026/12/29/la-dian-fijo-la-uvt-para-2027-y-asi-incide-en-la-declaracion-de-renta-el-pago-de-impuestos-el-4x1000-sanciones-y-deducciones/)). Falta poner su número en `constants.js`: lo lleva la cuenta de Astrid.
 
-**Sigue:** el visto de Esteban a los datos de Avanzado. Después, comparar los valores con cada documento original y mostrar tres opciones de diseño.
+**Sigue:** cuando Primera impresión quede lista, tres opciones de diseño con los textos aprobados, los valores y los datos de Avanzado, para su visto. **Falta comprobar:** Banco de Bogotá (si es al mes), Lulo, BBVA, Banco de Occidente y Davivienda.
