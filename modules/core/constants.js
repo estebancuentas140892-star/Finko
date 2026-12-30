@@ -223,6 +223,17 @@ export const TOPES_RENTA_UVT = {
   consignaciones:   1400,
 };
 
+/** Tope de ingresos brutos desde el año gravable 2027 (Ley 2646 de 2026,
+ *  art. 54, que cambia el 592 del Estatuto; ADR 404). Los otros no cambian. */
+const INGRESOS_RENTA_UVT_DESDE_2027 = 1040;
+
+/** Los topes en UVT que rigen para declarar lo de un año. */
+export function topesRentaUVT(anio = ANIO_VIGENTE) {
+  return anio >= 2027
+    ? { ...TOPES_RENTA_UVT, ingresosBrutos: INGRESOS_RENTA_UVT_DESDE_2027 }
+    : TOPES_RENTA_UVT;
+}
+
 /** Porcentaje del tope sobre el cual Finko emite alerta preventiva
  *  ("estás cerca del límite"). Antes era 80; subir es menos sensible. */
 export const UMBRAL_ALERTA_RENTA = 0.80;

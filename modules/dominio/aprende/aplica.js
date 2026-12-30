@@ -16,7 +16,7 @@ import { f } from '../../infra/utils.js';
 import { mesesEnPalabras, gastosFijosMensuales } from '../../infra/bolsas.js';
 import { resumenHormigaMes, UMBRAL_GASTO_HORMIGA } from '../../infra/hormiga.js';
 import { estimarSalarioMensual, estimarIngresoAnual, calcularRegla72 } from '../../infra/financiero.js';
-import { iconoDeCategoriaGasto, UVT, GMF, TOPES_RENTA_UVT, ANIO_VIGENTE } from '../../core/constants.js';
+import { iconoDeCategoriaGasto, UVT, GMF, topesRentaUVT, ANIO_VIGENTE } from '../../core/constants.js';
 
 /**
  * @typedef {Object} AccionAplica
@@ -355,11 +355,11 @@ export const APLICA = {
 
   /** Unidad 9: tus ingresos del año contra el tope para declarar renta. */
   'impuestos'(d) {
-    const topeRenta = TOPES_RENTA_UVT.ingresosBrutos * UVT;
+    const topeRenta = topesRentaUVT().ingresosBrutos * UVT;
     const exento = 350 * UVT;
     const anual = Math.round(estimarIngresoAnual(d.ingresos));
     const filas = [
-      { icono: 'i-percent', nombre: 'Tope de ingresos para declarar', detalle: `· ${TOPES_RENTA_UVT.ingresosBrutos.toLocaleString('es-CO')} UVT`, monto: f(topeRenta) },
+      { icono: 'i-percent', nombre: 'Tope de ingresos para declarar', detalle: `· ${topesRentaUVT().ingresosBrutos.toLocaleString('es-CO')} UVT`, monto: f(topeRenta) },
       { icono: 'i-cuentas', nombre: 'Exento de 4x1000 al mes, en una cuenta', detalle: '· 350 UVT', monto: f(exento) },
     ];
     if (!(anual > 0)) {

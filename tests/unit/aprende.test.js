@@ -562,7 +562,7 @@ describe('contenido de las lecciones', () => {
   it('todo marcador de los textos es uno que la vista sabe llenar', () => {
     // `{tope}` y los valores legales que `index.js` pasa en `ctx.valores`
     // (ADN 12): un marcador mal escrito saldría tal cual en pantalla.
-    const conocidos = new Set(['tope', 'uvt', 'exento4x1000', 'topeRenta', 'anio']);
+    const conocidos = new Set(['tope', 'uvt', 'exento4x1000', 'topeRenta', 'topeRentaUVT', 'anio']);
     const usados = [...JSON.stringify(CONTENIDO).matchAll(/\{([A-Za-z0-9]+)\}/g)].map(m => m[1]);
     expect(usados.length).toBeGreaterThan(0);
     for (const m of usados) expect(conocidos.has(m), m).toBe(true);

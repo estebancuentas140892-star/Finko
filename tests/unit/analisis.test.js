@@ -28,7 +28,7 @@ import {
   lecturaComparacion,
 } from '../../modules/dominio/analisis/logic.js';
 import { descuentaSaldo } from '../../modules/infra/bolsas.js';
-import { UVT, TOPES_RENTA_UVT } from '../../modules/core/constants.js';
+import { UVT, TOPES_RENTA_UVT, topesRentaUVT } from '../../modules/core/constants.js';
 import { renderAnalisis, precalentarAnalisis } from '../../modules/dominio/analisis/view.js';
 import { S } from '../../modules/core/state.js';
 
@@ -1385,6 +1385,15 @@ describe('calcularEstadoRenta()', () => {
     expect(m.consumosTotales.tope).toBe(TOPES_RENTA_UVT.consumosTotales * UVT);
     expect(m.consumosTC.tope).toBe(TOPES_RENTA_UVT.consumosTC * UVT);
     expect(m.consignaciones.tope).toBe(TOPES_RENTA_UVT.consignaciones * UVT);
+  });
+
+  it('desde el año gravable 2027 el tope de ingresos baja a 1.040 UVT; los demás siguen (ADR 404)', () => {
+    expect(topesRentaUVT(2026)).toEqual(TOPES_RENTA_UVT);
+    expect(topesRentaUVT(2027)).toEqual({ ...TOPES_RENTA_UVT, ingresosBrutos: 1040 });
+    const c = anio => calcularEstadoRenta({ config: { datosFiscales: { [anio]: { ingresosBrutos: 1100 * UVT } } } }, anio)
+      .criterios.find(x => x.id === 'ingresosBrutos').estado;
+    expect(c(2026)).toBe('ok');
+    expect(c(2027)).toBe('supera');
   });
 
   it('sin ingresos registrados ni datos manuales, los 3 criterios quedan "sin-datos"', () => {

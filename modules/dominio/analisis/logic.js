@@ -16,7 +16,7 @@ import { metasSinUsar }                                 from '../metas/logic.js'
 import { apartadosActivos }                             from '../apartados/logic.js';
 import { calcularTotalInvertido }                       from '../inversiones/logic.js';
 import { calcularTotalPorCobrar, calcularPrestamosSinCuenta } from '../personales/logic.js';
-import { UVT, TOPES_RENTA_UVT, UMBRAL_ALERTA_RENTA }    from '../../core/constants.js';
+import { UVT, topesRentaUVT, UMBRAL_ALERTA_RENTA }    from '../../core/constants.js';
 import { estimarIngresoAnual, FACTOR_ANUAL_INGRESO }    from '../../infra/financiero.js';
 import { gastosDeConsumo, esConsumo, saleDelIngreso, saleDeLoAhorrado } from '../../infra/naturaleza.js';
 import { pagosPendientesDelMes }                        from '../../infra/estado-obligacion.js';
@@ -981,7 +981,7 @@ export function estimarIngresosBrutosAnio(ingresos, ingresosPuntuales, anio) {
 export function calcularEstadoRenta(state, anio) {
   const s   = (state && typeof state === 'object') ? state : {};
   const uvt = Number.isFinite(UVT) && UVT > 0 ? UVT : 0;
-  const t   = TOPES_RENTA_UVT;
+  const t   = topesRentaUVT(anio);
 
   const valorPB = patrimonioBruto(s.cuentas, s.inversiones);
   const valorCG = totalGastosAnio(s.gastos, anio);
