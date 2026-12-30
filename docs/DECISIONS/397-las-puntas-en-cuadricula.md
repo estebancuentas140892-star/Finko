@@ -23,7 +23,7 @@ El 2026-12-29 la confirmó viendo la pantalla de categorías con cuatro formas (
 
 ## Consecuencias
 
-- "Otro lugar", en la primera vez, y cualquier cuadrícula nueva la siguen. Se revisa al abrir cada ventana. En el lienzo ya la siguen "Anotar un gasto" y "¿Dónde tienes tu dinero?"; falta la lista que abre "Otro lugar", que lleva la cuenta de Astrid.
+- "Otro lugar", en la primera vez, y cualquier cuadrícula nueva la siguen. Se revisa al abrir cada ventana. En el lienzo ya la siguen "Anotar un gasto" y "¿Dónde tienes tu dinero?", y desde el 2026-12-30 la lista que abre "Otro lugar" (programada; espera el visto de Astrid a su ventana).
 - El código no cambia todavía.
 
 ## Alternativas rechazadas

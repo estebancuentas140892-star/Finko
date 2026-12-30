@@ -73,7 +73,7 @@ function _pasar(gastoId, datos) {
   const { id, deshacer } = pasarGastoAFijo(gastoId, datos);
   renderAll();
   const cuando = g.fecha.startsWith(hoy().slice(0, 7)) ? '' : ` en ${mesDe(g.fecha)}`;
-  _avisar(`Pasaste ${conArticulo(nombreDelFijo(fijoPorId(id)))} a Fijos`, `Sale de Día a día y queda pagado en Fijos${cuando}. Tu cuenta no cambia.`, deshacer);
+  _avisar(`Pasaste ${conArticulo(nombreDelFijo(fijoPorId(id)))} a Fijos`, `Queda pagado${cuando}. Tu cuenta no cambia.`, deshacer);
 }
 
 function _avisar(titulo, detalle, deshacer) {
@@ -192,7 +192,7 @@ function _pasarElRepetido(clave) {
   const { id, deshacer } = crearFijo({ ...datos, cuentaId: S.gastos.find(g => g.id === r.ultimoId)?.cuentaId ?? null });
   renderAll();
   const vuelve = proximoDespuesDe(fijoPorId(id), S.gastos, '', hoy());
-  _avisar(`Pasaste ${conArticulo(nombreDelFijo(fijoPorId(id)))} a Fijos`, `${vuelve ? `Toca el ${fechaLarga(vuelve, hoy())}. ` : ''}Lo que ya pagaste no cambia.`, deshacer);
+  _avisar(`Pasaste ${conArticulo(nombreDelFijo(fijoPorId(id)))} a Fijos`, vuelve ? `Toca el ${fechaLarga(vuelve, hoy())}` : 'Lo que ya pagaste no cambia', deshacer);
 }
 
 function _noEsFijo(clave) {
@@ -225,5 +225,5 @@ export function devolverADiaADia(id) {
   const categoria = categoriaDeSiempre(S.gastos, nombre) ?? entender({ texto: `${nombre} 1000`, tipo: 'gasto', firme: true, hoy: hoy(), cuentas: [] }).lista[0]?.categoria ?? 'Otros';
   const deshacer = pasarFijoAGasto(id, { categoria, ...detalleDe(nombre, categoria) });
   renderAll();
-  _avisar(`Pasaste ${conArticulo(nombre)} a Día a día`, 'Sale de Fijos y queda en Día a día. Tu cuenta no cambia.', deshacer);
+  _avisar(`Pasaste ${conArticulo(nombre)} a Día a día`, 'Tu cuenta no cambia', deshacer);
 }

@@ -74,7 +74,7 @@ test.describe('AHO.4e (ADR 216 D8): aportar al fondo con la tarjeta viva', () =>
     expect(s.cuentas[0].saldo).toBe(3_000_000);
     const aviso = page.locator('.fk-toast').last();
     await expect(aviso.locator('.fk-toast__titulo')).toHaveText('Apartaste $300.000 para el fondo');
-    await expect(aviso.locator('.fk-toast__detalle')).toContainText(' · sigue en tus cuentas');
+    await expect(aviso.locator('.fk-toast__detalle')).toContainText('Sigue en tus cuentas');
   });
 
   test('la fecha se toca en la fila: el calendario elige y la tarjeta completa la dice', async ({ page }) => {
@@ -131,7 +131,7 @@ test.describe('AHO.4e (ADR 216 D8): tu compromiso con la tarjeta viva', () => {
     await expect.poll(async () => (await estado(page)).ahorro.compromisoMensual).toBe(300_000);
     const aviso = page.locator('.fk-toast').last();
     await expect(aviso.locator('.fk-toast__titulo')).toHaveText('Tu compromiso: $300.000 cada quincena');
-    await expect(aviso.locator('.fk-toast__detalle')).toHaveText('Te avisamos en Inicio si falta');
+    await expect(aviso.locator('.fk-toast__detalle')).toHaveText('Lo verás en Inicio si falta');
   });
 
   test('"Sin compromiso" deja $0 y el botón dice "Quitar compromiso"', async ({ page }) => {

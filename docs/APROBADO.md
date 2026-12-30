@@ -28,7 +28,7 @@
   - 2026-12-23. Principiante: guía y consejos. Intermedio: pagar en otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
   - 2026-12-29. Las secciones no llevan flecha. Solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
-  - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
+  - 2026-12-29. Deshacer, [del color de su lugar](aprobado/aviso-del-lugar.jpg) ([391](DECISIONS/391-el-aviso-del-color-del-lugar.md)). El 30, [al centro](aprobado/avisos-al-centro.jpg) (D9): falta su visto.
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
   - 2026-12-29. El teclado hace cuentas ([imagen](aprobado/teclado.jpg), [387](DECISIONS/387-el-teclado-hace-cuentas.md)). El de letras se quita.
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
@@ -56,17 +56,17 @@
 - **Aprobado:**
   - 2026-12-28. "En total tienes" es el primer renglón, y "Otro lugar" va encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg), [383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
   - 2026-12-29. La segunda ronda ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: con lugares, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); "Otro lugar" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
-  - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir; los seis cuadros encajan con "Lo hago después"; la línea dorada sube en las esquinas ([imagen](aprobado/primera-impresion-casillas.jpg)).
-  - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
+  - Casillas sin línea dorada: se hunden, y en ámbar al corregir; los seis cuadros encajan con "Lo hago después"; la línea dorada sube en las esquinas ([imagen](aprobado/primera-impresion-casillas.jpg)).
+  - Quitar es una caneca en la esquina; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - Volver es la punta, y enfrente, [el sol o la luna](aprobado/sol-y-luna.jpg) ([cómo](relevo/sol-y-luna/README.md)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-29. **"Decir tu nombre", completa**, en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
-  - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
-  - 2026-12-30. El triángulo de los avisos, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)), con las teclas sobre el verde de los botones.
+  - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), 390): Tino anota.
+  - El triángulo, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)), con teclas [verde lomas](aprobado/teclado-lomas.jpg).
   - Espera su visto: dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)); [franja clara, verde lomas](relevo/para-astrid.md).
-- **Falta su visto:** las otras cuatro funciones, el sol, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
+- **Falta su visto:** las otras cuatro funciones, el sol, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo y su mamá.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).
 
 ## 2. Inicio

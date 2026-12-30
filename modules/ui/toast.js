@@ -18,7 +18,8 @@
 import { esc as _esc, htmlEnLineas } from '../infra/utils.js';
 import { icon } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
-import { bancoAvatar, coloresDelLugar } from '../infra/bancos.js';
+import { bancoAvatar } from '../infra/bancos.js';
+import { logoSuelto } from '../infra/logo-suelto.js';
 
 const DURACION_MS = 5000;
 /** Un aviso con Tino celebra algo y se lee con calma (ADR 127 D9). */
@@ -28,9 +29,9 @@ const DURACION_ACCION_MS = 8000;
 
 /** Icono por tono cuando el caller no elige uno explicito. */
 const _ICONO_POR_TONO = {
-  ok:      'check',
-  alerta:  'alert',
-  peligro: 'alert',
+  ok:      'boton-listo',
+  alerta:  'aviso-sombrero',
+  peligro: 'aviso-sombrero',
 };
 
 // Un toast a la vez, igual que el de logros: todos se posicionan en el mismo
@@ -58,22 +59,24 @@ let _cederLugar = null;
  *   icono?:   string,
  *   tino?:    string,
  *   lugar?:   { banco: string, icono?: string|null },
+ *   figura?:  string,
  *   accion?:  { texto: string, alTocar: () => void },
  *   enlace?:  { texto: string, metal?: string, alTocar: () => void }|null,
  *   cede?:    boolean,
  *   escena?:  string,
- * }} opciones - `detalle`: con una lista, cada dato va en su línea. Una frase
- *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `cifras`:
+ * }} opciones - `detalle`: con una lista, cada dato va en su línea. Cada
+ *   frase, también, y sin punto final. `cifras`:
  *   cómo quedó cada lugar, con su logo (HTML ya seguro), qué es y cuánto (ADR 349). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
- *   `lugar`: la cuenta de la que habla: su logo, y el aviso de su color (ADR 391).
+ *   `lugar`: la cuenta de la que habla: su logo suelto, en el metal de su color (ADR 391 D6).
+ *   `figura`: HTML ya seguro del dibujo de lo que se anotó, como su categoría (ADR 391 D7).
  *   `accion`: un botón de texto ("Deshacer", ADR 142 D4 y 062) que cierra
  *   el aviso y llama a `alTocar`. `enlace`: algo más que se puede hacer, al
  *   lado de la acción ("Me cobraron más", ADR 283 y 301). `cede`: se va
  *   apenas llega otro ("Queda para después" no puede tapar "Pagaste la luz").
  *   `escena`: HTML ya seguro que muestra lo que pasó, encima de las cifras (ADR 368).
  */
-export function mostrarToast({ titulo, detalle = '', cifras = [], tono = 'ok', icono, tino, lugar = null, accion = null, enlace = null, cede = false, escena = '' }) {
-  _cola.push({ titulo, detalle, cifras, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, lugar, accion, enlace, cede, escena });
+export function mostrarToast({ titulo, detalle = '', cifras = [], tono = 'ok', icono, tino, lugar = null, figura = '', accion = null, enlace = null, cede = false, escena = '' }) {
+  _cola.push({ titulo, detalle, cifras, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, lugar, figura, accion, enlace, cede, escena });
   if (_activo) _cederLugar?.();
   else _siguiente();
 }
@@ -85,26 +88,25 @@ function _siguiente() {
   _crear(sig);
 }
 
-/** Una frase sola es un dato y va sin punto; varias son una explicación y conservan los suyos. */
-const _sinPuntoSiEsUnDato = (t) => (/[.?!] /.test(t) ? t : t.replace(/\.$/, ''));
+/** Cada idea va en su renglón y sin punto final (ADR 391 D9 y 400). "p. m." no cierra una idea. */
+const _ideas = (t) => t.replace(/([^\s.]{2}[.?!])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/g, '$1\n').split('\n').map(i => i.replace(/\.$/, ''));
 
 /** "Te queda en Bancolombia" y, debajo, "$2.460.000". */
 const _htmlCifra = ({ logo, texto, valor, debe = false }) => `<div class="fk-toast__cifra cifra-pieza${debe ? ' cifra-pieza--debe' : ''}">${logo}<p><span>${_esc(texto)}</span> <b>${_esc(valor)}</b></p></div>`;
-const _htmlBoton = (clase, { texto, metal }) => `<button type="button" class="fk-toast__${clase}"${metal ? ` data-metal="${metal}"` : ''}>${texto === 'Deshacer' ? icon('refresh') : ''}${_esc(texto)}</button>`;
+const _htmlBoton = (clase, { texto, metal }) => `<button type="button" class="fk-toast__${clase}"${metal || texto === 'Deshacer' ? ` data-metal="${metal ?? 'cielo'}"` : ''}>${texto === 'Deshacer' ? icon('deshacer') : ''}${_esc(texto)}</button>`;
 
-function _crear({ titulo, detalle, cifras, tono, icono, tino, lugar: cuenta, accion, enlace, cede, escena }) {
-  // Un "Otro lugar" sin dibujo propio no tiene logo que mostrar: va en verde, con su chulo.
+function _crear({ titulo, detalle, cifras, tono, icono, tino, lugar: cuenta, figura: propia, accion, enlace, cede, escena }) {
+  // Un "Otro lugar" sin dibujo propio no tiene logo que mostrar: va con el chulo.
   const lugar = !tino && cuenta && (cuenta.banco !== 'Otro' || cuenta.icono) ? cuenta : null;
   const toast = document.createElement('div');
   toast.className = `fk-toast fk-toast--${tono}${tino ? ' fk-toast--tino' : ''}${lugar ? ' fk-toast--lugar' : ''}`;
-  if (lugar) toast.setAttribute('style', coloresDelLugar(lugar.banco));
   toast.setAttribute('role', 'status');
   toast.setAttribute('aria-live', 'polite');
   const figura = tino
     ? htmlTinoSol(tino, { tamano: 64, clase: 'fk-toast__tino' })
-    : lugar ? bancoAvatar(lugar.banco, lugar.icono)
-    : `<span class="fk-toast__icono" aria-hidden="true">${icon(icono)}</span>`;
-  const lineas = htmlEnLineas([detalle].flat().filter(Boolean).map(_sinPuntoSiEsUnDato).map(_esc));
+    : lugar ? (lugar.banco === 'Otro' ? bancoAvatar(lugar.banco, lugar.icono) : logoSuelto(lugar.banco))
+    : propia || `<span class="fk-toast__icono" aria-hidden="true">${icon(icono)}</span>`;
+  const lineas = htmlEnLineas([detalle].flat().filter(Boolean).flatMap(_ideas).map(_esc));
   toast.innerHTML = `
     ${figura}
     <div class="fk-toast__body">

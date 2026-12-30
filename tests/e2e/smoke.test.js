@@ -1044,7 +1044,7 @@ test.describe.serial('Onboarding', () => {
     await page.locator('#form-onboarding [type="submit"]').click();
 
     // La segunda pantalla se puede dejar para después.
-    await expect(page.locator('#lugares-titulo')).toHaveText('¿Dónde tienes tu dinero?');
+    await expect(page.locator('#lugares-titulo')).toHaveText('Dime dónde está tu dinero');
     await page.waitForTimeout(450); // antes, Finko lo toma como un toque doble en "Continuar" (ADR 378 D2)
     await page.locator('#onboarding [data-action="onboarding-despues"]').click();
     await expect(page.locator(modalCerrado('onboarding'))).toBeAttached({

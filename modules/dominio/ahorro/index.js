@@ -565,7 +565,7 @@ function _guardarAporte(form) {
   if (viva) {
     mostrarToast({
       titulo: `Apartaste ${f(aporte.monto)} para el fondo`,
-      detalle: viva.hasta ? `Cubres hasta el ${viva.hasta} · sigue en tus cuentas` : 'Sigue en tus cuentas',
+      detalle: viva.hasta ? [`Cubres hasta el ${viva.hasta}`, 'Sigue en tus cuentas'] : 'Sigue en tus cuentas',
       tono: 'ok',
     });
     return;
@@ -738,7 +738,7 @@ function _guardarCompromisoMensual(form) {
   if (form.matches('[data-papel-viva]')) {
     const n = S.ahorro.compromisoMensual;
     mostrarToast(n > 0
-      ? { titulo: `Tu compromiso: ${f(n)} ${etiquetaCadaPeriodo(_frecuenciaCompromiso())}`, detalle: 'Te avisamos en Inicio si falta', tono: 'ok' }
+      ? { titulo: `Tu compromiso: ${f(n)} ${etiquetaCadaPeriodo(_frecuenciaCompromiso())}`, detalle: 'Lo verás en Inicio si falta', tono: 'ok' }
       : { titulo: 'Quitaste el compromiso', detalle: 'Puedes ponerlo cuando quieras', tono: 'ok' });
     return;
   }

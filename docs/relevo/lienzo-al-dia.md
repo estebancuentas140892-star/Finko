@@ -81,6 +81,7 @@ Y en estos casos: claro y oscuro; celular muy pequeño, mediano, grande y acosta
    Si el diseño está en otra rama (`otra: true`), se saca de una copia de esa rama: `git worktree add /tmp/otra origin/<rama>` y `FK_OTRA=/tmp/otra`.
    Para rehacer solo una imagen: `FK_SOLO=<id>,<id>` delante del mismo comando. Las demás quedan como están.
 4. Mirar las imágenes y los tableros antes de subir.
+   **Un cuadro por función:** el lienzo corta lo que pase de 8.000 px de alto. `lienzo.mjs` todavía arma uno solo: sus imágenes se llevan a `P-seccion-2` a `P-seccion-6`, y ese cuadro único no se sube.
 5. Subir con `publish_files` los tableros, las imágenes y `canvas.json`, y quitar con `remove` los que ya no están. Máximo 256 archivos por llamada. Nunca se borra una página de otra ventana.
 6. Si cambió una regla de [DISENO](../DISENO.md), corregirla en "Contexto" (`project/S0-contexto.dc.html`) y su fecha.
 7. En "Cómo van" de esa página, decir en qué quedó.

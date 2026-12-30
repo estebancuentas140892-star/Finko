@@ -28,7 +28,7 @@ for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
       await page.getByRole('button', { name: 'Archivar la cuenta' }).click();
       const aviso = page.locator('.fk-toast--lugar');
       await expect(aviso).toContainText('Archivaste Nequi');
-      await expect(aviso.locator('.bank-avatar')).toBeVisible();
+      await expect(aviso.locator('.logo-suelto')).toBeVisible();
       const cerrar = await aviso.locator('.fk-toast__cerrar').boundingBox();
       expect(Math.min(cerrar.width, cerrar.height)).toBeGreaterThanOrEqual(44);
       expect(await aviso.evaluate(e => e.scrollWidth - e.clientWidth)).toBe(0);

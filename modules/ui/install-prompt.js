@@ -46,7 +46,7 @@ export function initInstallPrompt() {
   window.addEventListener('appinstalled', () => {
     _setEstado('installed');
     _ocultarBanner();
-    mostrarToast({ titulo: 'Finko quedó instalada', detalle: 'Ábrela desde la pantalla de inicio de tu teléfono.' });
+    mostrarToast({ titulo: 'Finko quedó instalada', detalle: 'Está en tu pantalla de inicio' });
     announce('Finko quedó instalada.');
   });
 
@@ -188,7 +188,7 @@ async function _disparoInstall(boton) {
       const choice = await _deferredPrompt.userChoice;
       if (choice.outcome === 'accepted') {
         _setEstado('installed');
-        mostrarToast({ titulo: 'Instalando Finko…', detalle: 'En unos segundos la encuentras en tu pantalla de inicio.' });
+        mostrarToast({ titulo: 'Instalando Finko…', detalle: 'La verás en tu pantalla de inicio' });
         announce('Instalando Finko.');
       } else {
         _setEstado('dismissed');

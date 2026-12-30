@@ -204,7 +204,7 @@ function _enviarMesada(form) {
   }));
   if (_esAlta) {
     _cerrar();
-    mostrarToast({ titulo: `Listo: el perfil de ${p.nombre} está creado`, detalle: `Mesada de ${f(mesada.monto)}. Con niños en el teléfono, Finko abre preguntando quién lo usa.` });
+    mostrarToast({ titulo: `Listo: el perfil de ${p.nombre} está creado`, detalle: [`Mesada de ${f(mesada.monto)}`, 'Al abrir, Finko pregunta quién es'] });
     _esAlta = false;
     return;
   }
@@ -428,7 +428,7 @@ export function initFamilia({ repintar }) {
     const p = _nino();
     _cerrar();
     _esAlta = false;
-    if (p) mostrarToast({ titulo: `Listo: el perfil de ${p.nombre} está creado`, detalle: 'Puedes fijar su mesada cuando quieras, desde su progreso.' });
+    if (p) mostrarToast({ titulo: `Listo: el perfil de ${p.nombre} está creado`, detalle: 'Su mesada se pone en su progreso' });
   });
   const modal = _modal();
   modal?.addEventListener('submit', _onSubmit);

@@ -115,6 +115,6 @@ test.describe('ADR 226 D4: Comparte Finko', () => {
     await expect(bloque.locator('button, a')).toHaveCount(1);
     await bloque.locator('[data-action="compartir-finko"]').click();
     await expect.poll(() => page.evaluate(() => window.__copiado)).toBe(new URL('/', page.url()).href);
-    await expect(page.locator('.fk-toast')).toContainText('Copiaste el enlace de Finko');
+    await expect(page.locator('.fk-toast')).toContainText('Copiaste el enlace');
   });
 });

@@ -16,10 +16,7 @@
   --fk-brand-bosque-3:  #0e3329;   /* parada profunda */
   --fk-brand-girasol:   #f3c13c;   /* amarillo del isotipo: sol, logros */
   --fk-brand-coral:     #f8765e;   /* coral del isotipo */
-  --fk-brand-crema:     #fbf6ec;   /* papel del isotipo y del sol de Tino */
-  --fk-tino-luna:       #f6e5c7;   /* la luna detrás de Tino en la hamaca (ADR 181 D3) */
   --fk-brand-on:        #ffffff;   /* texto sobre bosque: 9,5:1 */
-  --fk-brand-on-2:      rgba(255, 255, 255, 0.82);  /* secundario sobre bosque: 5,0:1 contra la parada clara */
 
   /* Degradado bosque: única superficie de marca a sangre. 140deg y tres
      paradas fijas; blanco pasa AA contra la parada más clara (6,8:1). */
@@ -34,10 +31,8 @@
   --fk-papel:         #fffcf5;
   --fk-papel-tinta:   #17201d;
   --fk-papel-tinta-2: #46514c;
-  --fk-papel-tinta-3: #5b6661;
   --fk-papel-acento:  #0f6b4c;
   --fk-papel-aviso:   #8a5a00;
-  --fk-papel-verde:   var(--fk-cmp-menta);
   --fk-papel-linea:   rgba(24, 78, 64, 0.11);
   --fk-papel-trazo:   rgba(24, 78, 64, 0.26);
   --fk-papel-borde:   rgba(120, 96, 52, 0.14);
@@ -96,7 +91,6 @@
      fondo verde, y el lomo índigo con dos anillas de metal. */
   --fk-papel-rojo:         #a8231b;
   --fk-papel-rojo-bg:      rgba(179, 38, 30, 0.09);
-  --fk-papel-ok-bg:        rgba(15, 107, 76, 0.1);
   --fk-papel-morado:       #6e3fd0;
   --fk-papel-morado-bg:    rgba(132, 79, 230, 0.1);
   --fk-taco-lomo:          linear-gradient(180deg, #5a6cec 0%, #4256df 100%);
@@ -208,15 +202,10 @@
   --fk-sugerencia-borde: rgba(243, 193, 60, 0.26);
   --fk-tarjeta-dibujo:   #26302d;   /* la tarjeta dibujada de Deudas (GAS.8e) */
   --fk-filtro-borde:     rgba(255, 255, 255, 0.16);
-  --fk-filtro-texto:     #d6dfdb;
-  --fk-filtro-activo:    #eef3f0;   /* la elegida se invierte */
-  --fk-filtro-activo-texto: #0d1211;
   --fk-boton-redondo:    rgba(255, 255, 255, 0.06);
   --fk-riel:             #151b1a;
   --fk-riel-activo:      #2a3431;
   --fk-riel-sombra:      inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --fk-seccion-coral:      #fb7d5f;
-  --fk-seccion-coral-capa: rgba(251, 125, 95, 0.15);
 
   /* Un tono por categoría, dentro de su familia (ADR 319 D2). El dibujo lleva
      este tono claro en los dos temas (scripts/metal-iconos.js, ADR 322); la
@@ -252,10 +241,6 @@
   --fk-shadow-riel:        inset 0 1px 2px rgba(0, 0, 0, 0.12);
   --fk-shadow-pastilla:    0 2px 8px rgba(0, 0, 0, 0.18);
   --fk-shadow-banda:       0 18px 34px -24px rgba(0, 0, 0, 0.7);
-  --fk-shadow-sobre-banda: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
-  --fk-shadow-marca:       0 4px 12px -4px rgba(0, 0, 0, 0.4);
-  --fk-shadow-sol:         0 10px 24px -12px rgba(0, 0, 0, 0.45);
-  --fk-shadow-fab-claro:   0 10px 22px -6px rgba(24, 78, 64, 0.55);
 
   /* El café de Tino (ADR 128): el grano que el guatín levanta en
      "celebra grande", con los colores del dibujo original. Llena los
@@ -275,7 +260,6 @@
   --fk-accent-hover:  #4ddcaa;
   --fk-accent-subtle: rgba(43, 212, 154, 0.12);
   --fk-accent-border: rgba(43, 212, 154, 0.32);
-  --fk-accent-glow:   rgba(43, 212, 154, 0.08);
 
   /* ── FONDOS (modo oscuro - default) ─────────────────────────── */
   /* Tinta de bosque (ADR 127 D1): el gris azulado anterior (#101218) se
@@ -285,7 +269,6 @@
   --fk-bg-elevated:    #1e2624;
   --fk-bg-hover:       rgba(255, 255, 255, 0.045);
   --fk-bg-active:      rgba(255, 255, 255, 0.085);
-  --fk-bg-glass:       rgba(17, 24, 22, 0.78);
   --fk-bg-overlay:     rgba(2, 6, 5, 0.66);   /* ── PIEZAS (ADR 270 D7) ───────────────────────────────────────
      Un color por lo que la pieza dice; el texto va en --fk-text-primary
      salvo en las de dinero y vencido, que lo llevan en blanco. Los de más
@@ -295,9 +278,6 @@
   --fk-pz-borde:         #2e3835;   /* la raya entre renglones */
   --fk-pz-sombra:        0 1px 2px rgba(0, 0, 0, 0.25), 0 5px 16px rgba(0, 0, 0, 0.22);   /* la tarjeta sobre la página */
   --fk-pz-dinero:        #184e40;
-  --fk-pz-dinero-2:      #cfe3d9;   /* texto de apoyo sobre dinero */
-  --fk-pz-dinero-capa:   #2c6a58;   /* los días del mes sobre dinero */
-  --fk-pz-dinero-queda:  #8fe3bd;   /* la parte que queda en la barra */
   --fk-pz-sobre:         #ffffff;   /* texto y botones sobre dinero y vencido */
   --fk-pz-vencido:       #8e1f2b;
   --fk-pz-vencido-tinta: #8e1420;   /* texto del botón blanco sobre vencido */
@@ -309,7 +289,6 @@
   --fk-pz-bien-sobre:    #1a2d26;   /* el dibujo sobre `bien-icono` */
   --fk-pz-bien-teja:     linear-gradient(150deg, #23805f, #175a45);   /* el ícono de Finko te aconseja; el dibujo va en blanco */
   --fk-pz-bien-boton:    #335546;   /* su botón */
-  --fk-pz-entra:         #1f4a3c;
   --fk-pz-suave:         #24382f;   /* el botón de apoyo */
   --fk-pz-limite:        #d9a03a;
   --fk-pz-limite-paso:   #ffd27a;   /* pasado: ámbar; el rojo es de lo vencido */
@@ -432,7 +411,6 @@
   --fk-portada-registrar-1: var(--fk-portada-inicio-1);
   --fk-portada-registrar-2: var(--fk-portada-inicio-2);
   --fk-portada-registrar-tinta: #ffffff;
-  --fk-portada-registrar-boton: rgba(255, 255, 255, 0.16);
   /* Las formas de contarlo (ADR 324): el oro de la moneda y la plata de la
      barra. Iguales en los dos temas, con la misma tinta oscura encima. */
   /* Los cuadros y la barra con que empieza el + (ADR 381): su luz y su sombra. */
@@ -479,10 +457,7 @@
   --fk-metal-placa-1: rgba(0, 0, 0, 0.26);
   --fk-metal-placa: radial-gradient(60% 120% at 0 0, rgba(255, 255, 255, 0.07), transparent), linear-gradient(180deg, var(--fk-metal-placa-1), rgba(0, 0, 0, 0.5));
   --fk-metal-placa-borde: inset 0 -2px 0 #e9bd48, inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.3);
-  --fk-metal-oro: radial-gradient(60% 90% at 85% 0, #fff6d2, transparent), linear-gradient(160deg, #ffe28c, #f2bc38 50%, #d0951b);
-  --fk-metal-oro-borde: inset 0 1px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.4), 0 0 12px rgba(246, 198, 63, 0.4), 0 2px 5px rgba(0, 0, 0, 0.33);
   --fk-metal-oro-tinta: #3a2703;
-  --fk-metal-ambar: linear-gradient(160deg, #ffd873, #eba92c 55%, #c98512);  /* el sello de un aviso (ADR 385 D18) */
   /* La sección abierta: hundida en la placa, con la luz dorada de la barra (ADR 352). */
   --fk-metal-abierta: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), rgba(0, 0, 0, 0.55);
   --fk-metal-abierta-sola: radial-gradient(62% 62% at 50% 112%, rgba(246, 198, 63, 0.55), transparent), #0b3a2b;   /* sin placa debajo */
@@ -511,7 +486,6 @@
   --fk-aceptar-falta: inset 0 5px 9px rgba(60, 40, 0, 0.5);
   --fk-aceptar-apretada: inset 0 9px 14px rgba(60, 40, 0, 0.72);
   --fk-huella: radial-gradient(closest-side, rgba(50, 32, 0, 0.62) 45%, rgba(50, 32, 0, 0.34) 78%, transparent);
-  --fk-volver-cielo: rgba(8, 18, 30, 0.42);
   --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
   --fk-paisaje-suelo: #0f2a26;
@@ -527,6 +501,10 @@
   --fk-nombre-halo: 0 0 9px rgba(0, 0, 0, 0.5);   /* el borde de arriba del nombre también se ve */
   --fk-saludo-abajo: linear-gradient(180deg, #20574b, var(--fk-ventana-fondo));
   /* La noche de "¿Cómo te llamas?" (ADR 392 D13): cada espacio, su color. Cielo y nombre azules, lomas verdes, lo demás gris piedra. */
+  --fk-volver-cielo: rgba(8, 18, 30, 0.42);
+  --fk-esquina-honda-izq: inset 0 6px 12px rgba(0, 0, 0, 0.42), inset -7px -7px 12px -6px rgba(0, 0, 0, 0.36), 0 1.5px 1px rgba(255, 255, 255, 0.12);
+  --fk-noche-tecla: linear-gradient(165deg, #4d565f, #3a424a 50%, #2b3239);   /* las teclas de noche (ADR 394 D27) */
+  --fk-noche-signo: linear-gradient(165deg, #66727d, #525d67 50%, #3f4850);
   --fk-noche-piedra: linear-gradient(165deg, #4d565f, #3a424a 50%, #2b3239);
   --fk-noche-renglon: linear-gradient(165deg, #363e46, #2b3239);
   --fk-noche-cielo: linear-gradient(165deg, #3a5676, #2a415e 50%, #1e3049);
@@ -534,26 +512,32 @@
   --fk-noche-tinta: #f3f7f5;
   --fk-noche-esmeralda: radial-gradient(48% 60% at 92% 0, rgba(255, 255, 255, 0.42), transparent), linear-gradient(165deg, #249a63, #17804f 50%, #0f6640);
   --fk-noche-ambar: linear-gradient(165deg, #7a5c1e, #584215 50%, #443310);
-  /* Dónde está el código (ADR 394 D7): piedra más clara que la ventana, el metal de sus tres dibujos y sus teclas (D11). */
-  --fk-noche-tecla: #424a53;
-  --fk-noche-signo: #5a656f;
+  /* Dónde está el código (ADR 394 D7): piedra más clara que la ventana, y el metal de sus tres dibujos. */
   --fk-ruta-placa: radial-gradient(60% 80% at 88% 0, rgba(255, 255, 255, 0.16), transparent), linear-gradient(165deg, #66717c, #4d5761 50%, #3b444c);
   --fk-ruta-ajustes-1: #ffffff; --fk-ruta-ajustes-2: #e4e0d6; --fk-ruta-ajustes-3: #aaa596; --fk-ruta-ajustes-4: #ece8de; --fk-ruta-ajustes-5: #4a463c;
   --fk-ruta-familia-1: #ffe3ef; --fk-ruta-familia-2: #f0a0c6; --fk-ruta-familia-3: #cc5f94; --fk-ruta-familia-4: #f5b9d4; --fk-ruta-familia-5: #6a1a41;
   --fk-ruta-telefono-1: #d8f0fa; --fk-ruta-telefono-2: #8fc4dc; --fk-ruta-telefono-3: #4b8fae; --fk-ruta-telefono-4: #a7d3e6; --fk-ruta-telefono-5: #123f54;
+  /* El triángulo con sombrero (ADR 394 D8). */
+  --fk-aviso-1: #ffe6c7; --fk-aviso-2: #ffad52; --fk-aviso-3: #f5800f; --fk-aviso-4: #ffc486; --fk-aviso-5: #7a3600;
+  --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
+  --fk-letrero-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
+  --fk-ruta-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);
   --fk-ruta-tinta: #ffffff;
   --fk-ruta-paso: #f7cd6b;
   --fk-esmeralda-honda: inset 0 5px 9px rgba(0, 0, 0, 0.45), inset 0 0 7px rgba(0, 0, 0, 0.35), inset 0 -1.5px 1px rgba(255, 255, 255, 0.25);
+  /* El verde de "Lo hago después" en lo que acepta (ADR 394 D10) y su franja, azul de noche; el hueco de quitar. */
+  --fk-tinta-bancolombia: #1d1a14; --fk-tinta-lulo: #e6ff00;
+  --fk-selva: radial-gradient(70% 120% at 80% 0, #3b8a70, transparent), linear-gradient(180deg, #256552, #133d30);
   --fk-azul-noche: radial-gradient(70% 120% at 80% 0, #2c4a63, transparent), linear-gradient(180deg, #213a50, #152739);
   --fk-tecla-azul-borde: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 2px 4px rgba(0, 0, 0, 0.32);
-  --fk-noche-teclas: #0f1215;
-  /* El triángulo con sombrero (ADR 394 D8) y el verde de Continuar (D10). */
-  --fk-aviso-1: #ffe6c7; --fk-aviso-2: #ffad52; --fk-aviso-3: #f5800f; --fk-aviso-4: #ffc486; --fk-aviso-5: #7a3600;
-  --fk-aviso-sombra: 0 1.5px 1.5px rgba(0, 0, 0, 0.35);
-  --fk-letrero-sombra: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
-  --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
-  --fk-selva: radial-gradient(70% 120% at 80% 0, #3b8a70, transparent), linear-gradient(180deg, #256552, #133d30);
+  --fk-franja: var(--fk-azul-noche);
   --fk-franja-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -3px 0 rgba(0, 0, 0, 0.42), 0 2px 3px rgba(0, 0, 0, 0.3), 0 7px 12px rgba(0, 0, 0, 0.36);
+  --fk-franja-tinta: #ffe28c;
+  --fk-quitar-hueco: rgba(0, 0, 0, 0.26);
+  --fk-quitar-hondo: inset 0 4px 8px rgba(0, 0, 0, 0.4), inset 5px -5px 9px -5px rgba(0, 0, 0, 0.34);
+  --fk-teclas-hueco: radial-gradient(110% 60% at 50% 0, #34506f, transparent 75%), linear-gradient(180deg, #22374f, #17273c 55%, #0e1927);
+  --fk-teclas-luz: inset 0 1.5px 0 rgba(255, 255, 255, 0.16), inset 0 14px 22px -14px rgba(255, 255, 255, 0.14), 0 -4px 14px rgba(0, 0, 0, 0.28);
+  --fk-tecla-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 3px 7px rgba(0, 0, 0, 0.4);
   --fk-noche-farol: radial-gradient(circle at 50% 45%, #c6b48b, #a08c62 62%, #766441);
   --fk-noche-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 0 8px rgba(0, 0, 0, 0.35), 0 7px 14px rgba(0, 0, 0, 0.42);
   --fk-noche-hundida: inset 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 0 7px rgba(0, 0, 0, 0.5), inset 0 -1.5px 1px rgba(255, 255, 255, 0.1);
@@ -568,9 +552,7 @@
   --fk-noche-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.22), 0 -6px 16px rgba(0, 0, 0, 0.42);
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
   /* El aviso (ADR 391): su pieza de arriba, iguales en los dos temas, y lo que se ve entre piezas. */
-  --fk-aviso-cabeza: radial-gradient(70% 90% at 12% 0, rgba(255, 255, 255, 0.2), transparent), linear-gradient(135deg, #1f5447, #0f342c);
-  --fk-aviso-cabeza-luz: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  --fk-aviso-junta: #0b2a24;
+  --fk-aviso-junta: linear-gradient(90deg, #2f7a63, #5fb094 60%, #2f7a63);   /* la costura entre dos piezas, verde y con luz (ADR 391 D8) */
   --fk-aviso-pieza: linear-gradient(160deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
   --fk-aviso-pieza-debe: var(--fk-aviso-pieza);
   --fk-aviso-sello: radial-gradient(70% 55% at 32% 14%, rgba(255, 255, 255, 0.55), transparent), linear-gradient(150deg, #2fae73, #0a6a3d 78%);
@@ -626,6 +608,9 @@
   --fk-metal-acero: radial-gradient(48% 60% at 92% 0, rgba(214, 236, 255, 0.5), transparent), linear-gradient(165deg, #2a5f87, #1d4c73 50%, #123450);
   --fk-metal-tinta: #ffffff;        /* la letra sobre cobre, acero y rojo */
   --fk-metal-hundido: inset 0 3px 6px rgba(0, 0, 0, 0.45);   /* mientras se aprieta */
+  /* Cuidado y lo que no se pudo: el mismo metal hondo del verde y el azul (ADR 391 D8). */
+  --fk-aviso-cuidado: radial-gradient(70% 120% at 80% 0, #b27a12, transparent), linear-gradient(180deg, #8f5d00, #573700);
+  --fk-aviso-error: radial-gradient(70% 120% at 80% 0, #b23f35, transparent), linear-gradient(180deg, #8c1f18, #530e0a);
   --fk-metal-rojo: linear-gradient(180deg, #d0382e, #a91d16 60%, #8a120c);   /* eliminar */
   /* Los cuadros sobre el borde: el brillo, la sombra y el filo. */
   --fk-metal-luz-arriba: linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 32%);
@@ -707,18 +692,14 @@
   --fk-logo-claro: rgba(22, 66, 58, 0.17);      /* el borde de uno blanco */
   --fk-logo-sombra: 0 3px 7px rgba(0, 0, 0, 0.27);
   --fk-logo-sombra-chica: 0 1.5px 3.5px rgba(0, 0, 0, 0.27);
-  --fk-marca-sombra: rgba(0, 0, 0, 0.24);       /* bajo el nombre en blanco de un banco, en los dos temas */
   --fk-ini-capa: rgba(255, 255, 255, 0.11);      /* y las de bancos, efectivo y fondo */
   --fk-ini-relieve: inset 0 1.5px 0 rgba(255, 255, 255, 0.26), inset 0 -2.5px 0 rgba(0, 0, 0, 0.28), 0 5px 10px -3px rgba(0, 0, 0, 0.4);
   --fk-ini-apoyo-portada: #dbe7e1;               /* su texto de apoyo */
   --fk-ini-cifra-2: #c3cbc7;                     /* donde termina el blanco del total */
   --fk-ini-sombra: rgba(0, 0, 0, 0.4);           /* bajo la portada de Inicio */
-  --fk-ini-falta-tinta: #ffe08a;
   --fk-ini-plan-tinta: #a5ebbd;     /* el plan guardado y el fondo aparte, sobre la portada */
   --fk-ini-cuentas: #9db4fa;        /* el enlace a Mis cuentas */
   --fk-ini-apoyo: #aab5b0;          /* el texto de apoyo en el teléfono */
-  --fk-ini-contorno: #6f8f85;       /* el borde de un botón de apoyo */
-  --fk-ini-agenda: #d6ceff;         /* el ícono del calendario */
   --fk-pz-tinta: #a9e8cf;           /* el texto de un botón de apoyo */
 
   /* Las formas: dos esquinas opuestas grandes y dos chicas. */
@@ -743,7 +724,6 @@
   --fk-text-disabled:  #5d6863;
   --fk-text-on-accent: #06140f;
   --fk-text-accent:    #4fdcaa;
-  --fk-text-inverse:   #17201d;
 
   /* ── BORDES ──────────────────────────────────────────────────── */
   --fk-border-subtle:  rgba(255, 255, 255, 0.06);
@@ -1030,7 +1010,6 @@
   --fk-zona-izq:    env(safe-area-inset-left, 0px);
   --fk-zona-der:    env(safe-area-inset-right, 0px);
   --fk-toque:       44px;
-  --fk-toque-aire:  8px;
   --fk-fin-de-lista: calc(var(--fk-header-height) + 35px + var(--fk-zona-abajo));
   /* TEL.1b (ADR 199 D9): la letra de menos de 22 px crece entera con la del
      sistema; la de 22 o más (cifras y títulos), como mucho 15 %: ya se lee y
@@ -1039,7 +1018,6 @@
   --fk-cifra-tarjeta: min(2.375rem, 43.7px);  /* 38 */
   --fk-cifra-saldo:   min(3.875rem, 71.3px);  /* 62 */
   --fk-cifra-monto:   min(3.625rem, 66.7px);  /* 58 */
-  --fk-titulo-22:     min(1.375rem, 25.3px);
   /* TEL.1c (ADR 199 D11): arriba de la hoja, fuera de la isla y la barra de
      estado: max(40, zona superior + 8); en pantallas bajas, max(16, ...). */
   --fk-hoja-arriba:   max(40px, calc(var(--fk-zona-arriba) + 8px));
@@ -1055,7 +1033,6 @@
   --fk-fs-sm:      var(--fk-text-sm);    /* 14px */
   --fk-fs-base:    var(--fk-text-base);  /* 16px */
   --fk-fs-lg:      var(--fk-text-lg);    /* 18px */
-  --fk-fs-xl:      var(--fk-text-xl);    /* 20px */
 
   --fk-fw-light:    var(--fk-font-light);    /* 300 */
   --fk-fw-regular:  var(--fk-font-regular);  /* 400 */

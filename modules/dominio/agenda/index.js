@@ -285,7 +285,7 @@ async function _marcarPagadoGastoFijo(el) {
 function _avisarValorNuevo(comp, antes, ahora) {
   mostrarToast({
     titulo: `${comp.descripcion}: antes ${f(antes)}, ahora ${f(ahora)}`,
-    detalle: 'Tu gasto fijo quedó con el valor de esta factura.',
+    detalle: 'Quedó el valor de esta factura',
     accion: {
       texto: 'Deshacer',
       alTocar: () => {

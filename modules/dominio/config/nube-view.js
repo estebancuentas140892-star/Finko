@@ -5,7 +5,7 @@
  * `config/nube.js` con su estado.
  */
 
-import { esc } from '../../infra/utils.js';
+import { enIdeas, esc } from '../../infra/utils.js';
 import { haceCuanto } from '../../infra/nube.js';
 import { icon } from '../../infra/icons.js';
 
@@ -28,7 +28,7 @@ export const MENSAJES_NUBE = {
   'no-invitado':         'Por ahora no se pueden crear cuentas nuevas. Inténtalo más tarde.',
   'codigo-invalido':     'El código no es válido o ya venció. Pide uno nuevo.',
   'demasiados-intentos': 'Muchos intentos seguidos. Espera unos minutos y vuelve a intentar.',
-  'sin-red':             'Sin conexión. Revisa tu internet y vuelve a intentar.',
+  'sin-red':             'Sin conexión. Revisa tu internet.',
   'sesion-vencida':      'Tu sesión venció. Vuelve a entrar con tu correo.',
   'servidor':            'La nube no respondió. Intenta de nuevo en un momento.',
   'correo':              'Escribe un correo válido.',
@@ -288,7 +288,7 @@ export function htmlCodigoNino(e) {
       </div>
       <div class="pu-codigo">
         <label class="sr-only" for="nube-codigo-nino">Son ${LARGO_CODIGO} números</label>
-        ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('aviso-sombrero')}<span>${esc(aviso)}</span></p>` : ''}
+        ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('aviso-sombrero')}${enIdeas(esc(aviso))}</p>` : ''}
         <div class="pu-codigo__campo">
           <input id="nube-codigo-nino" name="codigo" type="text" value="${esc(codigo)}"
                  inputmode="numeric" autocomplete="one-time-code" data-teclado-flotante="codigo" data-teclado-max="${LARGO_CODIGO}"

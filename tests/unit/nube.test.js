@@ -412,7 +412,7 @@ describe('el teléfono del niño (NUBE.3)', () => {
     expect(html).toContain('Entra con tu familia');
     expect(html.replace(/<[^>]+>/g, '')).toContain('Ajustes, Familia, Su teléfono');
     expect(html).toContain('value="48271"');
-    expect(html).toContain(MENSAJES_NUBE['codigo-invalido']);
+    expect(html.replace(/<[^>]+>/g, '')).toContain('El código no es válido o ya venció Pide uno nuevo');
     expect(html).toContain('data-action="nube-codigo-nino-volver"');
     expect(html).toContain('<span>1</span><span data-sigue></span>');
   });

@@ -578,12 +578,13 @@ async function _guardarGasto() {
     });
   }
 
-  // GAS.13f (ADR 188 D6): "Tinto · $4.500": lo que dice su fila y el monto.
+  // Arriba, qué pasó; debajo, un solo dato (ADR 391 D9). Sin nada que decir, lo que dice su fila.
   const nombreAviso = idEdit ? '' : (textosFilaGasto(S.gastos.find(g => g.id === guardados[0]) ?? { categoria: categoriaGasto }).titulo || categoriaGasto);
   mostrarToast({
-    titulo:  idEdit ? 'Gasto actualizado' : `${nombreAviso} · ${f(montoGasto)}`,
-    detalle: detalle?.texto,
+    titulo:  idEdit ? 'Corregiste el gasto' : detalle?.titulo ?? `Anotaste ${f(montoGasto)}`,
+    detalle: detalle?.texto ?? nombreAviso,
     tono:    detalle?.tono ?? 'ok',
+    figura:  detalle?.tono === 'alerta' ? '' : tejaCategoria(iconoDeCategoriaGasto(categoriaGasto, S.categoriasPersonalizadas ?? []), 'gastos', tonoDeCategoria(categoriaGasto)),
     accion:  guardados.length > 0
       ? { texto: 'Deshacer', alTocar: () => _deshacerGastos(guardados) }
       : (quedarse && previo ? { texto: 'Deshacer', alTocar: () => _restaurarGasto(previo) } : null),

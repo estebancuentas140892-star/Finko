@@ -996,26 +996,27 @@ export function iconoPorOrigen(gasto, compromisos, personalizadas = []) {
  *   nombreCuenta?: string | null,
  *   ocultarSaldo: boolean,
  * }} datos
- * @returns {{ texto: string, tono: 'peligro'|'alerta'|'ok' } | null}
+ * @returns {{ titulo?: string, texto: string, tono: 'alerta'|'ok' } | null}
  */
 export function consecuenciaDeGasto({ progreso, categoria, saldoCuenta = null, nombreCuenta = null, ocultarSaldo }) {
   if (ocultarSaldo) return null;
 
   if (progreso?.estado === 'excedido') {
     return {
-      texto: `Te pasaste ${f(progreso.gastado - progreso.asignado)} del límite de ${categoria} este mes.`,
-      tono:  'peligro',
+      titulo: `Te pasaste ${f(progreso.gastado - progreso.asignado)}`,
+      texto: `Del límite de ${categoria}`,
+      tono:  'alerta',
     };
   }
   if (progreso?.estado === 'alerta') {
     return {
-      texto: `Te quedan ${f(progreso.restante)} en ${categoria} este mes.`,
+      texto: `${categoria}: quedan ${f(progreso.restante)}`,
       tono:  'alerta',
     };
   }
   if (saldoCuenta !== null && nombreCuenta) {
     return {
-      texto: `Quedan ${f(saldoCuenta)} en ${nombreCuenta}.`,
+      texto: `${nombreCuenta}: quedan ${f(saldoCuenta)}`,
       tono:  'ok',
     };
   }

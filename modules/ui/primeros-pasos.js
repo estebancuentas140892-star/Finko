@@ -148,7 +148,7 @@ export function renderPrimerosPasos() {
   else seccion?.removeAttribute('data-llegada');
 
   const lugares = document.getElementById('hero-lugares');
-  if (lugares) lugares.innerHTML = enTelefono && _activas(S).length === 0 ? htmlPreguntaLugares({ nombre: S.perfil?.nombre, clase: ' portada', id: 'hero-lugares-titulo' }) : '';
+  if (lugares) lugares.innerHTML = enTelefono && _activas(S).length === 0 ? htmlPreguntaLugares({ nombre: S.perfil?.nombre, clase: ' portada', id: 'hero-lugares-titulo', tino: htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' }) }) : '';
 
   const el = document.getElementById('panel-primeros-pasos');
   if (!el) return;
@@ -164,7 +164,7 @@ function _responderMasDetalle(el) {
   S.config.masDetalleVisto = true;
   save();
   if (el?.hasAttribute('data-probar') && elegirNivel('intermedio')) {
-    mostrarToast({ titulo: 'Ahora ves más detalle', detalle: 'Estás en Intermedio. Lo cambias al tocar tu inicial.' });
+    mostrarToast({ titulo: 'Ahora ves más detalle', detalle: ['Estás en Intermedio', 'Se cambia en tu perfil'] });
   }
   EventBus.emit('state:change', { section: 'config' });
 }

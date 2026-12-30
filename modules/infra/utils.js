@@ -24,6 +24,10 @@ export function esc(str) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+/** Cada idea de un aviso, en su renglón y sin punto final (ADR 400 D4). @param {string} html ya escapado */
+export const enIdeas = (html) =>
+  html.replace(/\.$/, '').split('. ').map((idea, i) => `<span${i ? ' class="pu-idea"' : ''}>${idea}</span>`).join(' ');
+
 /**
  * Cada dato en su propia línea, sin punto final (regla del 2026-12-24,
  * `docs/DISENO.md` sección 6). Con uno solo no hay nada que separar.

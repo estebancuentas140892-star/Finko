@@ -11,7 +11,7 @@ import { mostrarToast } from '../../modules/ui/toast.js';
 const aviso = () => document.querySelector('.fk-toast');
 const puntero = (tipo, pointerType = 'touch') => aviso().dispatchEvent(new window.PointerEvent(tipo, { bubbles: true, pointerType }));
 
-describe('el aviso lleva el color del lugar del que habla (ADR 391)', () => {
+describe('el aviso lleva el logo del lugar del que habla (ADR 391)', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
     document.body.innerHTML = '';
@@ -21,17 +21,17 @@ describe('el aviso lleva el color del lugar del que habla (ADR 391)', () => {
     vi.useRealTimers();
   });
 
-  it('con un lugar, su logo reemplaza el chulo y trae sus tonos', () => {
+  it('con un lugar, su logo suelto reemplaza el chulo (D6)', () => {
     mostrarToast({ titulo: 'Quitaste Nequi', lugar: { banco: 'Nequi' } });
     expect(aviso().classList.contains('fk-toast--lugar')).toBe(true);
-    expect(aviso().querySelector('.bank-avatar')).not.toBeNull();
+    expect(aviso().querySelector('svg.logo-suelto')).not.toBeNull();
     expect(aviso().querySelector('.fk-toast__icono')).toBeNull();
-    expect(aviso().getAttribute('style')).toMatch(/--marca-tinta:#ffffff;--velo:20%;.*--marca-base:#/);
+    expect(aviso().querySelector('.bank-avatar')).toBeNull();
   });
 
-  it('con letra oscura no se oscurece', () => {
+  it('cada banco lleva el suyo', () => {
     mostrarToast({ titulo: 'Guardaste Bancolombia', lugar: { banco: 'Bancolombia' } });
-    expect(aviso().getAttribute('style')).toContain('--velo:0%');
+    expect(aviso().querySelector('svg.logo-franjas')).not.toBeNull();
   });
 
   it.each([['sin lugar', null], ['otro lugar sin dibujo', { banco: 'Otro', icono: null }]])('%s, va con su chulo', (_, lugar) => {
@@ -146,6 +146,9 @@ describe('lo que dice el aviso', () => {
     vi.runAllTimers();
     mostrarToast({ titulo: 'Pagaste la cuota', detalle: 'Quedó en Fijos.' });
     expect(detalle().innerHTML).toBe('Quedó en Fijos');
+    vi.runAllTimers();
+    mostrarToast({ titulo: 'Cambiaste la hora', detalle: 'Suena a las 6 p. m. del martes. Tu dinero no se movió.' });
+    expect([...detalle().querySelectorAll('.linea')].map(l => l.textContent)).toEqual(['Suena a las 6 p. m. del martes', 'Tu dinero no se movió']);
     vi.runAllTimers();
     mostrarToast({ titulo: 'Pagaste la cuota', detalle: [] });
     expect(detalle()).toBeNull();
