@@ -14,7 +14,7 @@
 | Entra con tu familia | en la app (ADR 390 y 394) | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 
-**Astrid aprobó los cuadros 2, 3 y 4** en el lienzo el 2026-12-29 (ADR 394). Ese día corrigió el 4 (D17 y D18): **no se publica ninguno hasta su "apruebo el 4"**. "En la app", arriba, vale desde esa publicación. Los cuadros 5, 7, 8 y 9 son esas mismas pantallas con un error, al cerrar la app, en otros celulares y con ayudas: en la app ya llevan el estilo.
+**Astrid aprobó los cuadros 2, 3 y 4** en el lienzo el 2026-12-29 (ADR 394). Ese día corrigió el 3 y el 4 (D17 a D20): **no se publica ninguno hasta su "apruebo el 3 y el 4"**. "En la app", arriba, vale desde esa publicación. Los cuadros 5, 7, 8 y 9 son esas mismas pantallas con un error, al cerrar la app, en otros celulares y con ayudas: en la app ya llevan el estilo.
 
 ## Qué espera su visto
 

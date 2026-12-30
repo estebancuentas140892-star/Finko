@@ -77,7 +77,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia.** Sola, redonda; con opciones, punta abajo. En cuadrícula, la misma curva y todo al centro. En una lista, el primer ícono, como el logo; el último, espejo.
 - **Avisos:** sello solo en el grande. Una casilla se hunde al escribir y va en ámbar suave al corregir.
 - **Detalle** completo o sencillo, por celular ([313](DECISIONS/313-completo-y-sencillo.md)).
-- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
+- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** color de su banco.
 - **Pocas cajas,** separadas por color. La cifra manda.
 - **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel, solo la factura.
@@ -93,10 +93,10 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 - De tú, corto y amable. "Dinero", no "plata".
 - Pesos así: $1.350.000. Dólares, igual.
-- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, con 8 de separación.
+- Letra de 16 px; 13 a 15 en los apoyos. Lo que se toca, 44 px o más, separado 8.
 - **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Máximo dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
-- **Todo en una sola pantalla**, en secciones y formularios. Deslizar, el último recurso (una lista larga). El botón principal siempre se ve.
+- **Todo en una sola pantalla**, en secciones y formularios. Deslizar, solo en una lista larga. El botón principal siempre se ve.
 - **Sin huecos.** Un título o texto corto, centrado.
 - **Con una sola mano.** Abajo se toca, arriba se lee. **Volver, arriba a la izquierda; cerrar, a la derecha.** Las secciones, sin flecha. Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
 - **Ejemplos** de su sección.

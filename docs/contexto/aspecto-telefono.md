@@ -30,7 +30,7 @@
 | La placa de pestañas de Gastos y Ahorro | `.bloque-tabs` en `styles/piezas-metal.css`, `--fk-metal-placa*` | pegada al borde de arriba y por encima de la luz de `.section::before` ([335](../DECISIONS/335-arriba-sin-nombre-y-en-placa.md)) |
 | El ojo junto a la cifra | `htmlOjoTarjeta(oculto, 'ojo-cifra')`, `.cifra-y-ojo` | si se repinta al tocarlo, con `repintarConElOjo()`; sin cifra, el ojo sigue junto al nombre |
 | Qué bloque dibuja la portada | clase `.portada` | el último bloque de arriba de cada sección |
-| Botones, ventanas que suben y lo que tapa el teclado | `styles/botones-y-ventanas.css`, `--fk-metal-oro`, `--fk-metal-rojo`, `--fk-ventana*` | va después de `aspecto.css`, en su misma capa ([344](../DECISIONS/344-botones-dorados-y-ventanas-de-finko.md)) |
+| Botones, ventanas que suben y lo que tapa el teclado | `styles/botones-y-ventanas.css`, `--fk-metal-rojo`, `--fk-ventana*` | va después de `aspecto.css`, en su misma capa ([344](../DECISIONS/344-botones-dorados-y-ventanas-de-finko.md)) |
 | El color de la franja de la hora | `modules/ui/franja.js`, `--franja` en la sección 2 de `aspecto.css` | es también el de la primera línea de la portada o la placa ([342](../DECISIONS/342-la-franja-del-celular-es-finko.md)); una pantalla completa lo pide con la clase `con-portada` |
 
 **Poner la portada en otra sección**: darle `--portada-1` y `--portada-2`, y la clase `.portada` al último bloque de arriba. Se ajusta con `--portada-aire` (cuánto baja del bloque). El color es `--portada-color`, siempre de izquierda a derecha y a todo el ancho: si cambia hacia abajo, aparece una línea entre un bloque y otro. Si el nombre y la cifra van en bloques separados, los dos la llevan y el de más abajo tapa al otro.

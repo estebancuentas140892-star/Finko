@@ -18,6 +18,12 @@
 3. **Al aprobarlo él aquí, por su número:** "Cómo van" lo dice. Solo entonces se hacen todas las pruebas y se publica.
 4. **Aprobado y publicado:** sale del lienzo. **La sección termina cuando su página queda vacía** (regla del usuario, 2026-12-29). Antes no se prepara la siguiente.
 
+**Cuando cambia una pantalla, cambian todos los cuadros donde sale** (regla del usuario, 2026-12-29). La misma se repite en los errores, los otros celulares, las ayudas, "Tócalo" y los errores por decidir:
+
+1. Se vuelve a tomar la página completa, no solo el cuadro que cambió.
+2. Se compara cada imagen con la del lienzo y se reemplaza toda la que sea distinta, en claro y en oscuro.
+3. Se mira cada cuadro del lienzo, uno por uno, antes de avisar que está listo.
+
 - Antes de empezar, se mira ahí si otra cuenta ya lo tiene, además de `pnpm run relevo`.
 - Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.json`, leído en ese momento. Así no se borra lo de otra cuenta.
 

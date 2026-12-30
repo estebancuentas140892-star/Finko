@@ -406,6 +406,8 @@ test.describe('primer uso (ADR 271)', () => {
     const campo = page.getByLabel('Son 8 números');
     const cuadros = page.locator('.pu-codigo__cuadros > span');
     await expect(campo).toBeFocused();
+    // Las ocho casillas ya dicen cuántos son: la frase es solo para el lector de pantalla (ADR 394 D19).
+    expect(await page.getByText('Son 8 números').evaluate(e => e.getBoundingClientRect().width)).toBe(1);
     await page.keyboard.type('4a82');
     await expect(cuadros).toHaveText(['4', '8', '2', '', '', '', '', '']);
     // Huecos, y el que sigue de otro color, sin línea dorada (ADR 394 D6).
@@ -464,6 +466,18 @@ test.describe('primer uso (ADR 271)', () => {
       const tecla = (t) => page.locator(`.bandeja--flotante [data-tecla="${t}"]`);
       const campo = page.locator('#nube-codigo-nino');
       await expect(page.locator('.bandeja--flotante .kp__k')).toHaveCount(12);
+      // El aviso sale sin mover las casillas ni tapar el título. Con la letra al doble, se va "dónde está" y bajan.
+      const donde = () => page.evaluate(() => ['.pu-codigo__cuadros', '.pu-hoja__cerrar'].map(s => Math.round(document.querySelector(s).getBoundingClientRect().top)));
+      const [antes] = await donde();
+      await page.locator('#form-nube-codigo-nino [type="submit"]').click();
+      await expect(page.locator('#nube-codigo-error')).toHaveText('Escribe el código para entrar.');
+      const [casillas, cerrar] = await donde();
+      if (letra < 200) expect(casillas, `${width} x ${height}`).toBe(antes);
+      expect(cerrar, `${width} x ${height}`).toBeGreaterThanOrEqual(0);
+      // El azul es lo secundario: "Pegar" y "Borrar", iguales y distintos de los números (ADR 394 D20).
+      const [pegar, borrar, cinco] = await Promise.all(['pegar', 'borrar', '5'].map(t => tecla(t).evaluate(e => getComputedStyle(e).backgroundImage)));
+      expect([pegar, cinco]).toEqual([borrar, 'none']);
+      expect(borrar).toContain('rgb(33, 58, 80)');
       // El cero de adelante cuenta, y el noveno número no entra.
       for (const t of '082715969') await tecla(t).click();
       await expect(campo).toHaveValue('08271596');

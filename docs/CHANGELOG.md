@@ -22,6 +22,7 @@ SW v1186. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) y [395](DECISIO
 - El logo suelto de Bancolombia es un trazo propio: en pequeño sus franjas se juntaban. Regla nueva: todo logo, ícono o dibujo se prueba en cada tamaño en que sale.
 - Cada pregunta se hace una vez: se fueron "Toca un lugar" y "¿Dónde más?", que un lector de pantalla sí oye.
 - Los bancos de "Otro lugar" llevan su logo grande, y los lugares ya puestos, la misma casilla. Se fue la línea sobre el teclado.
+- "Son 8 números" ya no se ve. El teclado brilla menos, y "Pegar" y "Borrar" van en azul noche.
 - No salieron, porque falta su visto: los colores de las catorce secciones y el triángulo rojo.
 - Se fue el estilo que nadie usaba de la actividad reciente y de otras piezas viejas.
 

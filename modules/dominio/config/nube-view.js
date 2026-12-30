@@ -287,7 +287,7 @@ export function htmlCodigoNino(e) {
         <button type="button" class="pu-hoja__cerrar" data-action="nube-codigo-nino-volver" aria-label="Cerrar">${icon('x')}</button>
       </div>
       <div class="pu-codigo">
-        <label for="nube-codigo-nino">Son ${LARGO_CODIGO} números</label>
+        <label class="sr-only" for="nube-codigo-nino">Son ${LARGO_CODIGO} números</label>
         ${e.error ? `<p class="pu-falta" id="nube-codigo-error" role="alert">${icon('aviso-sombrero')}<span>${esc(aviso)}</span></p>` : ''}
         <div class="pu-codigo__campo">
           <input id="nube-codigo-nino" name="codigo" type="text" value="${esc(codigo)}"

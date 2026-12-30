@@ -331,10 +331,9 @@ html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display:
 .pu-hoja--codigo > * { flex: none; }
 .pu-hoja--codigo > .pu-hoja__cabeza { display: grid; grid-template-columns: 44px 1fr 44px; gap: 6px; margin-bottom: 9px; padding: 0 4px; text-align: center; }
 .pu-hoja--codigo > .pu-hoja__cabeza > h2 { grid-column: 2; }
-.pu-codigo { padding: 10px 12px 12px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-pieza-escribir); box-shadow: var(--fk-pz-sombra); text-align: center; }
-.pu-codigo > label, .pu-codigo > .pu-falta { display: block; font-family: var(--fk-font-display); font-size: min(1.25rem, 6vw); line-height: 1.25; font-weight: var(--fk-font-extrabold); color: var(--fk-text-primary); }
-.pu-codigo:has(> .pu-falta) > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.pu-codigo__campo { container-type: inline-size; position: relative; margin-top: 8px; }
+.pu-codigo { padding: 12px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-pieza-escribir); box-shadow: var(--fk-pz-sombra); text-align: center; }
+.pu-codigo > .pu-falta { display: block; margin-bottom: 8px; font-family: var(--fk-font-display); font-size: min(1.25rem, 6vw); line-height: 1.25; font-weight: var(--fk-font-extrabold); color: var(--fk-text-primary); }
+.pu-codigo__campo { container-type: inline-size; position: relative; }
 .pu-codigo input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; border: 0; opacity: 0; font-size: 1rem; cursor: text; }
 /* Con la letra muy grande, o en un celular angosto, van de a cuatro. */
 /* Dos grupos de cuatro: redondos por fuera y rectos por dentro. */

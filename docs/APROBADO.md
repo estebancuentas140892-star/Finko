@@ -60,9 +60,9 @@
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)), y [en los pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-29. "¿Cómo te llamas?" ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md)): paisaje de día o noche. En la app, con [cada espacio de su color](relevo/como-te-llamas/noche.md) en oscuro.
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
-  - 2026-12-29. Los cuadros 2 y 3, por publicar; el 4, corregido, espera su visto ([394](DECISIONS/394-la-primera-vez-con-paisaje.md)): lo que falta en el nombre, con la mano; "Entra con tu familia" ([imagen](aprobado/primera-impresion-codigo.jpg)), [sus íconos](aprobado/primera-impresion-iconos.jpg) y el triángulo con sombrero; y dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
+  - 2026-12-29. El cuadro 2, por publicar; el 3 y el 4, corregidos, esperan su visto ([394](DECISIONS/394-la-primera-vez-con-paisaje.md)): lo que falta en el nombre, con la mano; "Entra con tu familia" ([imagen](aprobado/primera-impresion-codigo.jpg)), [sus íconos](aprobado/primera-impresion-iconos.jpg) y el triángulo con sombrero; y dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
-- **Falta su visto:** 4 a 9, los [colores de las secciones](DECISIONS/395-los-colores-no-se-confunden.md) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
+- **Falta su visto:** 3 a 9, los [colores de las secciones](DECISIONS/395-los-colores-no-se-confunden.md) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).
 
 ## 2. Inicio

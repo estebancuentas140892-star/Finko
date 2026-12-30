@@ -51,9 +51,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
-- **Los cuadros 2 y 3** (394, con la D35 del PR 281), aprobados: salen con el 4. **Falta** probar "Entra con tu familia" con dos teléfonos.
+- **El cuadro 2** (394, con la D35 del PR 281), aprobado: sale con el 3 y el 4. **Falta** probar "Entra con tu familia" con dos teléfonos.
 - **Reglas nuevas para las cuatro cuentas:** la 4.1 es [el ejemplo](DISENO.md), y cada logo, ícono o dibujo se prueba [en todos sus tamaños](contexto/niveles.md).
-- **Se espera** su visto: 4 (corregido) a 9, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
+- **Se espera** su visto: 3 y 4 (corregidos) a 9, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)

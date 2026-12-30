@@ -141,8 +141,9 @@ body:not(.kid) .primer-uso .pu-lugar > .logo-suelto { width: min(0.74 * var(--lo
 @media (max-height: 700px) and (max-width: 1023px) and (orientation: portrait) { body:not(.kid) .primer-uso .pu--nombre .pu-lugares > .pu-lugar:nth-child(n) { aspect-ratio: 1.17; min-height: 0; gap: 5px; } }
 /* La calculadora es otra pieza: entre las dos va el mismo hueco que separa el paisaje, y
    detrás de las teclas va un tono más hondo que ellas, para que se vea el borde de todas. */
-#onboarding[data-open] ~ .bandeja--flotante { --fk-metal-esmeralda: var(--fk-selva); padding-top: 18px; box-shadow: var(--fk-saludo-abajo-luz); }
-body.light-theme:not(.kid) #onboarding[data-open] ~ .bandeja--flotante { --fk-ini-hoja: var(--fk-teclas-hueco); --fk-tecla-sombra: var(--fk-tecla-borde); }
+#onboarding[data-open] ~ .bandeja--flotante { --fk-metal-esmeralda: var(--fk-selva); padding-top: 18px; box-shadow: 0 -4px 14px color-mix(in srgb, black 28%, transparent); }
+#onboarding[data-open] ~ .bandeja--flotante .kp__k--palabra { --fk-tecla-signo: var(--fk-azul-noche); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-sombra: var(--fk-tecla-azul-borde); font-weight: var(--fk-font-semibold); }
+body.light-theme:not(.kid) #onboarding[data-open] ~ .bandeja--flotante { --fk-ini-hoja: var(--fk-teclas-hueco); --fk-tecla-bg: var(--fk-tecla-serena); --fk-tecla-sombra: var(--fk-tecla-borde); }
 body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante { --fk-ini-hoja: var(--fk-noche-teclas); }
 html[data-teclado="finko"] body:not(.kid) :is(#onboarding, .primer-uso > .modal--onboarding) { background: var(--fk-saludo-hueco); }
 html[data-teclado="finko"] #onboarding::before { background: inherit; }
@@ -269,6 +270,8 @@ body .pu--abierto > .pu-cuadro { padding-top: 31px; }
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
   html[data-teclado-hoja] .pu-hoja.pu-hoja--codigo { right: 50%; bottom: 0; max-height: 100dvh; }
 }
+/* Sin alto de sobra, el título cede para que el aviso entre completo. */
+@media (max-height: 610px) { html[data-teclado-hoja] body .pu-hoja--codigo > .pu-hoja__cabeza { min-height: 48px; } }
 /* Con la letra grande, en un celular bajito o con un aviso, "dónde está" espera a que bajen las teclas: "Entrar" se ve siempre. */
 .pu-hoja--codigo { container-type: inline-size; }
 @container (max-width: 17.5rem) { html[data-teclado-hoja] .pu-codigo:has(> .pu-falta) ~ .pu-hoja__donde { display: none; } }

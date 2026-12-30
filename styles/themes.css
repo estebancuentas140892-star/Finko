@@ -70,8 +70,6 @@ body.light-theme {
   --fk-ini-semana-tinta: #6b2f0e;
   --fk-ini-cuentas:  #0e34b9;
   --fk-ini-apoyo:    #55615b;
-  --fk-ini-contorno: #5e7f75;
-  --fk-ini-agenda:   #665cd0;
   --fk-pz-tinta:     #184e40;
   --fk-bg-surface:  #ffffff;
   --fk-bg-elevated: #f0eee8;
@@ -104,8 +102,9 @@ body.light-theme {
   --fk-franja: var(--fk-selva);
   --fk-quitar-hueco: #d3e2d9;
   --fk-quitar-hondo: inset 0 4px 7px rgba(8, 50, 35, 0.34), inset 5px -5px 9px -5px rgba(8, 50, 35, 0.24);
-  --fk-teclas-hueco: #b3d2ba;
-  --fk-tecla-borde: inset 0 2px 0 #ffffff, inset 0 -3px 0 rgba(13, 74, 56, 0.16), 0 0 5px rgba(13, 60, 44, 0.3), 0 3px 6px rgba(13, 60, 44, 0.34);
+  --fk-teclas-hueco: #a5c1b2;
+  --fk-tecla-serena: #edf3ef;
+  --fk-tecla-borde: inset 0 1px 0 #ffffff, inset 0 -3px 0 rgba(13, 74, 56, 0.16), 0 0 3px rgba(13, 60, 44, 0.3), 0 2px 4px rgba(13, 60, 44, 0.3);
   --fk-saludo-flota: 0 5px 14px rgba(13, 60, 44, 0.38);
   --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
   --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
@@ -291,9 +290,7 @@ body.light-theme {
   --fk-sugerencia-borde: #efd98f;
   --fk-tarjeta-dibujo:   #17201d;
   --fk-filtro-borde:     rgba(23, 32, 29, 0.18);
-  --fk-filtro-texto:     #2c3833;
   --fk-filtro-activo:    #17201d;
-  --fk-filtro-activo-texto: #ffffff;
   --fk-boton-redondo:    rgba(23, 32, 29, 0.05);
   --fk-riel:             #ebe9e2;
   --fk-riel-activo:      #ffffff;
