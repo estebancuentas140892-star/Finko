@@ -19,6 +19,10 @@ En Registrar, Carlos Mario escogió ocho categorías con otra forma ([381](381-l
   - **Dos vecinos no pueden quedar iguales.** Con la fórmula, Hogar, Familia y Mascotas daban el mismo rosado: cada una lleva su propia viveza (vino claro, rosado vivo y lila apagado). También los cuatro morados: Educación tira a azul, Tecnología se apaga, y Entretenimiento y Ropa llevan su viveza.
   - **Un logo casi negro** pasa a otro color de su marca o a un tono claro, a mano: Bancolombia, amarillo.
   - Al programarlo son colores fijos por tema en `tokens.css`, no un cálculo en pantalla. La fórmula está en [`armar.mjs`](../relevo/iconos-una-familia/armar.mjs).
+- **D5. Todo ícono parte de lo que eso es en Colombia** (Carlos Mario, 2026-12-29, al escoger el morral, las crispetas y la ruana). Antes de dibujarlo se busca con qué se relaciona acá: la ruana para la ropa, la greca para el café.
+  - **Primero se entiende.** Si lo de acá no se reconoce de una, o se pierde a 24 px, gana la figura conocida.
+  - **No se fuerza ni se vuelve disfraz:** un objeto real de la casa o la calle, no una bandera ni un mapa.
+  - Entre las ideas que se le muestran, varias salen de esa búsqueda, y se dice cuál.
 
 ## Consecuencias
 

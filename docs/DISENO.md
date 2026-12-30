@@ -1,6 +1,6 @@
 # Cómo diseñamos Finko
 
-> **Cómo se ve, habla y se comporta Finko.** Se lee antes de tocar una pantalla.
+> **Cómo se ve, habla y se comporta Finko.** Se lee al diseñar.
 > Rige el **teléfono**. El computador, [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 > NO contiene: qué se busca y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde vive cada pantalla ([`contexto/`](contexto/README.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
 > Revisado: 2026-12-29.
@@ -18,14 +18,12 @@
 
 **Para que sigan iguales:**
 
-1. **Quien publica un diseño lo actualiza en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
+1. **Quien publica un diseño lo actualiza en [el lienzo](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp) ese día** ([cómo](relevo/lienzo-al-dia.md)).
 2. Regla nueva: acá y en "Contexto" el mismo día.
 3. Si nació en el lienzo, se trae acá antes de programar.
 4. Si chocan, decide el usuario.
 
-El lienzo: ["Finko · Rediseño"](https://claude.ai/artifact/AjaiWJmgME51bEEkrdmgCp).
-
-**Antes de diseñar y de mostrar:** el [manual de marca](marca/README.md), en imágenes. La app hoy: [`capturas/`](capturas/README.md).
+**Antes de diseñar:** el [manual de marca](marca/README.md) y las [capturas](capturas/README.md).
 
 ---
 
@@ -74,7 +72,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Antes de dibuj
 
 - **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo: su línea dorada sube a los lados; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
 - **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre o ícono.
-- **Íconos:** [una sola familia](DECISIONS/396-una-sola-familia-de-iconos.md), sin cuadro ni líneas negras. **El color se adapta al tema:** de noche, más claro y vivo.
+- **Íconos:** [una sola familia](DECISIONS/396-una-sola-familia-de-iconos.md), sin cuadro ni líneas negras. **El color se adapta al tema:** de noche, más vivo. **Antes de dibujar uno, se busca qué es eso en Colombia** y se parte de ahí, si se entiende.
 - **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md):** arriba, dónde estás; en el ícono, qué es. **Rojo,** vencido (o un logo); **ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar.
 - **Las puntas se acomodan al lugar:** juntas, redondas por fuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia.** Sola, redonda; con opciones, punta abajo. En cuadrícula, la misma curva y todo al centro. En una lista, el primer ícono, como el logo; el último, espejo.
 - **Avisos:** sello solo en el grande. Una casilla se hunde al escribir y va en ámbar suave al corregir.

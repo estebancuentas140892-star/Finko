@@ -1,6 +1,6 @@
 # Qué está aprobado y dónde seguir
 
-> **Una sola pregunta: qué aprobó el usuario en cada ventana, en qué va y qué sigue.** Es lo que se habló en los chats de las cuatro cuentas: nadie ve los de las demás.
+> **Una sola pregunta: qué aprobó el usuario en cada ventana, en qué va y qué sigue.** Nadie ve los chats de las otras.
 > Se escribe **en el momento en que lo dice** ([METODO](METODO.md), sección 6). Lo que todavía no está en `main` lo muestra `pnpm run relevo`.
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), lo descartado para toda la app ([OBJETIVO](OBJETIVO.md), sección 4), quién trabaja en qué ([RELEVO](RELEVO.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 14 KB.
 > Revisado: 2026-12-29.
@@ -23,7 +23,7 @@
 
 - **Estado:** en la app
 - **Aprobado:**
-  - 2026-12-29. Una sola familia de íconos; el color se adapta al tema ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). [En qué va](relevo/iconos-una-familia/README.md).
+  - 2026-12-29. Una familia de íconos, con lo de Colombia; el color se adapta al tema ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). [En qué va](relevo/iconos-una-familia/README.md).
   - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)): [`capturas/`](capturas/README.md).
   - 2026-12-23. Principiante: guía y consejos. Intermedio: pagar en otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
