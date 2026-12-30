@@ -67,11 +67,11 @@ Un arreglo pequeño salta el paso 3; los documentos, también el 7.
 2. **Lo que ya no se usa se elimina** (2026-12-30): regla, función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato guardado usa, no.
 3. **Lo viejo que se encuentre se le dice sin que pregunte,** con su riesgo y su arreglo, aunque sea de otra tarea. Lo interno se corrige; lo demás espera su visto.
 
-**Todo dato que pone Finko es verídico** (Esteban, 2026-12-30): con fuente oficial y fecha. Vencido o sin fuente, no se muestra ([cómo](relevo/cobros-de-la-tarjeta.md)). **También cada frase que explica algo.** Si no cabe bien, no se fuerza el diseño: se propone otra forma.
+**Todo dato financiero, y cada frase que lo explica, es verídico** (Esteban, 2026-12-30). **Claude lo comprueba antes en su fuente oficial, aunque lo pida una de las cuatro personas.** Si no coincide, se le dice. Vencido, o sin confirmar texto y fecha, no se publica ([cómo](relevo/cobros-de-la-tarjeta.md)). Si no cabe bien, se propone otra forma.
 
-1. **Cambia cada año:** si es de ley, se pone. Si es de un banco, como la cuota de manejo, se sugiere y la persona confirma.
+1. **Cambia cada año:** si es de ley, se pone. De un banco, se sugiere y la persona confirma.
 2. **Cambia más seguido:** por API (dólar, interés máximo) o lo escribe la persona, según su nivel.
-3. **Los tarifarios se revisan en noviembre, diciembre y enero.** Esteban aprueba los valores nuevos antes de publicarlos.
+3. **Los tarifarios se revisan de noviembre a enero.** Esteban aprueba los valores nuevos antes de publicarlos.
 
 **Ningún cambio vuelve lenta la app** (2026-12-28). Si `rendimiento.test.js` falla, se quita lo que sobra ([OPERACION](OPERACION.md), 4).
 
