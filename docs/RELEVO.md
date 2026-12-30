@@ -106,8 +106,8 @@ Escogido no es aprobado
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### El 4x1000 y la renta en 2027 (cuenta de Esteban)
-- PR 326, ADR 403: entre cuentas propias no se paga. Listo. **Se espera** ver la ley firmada.
-- **Se espera** su sí: declara quien reciba desde 1.040 UVT (Ley 2646, art. 54; `TOPES_RENTA_UVT`).
+- En la app (SW v1193): entre cuentas propias no se paga (ADR 403).
+- **Se espera** su sí: desde el año 2027, declara quien reciba 1.040 UVT (Ley 2646, art. 54; `TOPES_RENTA_UVT`).
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
 - [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Rama `claude/project-thread-c3kyib`. Escogió la opción 1, ya en el lienzo, en "Otras ventanas". Lleva también la llave de Bre-B y cuándo vence la tarjeta. **Se espera** su visto. **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube ([frase](relevo/cobros-de-la-tarjeta.md)).
