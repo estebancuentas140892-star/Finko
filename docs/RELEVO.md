@@ -66,7 +66,7 @@ Escogido no es aprobado
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
-- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`: la prensa dice que ya salió ([dato](relevo/cobros-de-la-tarjeta.md)), falta en la DIAN; el 8 de enero, el IPC.
+- **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, leída, $55.673. El 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
 - En la app desde el PR 298 (SW v1188, [396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
@@ -105,8 +105,16 @@ Escogido no es aprobado
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
+### El 4x1000 y la renta en 2027 (cuenta de Esteban)
+- PR 326, ADR 403: entre cuentas propias no se paga. Listo. **Se espera** ver la ley firmada.
+- **Se espera** su sí: declara quien reciba desde 1.040 UVT (Ley 2646, art. 54; `TOPES_RENTA_UVT`).
+
 ### Los cobros de la tarjeta (cuenta de Esteban)
+<<<<<<< HEAD
 - [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. Rama `claude/project-thread-c3kyib`. Escogió la opción 1, ya en el lienzo, en "Otras ventanas". Lleva también la llave de Bre-B y cuándo vence la tarjeta. **Se espera** su visto. **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube ([frase](relevo/cobros-de-la-tarjeta.md)).
+=======
+- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. **Sigue:** el diseño, después de Primera impresión.
+>>>>>>> origin/main
 
 ---
 
