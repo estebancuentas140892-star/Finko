@@ -1,7 +1,7 @@
 # ADR 394: El paisaje y sus colores, en toda la primera vez
 
 - **Fecha:** 2026-12-29
-- **Estado:** Aceptada en parte. En la app desde la SW v1186, solo en "¿Cómo te llamas?": el aviso con sombrero (D8) y el verde de "Continuar" (D10), que Astrid pidió publicar. Lo demás, corregido (D17 a D22), espera su visto.
+- **Estado:** Aceptada en parte. "¿Cómo te llamas?" completa está en la app: el aviso con sombrero (D8) y el verde de "Continuar" (D10) desde la SW v1186; la X de los documentos (D21), el celular acostado (D22 y D23) y "Lo que aceptas" en claro, desde la v1187. Lo demás, corregido, espera su visto.
 - **Alcance:** en el teléfono, "¿Dónde tienes tu dinero?", "Dime cuánto hay", "¿Dónde más tienes?", "¿Dónde más?" y "Entra con tu familia". Extiende el [392](392-como-te-llamas-con-paisaje.md) y cambia el [385](385-la-primera-vez-para-todos.md) D10 y D22 y el [390](390-tino-escribe-y-el-codigo-con-numeros.md) en esas pantallas.
 
 ## Contexto
@@ -30,12 +30,13 @@ Astrid aprobó "¿Cómo te llamas?" con paisaje, en claro y en oscuro, y pidió 
 - **D18. Detrás de la calculadora sigue el mismo verde** (Astrid, 2026-12-29: "aquí se ve una línea"). En sus esquinas asomaba el fondo claro de la ventana, y en algunas pantallas quedaba un hilo de un punto. Medido con siete resoluciones, en claro y en oscuro.
 - **D19. "Son 8 números" no se ve** (Astrid, 2026-12-29: "con las 8 casillas se sabe que son 8 números"). Queda para el lector de pantalla. En ese lugar solo salen los avisos, y la ventana crece hacia arriba: las casillas no se mueven. La excepción es la letra al doble, donde "Pídelo a quien ya usa Finko" cede su espacio al aviso.
 - **D20. El teclado, sin exceso de luz, y el azul es lo secundario** (Astrid, 2026-12-29: "está demasiado luminoso"; "Pegar" y "Borrar", en "el azul que venimos trabajando"). Se fue el resplandor dorado de su borde, en claro y en oscuro; en claro, el fondo es un verde más gris y las teclas ya no son blanco puro. "Pegar" y "Borrar" llevan el azul noche de "Otro lugar", igual en la calculadora. Los signos siguen claros, y en oscuro dejan el azul para que ese color diga una sola cosa.
-- **D21. La X, en la esquina de toda ventana** (Astrid, 2026-12-29: "aquí falta cambiar las X de las esquinas"). En el teléfono, cada ventana con X lleva la misma de "Lo que aceptas" (392 D11): hundida y sin línea. La ventana pierde la línea dorada de arriba, que quedaría cortada. Reemplaza el aro del [367](367-volver-y-cerrar.md) en esa pieza. Se revisó en 51 ventanas y no tapa ningún título; la de los niños conserva la suya. Es una sola pieza: cambian todas juntas, con su visto.
+- **D21. La X, en la esquina de toda ventana** (Astrid, 2026-12-29: "aquí falta cambiar las X de las esquinas"). En el teléfono, cada ventana con X lleva la misma de "Lo que aceptas" (392 D11): hundida y sin línea. La ventana pierde la línea dorada de arriba, que quedaría cortada. Reemplaza el aro del [367](367-volver-y-cerrar.md) en esa pieza. Se revisó en 51 ventanas y no tapa ningún título; la de los niños conserva la suya. Es una sola pieza: cambian todas juntas, con su visto. En la app, solo en los documentos y en "Lo que aceptas".
 - **D22. Acostado, los tres documentos a la vista** (idea de Astrid, 2026-12-29: las casillas quedaban pegadas arriba). En "¿Cómo te llamas?" los tres van en una fila, "Leer" sale y todo queda centrado.
   - Si no caben (menos de 640 de ancho o de 350 de alto), sigue "Leer". "Dime cuánto hay" se centra igual.
   - Sin "Leer" que la cierre, la fila de aceptar lleva el relieve de las demás: su lado derecho se perdía con el fondo.
   - El anillo oscuro queda solo en la punta de arriba: abajo asomaba como un corte junto al paisaje.
   - En uno muy pequeño, el saludo, las teclas y el título del código son más bajos, y la cifra se mide contra su mitad: nada se corta.
+- **D23. Acostado, el paisaje termina redondo arriba y abajo** (Astrid, 2026-12-29: "punto superior derecha al voltear celular redondear"). Detrás de esa punta sigue el mismo hueco que separa las dos mitades, sin otro color.
 - **De paso:** en oscuro ya se leen la nota y la operación debajo del valor, y lo marcado al corregir (errores 5 y 7 del lienzo).
 
 ## Lo que no cambia

@@ -12,7 +12,6 @@
   body:not(.kid) .pu-boton,
   body:not(.kid) .ini-boton--dinero,
   body:not(.kid) .ini-dice__boton { border-color: transparent; background: var(--fk-metal-esmeralda); background-origin: border-box; box-shadow: var(--fk-metal-cuadro-borde); color: var(--fk-metal-tinta); font-weight: var(--fk-font-bold); }
-  body:not(.kid) .pu-boton:not(.pu-boton--otro) { font-weight: 800; }
   body:not(.kid) .pu-boton--otro { background: var(--fk-metal-acero); }
   body:not(.kid) .modal .btn-danger { border-color: transparent; background: var(--fk-metal-rojo); background-origin: border-box; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.3), 0 2px 5px rgb(0 0 0 / 0.33); color: var(--fk-pz-sobre); font-weight: var(--fk-font-bold); }
   body:not(.kid) .modal .btn-secondary,
@@ -67,24 +66,10 @@
     body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar) > .icon { opacity: 1; }
   }
 
-  /* ── CERRAR ES LA ESQUINA DE LA VENTANA (ADR 394 D21) ─────────
-     Hundida y sin línea, igual en todas. Manda sobre el aro del ADR 367. */
-  @media (max-width: 1023px) {
-    body:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) .modal__close:not([hidden], .kmodal *),
-    body:not(.kid) .con-mini .mini-hoja__cerrar:not([hidden]) { position: absolute; top: 0; right: 0; z-index: 3; width: var(--fk-esquina-ancho); height: 54px; margin: 0; border-radius: 0 var(--fk-esquina-punta, 0) 0 var(--fk-esquina-curva); background: var(--fk-volver-cielo); box-shadow: var(--fk-esquina-honda); }
-    body:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) .modal__close:not(.kmodal *)::before,
-    body:not(.kid) .con-mini .mini-hoja__cerrar::before { content: none; }
-    body:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) .modal__close:not([hidden], .kmodal *):active,
-    body:not(.kid) .con-mini .mini-hoja__cerrar:not([hidden]):active { background: var(--fk-esquina-apretada); transform: none; }
-    body:not(.kid) .modal__header:has(> .modal__close:not([hidden], .kmodal *)) { padding-right: calc(var(--fk-esquina-ancho) + 8px); }
-  }
-
   /* ── LAS VENTANAS ─────────────────────────────────────────── */
   body:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal,
   body:not(.kid) .mini-hoja__panel,
   body:not(.kid) .pu-hoja { border: 0; box-shadow: inset 0 2px 0 var(--fk-ventana-filo), 0 -8px 24px rgb(0 0 0 / 0.3); }
-  /* La X es la esquina: la línea dorada quedaría cortada (ADR 394 D21). */
-  @media (max-width: 1023px) { body:not(.kid) .modal-overlay:not(.anotar, .buscar, .primer-uso, .leccion-overlay) > .modal { box-shadow: var(--fk-hoja-luz); } }
   body:not(.kid) .pu-cuadro { box-shadow: inset 0 2px 0 var(--fk-ventana-filo), 0 -10px 24px rgb(0 0 0 / 0.28); }
 
   body:not(.kid, .light-theme) .modal-overlay:not(.anotar, .fsel, .buscar, .primer-uso, .leccion-overlay) > .modal,
