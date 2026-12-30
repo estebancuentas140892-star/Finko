@@ -9,13 +9,13 @@
 - Todo dato tiene que ser verídico. Sin fuente oficial, el campo queda vacío.
 - A mano van solo los datos que cambian una vez al año. Los demás llegan por una API o los escribe la persona, según su nivel.
 - La app avisa que sus valores son aproximados: el dólar, la cuota de manejo y otros cambian.
+- **Es regla permanente,** para las cuatro cuentas: [METODO](../METODO.md), sección 3.
 - Los detalles los decide Claude.
 
 ## Lo que propone Claude, falta su visto
 
 - Preguntar cuál tarjeta es (Clásica, Oro, Platinum): hoy Finko no lo guarda y el valor depende de eso.
 - "¿Es lo que te cobran?": "Sí", "Es otro valor" o "No me cobran".
-- Un valor vencido no se sugiere. Se revisan en noviembre, diciembre y enero.
 - Sin valor oficial, solo se pide en Avanzado. En los otros dos niveles, un consejo en Inicio dice que ese cobro existe.
 - No va en las cuentas de ahorro: ahí la cuota crea un gasto fijo.
 - **Solo en Avanzado:** seguro de vida deudor, comisión por comprar en otra moneda, si cobra interés desde la primera cuota y, calculado, cuánto cuesta al año tener la tarjeta.
