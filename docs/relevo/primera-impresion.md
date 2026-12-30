@@ -7,18 +7,26 @@
 
 | Pantalla | Hoy | Falta |
 |---|---|---|
-| ¿Cómo te llamas? | en la app, con paisaje, la mano de Tino y el aviso naranja (ADR 392 y 394) | lo que diga de "Qué encontré", en la ventana 1 |
+| ¿Cómo te llamas? | completa en la app (ADR 392 y 394), aprobada en claro y oscuro | sus seis hallazgos, abajo |
 | ¿Dónde tienes tu dinero? | por publicar: es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app (394 D14) | nada. En Inicio sin cuentas sigue la de antes, hasta su turno |
 | Dime cuánto hay | en la app como antes (ADR 390); el estilo nuevo, por publicar | su visto |
 | ¿Dónde más tienes? | en la app como antes; el estilo nuevo, por publicar | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
 | Entra con tu familia | en la app como antes (ADR 390); el estilo nuevo, por publicar | su visto, y que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 
-**Astrid pidió publicar solo "Si se equivoca con el nombre"** (2026-12-29): el triángulo con sombrero, la mano de Tino y el verde de "Continuar". Salió sin nada de las demás pantallas. **Todo lo que dice "por publicar"** está programado en la rama `claude/project-thread-qj7g1a` y espera su visto a la ventana 1.
+**"Decir tu nombre" salió sola** (SW v1186 y v1187), sin nada de las demás pantallas. **Todo lo que dice "por publicar"** está programado en la rama `claude/project-thread-qj7g1a` y espera su visto a la ventana 1.
 
 ## Qué espera su visto
 
-- **La ventana 1 completa,** por su número ([cómo](lienzo-al-dia.md)), y cada cosa de "Qué encontré".
+- **La ventana 1,** función por función: "apruebo Entrar con tu familia" ([cómo](lienzo-al-dia.md)). Faltan cinco, y cada cosa de "Qué encontré".
+- **Lo que se encontró en "Decir tu nombre",** sin aplicar porque cambia lo que Astrid vio. Se recomiendan todas:
+  1. La letra crece con la letra grande del celular, y Tino le da espacio. Hoy casi no crece.
+  2. Si pega un mensaje del banco como nombre, se nota y se pide solo el nombre.
+  3. Sin internet la primera vez, Tino sale como imagen rota: cargarlo antes, o dejar el paisaje solo.
+  4. Sin internet, un documento dice "No hay internet" y ofrece "Intentar otra vez".
+  5. El documento, con el fondo y el título de "Lo que aceptas".
+  6. Los términos dicen que Finko no tiene cuentas ni sincroniza: corregirlos, con un abogado.
+- **La X nueva en todas las ventanas** (394 D21). Hoy solo está en los documentos y en "Lo que aceptas".
 - **Los colores de las catorce secciones** ([imagen](colores/guia.jpg), [395](../DECISIONS/395-los-colores-no-se-confunden.md) D1), todos a la vez. Listos en [`por-aprobar.patch`](colores/por-aprobar.patch): `git apply --3way`, `node scripts/huellas.js` y probar.
 - **El triángulo rojo** en "No se guardó tu dinero" (en el mismo archivo). Hoy va en naranja. Amplía la regla "rojo, solo vencido": con su visto se corrigen DISENO y OBJETIVO.
 - **La ruana** ([imagen](../aprobado/primera-impresion-iconos.jpg)) también en la categoría Familia y en "Tu perfil", donde hay una figura provisional.

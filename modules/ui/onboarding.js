@@ -281,6 +281,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     ? `<div class="pu-leer">${doc('terminos-y-condiciones', 'Términos')}${doc('tratamiento-de-datos-personales', t.datos)}${doc('politica-de-privacidad', 'Privacidad')}</div>`
     : '<button type="button" class="pu-leer-uno" data-action="onboarding-leer" aria-label="Leer lo que aceptas" aria-haspopup="dialog">Leer</button>'}
         </section>
+        ${nino ? '' : `<div class="pu-docs">${doc('terminos-y-condiciones', 'Términos y condiciones')}${doc('tratamiento-de-datos-personales', 'Tratamiento de mis datos')}${doc('politica-de-privacidad', 'Política de privacidad')}</div>`}
         <div class="pu__pie">
           <button type="submit" class="pu-boton">Continuar</button>
         </div>
