@@ -303,7 +303,7 @@
 - **La versión hardcoded `Borrador v0.1` en la migración v33 no debe seguir a `VERSION_LEGAL`** si ese texto cambia: es un hecho histórico de esa migración, mismo precedente que `REMAPEO_TIPO_DEUDA` (v18 a v19).
 - **Evidencia solo local** (limitación honesta): sin servidor, `legalAceptado` vive únicamente en el dispositivo del usuario.
 
-**Cambios pendientes**: ninguno de código. Publicar los textos del [ADR 398](../DECISIONS/398-privacidad-y-terminos-por-preguntas.md) depende de esos datos.
+**Cambios pendientes**: ninguno de código. Los textos del [ADR 398](../DECISIONS/398-privacidad-y-terminos-por-preguntas.md) se publicaron sin esos datos: faltan.
 
 **Cambios realizados**:
 

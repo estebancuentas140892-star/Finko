@@ -82,7 +82,7 @@ Escogido no es aprobado
 - Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes.
 
 ### Privacidad y términos (cuenta de Astrid)
-- PR 303, rama `claude/project-thread-539ubl`, [ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md). Los datos de quien responde, para después (2026-12-30). **Se espera** si se publica sin ellos.
+- PR 303, SW v1192, probándose: [ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md). **Se espera** quién responde (nombre, dirección, correo y teléfono); hoy dice "está por definir".
 
 ### Cómo se distribuye el texto (cuenta de Astrid)
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.

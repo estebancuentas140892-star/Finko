@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-30. Última tarea cerrada: Finko abre como el celular. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-30. Última tarea cerrada: privacidad y términos por preguntas. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**Privacidad y términos, por preguntas - 2026-12-30**
+Tres documentos en esmeralda; falta quién responde ([ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md)). SW v1192.
+
 **"Entrar con tu familia" con el paisaje - 2026-12-30**
 Casillas hundidas, los tres pasos con dibujo y las teclas sobre verde ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1190.
 
@@ -40,9 +43,6 @@ Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-
 
 **Una sola familia de íconos - 2026-12-30**
 Categorías, Más, el buscador y la barra ([ADR 396](DECISIONS/396-una-sola-familia-de-iconos.md)). SW v1188.
-
-**"Decir tu nombre", completa - 2026-12-30**
-Acostado y "Lo que aceptas" ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23). SW v1187.
 
 ---
 
