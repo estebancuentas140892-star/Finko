@@ -21,7 +21,7 @@
 4. **Todo cambio va al historial.** Si es importante, `CAMBIO_LEGAL` lo dice en una línea y todos aceptan de nuevo.
 5. **Lo que la ley obliga no se quita,** aunque aburra: quién responde y cómo contactarlo, para qué se usan los datos, los derechos, a quién reclamar y cómo, y desde cuándo rige (Decreto 1377 de 2013, artículo 13).
 
-## Qué falta para publicarlos
+## Qué falta
 
-- [ ] Nombre de quien responde, ciudad, dirección, correo y teléfono, y la fecha. En los textos van entre corchetes.
+- [ ] Nombre de quien responde, ciudad, dirección, correo y teléfono. Astrid decidió publicar sin ellos (2026-12-30): los textos dicen "está por definir". La ley los pide. Al ponerlos es un cambio menor: no se acepta de nuevo.
 - [ ] Revisión de un abogado: el permiso para la foto y para los niños, los datos que salen del país, los contratos con Supabase y Groq, el registro ante la Superintendencia, la casilla de crear cuenta (no pregunta si es mayor de edad) y si la dirección y el teléfono pueden ser otros que los personales.

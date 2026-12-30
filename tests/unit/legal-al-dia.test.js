@@ -26,7 +26,11 @@ describe('los textos legales al día', () => {
   });
 
   it('traen lo que pide el Decreto 1377 de 2013, artículo 13', () => {
-    for (const pide of ['¿Quién responde', 'Correo:', 'Teléfono:', '¿Para qué se usan?', '¿Qué derechos tengo?', '10 días hábiles', 'Superintendencia de Industria y Comercio', 'rige desde']) expect(TUS_DATOS).toContain(pide);
+    for (const pide of ['¿Quién responde', 'el correo', 'el teléfono', '¿Para qué se usan?', '¿Qué derechos tengo?', '10 días hábiles', 'Superintendencia de Industria y Comercio', 'rige desde']) expect(TUS_DATOS).toContain(pide);
+  });
+
+  it.each(TEXTOS)('%s no deja espacios por llenar', (_, texto) => {
+    expect(texto).not.toMatch(/\[[^\]]+\](?!\()|PENDIENTE/);
   });
 
   it.each(TEXTOS)('%s no trae cosas del equipo', (_, texto) => {

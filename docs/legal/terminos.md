@@ -57,12 +57,12 @@ Lo que está en tu celular sigue ahí.
 
 ## ¿De quién es Finko?
 
-La app, sus dibujos y sus textos son de `[nombre del responsable]`. No los copies ni los vendas sin permiso.
+La app, sus dibujos y sus textos son de quienes hacemos Finko. No los copies ni los vendas sin permiso.
 
 **Lo que anotas es tuyo.** Los logos de los bancos y las marcas son de sus dueños. No tenemos ningún acuerdo con ellos: solo te ayudan a reconocer tus cuentas. Más en [Marcas y licencias](marcas-y-licencias.md).
 
 ## ¿A quién le escribo?
 
-A `[nombre del responsable]`, en `[ciudad]`, Colombia: `[correo de contacto]`.
+El correo para escribirnos está por definir. Lo verás aquí.
 
-Estos términos siguen la ley colombiana y rigen desde `[fecha]`.
+Estos términos siguen la ley colombiana y rigen desde 30 de diciembre de 2026.

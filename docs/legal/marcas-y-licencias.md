@@ -10,7 +10,7 @@ Para que reconozcas tus cuentas y pagos de un vistazo. Eso no quiere decir que F
 
 ## ¿Eres dueño de una marca?
 
-Si no quieres que aparezca, o está mal, escríbenos a `[correo de contacto]`. La corregimos o la quitamos en la siguiente actualización.
+Si no quieres que aparezca, o está mal, la corregimos o la quitamos en la siguiente actualización. El correo para escribirnos está por definir.
 
 ## ¿De quién son las letras?
 

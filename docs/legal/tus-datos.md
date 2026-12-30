@@ -78,7 +78,7 @@ Borrar en un lugar no borra en el otro: si tienes cuenta, borra los dos.
 - Pedir la prueba de que los autorizaste
 - Retirar tu permiso cuando quieras
 
-No tienes que pagar nada. Escríbenos a `[correo de contacto]`.
+No tienes que pagar nada. En Ajustes puedes ver, corregir, descargar y borrar lo tuyo sin pedirlo. El correo para escribirnos está por definir.
 
 - **Una pregunta:** respondemos en máximo 10 días hábiles. Si necesitamos más, te avisamos, y son 5 más
 - **Un reclamo:** en máximo 15, y hasta 8 más si te avisamos
@@ -87,9 +87,9 @@ Si no quedas conforme, puedes quejarte ante la Superintendencia de Industria y C
 
 ## ¿Quién responde por ellos?
 
-`[nombre del responsable]`, en `[ciudad y dirección]`, Colombia.
+Quienes hacemos Finko, en Colombia.
 
-Correo: `[correo de contacto]`. Teléfono: `[teléfono]`.
+El nombre de quien responde, la dirección, el correo y el teléfono están por definir. Los verás aquí.
 
 ## ¿Hasta cuándo se guardan?
 
@@ -97,4 +97,4 @@ La copia en la nube, hasta que la borres o borres tu cuenta. Lo de tu celular, h
 
 Si cambia algo importante, Finko te lo muestra antes y te pide aceptarlo otra vez.
 
-Esto rige desde `[fecha]`. Lo respaldan la Ley 1581 de 2012 y el Decreto 1377 de 2013.
+Esto rige desde 30 de diciembre de 2026. Lo respaldan la Ley 1581 de 2012 y el Decreto 1377 de 2013.
