@@ -97,7 +97,7 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, solo en una lista larga. El botón principal siempre se ve.
 - **Sin huecos.** Lo corto, centrado; lo largo, a la izquierda ([400](DECISIONS/400-como-se-distribuye-el-texto.md)).
 - **Con una mano.** Abajo se toca, arriba se lee. **Arriba, volver a la izquierda y cerrar a la derecha.** Las secciones, sin flecha. Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
-- **Guiar, sí; lo obvio, no.** Si sin esa ayuda se entiende igual, no va. Cada pregunta, una vez.
+- **Guiar, sí; lo obvio, no.** Cada pregunta, una vez. Lo que confunde, con [signo de pregunta, por nivel](contexto/niveles.md).
 - **Explicar un cobro:** qué es, cuándo pasa, quién paga, quién recibe y un ejemplo con cifras. Antes, qué se puede entender mal ([ver](relevo/cobros-de-la-tarjeta.md)).
 - Ninguna palabra se parte ni cifra se corta. Baja antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5), 3 a 1 en gráficas. Una comparación no parece botón. Color, nunca solo.

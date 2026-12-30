@@ -73,8 +73,8 @@ const CSS = `
 #zz .mini-hoja__sub{font-size:.9375rem}
 .zz-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 6px 2px}
 .zz-total span{font-size:1rem;color:var(--fk-text-primary)}.zz-total b{font-size:1.75rem;font-weight:800;letter-spacing:-.04em}
-#zz-corte{display:inline-flex;align-items:center;gap:5px;text-decoration:none}
-#zz-corte .icon{--fk-icon-size:17px;width:17px;height:17px}
+.zz-signo{display:inline-flex!important;align-items:center;gap:4px;text-decoration:none!important;white-space:nowrap}
+.zz-signo .icon{flex:none;--fk-icon-size:17px;width:17px;height:17px}
 .cuenta-card__dato{display:flex;flex-direction:column;justify-content:space-between}
 /* Encima de la tarjeta abierta: "Mi pago", con lo que se mira seguido, y "Mi tarjeta", con todo lo demás. */
 .zz-caras{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px}
@@ -110,11 +110,20 @@ const suma = (c) => `<div class="zz-cuenta">${c.cuenta.map(([k, v]) => `<p><span
 const lista = (h) => `<div class="zz-lista">${h}</div>`;
 const listo = (a = 'mis') => `<button class="btn btn-primary" ${ir(a)}>Entendido</button>`;
 
+/* Qué palabras llevan signo de pregunta en cada nivel (Esteban, 2026-12-30). La misma palabra, una vez por tarjeta. */
+const SIGNOS = { principiante: ['cupo', 'fechas', 'C-manejo', 'gmf', 'manejo', 'llave'], intermedio: ['fechas', 'gmf'], avanzado: [] };
+let nivel = 'intermedio';
+const signo = (texto, a) => (SIGNOS[nivel].includes(a) ? `<button type="button" class="cuenta-card__pide zz-signo" ${ir(a)} aria-label="Qué es: ${texto}">${texto} ${ico('i-ayuda')}</button>` : texto);
+
 /** Cada pantalla: título, línea, cuerpo, pie y a dónde vuelve. */
 export function pantalla(id) {
   const [op, cual, paso] = id.split('-');
   const c = COBROS.find((x) => x.id === cual);
   if (id === 'cual') return { t: '¿Cuál tarjeta tienes?', s: 'Casi siempre está escrito en la tarjeta', c: `<div class="zz-rej">${['Clásica', 'Oro', 'Platinum', 'Black', 'Otra, o no sé'].map((n, i) => `<button ${ir(i === 4 ? 'otro' : 'confirma')}>${n}</button>`).join('')}</div>` };
+  if (id === 'cupo') return { t: '¿Qué es el cupo?', c: `<p class="zz-t" style="margin:0 6px 2px">Es lo máximo que el banco te presta con esta tarjeta. No es dinero tuyo: lo que uses, lo debes.</p><p class="zz-rot">En tu tarjeta</p>${suma({ cuenta: [['Cupo total', '$4.000.000'], ['Debes', '$1.944.000'], ['Te queda', '$2.056.000']] })}`, p: listo() };
+  if (id === 'gmf') return { t: '¿Qué es el 4x1000?', c: `<p class="zz-t" style="margin:0 6px 2px">Es un impuesto: $4 por cada $1.000 que sacas o transfieres.</p><p class="zz-rot">Ejemplo</p>${suma({ cuenta: [['Sacas', '$500.000'], ['El impuesto', '$2.000'], ['Sale de tu cuenta', '$502.000']] })}<p class="zz-t" style="margin:2px 6px 0">Si tu cuenta dice "Exenta", no lo pagas hasta cierto monto al mes.</p>`, p: listo() };
+  if (id === 'llave') return { t: '¿Qué es una llave?', s: 'La usas en Bre-B', c: `<div class="zz-paso">${parr([['Qué es', 'el dato que das para que te envíen dinero, aunque la otra persona use otro banco.'], ['Cuál puede ser', 'tu celular, tu documento, tu correo o un código que empieza con @.'], ['Ten en cuenta', 'para recibir dinero nunca tienes que dar tu clave.']])}</div>`, p: listo() };
+  if (id === 'manejo') return { t: '¿Qué es la cuota de manejo?', c: '<p class="zz-t" style="margin:0 6px 2px">Lo que el banco te descuenta cada mes por tener la cuenta. Algunas cuentas no la cobran.</p>', p: listo() };
   if (id === 'fechas') return { t: 'Son dos fechas distintas', c: `<div class="zz-lista"><div class="zz-fecha"><p><span>Fecha de corte</span><span>Día 20</span></p><p>El banco cierra la cuenta del mes y suma lo que compraste.</p></div><div class="zz-fecha"><p><span>Paga hasta</span><span>10 de enero</span></p><p>Es el último día para pagar sin atrasarte.</p></div></div><p class="zz-t" style="margin:2px 6px 0">Lo que compres después del corte pasa, casi siempre, a la cuenta del mes siguiente.</p>`, p: listo() };
   if (id === 'vence' || id === 'nueva') return { t: '¿Cuándo vence tu tarjeta?', s: 'Opcional. Está escrito en ella', c: `<div class="zz-cajas"><div>Mes<span>${id === 'nueva' ? '01' : '10'}</span></div><div>Año<span>${id === 'nueva' ? '32' : '28'}</span></div></div><p class="zz-t" style="text-align:center;text-wrap:balance">Finko nunca te pide los números de la tarjeta ni el código de seguridad.</p>`, p: `<button class="btn btn-primary" ${ir('mis')}>Guardar</button>` };
   if (id === 'confirma') return { t: '¿Te cobran esta cuota de manejo?', atras: 'cual',
@@ -143,11 +152,13 @@ export async function pintar(id) {
   const { htmlMiniHoja } = await import('/modules/ui/mini-hoja.js');
   if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = CSS; document.head.append(s); document.body.insertAdjacentHTML('beforeend', SOMBRILLA); }
   document.getElementById('zz')?.remove();
+  const { S } = await import('/modules/core/state.js');
+  nivel = S.config?.nivel ?? nivel;
   document.querySelectorAll('.cuenta-card--tarjeta').forEach((a) => {
     for (const d of a.querySelectorAll('.cuenta-card__dato')) {
       const dt = d.querySelector('dt');
       dt.textContent = dt.textContent.replace(/^Paga el/, 'Paga hasta el').replace(/^Venció el/, 'Debías pagar el');
-      if (dt.textContent === 'Fecha de corte') dt.innerHTML = `<button type="button" class="cuenta-card__pide" id="zz-corte" ${ir('fechas')} aria-label="Qué es la fecha de corte">Fecha de corte ${ico('i-ayuda')}</button>`;
+      if (dt.textContent === 'Fecha de corte') dt.innerHTML = signo('Fecha de corte', 'fechas');
     }
     const cu = a.querySelector('.cuenta-card__cuerpo'), datos = [...a.querySelectorAll('.cuenta-card__dato')].map((d) => [d.querySelector('dt').innerHTML, d.querySelector('dd').innerHTML]);
     if (!cu || !datos.length) return;
@@ -156,7 +167,7 @@ export async function pintar(id) {
     const cifra = cu.querySelector('.cuenta-card__cifra').textContent;
     const total = [cifra, queda[1]].reduce((s, v) => s + Number(v.replace(/\D/g, '')), 0).toLocaleString('es-CO');
     const pide = (v, texto) => v || `<button type="button" class="cuenta-card__pide">${texto}</button>`;
-    const filas = [['Cupo total', `$${total}`], [corte[0] || 'Fecha de corte', pide(corte[1], 'Agrégala')], ['Cuota de manejo', pide(cuota[1], 'Agrégala')],
+    const filas = [['Cupo total', `$${total}`], [corte[0] || 'Fecha de corte', pide(corte[1], 'Agrégala')], [signo('Cuota de manejo', 'C-manejo'), pide(cuota[1], 'Agrégala')],
       ['Vence la tarjeta', document.documentElement.dataset.sinVence ? pide('', 'Agrégalo') : '10/28']];
     const faltan = filas.filter(([, v]) => v.includes('cuenta-card__pide')).length;
     const tapas = document.createElement('div');
@@ -165,7 +176,7 @@ export async function pintar(id) {
     tapas.innerHTML = `<button type="button">Mi pago</button><button type="button">Mi tarjeta${faltan ? `<small>${faltan === 1 ? 'Falta 1 dato' : `Faltan ${faltan} datos`}</small>` : ''}</button>`;
     const cara = (n) => {
       cu.innerHTML = n === 0
-        ? `<div class="zz-cara"><p class="cuenta-card__k">${cuando}</p><p class="cuenta-card__cifra">${pago}</p><div class="zz-ext"><div>Debes<b>${cifra}</b></div><div>Cupo que te queda<b>${queda[1]}</b></div></div>${barra}</div>`
+        ? `<div class="zz-cara"><p class="cuenta-card__k">${cuando}</p><p class="cuenta-card__cifra">${pago}</p><div class="zz-ext"><div>Debes<b>${cifra}</b></div><div>${signo('Cupo que te queda', 'cupo')}<b>${queda[1]}</b></div></div>${barra}</div>`
         : `<div class="zz-cara zz-datos">${filas.map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}<button type="button" class="cuenta-card__pide zz-cobra" ${ir('C')}>¿Qué me cobra esta tarjeta?</button></div>`;
       [...tapas.children].forEach((x, i) => { x.setAttribute('aria-pressed', i === n); x.onclick = () => cara(i); });
     };
@@ -174,13 +185,13 @@ export async function pintar(id) {
     cara(0);
   });
   /* La llave de cada cuenta. Copiar es la acción que la app ya tiene en la hoja de la cuenta. */
-  const { S } = await import('/modules/core/state.js');
   document.querySelectorAll('.cuenta-card:not(.cuenta-card--tarjeta)').forEach((a) => {
     const c = S.cuentas.find((x) => x.id === a.dataset.id), dl = a.querySelector('.cuenta-card__datos');
     if (!c || !dl || dl.querySelector('.zz-llave')) return;
+    for (const dt of dl.querySelectorAll('dt')) dt.innerHTML = dt.textContent === '4x1000' ? signo('4x1000', 'gmf') : dt.textContent === 'Cuota de manejo' ? signo('Cuota de manejo', 'manejo') : dt.innerHTML;
     const l = c.datosTransferencia?.llaves ?? [];
     const v = String(l[0]?.valor ?? '');
-    dl.insertAdjacentHTML('beforeend', `<div class="cuenta-card__dato zz-llave"><div><dt>Tu llave de Bre-B</dt><dd>${v ? `<button type="button" class="cuenta-card__pide zz-ver" aria-label="Ver la llave completa">•••• ${v.slice(-4)}</button>${l.length > 1 ? `<small>y ${l.length - 1} más</small>` : ''}` : '<button type="button" class="cuenta-card__pide">Agrégala</button>'}</dd></div>${v ? `<button type="button" class="cuenta-card__pide zz-copia" data-action="cuenta-llave-copiar" data-cuenta-id="${c.id}" data-llave="0">Copiar</button>` : ''}</div>`);
+    dl.insertAdjacentHTML('beforeend', `<div class="cuenta-card__dato zz-llave"><div><dt>${signo('Tu llave de Bre-B', 'llave')}</dt><dd>${v ? `<button type="button" class="cuenta-card__pide zz-ver" aria-label="Ver la llave completa">•••• ${v.slice(-4)}</button>${l.length > 1 ? `<small>y ${l.length - 1} más</small>` : ''}` : '<button type="button" class="cuenta-card__pide">Agrégala</button>'}</dd></div>${v ? `<button type="button" class="cuenta-card__pide zz-copia" data-action="cuenta-llave-copiar" data-cuenta-id="${c.id}" data-llave="0">Copiar</button>` : ''}</div>`);
     a.querySelector('.zz-ver')?.addEventListener('click', (e) => { e.currentTarget.textContent = v.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3'); });
   });
   if (id === 'mis' || id === 'hoy') return;

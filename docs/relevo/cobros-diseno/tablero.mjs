@@ -35,6 +35,18 @@ const FILAS = [
     ['mis', 'Todavía no la ha puesto', 'Toca "Agrégala" si quiere tenerla ahí.', { cuenta: 1 }],
     ['mis', 'Tiene varias llaves', 'Sale la primera. Las demás, al abrir la cuenta.', { cuenta: 1, llaves: 3 }],
     ['mis', 'Celular muy pequeño', 'La llave y "Copiar" caben juntos.', { cuenta: 0, llaves: 1, w: 320 }]]],
+  ['signos', 'Los signos de pregunta, según su nivel', [
+    ['mis', 'Principiante, "Mi pago"', 'Lleva signo toda palabra que no se usa a diario.', { nivel: 'principiante' }],
+    ['mis', 'Principiante, "Mi tarjeta"', 'Fecha de corte y cuota de manejo.', { nivel: 'principiante', cara: 1 }],
+    ['mis', 'Principiante, su cuenta', '4x1000, cuota de manejo y llave de Bre-B.', { nivel: 'principiante', cuenta: 0, llaves: 1 }],
+    ['mis', 'Intermedio', 'Solo las que más se confunden: fecha de corte y, en sus cuentas, 4x1000.', { cara: 1 }],
+    ['mis', 'Avanzado', 'Ninguno: ya las conoce y no le estorban.', { nivel: 'avanzado', cara: 1 }],
+    ['mis', 'Principiante, celular muy pequeño', 'Cada signo cabe al lado de su palabra.', { nivel: 'principiante', cara: 1, w: 320 }]]],
+  ['palabras', 'Tocar un signo de pregunta', [
+    ['cupo', 'Cupo', 'Qué es, con los números de su tarjeta.', { nivel: 'principiante' }],
+    ['gmf', '4x1000', 'Qué es y cuánto le quitan en un ejemplo.', { nivel: 'principiante' }],
+    ['llave', 'Llave de Bre-B', 'Qué es, cuál puede ser y qué nunca debe dar.', { nivel: 'principiante' }],
+    ['manejo', 'Cuota de manejo de la cuenta', 'Una frase. La de la tarjeta trae su ejemplo, en el cuadro de abajo.', { nivel: 'principiante' }]]],
   ['cuota', 'Poner la cuota de manejo', [
     ['mis', 'La tarjeta, sin ese dato', 'Laura toca "Agrégala", en Cuota de manejo.', { cuota: null, cara: 1 }],
     ['cual', '¿Cuál tarjeta tienes?', 'Toca Clásica. Si no sabe o es otra, escribe el valor.'],
@@ -65,7 +77,7 @@ const FILAS = [
 ];
 /* Dos cuadros: el lienzo no dibuja más de 8.000 px de alto. */
 const TABLEROS = [
-  { archivo: 'Q-tarjeta.dc.html', titulo: 'La tarjeta y tu llave', filas: ['fechas', 'aviso', 'llave'], encontre: [
+  { archivo: 'Q-tarjeta.dc.html', titulo: 'La tarjeta y tu llave', filas: ['fechas', 'aviso', 'llave', 'signos', 'palabras'], encontre: [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
     ['El aviso solo se ve en Inicio.', 'Con la app cerrada, Finko no puede avisar.']] },
   { archivo: 'Q-cobros.dc.html', titulo: 'Los cobros de la tarjeta', filas: ['cuota', 'cobros', 'mas', 'otros'], encontre: [
@@ -78,11 +90,11 @@ const servidor = await levantarServidor();
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, nivel = 'intermedio' } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const conLlave = (i) => (i === cuenta && llaves ? { datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Correo', valor: 'laura@ejemplo.com' }, { tipo: 'Alfanumérica', valor: '@laura123' }].slice(0, llaves) } } : {});
-  await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : 'intermedio', tema },
+  await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : nivel, tema },
     cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true, ...conLlave(0) }, { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'ahorros', saldo: 1350000, activa: true, ...conLlave(1) }],
     compromisos: [...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : corte, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
     gastos: vencida ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: id === 'ini' ? '2026-12-02' : '2026-12-10', cuentaId: 'c2' }] }));
@@ -98,7 +110,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   if (!vence) await p.evaluate(() => { document.documentElement.dataset.sinVence = '1'; });
   if (!ini) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(i), id === 'otro' ? 'mis' : id);
   if (cara) await p.evaluate(() => document.querySelector('.zz-caras button:last-child').click());
-  if (id === 'otro') await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .cuenta-card__pide:not(#zz-corte)').click());
+  if (id === 'otro') await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .cuenta-card__pide:not(.zz-signo)').click());
   if (toca) await p.evaluate((s) => document.querySelector(s).click(), toca);
   await p.waitForTimeout(id === 'otro' || toca ? 1300 : 350);
   const src = `data:image/png;base64,${(await p.screenshot()).toString('base64')}`;
