@@ -62,7 +62,7 @@ Escogido no es aprobado.
 - **Para seguir:** [`primera-impresion.md`](relevo/primera-impresion.md).
 
 ### Lo publicado (cuenta de Carlos Mario)
-- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado.
+- Primera impresión (385), nivel (384) y teclado (387). **Se espera:** responsable y correo legales, y el [teclado de noche](relevo/teclado-de-noche/README.md).
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
