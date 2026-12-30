@@ -86,6 +86,7 @@ Utilidades transversales sin dependencias de dominio.
 | `form-errors.js` | Mensajes de error en formularios |
 | `bancos.js` | Catálogo de bancos colombianos + resolución de ícono por banco |
 | `animate.js` | Animación (count-up, llenado) con `prefers-reduced-motion` |
+| `llegada.js` | Va en el `<head>` y corre antes de pintar: quien llega por primera vez no alcanza a ver Inicio ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D15) |
 | `sw-register.js` | Registro del Service Worker; avisa de versión nueva, no recarga (ADR 097) |
 | `avisos.js` | Motor único de avisos: arma la lista y la filtra por preferencia de sección ([ADR 066](DECISIONS/066-motor-unico-de-avisos.md)) |
 | `vencimientos.js` | Motor compartido de vencimientos: ocurrencias de una obligación o ingreso según su periodicidad ([ADR 041](DECISIONS/041-motor-vencimientos-y-distribucion-v2.md)) |

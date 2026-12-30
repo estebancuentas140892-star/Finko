@@ -107,6 +107,13 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
   body:not(.kid) #modal-legal .modal__header > .modal__close:active { background: var(--fk-esquina-apretada); transform: none; }
 }
 
+/* ── AL ABRIR POR PRIMERA VEZ (ADR 392 D15) ───────────────────────
+   Mientras la app arranca se ve el cielo y no Inicio. La marca la pone
+   infra/llegada.js antes de pintar y la quita ui/onboarding.js. */
+html[data-llegada]::before { position: fixed; inset: 0; z-index: 1; background: var(--fk-llegada-noche); content: ''; }
+html[data-llegada="dia"]::before { background: var(--fk-llegada-dia); }
+html[data-llegada] #app { visibility: hidden; }
+
 /* ── EL PAISAJE (ADR 392) ─────────────────────────────────────────
    De día en claro y de noche en oscuro. En claro el saludo va en verde. */
 @media (max-width: 1023px) {
@@ -124,21 +131,24 @@ body:not(.kid) .pu--saludo .pu__salidas > .pu-enlace { background: var(--fk-meta
 /* De noche, cada espacio tiene su color (ADR 392 D13): el nombre, del cielo; lo demás, gris
    piedra; en verde, solo lo que acepta. La ventana de "Leer" es del mismo lugar. */
 @media (max-width: 1023px) {
-  body:not(.kid, .light-theme) .primer-uso :is(.pu--saludo, .pu-hoja--leer) {
+  body:not(.kid, .light-theme) .primer-uso :is(.pu--saludo, .pu-hoja--leer, .pu-hoja--codigo) {
     --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-plata-borde: var(--fk-noche-borde); --fk-metal-plata-hundida: var(--fk-noche-hundida);
     --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco); --fk-paisaje-suelo: var(--fk-noche-suelo);
     --fk-saludo-abajo: var(--fk-noche-abajo); --fk-saludo-abajo-luz: var(--fk-noche-abajo-luz); --fk-saludo-hueco: var(--fk-noche-separa); --fk-saludo-brillo: var(--fk-noche-brillo);
   }
   body:not(.kid, .light-theme) .primer-uso:has(.pu--saludo) { --fk-bg-base: var(--fk-noche-fondo); }
-  body:not(.kid, .light-theme) .primer-uso .pu-hoja--leer { --fk-portada-inicio-1: var(--fk-noche-abajo-1); --fk-portada-inicio-2: var(--fk-noche-abajo-2); }
+  body:not(.kid, .light-theme) .primer-uso :is(.pu-hoja--leer, .pu-hoja--codigo) { --fk-portada-inicio-1: var(--fk-noche-abajo-1); --fk-portada-inicio-2: var(--fk-noche-abajo-2); }
   body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre { background: var(--fk-noche-cielo); }
   body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre:focus-within { background: var(--fk-noche-cielo-hondo); box-shadow: var(--fk-noche-hundida); }
   body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-nombre:has(> .pu-falta) { background: var(--fk-noche-ambar); }
   body:not(.kid, .light-theme) .primer-uso .pu--saludo .pu-casilla--falta .pu-casilla__marca { background: var(--fk-noche-farol); }
+  body:not(.kid, .light-theme) .primer-uso .pu-codigo { background: var(--fk-noche-cielo); --fk-aceptar-hueco: var(--fk-noche-cielo-hondo); }
+  body:not(.kid, .light-theme) .primer-uso .pu-codigo:focus-within span[data-sigue] { background: var(--fk-noche-ambar); }
 }
 /* "Continuar", en el verde de "Lo hago después" y con la letra más gruesa (ADR 394 D10). */
 @media (max-width: 1023px) {
-  body:not(.kid) .primer-uso #form-onboarding .pu-boton[type="submit"] { background: var(--fk-selva); box-shadow: var(--fk-franja-borde); font-size: min(1.375rem, 6.6vw); font-weight: 800; text-shadow: var(--fk-boton-letra); }
+  body:not(.kid) .primer-uso #form-onboarding .pu-boton[type="submit"],
+  body:not(.kid) .pu-hoja--codigo .pu-boton[type="submit"] { background: var(--fk-selva); box-shadow: var(--fk-franja-borde); font-size: min(1.375rem, 6.6vw); font-weight: 800; text-shadow: var(--fk-boton-letra); }
 }
 /* Mientras se escribe (ADR 392 D2): el paisaje abarca hasta "Continuar" y termina
    en su curva, junto al teclado, y baja un poco: las palmas no cruzan el saludo. Sin Tino a la
@@ -220,32 +230,55 @@ body .pu--abierto > .pu-cuadro { padding-top: 24px; }
    junto a las teclas. La X es la esquina de la ventana, hundida y sin línea (ADR 392 D11). */
 @media (max-width: 1023px) {
   body:not(.kid) .pu-hoja.pu-hoja--codigo { padding: 0 12px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 30px 30px 0 0; background: linear-gradient(90deg, var(--fk-portada-inicio-1), color-mix(in srgb, var(--fk-portada-inicio-1) 45%, var(--fk-portada-inicio-2))); box-shadow: var(--fk-hoja-luz); color: var(--fk-portada-tinta); }
-  body .pu-hoja--codigo > .pu-hoja__cabeza { display: flex; justify-content: center; box-sizing: border-box; min-height: 58px; margin: 0; padding: 4px var(--fk-esquina-ancho); }
-  .pu-hoja--codigo > .pu-hoja__cabeza > h2 { font-size: min(1.5rem, 6.2vw); color: inherit; }
-  .pu-hoja--codigo > :is(.pu-codigo, .pu-hoja__donde) { color: var(--fk-text-primary); }
-  /* Mientras busca, "Entrando…" se lee: hundido, sobre el verde de la hoja. */
-  body:not(.kid) .pu-hoja--codigo .pu-boton.pu-boton:disabled { opacity: 1; background: var(--fk-portada-inicio-1); color: inherit; box-shadow: none; }
+  body .pu-hoja--leer > .pu-hoja__cabeza { min-height: 66px; padding: 4px 0; }
+  body .pu-hoja--codigo > .pu-hoja__cabeza { display: flex; justify-content: center; box-sizing: border-box; min-height: 66px; margin: 0; padding: 4px 0; }
+  :is(.pu-hoja--leer, .pu-hoja--codigo) > .pu-hoja__cabeza > h2 { max-width: calc(100% - 2 * var(--fk-esquina-ancho) + 28px); padding-bottom: 0.1em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 10vw - 13px); filter: var(--fk-letrero-sombra); }
+  .pu-hoja--codigo > .pu-codigo { color: var(--fk-text-primary); }
+  body:not(.kid) .pu-hoja--codigo > .pu-hoja__donde { background: var(--fk-ruta-placa); color: var(--fk-ruta-tinta); }
+  /* Mientras busca, "Entrando…" se lee: es el mismo botón, hundido. */
+  body:not(.kid) .pu-hoja--codigo .pu-boton[type="submit"]:disabled { opacity: 1; background: linear-gradient(color-mix(in srgb, black 20%, transparent), transparent), var(--fk-selva); color: var(--fk-pz-sobre); box-shadow: var(--fk-esmeralda-honda); }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 30px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: var(--fk-esquina-honda); color: inherit; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar:active { background: var(--fk-esquina-apretada); transform: none; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar::before { content: none; }
-  /* "Lo que aceptas" es del mismo lugar que "¿Cómo te llamas?": de día, fondo claro y título verde; de noche, dorado (ADR 392 D14). */
-  body .pu-hoja--leer > .pu-hoja__cabeza { min-height: 66px; padding: 4px 0; }
-  .pu-hoja--leer > .pu-hoja__cabeza > h2 { max-width: calc(100% - 2 * var(--fk-esquina-ancho) + 28px); padding-bottom: 0.1em; background: var(--fk-saludo-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 10vw - 13px); filter: var(--fk-letrero-sombra); }
-  body.light-theme:not(.kid) .pu-hoja.pu-hoja--leer { --fk-saludo-oro: var(--fk-saludo-verde); --fk-letrero-sombra: none; background: var(--fk-saludo-abajo); color: var(--fk-text-primary); }
-  body.light-theme:not(.kid) .pu-hoja--leer .pu-hoja__cerrar.pu-hoja__cerrar { background: var(--fk-volver-cielo); color: var(--fk-pz-sobre); }
+  /* De día, el mismo fondo claro de "¿Cómo te llamas?": título verde y la X como Volver (ADR 392 D14). */
+  body.light-theme:not(.kid) .pu-hoja:is(.pu-hoja--leer, .pu-hoja--codigo) { --fk-saludo-oro: var(--fk-saludo-verde); --fk-letrero-sombra: none; background: var(--fk-saludo-abajo); color: var(--fk-text-primary); }
+  body.light-theme:not(.kid) :is(.pu-hoja--leer, .pu-hoja--codigo) .pu-hoja__cerrar.pu-hoja__cerrar { background: var(--fk-volver-cielo); color: var(--fk-pz-sobre); }
+  body.light-theme:not(.kid) .pu-hoja--codigo > :is(.pu-codigo, .pu-hoja__donde) { box-shadow: var(--fk-metal-plata-borde); }
 }
 @media (max-width: 1023px) and (orientation: portrait) {
-  html[data-teclado-hoja] body:not(.kid) .pu-hoja.pu-hoja--codigo { bottom: var(--fk-kp-flotante); max-height: var(--fk-vv-alto); padding-bottom: 14px; border-radius: 30px 30px 28px 28px; }
-  /* Detrás de la curva sigue el fondo de las teclas. */
+  html[data-teclado-hoja] body:not(.kid) .pu-hoja.pu-hoja--codigo { bottom: var(--fk-kp-flotante); max-height: calc(var(--fk-vv-alto) - 8px); margin-bottom: 8px; padding-bottom: 14px; border-radius: 30px 30px 28px 28px; }
+  /* Entre la ventana y las teclas, el hueco oscuro que separa dos piezas (ADR 394 D11). */
+  html[data-teclado-hoja] body:not(.kid) .pu-velo:has(+ .pu-hoja--codigo) { --fk-ini-hoja: var(--fk-teclas-separa); }
   html[data-teclado-hoja] .pu-velo:has(+ .pu-hoja--codigo)::after { position: absolute; right: 0; bottom: 0; left: 0; height: calc(var(--fk-kp-flotante) + 30px); background: var(--fk-ini-hoja); content: ''; }
 }
 /* Con el celular acostado, las teclas van a la derecha y la ventana, a la izquierda. */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
   html[data-teclado-hoja] .pu-hoja.pu-hoja--codigo { right: 50%; bottom: 0; max-height: 100dvh; }
 }
+/* Sin alto de sobra, el título cede para que el aviso entre completo. */
+@media (max-height: 610px) { html[data-teclado-hoja] body .pu-hoja--codigo > .pu-hoja__cabeza { min-height: 48px; } }
 /* Con la letra grande, en un celular bajito o con un aviso, "dónde está" espera a que bajen las teclas: "Entrar" se ve siempre. */
 .pu-hoja--codigo { container-type: inline-size; }
 @container (max-width: 17.5rem) { html[data-teclado-hoja] .pu-codigo:has(> .pu-falta) ~ .pu-hoja__donde { display: none; } }
 @media (max-height: 610px) and (orientation: portrait) {
-  @container (max-width: 17.5rem) { html[data-teclado-hoja] .pu-hoja--codigo > .pu-hoja__donde { display: none; } }
+  html[data-teclado-hoja] .pu-hoja--codigo > .pu-hoja__donde { display: none; }
 }
+/* Acostado, el título y la X van en un renglón y caben el aviso y "Entrar". */
+@media (orientation: landscape) and (max-width: 660px) and (max-height: 520px) {
+  body .pu-hoja--codigo > .pu-hoja__cabeza.pu-hoja__cabeza { justify-content: flex-start; min-height: 48px; padding-left: 10px; }
+  .pu-hoja--codigo > .pu-hoja__cabeza.pu-hoja__cabeza > h2 { max-width: none; font-size: 1rem; white-space: nowrap; }
+  .pu-hoja--codigo .pu-codigo__cuadros > span { min-height: 42px; }
+  .pu-hoja--codigo .pu-ruta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bandeja--flotante[data-kp-flotante="codigo"] .kp .kp__k--ceros.kp__k--ceros { font-size: 0.8125rem; }
+  .bandeja--flotante[data-kp-flotante="codigo"] .kp .kp__accion.kp__accion { padding-inline: 4px; font-size: 1rem; }
+  .bandeja--flotante[data-kp-flotante="codigo"] .kp .kp__accion > .icon { display: none; }
+}
+@media (orientation: landscape) and (min-width: 661px) and (max-width: 1023px) and (max-height: 520px) {
+  .bandeja--flotante[data-kp-flotante="codigo"] .kp .kp__k--ceros { font-size: 0.9375rem; }
+}
+/* Las teclas del código son otra pieza: un hueco las separa y detrás va un tono más hondo que ellas (ADR 394 D11). */
+body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-ini-hoja: var(--fk-noche-fondo); --fk-tecla-bg: var(--fk-noche-tecla); --fk-tecla-signo: var(--fk-noche-signo); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-activa: var(--fk-noche-cielo-hondo); }
+#onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-metal-esmeralda: var(--fk-selva); padding-top: 18px; box-shadow: 0 -4px 14px color-mix(in srgb, black 28%, transparent); }
+#onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] .kp__k--palabra { --fk-tecla-signo: var(--fk-azul-noche); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-sombra: var(--fk-tecla-azul-borde); font-weight: var(--fk-font-semibold); }
+body.light-theme:not(.kid) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { background: var(--fk-teclas-hueco); box-shadow: var(--fk-teclas-luz); --fk-tecla-bg: var(--fk-tecla-serena); --fk-tecla-sombra: var(--fk-tecla-borde); }
+body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-ini-hoja: var(--fk-noche-teclas); }

@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9283/9283 de unidad (2026-12-30, SW v1189) |
-| Tests E2E | 1.580/1.580 y 1 omitida (SW v1189). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9283/9283 de unidad (2026-12-30, SW v1190) |
+| Tests E2E | 1.583/1.583 y 1 omitida (SW v1190). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -29,6 +29,12 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**"Entrar con tu familia" con el paisaje - 2026-12-30**
+Casillas hundidas, los tres pasos con dibujo y las teclas sobre verde ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1190.
+
+**Al abrir por primera vez, y el triángulo pequeño - 2026-12-30**
+Inicio ya no se asoma ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D15). SW v1190.
+
 **Finko abre como el celular - 2026-12-30**
 Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189.
 
@@ -36,13 +42,7 @@ Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-
 Categorías, Más, el buscador y la barra ([ADR 396](DECISIONS/396-una-sola-familia-de-iconos.md)). SW v1188.
 
 **"Decir tu nombre", completa - 2026-12-30**
-Acostado, la X de los documentos y "Lo que aceptas" ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23). SW v1187.
-
-**Si se equivoca con el nombre - 2026-12-30**
-Triángulo con sombrero y la mano de Tino ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1186.
-
-**"¿Cómo te llamas?" con paisaje - 2026-12-29**
-De día o de noche según la hora, sin líneas: todo flota y de noche cada espacio lleva su color ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md)). SW v1184.
+Acostado y "Lo que aceptas" ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23). SW v1187.
 
 ---
 

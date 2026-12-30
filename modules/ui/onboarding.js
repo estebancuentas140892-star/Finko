@@ -116,6 +116,17 @@ export function initOnboarding() {
     _abrir();
     _pintarLugares();
   }
+  _quitarCielo();
+}
+
+/** Fuera de la vista quedó Inicio (infra/llegada.js): vuelve cuando el saludo ya lo tapa. */
+function _quitarCielo() {
+  const raiz = document.documentElement;
+  if (!raiz.dataset.llegada) return;
+  const quitar = () => { delete raiz.dataset.llegada; };
+  const overlay = _overlay();
+  if (!('open' in (overlay?.dataset ?? {}))) { quitar(); return; }
+  Promise.all((overlay.getAnimations?.({ subtree: true }) ?? []).map((a) => a.finished)).then(quitar, quitar);
 }
 
 /**
