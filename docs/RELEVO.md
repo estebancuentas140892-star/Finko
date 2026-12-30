@@ -56,9 +56,9 @@ Escogido no es aprobado.
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
-- **"Decir tu nombre"** completa (394), en la app: SW v1187. **Falta** probar "Entra con tu familia" con dos teléfonos.
+- **"Decir tu nombre"** y **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
 - **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
-- **Se espera** su visto: las otras cinco funciones de la ventana 1, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
+- **Se espera** su visto: las otras cuatro funciones de la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`, con lo de Carlos Mario.
 - **Para seguir:** [`primera-impresion.md`](relevo/primera-impresion.md).
 
 ### Lo publicado (cuenta de Carlos Mario)
