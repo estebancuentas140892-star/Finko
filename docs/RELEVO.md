@@ -74,7 +74,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### El manual de marca (cuenta de Carlos Mario)
 - Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md). Las puntas en cuadrícula ya son regla ([397](DECISIONS/397-las-puntas-en-cuadricula.md)). **Se espera:** que lo revise.
-- **Íconos nuevos en toda la app** (ADR 396): [en qué va](relevo/iconos-una-familia/README.md). **Se espera:** todos escogidos; su visto a [todos juntos](relevo/iconos-una-familia/juntos.jpg).
+- **Íconos nuevos en toda la app** (ADR 396): [en qué va](relevo/iconos-una-familia/README.md). [Los 62, aprobados](relevo/iconos-una-familia/juntos.jpg). **Siguiente paso:** ponerlos en la app, en esta rama.
 
 ### En pausa, para quien siga
 - **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
