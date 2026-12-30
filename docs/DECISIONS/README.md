@@ -382,6 +382,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 352 | [La barra de abajo tiene relieve, y los botones de arriba miden lo mismo](352-la-barra-con-relieve-y-la-placa-pareja.md) | Vigente (ajusta el 330 y el 335) |
 | 350 | [Las piezas de una ventana llevan color sin línea, y sus botones se ven para apretar](350-piezas-de-color-y-botones-que-se-aprietan.md) | Vigente (ajusta el 344 y el 349) |
 | 396 | [Una sola familia de íconos en toda la app](396-una-sola-familia-de-iconos.md) | Aceptada, falta en la app (reemplaza la forma de 319, 322 y 353) |
+| 397 | [Las puntas de las casillas en cuadrícula](397-las-puntas-en-cuadricula.md) | Aceptada, falta en la app (cambia D12 del 385) |
 | 349 | [El aviso de un pago en piezas que encajan, y logos con cuerpo en claro](349-el-aviso-de-un-pago-y-los-logos-en-claro.md) | Vigente (ajusta el 301 y el 311) |
 | 345 | [La tarjeta de un pago dice su sección con el color](345-la-tarjeta-de-un-pago.md) | Vigente (ajusta el 309) |
 | 346 | [La pantalla del nombre queda fija](346-la-pantalla-del-nombre-queda-fija.md) | Vigente (completa el 324; ajusta el 115) |

@@ -73,7 +73,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`, cuando salga la resolución de la DIAN; el 8 de enero, el IPC.
 
 ### El manual de marca (cuenta de Carlos Mario)
-- Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md). **En pausa,** las puntas en cuadrícula: el 2026-12-29 dijo que sí y luego pidió ver la forma de hoy. No se aplican. **Se espera:** que escoja la forma y revise el manual.
+- Rama `claude/project-thread-e1z3gw`. PR 298. [Listo](marca/README.md). Las puntas en cuadrícula ya son regla ([397](DECISIONS/397-las-puntas-en-cuadricula.md)). **Se espera:** que lo revise.
 - **Íconos nuevos en toda la app** (ADR 396): [en qué va](relevo/iconos-una-familia/README.md). **Se espera:** que escoja Arriendo y el grupo 4.
 
 ### En pausa, para quien siga
