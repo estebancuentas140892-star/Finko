@@ -1,0 +1,145 @@
+/* Arma el cuadro "Los cobros de la tarjeta" del lienzo con la opción que escogió Esteban.
+   node docs/relevo/cobros-diseno/tablero.mjs ~/lienzo/project
+   Deja Q-cobros.dc.html y cobros/<fila>-<tema>.jpg. Se sube como dice docs/relevo/lienzo-al-dia.md. */
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { chromium } from '@playwright/test';
+import { levantarServidor } from '../../../scripts/capturas.mjs';
+import { sembrar, estadoBase } from '../../../tests/e2e/helpers/estado.js';
+
+const sale = path.resolve(process.argv[2]);
+const LETRA = '/_blob/0e66619a8cdf59660c3deef7cc9a995a';
+const TEMAS = { claro: ['light', '#E9ECE6', '#17201D', '#4A554F'], oscuro: ['dark', '#16211D', '#EEF3F0', '#B4C0BA'] };
+const ANCHO = 393, HUECO = 56, LADO = 6 * ANCHO + 5 * HUECO + 96;
+
+/* [pantalla, título, qué hace la persona y qué responde Finko, extras] */
+const FILAS = [
+  ['cuota', 'Poner la cuota de manejo', [
+    ['mis', 'La tarjeta, sin ese dato', 'Laura toca "Agrégala", en Cuota de manejo.', { cuota: null }],
+    ['cual', '¿Cuál tarjeta tienes?', 'Toca Clásica. Si no sabe o es otra, escribe el valor.'],
+    ['confirma', 'Finko sugiere y Laura confirma', 'Compara con su extracto. Nada se guarda hasta que ella responda.'],
+    ['mis', 'Toca "Sí, me cobran eso"', 'El valor queda en su tarjeta.'],
+    ['otro', 'Toca "Es otro valor"', 'DISEÑO ANTERIOR: es la ventana de hoy en la app. Ahí escribe el valor.', { cuota: null }],
+    ['mis', 'Toca "No me la cobran"', 'La tarjeta dice "No cobra".', { cuota: 0 }]]],
+  ['cobros', 'Entender un cobro', [
+    ['C', 'Toca "¿Qué me cobra esta tarjeta?"', 'Escoge lo que hace, sin saber cómo se llama el cobro.'],
+    ['C-manejo', 'No usa la tarjeta', 'Una frase y un ejemplo con la suma.'],
+    ['C-interes', 'Paga a cuotas', 'Ve cuánto paga de más.'],
+    ['C-moneda', 'Compra en dólares', 'Ve cuánto le suman por pasarla a pesos.'],
+    ['C-avance', 'Saca efectivo', 'Ve que es un préstamo, no su dinero.'],
+    ['C-seguro', 'Le pasa algo grave', 'Ve qué cubre el seguro y quién recibe el dinero.']]],
+  ['mas', 'Toca "Saber más"', [
+    ['C-manejo-mas', 'Cuota de manejo', 'El texto completo que aprobó Esteban.'],
+    ['C-interes-mas', 'Intereses', 'Cuándo los cobran y qué pasa si se atrasa.'],
+    ['C-moneda-mas', 'Comprar en otra moneda', 'También pasa comprando desde Colombia.'],
+    ['C-avance-mas', 'Sacar efectivo', 'Lo distingue de la tarjeta débito.'],
+    ['C-seguro-mas', 'Seguro de vida deudor', 'Qué cubre y qué no hace.']]],
+  ['otros', 'En Avanzado, y en otros celulares', [
+    ['V', 'Avanzado', 'Ve sus valores y cuánto le cuesta la tarjeta en un año.'],
+    ['C', 'Celular muy pequeño', 'La lista cabe completa.', { w: 320, h: 568 }],
+    ['C-interes', 'Celular muy pequeño, un ejemplo', 'Cabe con sus dos botones.', { w: 320, h: 568 }],
+    ['C-seguro-mas', 'Celular muy pequeño, "Saber más"', 'El texto se desliza y el botón siempre se ve.', { w: 320, h: 568 }],
+    ['C', 'Letra grande', 'La lista crece y sigue cabiendo.', { letra: 130 }],
+    ['C-seguro', 'Letra grande, un ejemplo', 'Ninguna cifra se corta.', { letra: 130 }]]],
+];
+const ENCONTRE = [
+  ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
+  ['Hay bancos sin valor comprobado.', 'Ahí Finko no sugiere nada: la persona escribe su cuota de manejo.'],
+  ['Los demás valores son inventados.', 'Solo es real la cuota de Bancolombia Clásica. Los de otros bancos esperan tu visto.'],
+];
+
+const servidor = await levantarServidor();
+const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100 } = {}]) {
+  const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
+  const p = await c.newPage();
+  await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : 'intermedio', tema },
+    cuentas: [{ id: 'c1', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true }, { id: 'c2', banco: 'Bancolombia', tipo: 'ahorros', saldo: 1350000, activa: true }],
+    compromisos: [{ id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: 10, diaCorte: 20, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
+    gastos: [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: '2026-12-10', cuentaId: 'c2' }] }));
+  await p.goto(`${servidor.url}/#tesoreria`);
+  await p.waitForSelector('#sec-tesoreria.active');
+  if (letra > 100) await p.addStyleTag({ content: `html{font-size:${letra}%!important}` });
+  await p.waitForTimeout(900);
+  await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .list-item__detalle').click());
+  await p.waitForTimeout(600);
+  await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(i), id === 'otro' ? 'mis' : id);
+  if (id === 'otro') await p.evaluate(() => document.querySelector('.cuenta-card--tarjeta .cuenta-card__pide').click());
+  await p.waitForTimeout(id === 'otro' ? 1300 : 350);
+  const src = `data:image/png;base64,${(await p.screenshot()).toString('base64')}`;
+  await c.close();
+  return { src, w, h };
+}
+
+/* Una tira por fila: así el lienzo gasta un archivo y no seis. */
+async function tira(tema, [clave, , pasos]) {
+  const [t, fondo] = TEMAS[tema];
+  const fotos = await Promise.all(pasos.map((x) => foto(t, x)));
+  const alto = Math.max(...fotos.map((f) => f.h)) + 32, ancho = pasos.length * ANCHO + (pasos.length - 1) * HUECO + 32;
+  const p = await nav.newPage({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 1.5 });
+  await p.setContent(`<body style="margin:0;padding:12px 16px;background:${fondo};display:flex;align-items:flex-start;gap:${HUECO}px">${fotos.map((f) => `<div style="flex:none;width:${ANCHO}px"><img src="${f.src}" style="display:block;width:${f.w}px;height:${f.h}px;border-radius:32px;box-shadow:0 4px 12px rgb(0 0 0/.3)"></div>`).join('')}</body>`);
+  await p.screenshot({ path: path.join(sale, 'cobros', `${clave}-${tema}.jpg`), type: 'jpeg', quality: 80 });
+  await p.close();
+  return { ancho, alto };
+}
+
+await mkdir(path.join(sale, 'cobros'), { recursive: true });
+const medidas = {};
+for (const f of FILAS) await Promise.all(Object.keys(TEMAS).map(async (t) => { medidas[`${f[0]}-${t}`] = await tira(t, f); }));
+
+const lado = (tema) => {
+  const [, fondo, tinta, apoyo] = TEMAS[tema];
+  const col = (l) => `<div style="display: flex; gap: ${HUECO}px">${l.join('')}</div>`;
+  const filas = FILAS.map(([clave, titulo, pasos]) => {
+    const m = medidas[`${clave}-${tema}`];
+    return `<div style="margin-top: 56px; padding-top: 32px; border-top: 3px solid ${apoyo}; font-size: 48px; line-height: 60px; font-weight: 800">${esc(titulo)}</div>
+${col(pasos.map((x) => `<div style="width: ${ANCHO}px; min-height: 92px; margin-bottom: 8px; display: flex; align-items: flex-end; font-size: 28px; line-height: 36px; font-weight: 700">${esc(x[1])}</div>`))}
+<img src="cobros/${clave}-${tema}.jpg" width="${m.ancho}" height="${m.alto}" alt="${esc(`${titulo}: ${pasos.map((x) => x[1]).join('; ')}`)}" style="display: block; width: ${m.ancho}px; height: ${m.alto}px; margin-left: -16px">
+${col(pasos.map((x) => `<div style="width: ${ANCHO}px; margin-top: 4px; font-size: 24px; line-height: 33px; color: ${apoyo}">${esc(x[2])}</div>`))}`;
+  }).join('\n');
+  return `<div style="box-sizing: border-box; width: ${LADO}px; padding: 48px; background: ${fondo}; color: ${tinta}; font-family: Onest, 'Helvetica Neue', Arial, sans-serif">
+<div style="font-size: 88px; line-height: 104px; font-weight: 800">Los cobros de la tarjeta</div>
+${filas}
+<div style="margin-top: 56px; padding-top: 32px; border-top: 3px solid ${apoyo}; font-size: 48px; line-height: 60px; font-weight: 800">Qué encontré, para que decidas</div>
+<div style="display: flex; gap: ${HUECO}px; margin-top: 20px">${ENCONTRE.map(([a, b]) => `<div style="flex: 1; padding: 24px 28px; border-radius: 24px; background: #F9DE9C; color: #573500; font-size: 28px; line-height: 38px"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</div>
+</div>`;
+};
+const html = `<div style="display: flex; align-items: stretch; width: ${LADO * 2}px">${lado('claro')}${lado('oscuro')}</div>`;
+const regla = await nav.newPage();
+await regla.goto(`${servidor.url}/index.html`);
+await regla.setContent(`<base href="${servidor.url}/"><style>@font-face{font-family:Onest;src:url(/assets/fonts/onest-variable.woff2);font-weight:400 800}body{margin:0}</style>${html}`);
+await regla.evaluate(() => document.fonts.ready);
+const h = await regla.evaluate(() => Math.ceil(document.body.querySelector('div').getBoundingClientRect().height));
+await writeFile(path.join(sale, 'Q-cobros.dc.html'), `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>13 Mis cuentas · Los cobros de la tarjeta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:Onest;src:url(${LETRA}) format('woff2');font-weight:400 800;font-display:swap}
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+${html}
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":${LADO * 2},"height":${h}}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
+`);
+await nav.close();
+servidor.cerrar();
+console.log(JSON.stringify({ w: LADO * 2, h }));

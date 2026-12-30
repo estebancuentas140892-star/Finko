@@ -1,33 +1,28 @@
 /* Muestra, no es código de la app: se monta encima de Mis cuentas para ver cómo quedaría.
    Los textos son los aprobados el 2026-12-30 (docs/relevo/cobros-de-la-tarjeta.md). */
 export const COBROS = [
-  { id: 'manejo', n: 'Cuota de manejo', corta: 'Por tener la tarjeta', si: 'No uso la tarjeta', ico: 'i-deudas',
+  { id: 'manejo', n: 'Cuota de manejo', si: 'No uso la tarjeta', ico: 'i-deudas',
     que: [['Qué es', 'lo que el banco te cobra por tener la tarjeta. En muchos bancos la pagas cada mes, aunque ese mes no compres nada.'], ['Quién recibe el dinero', 'el banco. No baja tu deuda ni sirve para comprar.']],
-    ej: 'si es de $30.000 al mes, en un año pagas $360.000 solo por tener la tarjeta.',
     ojo: [['Ten en cuenta', 'algunas tarjetas no la cobran, y algunos bancos la quitan si compras cierta cantidad al mes. Las condiciones te las dice tu banco.']],
     cuenta: [['Cada mes', '$30.000'], ['Meses del año', '12'], ['En un año pagas', '$360.000']],
     una: 'Es lo que te cobran por tener la tarjeta, aunque ese mes no compres nada.' },
-  { id: 'interes', n: 'Intereses', corta: 'Por pagar a cuotas', si: 'Pago a cuotas', ico: 'i-percent',
+  { id: 'interes', n: 'Intereses', si: 'Pago a cuotas', ico: 'i-percent',
     que: [['Qué son', 'lo que pagas de más porque el banco te prestó el dinero de la compra.'], ['Cuándo te los cobran', 'casi siempre, al pagar una compra en dos cuotas o más. En la mayoría de las tarjetas, una compra a una sola cuota, pagada a tiempo, no los tiene. Hay tarjetas que los cobran desde la primera.'], ['Quién recibe el dinero', 'el banco.']],
-    ej: 'compras algo de $300.000 a tres cuotas, con un interés del 2 % cada mes. Pagas $300.000 de la compra y $12.000 de intereses: $312.000 en total.',
     ojo: [['Ten en cuenta', 'si te atrasas en un pago, se suman otros intereses, llamados "de mora".']],
     cuenta: [['Compra a tres cuotas', '$300.000'], ['Intereses, al 2 % cada mes', '$12.000'], ['Pagas en total', '$312.000']],
     una: 'Es lo que pagas de más porque el banco te prestó el dinero de la compra.' },
-  { id: 'moneda', n: 'Comprar en otra moneda', corta: 'Por pasarlo a pesos', si: 'Compro en dólares', ico: 'i-saldo',
+  { id: 'moneda', n: 'Comprar en otra moneda', si: 'Compro en dólares', ico: 'i-saldo',
     que: [['Qué es', 'lo que algunos bancos cobran por pasar a pesos una compra hecha en dólares o en otra moneda.'], ['Cuándo te lo cobran', 'al comprar en otro país o en una página que cobra en otra moneda, aunque estés en Colombia.'], ['Quién recibe el dinero', 'el banco o la marca de la tarjeta, como Visa o Mastercard. No es parte del precio.']],
-    ej: 'tu compra equivale a $200.000 y el banco cobra el 3 %. Pagas $6.000 más: $206.000 en total.',
     ojo: [['Ten en cuenta', 'el valor del dólar cambia. Lo que te cobran puede ser distinto de lo que viste al comprar.']],
     cuenta: [['Tu compra, en pesos', '$200.000'], ['El banco cobra el 3 %', '$6.000'], ['Pagas en total', '$206.000']],
     una: 'Es lo que algunos bancos cobran por pasar tu compra a pesos.' },
-  { id: 'avance', n: 'Sacar efectivo', corta: 'Los bancos lo llaman avance', si: 'Saco efectivo', ico: 'i-retire',
+  { id: 'avance', n: 'Sacar efectivo', si: 'Saco efectivo', ico: 'i-retire',
     que: [['Qué es', 'los bancos lo llaman "avance". No es dinero tuyo: es un préstamo, y se suma a lo que debes.'], ['Qué te cobran', 'intereses desde el primer día. Muchos bancos cobran además un valor por cada retiro.'], ['Quién recibe el dinero', 'los billetes, tú. El cobro y los intereses, el banco.']],
-    ej: 'sacas $200.000. Tu banco cobra $7.000 por el retiro y, si pagas al mes, $4.000 de intereses. Devuelves $211.000.',
     ojo: [['Ten en cuenta', 'sacar dinero con la tarjeta débito es distinto: ese sí es el dinero de tu cuenta.']],
     cuenta: [['Sacas', '$200.000'], ['Por el retiro', '$7.000'], ['Intereses de un mes', '$4.000'], ['Devuelves', '$211.000']],
     una: 'No es dinero tuyo: es un préstamo, con intereses desde el primer día.' },
-  { id: 'seguro', n: 'Seguro de vida deudor', corta: 'Cubre lo que debes si mueres', si: 'Me pasa algo grave', ico: 'zz-sombrilla',
+  { id: 'seguro', n: 'Seguro de vida deudor', si: 'Me pasa algo grave', ico: 'zz-sombrilla',
     que: [['Qué es', 'un seguro que cubre lo que debes en la tarjeta. Si tu banco lo cobra, lo pagas cada mes junto con la tarjeta.'], ['Cuándo sirve', 'si mueres, o si una enfermedad o un accidente te deja con una incapacidad total y permanente, ya certificada.'], ['Quién recibe el dinero', 'el banco. La aseguradora le paga lo que debías, según las condiciones del seguro.']],
-    ej: 'Marta debe $2.000.000 y muere. Si el seguro aprueba el caso, la aseguradora le paga esa deuda al banco. Así no se cobra de lo que Marta le dejó a su familia.',
     ojo: [['Qué no hace', 'no es dinero para ti. Tampoco paga tus cuotas si te quedas sin trabajo.'], ['Ten en cuenta', 'responde con la verdad lo que te pregunten sobre tu salud. Si no, la aseguradora puede negarse a pagar.']],
     cuenta: [['Marta debía', '$2.000.000'], ['El seguro le paga al banco', '$2.000.000'], ['Se cobra de lo que dejó', '$0']],
     una: 'Si mueres o quedas con una incapacidad total y permanente, el seguro le paga tu deuda al banco. Debe aprobar el caso.' },
@@ -36,7 +31,7 @@ export const COBROS = [
 const CSS = `
 #zz .modal{background:none!important;border:0!important;box-shadow:none!important}#zz .modal::before,#zz .modal::after{content:none!important}#zz .mini-hoja__velo{background:none}
 #zz .mini-hoja__cab{align-items:center}
-:is(.zz-tabs,.zz-rej,.zz-dos) button,#zz .zz-solo,#zz .zz-que{text-align:center;justify-content:center}
+:is(.zz-rej,.zz-dos) button,#zz .zz-solo,#zz .zz-que{text-align:center;justify-content:center}
 #zz .mini-hoja__panel{max-height:94%}
 #zz .mini-hoja__cuerpo{padding-top:4px}
 #zz.con-atras .mini-hoja__cab{padding-left:18px;gap:12px}
@@ -55,16 +50,9 @@ const CSS = `
 .zz-fila>.icon.zz-ch{--fk-icon-size:18px;width:18px;height:18px}
 .zz-t{margin:0;font-size:1rem;line-height:1.5;color:var(--fk-text-primary)}
 .zz-t b{font-weight:700}
-.zz-tabs{display:grid;grid-template-columns:repeat(3,auto);gap:5px}
-.zz-tabs button{min-height:46px;padding:4px 6px;border:0;border-radius:14px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary);font:inherit;font-size:.9375rem;font-weight:600}
-.zz-tabs button:first-child{border-radius:26px 14px 14px 26px}.zz-tabs button:last-child{border-radius:14px 26px 26px 14px}
-.zz-tabs button[aria-current]{background:var(--fk-metal-acero);color:#fff}
 .zz-paso{display:flex;flex-direction:column;gap:12px;padding:6px 6px 4px}
-.zz-abre{border-radius:14px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);overflow:hidden;flex:none}
-.zz-abre>.zz-fila{background:none;box-shadow:none;border-radius:0}
-.zz-abre>.zz-paso{padding:2px 18px 16px;gap:8px}
 .zz-cuenta{display:flex;flex-direction:column;gap:0;padding:6px 18px 0;border-radius:28px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);overflow:hidden}
-.zz-cuenta p{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;margin:0;font-size:1rem;color:var(--fk-text-primary)}
+.zz-cuenta p{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;margin:0;padding:4px 0;line-height:1.25;font-size:1rem;color:var(--fk-text-primary)}
 .zz-cuenta p b{font-weight:600;white-space:nowrap}
 .zz-cuenta p:last-child{margin:6px -18px 0;padding:10px 18px;background:var(--fk-pz-suave);font-weight:600}
 .zz-cuenta p:last-child b{font-size:1.625rem;font-weight:800;letter-spacing:-.03em}
@@ -98,20 +86,13 @@ const lista = (h) => `<div class="zz-lista">${h}</div>`;
 const listo = (a = 'mis') => `<button class="btn btn-primary" ${ir(a)}>Entendido</button>`;
 
 /** Cada pantalla: título, línea, cuerpo, pie y a dónde vuelve. */
-export function pantalla(id, opcion = 'C') {
+export function pantalla(id) {
   const [op, cual, paso] = id.split('-');
   const c = COBROS.find((x) => x.id === cual);
   if (id === 'cual') return { t: '¿Cuál tarjeta tienes?', s: 'Casi siempre está escrito en la tarjeta', c: `<div class="zz-rej">${['Clásica', 'Oro', 'Platinum', 'Black', 'Otra, o no sé'].map((n, i) => `<button ${ir(i === 4 ? 'otro' : 'confirma')}>${n}</button>`).join('')}</div>` };
   if (id === 'confirma') return { t: '¿Te cobran esta cuota de manejo?', atras: 'cual',
-    c: `<div class="zz-cifra"><strong>$32.900</strong><span>al mes</span><p>Es la de Bancolombia Clásica desde el 1 de diciembre de 2026, sin IVA. Compárala con tu extracto.</p></div><button class="zz-que" ${ir({ A: 'A-manejo-1', B: 'B-manejo', C: 'C-manejo' }[opcion])}>¿Qué es la cuota de manejo?</button>`,
+    c: `<div class="zz-cifra"><strong>$32.900</strong><span>al mes</span><p>Es la de Bancolombia Clásica desde el 1 de diciembre de 2026, sin IVA. Compárala con tu extracto.</p></div><button class="zz-que" ${ir('C-manejo')}>¿Qué es la cuota de manejo?</button>`,
     p: `<button class="btn btn-primary" ${ir('mis')}>Sí, me cobran eso</button><div class="zz-dos"><button ${ir('otro')}>Es otro valor</button><button ${ir('gratis')}>No me la cobran</button></div>` };
-  if (op === 'A' && !cual) return { t: 'Qué te puede cobrar', s: 'Toca uno para entenderlo', c: lista(COBROS.map((x) => fila(x, x.n, x.corta, `A-${x.id}-1`)).join('')) };
-  if (op === 'A') { const n = Number(paso);
-    return { t: c.n, atras: 'A', c: `<div class="zz-tabs">${[c.id === 'interes' ? 'Qué son' : 'Qué es', 'Un ejemplo', 'Ten en cuenta'].map((x, i) => `<button ${ir(`A-${cual}-${i + 1}`)}${i + 1 === n ? ' aria-current="step"' : ''}>${x}</button>`).join('')}</div><div class="zz-paso">${n === 1 ? parr(c.que) : n === 2 ? parr([['Ejemplo', c.ej]]) : parr(c.ojo)}</div>`,
-      p: n < 3 ? `<button class="btn btn-primary" ${ir(`A-${cual}-${n + 1}`)}>${n === 1 ? 'Ver un ejemplo' : 'Seguir'}</button>` : listo('A') }; }
-  if (op === 'B') return { t: 'Qué te puede cobrar', s: 'Toca uno y se abre ahí mismo', c: lista(COBROS.map((x) => x.id === cual
-    ? `<div class="zz-abre">${fila(x, x.n, '', 'B', ico('i-chevron-up', 'zz-ch'))}<div class="zz-paso">${parr([...x.que, ['Ejemplo', x.ej], ...x.ojo])}</div></div>`
-    : fila(x, x.n, cual ? '' : x.corta, `B-${x.id}`, ico('i-chevron-down', 'zz-ch'))).join('')) };
   if (op === 'C' && !cual) return { t: '¿Qué me cobran si...?', s: 'Escoge lo que haces con tu tarjeta', c: lista(COBROS.map((x) => fila(x, x.si, '', `C-${x.id}`)).join('')) };
   if (op === 'C' && !paso) return { t: c.id === 'seguro' ? 'Si te pasa algo grave' : ({ manejo: 'Si no usas la tarjeta', interes: 'Si pagas a cuotas', moneda: 'Si compras en dólares', avance: 'Si sacas efectivo' })[c.id], s: `Se llama: ${c.id === 'avance' ? 'avance' : c.id === 'moneda' ? 'comisión por compra en otra moneda' : c.n.toLowerCase()}`, atras: 'C',
     c: `<p class="zz-t" style="margin:0 6px 2px">${c.una}</p><p class="zz-rot">Ejemplo</p>${suma(c)}`, p: `${listo('C')}<button class="zz-solo" ${ir(`C-${cual}-mas`)}>Saber más</button>` };
@@ -120,13 +101,13 @@ export function pantalla(id, opcion = 'C') {
 }
 
 /** Pinta una pantalla sobre Mis cuentas. `mis` es la sección, con la fila nueva. */
-export async function pintar(id, { op = 'C' } = {}) {
+export async function pintar(id) {
   const { htmlMiniHoja } = await import('/modules/ui/mini-hoja.js');
   if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = CSS; document.head.append(s); document.body.insertAdjacentHTML('beforeend', SOMBRILLA); }
   document.getElementById('zz')?.remove(); document.getElementById('zz-fila')?.remove();
-  document.getElementById('tesoreria-transferir')?.insertAdjacentHTML('afterbegin', `<button id="zz-fila" class="zz-fila" ${ir(op)}>${ico('i-percent')}<span><b>${op === 'C' ? '¿Qué me cobra esta tarjeta?' : 'Qué te puede cobrar'}</b><small>Cinco cobros, con ejemplos</small></span>${ico('i-chevron-right', 'zz-ch')}</button>`);
+  document.getElementById('tesoreria-transferir')?.insertAdjacentHTML('afterbegin', `<button id="zz-fila" class="zz-fila" ${ir('C')}>${ico('i-percent')}<span><b>¿Qué me cobra esta tarjeta?</b><small>Cinco cobros, con ejemplos</small></span>${ico('i-chevron-right', 'zz-ch')}</button>`);
   if (id === 'mis' || id === 'hoy') return;
-  const x = pantalla(id, op);
+  const x = pantalla(id);
   const o = document.createElement('div'); o.id = 'zz'; o.className = `modal-overlay${x.atras ? ' con-atras' : ''}`; o.setAttribute('data-open', '');
   o.innerHTML = `<div class="modal con-mini" style="height:100%"><form>${htmlMiniHoja({ id: 'zz-mini', titulo: x.t, sub: x.s ?? null, cuerpo: x.c, pie: x.p ?? '' })}</form></div>`;
   document.body.append(o);
