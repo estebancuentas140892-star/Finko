@@ -2,7 +2,7 @@
 
 > **Para qué sirve este archivo**
 > - Seguir el rediseño de Registrar desde otra cuenta, sin preguntar. Lo dejó la cuenta de Carlos Mario el 2026-12-29.
-> - Las decisiones y su porqué: [ADR 381](../../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md), D25 a D49.
+> - Las decisiones y su porqué: [ADR 381](../../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md), D25 a D50.
 > - **Nada de esto está en la app.** Son dibujos: no se han corrido las pruebas.
 
 ## 1. Escogido por Carlos Mario
@@ -31,10 +31,11 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 **Propuestos, sin su visto** (D49): [el valor, volver y cambiar una respuesta](pantallas/11b-casos-del-valor.webp), [cerrar, Deshacer y Ver más](pantallas/11c-cerrar-deshacer-ver-mas.webp), [celular pequeño](pantallas/11d-celular-pequeno.webp), [letra grande](pantallas/11e-letra-grande.webp), [lo que sigue si no alcanza, la factura con dos cuentas y tocar un dato](pantallas/11f-lo-que-sigue-y-factura.webp), [la factura en pequeño y con letra grande](pantallas/11g-factura-pequeno-y-letra-grande.webp) y [Otro día](pantallas/7b-otro-dia.webp), que se rehízo con el aspecto de hoy.
 
+**Leer un documento o pegar un mensaje** termina en la misma factura de Hablar, y se corrige tocándola (D50). Al programarlo se usa esa pantalla.
+
 ## 2. Espera su respuesta
 
-1. Que al leer un documento o pegar un mensaje también salga la factura para corregirla tocándola. Se lo propuso Rediseño, en "Qué encontré".
-2. Si el micrófono se enciende solo tras tres usos (D12).
+1. Si el micrófono se enciende solo tras tres usos (D12).
 
 ## 3. Lo que falta, en orden
 
