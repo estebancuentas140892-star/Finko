@@ -35,7 +35,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 2. Espera su respuesta
 
-Pidió un texto que diga "Mandar audio" (2026-12-30). Se le mostraron tres lugares: junto al micrófono, en vez de "Hablar", o al terminar en vez de "Enviar a Tino" (recomendado). Se dibuja con `taller/hablar-audio.mjs`. El micrófono lo enciende siempre la persona (D12).
+Pidió que en Hablar todo pase en el micrófono, sin botón abajo (2026-12-30): lo tocas, hablas y el mismo micrófono se vuelve "enviar". Se le mostraron dos maneras de darlo a entender: con una palabra debajo (recomendada) o como en un chat, donde solo cambia el ícono. Las dos traen Repetir y Cancelar. Se dibujan con `taller/hablar-mic.mjs`. El micrófono lo enciende siempre la persona (D12).
 
 ## 3. Lo que falta, en orden
 
