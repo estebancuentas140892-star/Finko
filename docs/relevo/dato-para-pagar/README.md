@@ -1,6 +1,6 @@
 # El dato para pagar: la llave, la referencia o el contrato
 
-> **Para qué sirve este archivo:** la propuesta para guardar en cada deuda y pago fijo el dato que se olvida, y copiarlo con un toque. **Estado:** Esteban la pidió el 2026-12-30. **Falta que escoja** entre tres opciones. Sin programar.
+> **Para qué sirve este archivo:** la propuesta para guardar en cada deuda y pago fijo el dato que se olvida, y copiarlo con un toque. **Estado:** Esteban la pidió el 2026-12-30. La escogió ese día, entre tres opciones; **falta su visto en el lienzo.** Sin programar.
 > Al programarlo lleva su propio ADR, que cambia el [175](../../DECISIONS/175-a-donde-se-paga.md).
 
 ## Lo que pidió
@@ -18,13 +18,15 @@
 
 La deuda perdió el dato al rehacerse su hoja (`modules/ui/recibo-deuda.js` no llama a `htmlParaPagar()`).
 
-## Las tres opciones
+## La que escogió
 
-1. **Pegado al valor** (recomendada, [imagen](1-opcion-1-pegado-al-valor.jpg)): bajo la cifra, con "Copiar". Se ve apenas se abre.
-2. **Junto al botón** ([imagen](2-opcion-2-junto-al-boton.jpg)): "Copiar" al lado de "Ya lo pagué". En una deuda queda abajo y toca deslizar.
-3. **En su ventana** ([imagen](3-opcion-3-en-su-ventana.jpg)): "Ir a pagar" abre el valor y el dato, cada uno con "Copiar". Un toque más.
+**Pegado al valor** (Esteban, 2026-12-30, [imagen](../../aprobado/dato-para-pagar.jpg)): bajo la cifra, con "Copiar". Se ve apenas se abre. **Está en el lienzo,** en "Otras ventanas, por publicar"; falta su visto.
 
-**Igual en las tres** ([imagen](4-como-se-guarda.jpg)): se escribe una vez, en "Guarda el dato para pagar". Con una persona empieza en la llave; con una empresa, en la referencia. Es opcional.
+- **Sin el dato:** "Guarda el dato para pagar". Con una persona empieza en la llave; con una empresa, en la referencia. Es opcional.
+- **Al tocar el dato** se ve completo, y debajo "Cambiar". Ahí también se quita, con "Deshacer".
+- **Cada tipo guarda lo suyo:** alguien puede tener llave y cuenta, cada una con su "Copiar".
+- **Ya pagado,** el dato sigue ahí. Hoy desaparece.
+- **Descartado:** junto a "Ya lo pagué" (en una deuda toca deslizar) y en una ventana "Ir a pagar" (un toque más).
 
 ## Lo que propone Claude
 
@@ -35,7 +37,7 @@ La deuda perdió el dato al rehacerse su hoja (`modules/ui/recibo-deuda.js` no l
 ## Qué puede hacer alguien que vea el dato
 
 - **La llave:** sirve para enviarle dinero a esa persona; no es una contraseña ([Banco de la República](https://banrep.gov.co/es/noticia/siete-recomendaciones-seguridad-bre-b)). Pero puede ser su celular, su cédula o su correo ([preguntas frecuentes](https://www.banrep.gov.co/bre-b/preguntas-frecuentes)).
-- **El contrato o la referencia:** en algunas empresas deja consultar la factura. Falta fuente oficial de cada una.
+- **El contrato o la referencia:** en algunas empresas dejaría consultar la factura. **Sin comprobar** en una fuente oficial: no se escribe en la app hasta tenerla.
 
 ## Dónde queda guardado
 
@@ -47,6 +49,6 @@ La deuda perdió el dato al rehacerse su hoja (`modules/ui/recibo-deuda.js` no l
 
 Claro y oscuro; 320, 360 y 393 px; letra al 130 %; una llave de correo muy larga. **Sin probar:** nada en la app, porque no está programado; copiar en un iPhone.
 
-**Para rehacerlo:** [`pantallas.js`](pantallas.js) lo dibuja sobre la app y [`captura.mjs`](captura.mjs) saca las imágenes.
+**Para rehacerlo:** [`pantallas.js`](pantallas.js) lo dibuja sobre la app y [`tablero.mjs`](tablero.mjs) arma el cuadro `Q-pagar` del lienzo.
 
-**Sigue:** montar en el lienzo, en "Otras ventanas, por publicar", la opción que escoja.
+**Sigue:** esperar su "aprobado". Después, el ADR, programarlo en `recibo-fijo.js` y `recibo-deuda.js`, y probarlo en los tres niveles.

@@ -104,19 +104,20 @@
 
 - **Estado:** aprobado
 - **Aprobado:**
-  - 2026-12-25. El logo se escoge y el nombre queda puesto; las empresas, por grupos ([imagen](aprobado/fijos.jpg)). El pedido: [`fijos.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/fijos.md).
-  - 2026-12-27, y manda sobre la imagen: cada pago en su ficha, los cuadros "Por pagar", "Pagados" y "En espera" sobre el borde, la barra de metal y "¿Usas todos estos?" ([detalle](relevo/fijos-correcciones.md)).
-  - 2026-12-27. Una compra a cuotas va en Deudas, nunca en Fijos: la nevera de la imagen ya no va.
-- **Descartado:** cuadros sueltos con la fecha, carpetas, pestañas, monedas y "Una sola pieza".
-- **Sigue:** en su turno, continuar el PR 150 (ADR 312), que ya lo tiene programado, y ajustarlo a lo del 2026-12-27.
+  - 2026-12-25. Al escoger el logo queda el nombre; empresas por grupos ([imagen](aprobado/fijos.jpg)). El pedido: [`fijos.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/fijos.md).
+  - 2026-12-27, y manda sobre la imagen: cada pago en su ficha, "Por pagar", "Pagados" y "En espera" sobre el borde, la barra de metal y "¿Usas todos estos?" ([detalle](relevo/fijos-correcciones.md)).
+  - 2026-12-27. Una compra a cuotas va en Deudas, nunca en Fijos.
+- **Descartado:** cuadros con la fecha, carpetas, pestañas, monedas y "Una sola pieza".
+- **Sigue:** en su turno, el PR 150 (ADR 312), programado, ajustado al 2026-12-27.
 
 ## 6. Gastos: Deudas
 
 - **Estado:** sin dibujo
 - **Aprobado:**
-  - Una lista en el orden en que conviene pagarlas ([283](DECISIONS/283-deudas-dice-por-cual-empezar.md)).
+  - Una lista en el orden que conviene ([283](DECISIONS/283-deudas-dice-por-cual-empezar.md)).
   - 2026-12-25. "¿A quién le debes?": Banco, Almacén (da crédito), Tienda (fía) y Otra, más la persona.
-  - 2026-12-27. La tarjeta de crédito no se agrega acá: su deuda sale sola al usarla ([334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md)).
+  - 2026-12-27. La tarjeta de crédito no se agrega acá: sale sola al usarla ([334](DECISIONS/334-la-tarjeta-no-se-agrega-en-deudas.md)).
+  - 2026-12-30. [Dato para pagar](aprobado/dato-para-pagar.jpg), y en Fijos ([cómo](relevo/dato-para-pagar/README.md)). Falta su visto.
 - **Sigue:** su turno. El pedido: [`deudas.md`](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/deudas.md).
 
 ## 7. Gastos: Límites
