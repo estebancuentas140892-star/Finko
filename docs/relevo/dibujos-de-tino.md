@@ -6,11 +6,17 @@
 > - En qué va cada ventana, con su boceto y su prompt.
 > - Los pasos para llevar un dibujo a la app.
 >
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 **Contenido:** 1. Cómo trabajamos. 2. Las reglas. 3. En qué va cada ventana. 4. Las categorías. 5. Los que ya sirven. 6. Cómo tiene que venir el dibujo. 7. Cómo pasa a la app.
 
 ## 1. Cómo trabajamos
+
+**Tino es lo último que se crea en cada ventana** (Astrid, 2026-12-30; vale para las cuatro cuentas). La idea no es llenar la pantalla de él, sino saber en qué espacio ponerlo:
+
+1. Primero se ve cómo queda la información, hasta que el texto y las casillas estén aprobados.
+2. Después se mira si cabe ahí, y en qué lugar. **Una ventana puede quedar sin él.**
+3. Solo entonces se hacen el boceto y el prompt. Lo que se le ocurra a alguien antes se anota acá.
 
 Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
@@ -34,7 +40,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **1. Nunca está por estar.** En cada ventana tiene una razón que se dice en una línea: muestra, pregunta, escucha o señala algo de ahí. Si no la hay, no va. Un dibujo prestado que no cuenta de qué trata el lugar, tampoco ([339](../DECISIONS/339-un-tino-para-cada-categoria.md) D2).
 
-**2. Grande o no sale.** Nunca se encoge para caber.
+**2. Grande o no sale.** Nunca se encoge para caber, ni se le abre espacio a la fuerza: si lo que deja la información no le alcanza, esa ventana va sin él.
 
 - La medida es "¿Qué quieres anotar?" en 393 x 787: cerca del 80 % del ancho, sin tapar texto ([imagen](../aprobado/registrar-1.jpg)).
 - Si el alto que le queda es menos del 55 % del ancho de la pantalla, no sale. Las casillas crecen y la parte verde se acorta: nada queda vacío.
@@ -58,7 +64,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que cambia (ejemplo: la cara de Gasté).
 
-**4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede apoyarse sobre el borde de una casilla si no tapa su ícono ni su texto, y la casilla se toca completa, también debajo de la mano (Astrid, 2026-12-29). Lo que estorba es tapar información, como hizo el carriel con "Gasté". Gasté y Retiré, ya aprobados, se quedan igual.
+**4. Primero la información.** Se acomoda ella, y él ocupa lo que quede. Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede apoyarse sobre el borde de una casilla si no tapa su ícono ni su texto, y la casilla se toca completa, también debajo de la mano (Astrid, 2026-12-29). Lo que estorba es tapar información, como hizo el carriel con "Gasté". Gasté y Retiré, ya aprobados, se quedan igual.
 
 **5. Actúa según el lugar; la gracia, solo cuando haga falta** (Astrid, 2026-12-28 y 29; vale para las cuatro cuentas). Lo que hace, lo que lleva y **la cara** cuentan qué pasa ahí. **Primero, entrañable:** la ternura encariña más que el chiste, y no todo debe ser gracia.
 
@@ -138,10 +144,24 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas-paisaje.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
-| ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Lleva una torre de siete granos de café tostados en la cabeza y no se ha dado cuenta | **[dibujado](tino/tino-donde.svg), aprobado y en la app** Va como Astrid lo dibujó: Claude le había cambiado los granos y la oreja, y lo devolvió (2026-12-29). Solo se le pone el pelo, sin mover sus colores ([cómo se hace](tino/donde/pelo.py)). Prompts 35 y 44. Mientras llega, en la app sigue `anota` |
+| ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Lleva una torre de siete granos de café tostados en la cabeza y no se ha dado cuenta | **Por cambiar, en pausa** (Astrid, 2026-12-30): no la convence, y se retoma al final. Abajo, por qué. [Este dibujo](tino/tino-donde.svg) no está en `main`. Va como Astrid lo dibujó: Claude le había cambiado los granos y la oreja, y lo devolvió (2026-12-29). Solo se le pone el pelo, sin mover sus colores ([cómo se hace](tino/donde/pelo.py)). Prompts 35 y 44. En la app sigue `anota` |
 | Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **[dibujado](tino/tino-escribe.svg)** con los prompts 38 y 39 (las cejas, 2026-12-29), medido (se aleja 1 a 2 %) y **en la app** (`escribe`). `anota` no se borra: sale en otras |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
+
+**Por qué no encaja el de "¡Mucho gusto, Laura!"** (Astrid, 2026-12-30). Lo comparó con el del [saludo](../aprobado/como-te-llamas-paisaje.jpg), que le encanta: "quedó perfecto". Pide que cada escena juegue con su espacio y no estorbe a lo demás. No sabe si son los granos, casi pegados al texto. Lo que vio Claude en [la pantalla](../aprobado/la-referencia.jpg), a ojo y sin su visto:
+
+| | El saludo | "¡Mucho gusto, Laura!" |
+|---|---|---|
+| Aire entre el texto y Tino | cerca de 95 px | cerca de 13 px: la torre de granos se lo come |
+| Qué hace | una sola cosa: saluda | tres a la vez: granos, mano en la barbilla y carriel |
+| A quién mira | a la persona | al carriel |
+| La pose | abierta: un brazo a cada lado y una mano en la línea | cerrada: brazos, tapa y carriel se juntan al centro |
+
+**Al retomarlo,** cuando el texto y las casillas estén aprobados, también con la letra al doble:
+
+1. Mirar primero si basta con lo que ya existe, con otro tamaño o encuadre.
+2. Si hace falta dibujo nuevo, idea de Claude: partir del saludo, sin nada en la cabeza, mirando a la persona y con un solo gesto que lleve a las casillas.
 
 **Las demás ventanas** usan los de la sección 5, y se revisan con estas reglas cuando llegue su turno.
 
