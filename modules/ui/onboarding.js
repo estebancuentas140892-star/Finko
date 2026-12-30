@@ -116,6 +116,17 @@ export function initOnboarding() {
     _abrir();
     _pintarLugares();
   }
+  _quitarCielo();
+}
+
+/** Fuera de la vista quedó Inicio (infra/llegada.js): vuelve cuando el saludo ya lo tapa. */
+function _quitarCielo() {
+  const raiz = document.documentElement;
+  if (!raiz.dataset.llegada) return;
+  const quitar = () => { delete raiz.dataset.llegada; };
+  const overlay = _overlay();
+  if (!('open' in (overlay?.dataset ?? {}))) { quitar(); return; }
+  Promise.all((overlay.getAnimations?.({ subtree: true }) ?? []).map((a) => a.finished)).then(quitar, quitar);
 }
 
 /**
@@ -372,6 +383,7 @@ export function htmlLeer() {
     <div class="pu-velo" data-action="onboarding-leer-cerrar"></div>
     <section class="pu-hoja pu-hoja--codigo pu-hoja--leer" role="dialog" aria-labelledby="onboarding-leer-titulo">
       <div class="pu-hoja__cabeza">
+        <svg class="sello-finko" aria-hidden="true"><use href="#id-isotipo-metal"/></svg>
         <h2 id="onboarding-leer-titulo" tabindex="-1">Lo que aceptas</h2>
         <button type="button" class="pu-hoja__cerrar" data-action="onboarding-leer-cerrar" aria-label="Cerrar">${icon('x')}</button>
       </div>

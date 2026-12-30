@@ -32,6 +32,49 @@ async function pasarNombre(page, nombre = 'Camila') {
 
 const lugar = (page, id) => page.locator(`#onboarding [data-action="lugar-abrir"][data-lugar="${id}"]`);
 
+test.describe('al abrir (ADR 392 D15)', () => {
+  /** Abre con la app todavía sin arrancar, como en un celular lento, y dice si se ve Inicio. */
+  async function abrirDespacio(page) {
+    let soltar;
+    const espera = new Promise((r) => { soltar = r; });
+    await page.route('**/modules/ui/bootstrap.js', async (ruta) => { await espera; await ruta.continue(); });
+    await page.goto('/', { waitUntil: 'commit' });
+    await page.locator('#onboarding').waitFor({ state: 'attached' });
+    const seVe = await page.locator('#app').evaluate((e) => getComputedStyle(e).visibility === 'visible');
+    return { seVe, soltar };
+  }
+  const marca = (page) => page.evaluate(() => document.documentElement.dataset.llegada ?? null);
+
+  test('quien llega por primera vez no alcanza a ver Inicio: ve el cielo y después a Tino', async ({ page }) => {
+    const { seVe, soltar } = await abrirDespacio(page);
+    expect(seVe).toBe(false);
+    expect(await marca(page)).toBe('noche');
+    soltar();
+    await expect(page.locator('#onboarding-nombre')).toBeVisible();
+    await expect.poll(() => marca(page)).toBe(null);
+    await expect(page.locator('#app')).toHaveCSS('visibility', 'visible');
+  });
+
+  test('quien ya usa Finko entra directo a Inicio, sin el cielo', async ({ page }) => {
+    await sembrar(page, estadoBase());
+    const { seVe, soltar } = await abrirDespacio(page);
+    expect(seVe).toBe(true);
+    expect(await marca(page)).toBe(null);
+    soltar();
+    await expect(page.locator('#sec-dash')).toBeVisible();
+    await expect(onb(page)).toBeHidden();
+  });
+
+  test('quien dijo su nombre y cerró vuelve a los lugares sin pasar por Inicio', async ({ page }) => {
+    await pasarNombre(page);
+    const { seVe, soltar } = await abrirDespacio(page);
+    expect(seVe).toBe(false);
+    soltar();
+    await expect(page.locator('#lugares-titulo')).toBeVisible();
+    await expect.poll(() => marca(page)).toBe(null);
+  });
+});
+
 test.describe('primer uso (ADR 271)', () => {
   test('nombre, dónde está el dinero e Inicio con la cifra; luego el primer gasto', async ({ page }) => {
     await pasarNombre(page);
@@ -425,8 +468,16 @@ test.describe('primer uso (ADR 271)', () => {
     const campo = page.getByLabel('Son 8 números');
     const cuadros = page.locator('.pu-codigo__cuadros > span');
     await expect(campo).toBeFocused();
+    // Las ocho casillas ya dicen cuántos son: la frase es solo para el lector de pantalla (ADR 394 D19).
+    expect(await page.getByText('Son 8 números').evaluate(e => e.getBoundingClientRect().width)).toBe(1);
     await page.keyboard.type('4a82');
     await expect(cuadros).toHaveText(['4', '8', '2', '', '', '', '', '']);
+    // Huecos, y el que sigue de otro color, sin línea dorada (ADR 394 D6).
+    const pinta = i => cuadros.nth(i).evaluate(e => [getComputedStyle(e).backgroundImage, getComputedStyle(e).boxShadow]);
+    const [escrito, sigue, vacio] = [await pinta(2), await pinta(3), await pinta(4)];
+    expect(escrito).toEqual(vacio);
+    expect(sigue[0]).not.toBe(vacio[0]);
+    for (const [, sombra] of [sigue, vacio]) expect(sombra).toMatch(/^rgba\([^)]+\) 0px 5px 9px 0px inset/);
     await page.locator('#form-nube-codigo-nino [type="submit"]').click();
     await expect(page.locator('#nube-codigo-error')).toHaveText('Son 8, y escribiste 3');
     await page.keyboard.type('7');
@@ -477,6 +528,18 @@ test.describe('primer uso (ADR 271)', () => {
       const tecla = (t) => page.locator(`.bandeja--flotante [data-tecla="${t}"]`);
       const campo = page.locator('#nube-codigo-nino');
       await expect(page.locator('.bandeja--flotante .kp__k')).toHaveCount(12);
+      // El aviso sale sin mover las casillas ni tapar el título. Con la letra al doble, se va "dónde está" y bajan.
+      const donde = () => page.evaluate(() => ['.pu-codigo__cuadros', '.pu-hoja__cerrar'].map(s => Math.round(document.querySelector(s).getBoundingClientRect().top)));
+      const [antes] = await donde();
+      await page.locator('#form-nube-codigo-nino [type="submit"]').click();
+      await expect(page.locator('#nube-codigo-error')).toHaveText('Escribe el código para entrar.');
+      const [casillas, cerrar] = await donde();
+      if (letra < 200) expect(casillas, `${width} x ${height}`).toBe(antes);
+      expect(cerrar, `${width} x ${height}`).toBeGreaterThanOrEqual(0);
+      // El azul es lo secundario: "Pegar" y "Borrar", iguales y distintos de los números (ADR 394 D20).
+      const [pegar, borrar, cinco] = await Promise.all(['pegar', 'borrar', '5'].map(t => tecla(t).evaluate(e => getComputedStyle(e).backgroundImage)));
+      expect([pegar, cinco]).toEqual([borrar, 'none']);
+      expect(borrar).toContain('rgb(33, 58, 80)');
       // El cero de adelante cuenta, y el noveno número no entra.
       for (const t of '082715969') await tecla(t).click();
       await expect(campo).toHaveValue('08271596');
@@ -490,7 +553,7 @@ test.describe('primer uso (ADR 271)', () => {
         const r = (s) => document.querySelector(s).getBoundingClientRect();
         const [hoja, boton, teclas] = ['.pu-hoja', '.pu-hoja [type="submit"]', '.bandeja--flotante'].map(r);
         const libre = teclas.left > 0 ? window.innerHeight : teclas.top;
-        return { arriba: hoja.top >= 0, entrar: boton.bottom <= libre + 1, junto: Math.abs(hoja.bottom - libre) <= 1 };
+        return { arriba: hoja.top >= 0, entrar: boton.bottom <= libre + 1, junto: Math.abs(hoja.bottom + (teclas.left > 0 ? 0 : 8) - libre) <= 1 };
       });
       expect(m, `${width} x ${height} al ${letra} %`).toEqual({ arriba: true, entrar: true, junto: true });
       await page.evaluate(() => navigator.clipboard.writeText('Tu código es 4827-1596. Vence en 10 minutos'));
@@ -971,6 +1034,39 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
     });
   }
 
+  for (const ancho of [393, 1280]) {
+    test(`a ${ancho} px, el oscuro que dejó la hora se quita en la primera vez; el escogido después se respeta (ADR 399 D3 y D4)`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: 800 });
+      const conOscuroGuardado = async () => {
+        await page.evaluate(() => localStorage.setItem('fk_theme', 'dark'));
+        await page.reload();
+        return page.evaluate(() => [document.body.classList.contains('light-theme'), localStorage.getItem('fk_theme')]);
+      };
+      const pideLugares = () => expect(page.locator('#form-lugares')).toBeVisible();
+      await page.clock.setFixedTime(new Date('2026-12-30T07:00:00-05:00'));
+      await page.goto('/');
+      await expect(page.locator('#onboarding-nombre')).toBeVisible();
+      expect(await conOscuroGuardado(), 'sin decir su nombre').toEqual([true, null]);
+      await pasarNombre(page);
+      await pideLugares();
+      expect(await conOscuroGuardado(), 'con su nombre, sin lugares').toEqual([true, null]);
+      await pideLugares();
+      await page.locator('[data-action="onboarding-despues"]').click();
+      await expect(page.locator('#onboarding')).toBeHidden();
+      expect(await conOscuroGuardado(), 'ya entró a Inicio').toEqual([false, 'dark']);
+    });
+  }
+
+  test('quien llega desde 2027 ya no pasa por la limpieza (ADR 399 D4)', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-01-05T07:00:00-05:00'));
+    await pasarNombre(page);
+    await expect(page.locator('#form-lugares')).toBeVisible();
+    await page.evaluate(() => localStorage.setItem('fk_theme', 'dark'));
+    await page.reload();
+    await expect(page.locator('#form-lugares')).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('fk_theme'))).toBe('dark');
+  });
+
   test('el paisaje y lo de abajo flotan, cada uno con su curva, y aceptar va centrado entre su casilla y "Leer"', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
@@ -995,7 +1091,7 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
 
   for (const tema of ['light', 'dark']) {
     test(`sin aceptar, la casilla lleva el ámbar del nombre vacío; al aceptar, el renglón no cambia (${tema})`, async ({ page }) => {
-      await page.addInitScript(t => localStorage.setItem('fk_theme', t), tema);
+      await page.emulateMedia({ colorScheme: tema });
       await page.goto('/');
       const fondo = s => onb(page).locator(s).evaluate(e => getComputedStyle(e).backgroundImage);
       const renglon = await fondo('.pu-aceptar');
@@ -1014,7 +1110,7 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
   }
 
   test('de noche, cada espacio tiene su color (D13): el nombre, los términos y Continuar son distintos', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('fk_theme', 'dark'));
+    await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');
     const fondo = s => onb(page).locator(s).first().evaluate(e => getComputedStyle(e).backgroundImage);
     const colores = [await fondo('.pu-nombre'), await fondo('.pu-aceptar'), await fondo('.pu__pie > .pu-boton')];
