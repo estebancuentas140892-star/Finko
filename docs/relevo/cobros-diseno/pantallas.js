@@ -1,0 +1,136 @@
+/* Muestra, no es código de la app: se monta encima de Mis cuentas para ver cómo quedaría.
+   Los textos son los aprobados el 2026-12-30 (docs/relevo/cobros-de-la-tarjeta.md). */
+export const COBROS = [
+  { id: 'manejo', n: 'Cuota de manejo', corta: 'Por tener la tarjeta', si: 'No uso la tarjeta', ico: 'i-deudas',
+    que: [['Qué es', 'lo que el banco te cobra por tener la tarjeta. En muchos bancos la pagas cada mes, aunque ese mes no compres nada.'], ['Quién recibe el dinero', 'el banco. No baja tu deuda ni sirve para comprar.']],
+    ej: 'si es de $30.000 al mes, en un año pagas $360.000 solo por tener la tarjeta.',
+    ojo: [['Ten en cuenta', 'algunas tarjetas no la cobran, y algunos bancos la quitan si compras cierta cantidad al mes. Las condiciones te las dice tu banco.']],
+    cuenta: [['Cada mes', '$30.000'], ['Meses del año', '12'], ['En un año pagas', '$360.000']],
+    una: 'Es lo que te cobran por tener la tarjeta, aunque ese mes no compres nada.' },
+  { id: 'interes', n: 'Intereses', corta: 'Por pagar a cuotas', si: 'Pago a cuotas', ico: 'i-percent',
+    que: [['Qué son', 'lo que pagas de más porque el banco te prestó el dinero de la compra.'], ['Cuándo te los cobran', 'casi siempre, al pagar una compra en dos cuotas o más. En la mayoría de las tarjetas, una compra a una sola cuota, pagada a tiempo, no los tiene. Hay tarjetas que los cobran desde la primera.'], ['Quién recibe el dinero', 'el banco.']],
+    ej: 'compras algo de $300.000 a tres cuotas, con un interés del 2 % cada mes. Pagas $300.000 de la compra y $12.000 de intereses: $312.000 en total.',
+    ojo: [['Ten en cuenta', 'si te atrasas en un pago, se suman otros intereses, llamados "de mora".']],
+    cuenta: [['Compra a tres cuotas', '$300.000'], ['Intereses, al 2 % cada mes', '$12.000'], ['Pagas en total', '$312.000']],
+    una: 'Es lo que pagas de más porque el banco te prestó el dinero de la compra.' },
+  { id: 'moneda', n: 'Comprar en otra moneda', corta: 'Por pasarlo a pesos', si: 'Compro en dólares', ico: 'i-saldo',
+    que: [['Qué es', 'lo que algunos bancos cobran por pasar a pesos una compra hecha en dólares o en otra moneda.'], ['Cuándo te lo cobran', 'al comprar en otro país o en una página que cobra en otra moneda, aunque estés en Colombia.'], ['Quién recibe el dinero', 'el banco o la marca de la tarjeta, como Visa o Mastercard. No es parte del precio.']],
+    ej: 'tu compra equivale a $200.000 y el banco cobra el 3 %. Pagas $6.000 más: $206.000 en total.',
+    ojo: [['Ten en cuenta', 'el valor del dólar cambia. Lo que te cobran puede ser distinto de lo que viste al comprar.']],
+    cuenta: [['Tu compra, en pesos', '$200.000'], ['El banco cobra el 3 %', '$6.000'], ['Pagas en total', '$206.000']],
+    una: 'Es lo que algunos bancos cobran por pasar tu compra a pesos.' },
+  { id: 'avance', n: 'Sacar efectivo', corta: 'Los bancos lo llaman avance', si: 'Saco efectivo', ico: 'i-retire',
+    que: [['Qué es', 'los bancos lo llaman "avance". No es dinero tuyo: es un préstamo, y se suma a lo que debes.'], ['Qué te cobran', 'intereses desde el primer día. Muchos bancos cobran además un valor por cada retiro.'], ['Quién recibe el dinero', 'los billetes, tú. El cobro y los intereses, el banco.']],
+    ej: 'sacas $200.000. Tu banco cobra $7.000 por el retiro y, si pagas al mes, $4.000 de intereses. Devuelves $211.000.',
+    ojo: [['Ten en cuenta', 'sacar dinero con la tarjeta débito es distinto: ese sí es el dinero de tu cuenta.']],
+    cuenta: [['Sacas', '$200.000'], ['Por el retiro', '$7.000'], ['Intereses de un mes', '$4.000'], ['Devuelves', '$211.000']],
+    una: 'No es dinero tuyo: es un préstamo, con intereses desde el primer día.' },
+  { id: 'seguro', n: 'Seguro de vida deudor', corta: 'Cubre lo que debes si mueres', si: 'Me pasa algo grave', ico: 'zz-sombrilla',
+    que: [['Qué es', 'un seguro que cubre lo que debes en la tarjeta. Si tu banco lo cobra, lo pagas cada mes junto con la tarjeta.'], ['Cuándo sirve', 'si mueres, o si una enfermedad o un accidente te deja con una incapacidad total y permanente, ya certificada.'], ['Quién recibe el dinero', 'el banco. La aseguradora le paga lo que debías, según las condiciones del seguro.']],
+    ej: 'Marta debe $2.000.000 y muere. Si el seguro aprueba el caso, la aseguradora le paga esa deuda al banco. Así no se cobra de lo que Marta le dejó a su familia.',
+    ojo: [['Qué no hace', 'no es dinero para ti. Tampoco paga tus cuotas si te quedas sin trabajo.'], ['Ten en cuenta', 'responde con la verdad lo que te pregunten sobre tu salud. Si no, la aseguradora puede negarse a pagar.']],
+    cuenta: [['Marta debía', '$2.000.000'], ['El seguro le paga al banco', '$2.000.000'], ['Se cobra de lo que dejó', '$0']],
+    una: 'Si mueres o quedas con una incapacidad total y permanente, el seguro le paga tu deuda al banco. Debe aprobar el caso.' },
+];
+
+const CSS = `
+#zz .modal{background:none!important;border:0!important;box-shadow:none!important}#zz .modal::before,#zz .modal::after{content:none!important}#zz .mini-hoja__velo{background:none}
+#zz .mini-hoja__cab{align-items:center}
+:is(.zz-tabs,.zz-rej,.zz-dos) button,#zz .zz-solo,#zz .zz-que{text-align:center;justify-content:center}
+#zz .mini-hoja__panel{max-height:94%}
+#zz .mini-hoja__cuerpo{padding-top:4px}
+#zz.con-atras .mini-hoja__cab{padding-left:18px;gap:12px}
+#zz .zz-volver{order:-1}
+#zz .zz-volver::after{background-image:var(--fk-glifo-volver)!important}
+.zz-lista{display:flex;flex-direction:column;gap:6px}
+.zz-fila{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:9px 16px;border:0;border-radius:14px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary);font:inherit;text-align:left}
+.zz-lista>:first-child{border-top-left-radius:28px;border-top-right-radius:28px}
+.zz-lista>:last-child{border-bottom-left-radius:28px;border-bottom-right-radius:28px}
+.zz-fila>.icon{flex:none;--fk-icon-size:32px;width:32px;height:32px}
+.zz-fila b{display:block;font-size:1rem;line-height:1.25;font-weight:600}
+.zz-fila small{display:block;margin-top:2px;font-size:.875rem;line-height:1.3;color:var(--fk-text-secondary)}
+.zz-fila>span{flex:1;min-width:0}
+.zz-fila .zz-va{flex:none;font-weight:600;font-size:1rem;white-space:nowrap}
+.zz-fila .zz-pide{text-decoration:underline;text-underline-offset:3px}
+.zz-fila>.icon.zz-ch{--fk-icon-size:18px;width:18px;height:18px}
+.zz-t{margin:0;font-size:1rem;line-height:1.5;color:var(--fk-text-primary)}
+.zz-t b{font-weight:700}
+.zz-tabs{display:grid;grid-template-columns:repeat(3,auto);gap:5px}
+.zz-tabs button{min-height:46px;padding:4px 6px;border:0;border-radius:14px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary);font:inherit;font-size:.9375rem;font-weight:600}
+.zz-tabs button:first-child{border-radius:26px 14px 14px 26px}.zz-tabs button:last-child{border-radius:14px 26px 26px 14px}
+.zz-tabs button[aria-current]{background:var(--fk-metal-acero);color:#fff}
+.zz-paso{display:flex;flex-direction:column;gap:12px;padding:6px 6px 4px}
+.zz-abre{border-radius:14px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);overflow:hidden;flex:none}
+.zz-abre>.zz-fila{background:none;box-shadow:none;border-radius:0}
+.zz-abre>.zz-paso{padding:2px 18px 16px;gap:8px}
+.zz-cuenta{display:flex;flex-direction:column;gap:0;padding:6px 18px 0;border-radius:28px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);overflow:hidden}
+.zz-cuenta p{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;margin:0;font-size:1rem;color:var(--fk-text-primary)}
+.zz-cuenta p b{font-weight:600;white-space:nowrap}
+.zz-cuenta p:last-child{margin:6px -18px 0;padding:10px 18px;background:var(--fk-pz-suave);font-weight:600}
+.zz-cuenta p:last-child b{font-size:1.625rem;font-weight:800;letter-spacing:-.03em}
+.zz-rot{margin:0 6px -4px;font-size:.875rem;color:var(--fk-text-secondary)}
+.zz-cifra{text-align:center;padding:4px 0 6px}
+.zz-cifra strong{display:block;font-size:3rem;line-height:1.05;font-weight:800;letter-spacing:-.045em;color:var(--fk-text-primary)}
+.zz-cifra span{font-size:1.0625rem;color:var(--fk-text-primary)}
+.zz-cifra p{margin:12px auto 0;max-width:19rem;font-size:.9375rem;line-height:1.45;color:var(--fk-text-secondary);text-wrap:balance}
+.zz-rej{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.zz-rej button,.zz-dos button,.zz-solo{min-height:58px;padding:6px 10px;border:0;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary);font:inherit;font-size:1rem;font-weight:600}
+.zz-rej button:nth-child(1){border-radius:28px 14px 28px 14px}.zz-rej button:nth-child(2){border-radius:14px 28px 14px 28px}
+.zz-rej button:nth-child(3){border-radius:14px 28px 28px 14px}.zz-rej button:nth-child(4){border-radius:28px 14px 14px 28px}
+.zz-rej button:last-child{grid-column:1/-1;border-radius:14px 14px 28px 28px}
+.zz-dos{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.zz-dos button{min-height:52px;font-size:.9375rem}.zz-dos button:first-child{border-radius:26px 14px 14px 26px}.zz-dos button:last-child{border-radius:14px 26px 26px 14px}
+#zz .mini-hoja__pie .zz-solo{width:100%;min-height:52px;border-radius:26px}
+#zz .zz-que{align-self:center;min-height:44px;border:0;background:none;color:var(--fk-text-primary);font:inherit;font-size:1rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#zz .mini-hoja__sub{font-size:.9375rem}
+.zz-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 6px 2px}
+.zz-total span{font-size:1rem;color:var(--fk-text-primary)}.zz-total b{font-size:1.75rem;font-weight:800;letter-spacing:-.04em}
+#zz-fila{margin:12px 0 10px;border-radius:28px}
+`;
+const SOMBRILLA = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zz-sombrilla" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.6c.6 0 1.1.5 1.1 1.1v.6c4.900.5 8.900 4.200 9.300 9.100 0 .6-.6.9-1.100.6-1.300-.9-3-.9-4.200.1-.4.300-.9.300-1.300 0-.8-.6-1.700-.9-2.700-.9v7c0 1.900-1.300 3.200-3 3.200-1.600 0-2.900-1.200-3-2.800 0-.7.500-1.200 1.100-1.200s1 .4 1.100 1c.1.500.4.800.8.800.5 0 .8-.4.800-1v-7c-1 0-1.900.3-2.700.9-.4.300-.9.300-1.300 0-1.200-1-2.900-1-4.200-.1-.5.300-1.100 0-1.100-.6.400-4.900 4.400-8.600 9.300-9.100v-.6c0-.6.500-1.100 1.100-1.100z"/></symbol></svg>';
+
+const ico = (i, c = '') => `<svg class="icon ${c}" aria-hidden="true"><use href="#${i}"/></svg>`;
+const parr = (l) => l.map(([k, t]) => `<p class="zz-t"><b>${k}:</b> ${t}</p>`).join('');
+const ir = (a) => `data-ir="${a}"`;
+const fila = (c, titulo, sub, a, va = ico('i-chevron-right', 'zz-ch')) => `<button class="zz-fila" ${ir(a)}>${ico(c.ico)}<span><b>${titulo}</b>${sub ? `<small>${sub}</small>` : ''}</span>${va}</button>`;
+const suma = (c) => `<div class="zz-cuenta">${c.cuenta.map(([k, v]) => `<p><span>${k}</span><b>${v}</b></p>`).join('')}</div>`;
+const lista = (h) => `<div class="zz-lista">${h}</div>`;
+const listo = (a = 'mis') => `<button class="btn btn-primary" ${ir(a)}>Entendido</button>`;
+
+/** Cada pantalla: título, línea, cuerpo, pie y a dónde vuelve. */
+export function pantalla(id, opcion = 'C') {
+  const [op, cual, paso] = id.split('-');
+  const c = COBROS.find((x) => x.id === cual);
+  if (id === 'cual') return { t: '¿Cuál tarjeta tienes?', s: 'Casi siempre está escrito en la tarjeta', c: `<div class="zz-rej">${['Clásica', 'Oro', 'Platinum', 'Black', 'Otra, o no sé'].map((n, i) => `<button ${ir(i === 4 ? 'otro' : 'confirma')}>${n}</button>`).join('')}</div>` };
+  if (id === 'confirma') return { t: '¿Te cobran esta cuota de manejo?', atras: 'cual',
+    c: `<div class="zz-cifra"><strong>$32.900</strong><span>al mes</span><p>Es la de Bancolombia Clásica desde el 1 de diciembre de 2026, sin IVA. Compárala con tu extracto.</p></div><button class="zz-que" ${ir({ A: 'A-manejo-1', B: 'B-manejo', C: 'C-manejo' }[opcion])}>¿Qué es la cuota de manejo?</button>`,
+    p: `<button class="btn btn-primary" ${ir('mis')}>Sí, me cobran eso</button><div class="zz-dos"><button ${ir('otro')}>Es otro valor</button><button ${ir('gratis')}>No me la cobran</button></div>` };
+  if (op === 'A' && !cual) return { t: 'Qué te puede cobrar', s: 'Toca uno para entenderlo', c: lista(COBROS.map((x) => fila(x, x.n, x.corta, `A-${x.id}-1`)).join('')) };
+  if (op === 'A') { const n = Number(paso);
+    return { t: c.n, atras: 'A', c: `<div class="zz-tabs">${[c.id === 'interes' ? 'Qué son' : 'Qué es', 'Un ejemplo', 'Ten en cuenta'].map((x, i) => `<button ${ir(`A-${cual}-${i + 1}`)}${i + 1 === n ? ' aria-current="step"' : ''}>${x}</button>`).join('')}</div><div class="zz-paso">${n === 1 ? parr(c.que) : n === 2 ? parr([['Ejemplo', c.ej]]) : parr(c.ojo)}</div>`,
+      p: n < 3 ? `<button class="btn btn-primary" ${ir(`A-${cual}-${n + 1}`)}>${n === 1 ? 'Ver un ejemplo' : 'Seguir'}</button>` : listo('A') }; }
+  if (op === 'B') return { t: 'Qué te puede cobrar', s: 'Toca uno y se abre ahí mismo', c: lista(COBROS.map((x) => x.id === cual
+    ? `<div class="zz-abre">${fila(x, x.n, '', 'B', ico('i-chevron-up', 'zz-ch'))}<div class="zz-paso">${parr([...x.que, ['Ejemplo', x.ej], ...x.ojo])}</div></div>`
+    : fila(x, x.n, cual ? '' : x.corta, `B-${x.id}`, ico('i-chevron-down', 'zz-ch'))).join('')) };
+  if (op === 'C' && !cual) return { t: '¿Qué me cobran si...?', s: 'Escoge lo que haces con tu tarjeta', c: lista(COBROS.map((x) => fila(x, x.si, '', `C-${x.id}`)).join('')) };
+  if (op === 'C' && !paso) return { t: c.id === 'seguro' ? 'Si te pasa algo grave' : ({ manejo: 'Si no usas la tarjeta', interes: 'Si pagas a cuotas', moneda: 'Si compras en dólares', avance: 'Si sacas efectivo' })[c.id], s: `Se llama: ${c.id === 'avance' ? 'avance' : c.id === 'moneda' ? 'comisión por compra en otra moneda' : c.n.toLowerCase()}`, atras: 'C',
+    c: `<p class="zz-t" style="margin:0 6px 2px">${c.una}</p><p class="zz-rot">Ejemplo</p>${suma(c)}`, p: `${listo('C')}<button class="zz-solo" ${ir(`C-${cual}-mas`)}>Saber más</button>` };
+  if (op === 'C') return { t: c.n, atras: `C-${cual}`, c: `<div class="zz-paso">${parr([...c.que, ...c.ojo])}</div>`, p: listo('C') };
+  if (op === 'V') return { t: 'Qué te puede cobrar', s: 'Con los valores de tu tarjeta', c: `<div class="zz-total"><span>Tenerla un año te cuesta</span><b>$454.800</b></div>${lista([['$32.900', 'Al mes'], ['2,1 %', 'Al mes. Desde la segunda cuota'], ['3 %', 'De cada compra. Lo escribiste tú'], ['$7.400', 'Por cada retiro en la app'], ['$5.000', 'Al mes. Lo escribiste tú']].map(([v, s], i) => fila(COBROS[i], ['Cuota de manejo', 'Intereses', 'Otra moneda', 'Sacar efectivo', 'Seguro de vida'][i], s, `C-${COBROS[i].id}`, `<span class="zz-va">${v}</span>`)).join(''))}<p class="zz-rot" style="margin-top:2px">Es la cuota más el seguro, por 12 meses. No cuenta intereses ni compras.</p>`, p: listo() };
+}
+
+/** Pinta una pantalla sobre Mis cuentas. `mis` es la sección, con la fila nueva. */
+export async function pintar(id, { op = 'C' } = {}) {
+  const { htmlMiniHoja } = await import('/modules/ui/mini-hoja.js');
+  if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = CSS; document.head.append(s); document.body.insertAdjacentHTML('beforeend', SOMBRILLA); }
+  document.getElementById('zz')?.remove(); document.getElementById('zz-fila')?.remove();
+  document.getElementById('tesoreria-transferir')?.insertAdjacentHTML('afterbegin', `<button id="zz-fila" class="zz-fila" ${ir(op)}>${ico('i-percent')}<span><b>${op === 'C' ? '¿Qué me cobra esta tarjeta?' : 'Qué te puede cobrar'}</b><small>Cinco cobros, con ejemplos</small></span>${ico('i-chevron-right', 'zz-ch')}</button>`);
+  if (id === 'mis' || id === 'hoy') return;
+  const x = pantalla(id, op);
+  const o = document.createElement('div'); o.id = 'zz'; o.className = `modal-overlay${x.atras ? ' con-atras' : ''}`; o.setAttribute('data-open', '');
+  o.innerHTML = `<div class="modal con-mini" style="height:100%"><form>${htmlMiniHoja({ id: 'zz-mini', titulo: x.t, sub: x.s ?? null, cuerpo: x.c, pie: x.p ?? '' })}</form></div>`;
+  document.body.append(o);
+  const mini = document.getElementById('zz-mini'); mini.hidden = false;
+  mini.querySelector('.mini-hoja__cerrar').dataset.ir = 'mis';
+  if (x.atras) mini.querySelector('.mini-hoja__cab').insertAdjacentHTML('afterbegin', `<button type="button" class="mini-hoja__cerrar zz-volver" aria-label="Volver" ${ir(x.atras)}><svg class="icon"></svg></button>`);
+}

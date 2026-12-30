@@ -107,7 +107,7 @@ Escogido no es aprobado
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
-- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. **Sigue:** el diseño, después de Primera impresión.
+- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. Rama `claude/project-thread-c3kyib`. **Sigue:** que escoja entre tres diseños, ya mostrados.
 
 ---
 

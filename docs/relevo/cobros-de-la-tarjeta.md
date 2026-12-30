@@ -1,6 +1,6 @@
 # Lo que cobra el banco por la tarjeta de crédito
 
-> **Para qué sirve este archivo:** lo que decidió Esteban el 2026-12-30 sobre la cuota de manejo, el seguro y el aviso de valores aproximados, con lo comprobado en cada banco. **Estado:** decidido en el chat; sin dibujar ni programar.
+> **Para qué sirve este archivo:** lo que decidió Esteban el 2026-12-30 sobre la cuota de manejo, el seguro y el aviso de valores aproximados, con lo comprobado en cada banco. **Estado:** tres opciones dibujadas y mostradas el 2026-12-30; falta que escoja. Sin programar.
 > Se cruza con [`tarjeta-de-credito.md`](tarjeta-de-credito.md) y con el [ADR 372](../DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md) D5. Al programarlo lleva su propio ADR.
 
 ## Lo que decidió
@@ -20,6 +20,17 @@
 - No va en las cuentas de ahorro: ahí la cuota crea un gasto fijo.
 - **Solo en Avanzado:** seguro de vida deudor, comisión por comprar en otra moneda, si cobra interés desde la primera cuota y, calculado, cuánto cuesta al año tener la tarjeta.
 - El aviso, en Ajustes con los valores al día. En los términos, dentro del PR 303.
+
+## Las tres opciones dibujadas, falta que escoja
+
+Se montan sobre la app con [`cobros-diseno/pantallas.js`](cobros-diseno/pantallas.js). Datos inventados.
+
+1. **"¿Qué me cobran si...?", recomendada:** se escoge lo que se hace (pago a cuotas, compro en dólares). Sale una frase, un ejemplo y "Saber más".
+2. **Paso a paso:** los cobros por su nombre; cada uno en "Qué es", "Un ejemplo" y "Ten en cuenta".
+3. **Una sola lista** que se abre ahí mismo. Obliga a deslizar.
+
+- **Igual en las tres:** "¿Cuál tarjeta tienes?", "¿Te cobran esta cuota de manejo?" y, bajo la tarjeta, la fila "¿Qué me cobra esta tarjeta?". Avanzado ve los valores y cuánto cuesta al año.
+- **Provisional:** la sombrilla del seguro; falta escoger el ícono entre varias ideas.
 
 ## La explicación de cada cobro
 
