@@ -12,7 +12,11 @@
 
 ## 1. Cómo trabajamos
 
-**Tino es lo último que se crea en cada ventana** (Astrid, 2026-12-30; vale para las cuatro cuentas). Primero quedan aprobados el texto y las casillas: así se sabe cuánto espacio le queda. Antes no se hace boceto, ni prompt, ni opciones. Lo que se le ocurra a alguien se anota acá.
+**Tino es lo último que se crea en cada ventana** (Astrid, 2026-12-30; vale para las cuatro cuentas). La idea no es llenar la pantalla de él, sino saber en qué espacio ponerlo:
+
+1. Primero se ve cómo queda la información, hasta que el texto y las casillas estén aprobados.
+2. Después se mira si cabe ahí, y en qué lugar. **Una ventana puede quedar sin él.**
+3. Solo entonces se hacen el boceto y el prompt. Lo que se le ocurra a alguien antes se anota acá.
 
 Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
@@ -36,7 +40,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **1. Nunca está por estar.** En cada ventana tiene una razón que se dice en una línea: muestra, pregunta, escucha o señala algo de ahí. Si no la hay, no va. Un dibujo prestado que no cuenta de qué trata el lugar, tampoco ([339](../DECISIONS/339-un-tino-para-cada-categoria.md) D2).
 
-**2. Grande o no sale.** Nunca se encoge para caber.
+**2. Grande o no sale.** Nunca se encoge para caber, ni se le abre espacio a la fuerza: si lo que deja la información no le alcanza, esa ventana va sin él.
 
 - La medida es "¿Qué quieres anotar?" en 393 x 787: cerca del 80 % del ancho, sin tapar texto ([imagen](../aprobado/registrar-1.jpg)).
 - Si el alto que le queda es menos del 55 % del ancho de la pantalla, no sale. Las casillas crecen y la parte verde se acorta: nada queda vacío.
@@ -60,7 +64,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **Si solo falla una parte, se corrige esa parte,** no todo el dibujo: `node docs/relevo/tino/completar.cjs` pone el dibujo real en su lugar y puntea lo que cambia (ejemplo: la cara de Gasté).
 
-**4. Primero la información.** Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede apoyarse sobre el borde de una casilla si no tapa su ícono ni su texto, y la casilla se toca completa, también debajo de la mano (Astrid, 2026-12-29). Lo que estorba es tapar información, como hizo el carriel con "Gasté". Gasté y Retiré, ya aprobados, se quedan igual.
+**4. Primero la información.** Se acomoda ella, y él ocupa lo que quede. Ninguna casilla se baja, se encoge ni deja un vacío por él. Una mano puede apoyarse sobre el borde de una casilla si no tapa su ícono ni su texto, y la casilla se toca completa, también debajo de la mano (Astrid, 2026-12-29). Lo que estorba es tapar información, como hizo el carriel con "Gasté". Gasté y Retiré, ya aprobados, se quedan igual.
 
 **5. Actúa según el lugar; la gracia, solo cuando haga falta** (Astrid, 2026-12-28 y 29; vale para las cuatro cuentas). Lo que hace, lo que lleva y **la cara** cuentan qué pasa ahí. **Primero, entrañable:** la ternura encariña más que el chiste, y no todo debe ser gracia.
 
