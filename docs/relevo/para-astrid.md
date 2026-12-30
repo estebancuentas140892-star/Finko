@@ -18,7 +18,7 @@
 
 ## 2. Registrar
 
-**Rama** `claude/registrar-me-llego`, PR 281, ADR 381. En el lienzo, el tablero `project/R-seccion.dc.html`.
+**Rama** `claude/registrar-me-llego`, PR 281, ADR 381. En el lienzo, el tablero `project/R-seccion.dc.html`. **Se empieza por** [la guía](https://github.com/estebancuentas140892-star/Finko/blob/claude/registrar-me-llego/docs/relevo/factura-al-final/para-seguir/README.md): trae las imágenes, la muestra para tocar y las herramientas para dibujar más.
 
 **Escogido por Carlos Mario,** todo en "Anotar un gasto":
 
@@ -30,10 +30,10 @@
 
 **Falta, en este orden:**
 
-1. Cómo se ve lo ya escrito y el recibo guardado. Hay tres opciones; no ha escogido.
-2. "Cambiar una respuesta", con el aspecto nuevo: tres opciones.
+1. Cómo se ve lo ya escrito y el recibo guardado. Hay tres opciones y se recomienda la 1, con su chulito (`para-seguir/pantallas/por-escoger-ya-escrito.webp`); no ha escogido.
+2. "Cambiar una respuesta", con el aspecto nuevo: tres opciones, sin empezar.
 3. Que decida si al leer un documento o pegar un mensaje también sale la factura, como al hablar. Se recomienda que sí.
-4. Dibujar los casos: dejar vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Otro día, Ver más, celular pequeño y letra grande.
+4. La factura cuando se abre después. Y los casos: dejar vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Otro día, Ver más, celular pequeño y letra grande.
 5. Su visto: "apruebo Anotar un gasto".
 6. Recibí, Presté, Retiré y Transferí, de a uno. En el lienzo dicen "DISEÑO ANTERIOR".
 7. Con la sección aprobada, traer `main` a la rama (choca en 11 archivos), programar y probar. Mandan las reglas de `main`: el cuidado en naranja o ámbar (ADR 395). De íconos queda una sola línea en DISENO, la del PR 298.
@@ -56,6 +56,6 @@
 
 ## Qué espera a Carlos Mario
 
-- El visto de "Anotar un gasto" y las decisiones 1, 2 y 3 de Registrar.
+- El visto de "Anotar un gasto" y las decisiones 1, 2 y 3 de Registrar. También, si el micrófono se enciende solo tras tres usos.
 - Arriendo y el grupo 4 de íconos.
 - Unir los PR 298 y 300. El 281 no se une hasta aprobar y probar.
