@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### fix(calendario): el total cuenta lo atrasado de otros meses · 2026-12-30
+
+SW v1192. [ADR 402](DECISIONS/402-el-calendario-cuenta-lo-atrasado.md).
+
+- "Te falta en..." y "Sale" suman lo que quedó sin pagar de antes, solo en el mes en curso. Otro mes dice lo suyo.
+- Un mes sin fechas ya no dice "despejado" si hay algo atrasado.
+
 ### docs(metodo): Claude Code dibuja en el lienzo · 2026-12-30
 
 Regla de Esteban, para las cuatro cuentas. [METODO](METODO.md), sección 4. Reemplaza la del 2026-12-24.

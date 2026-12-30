@@ -11,9 +11,9 @@
 | Sobre... | Manda | Por qué |
 |---|---|---|
 | las reglas de diseño | **este archivo** | "Contexto", en el lienzo, es su copia |
-| una pantalla que ya está en la app | **la app y su ADR** | es lo que se usa |
-| una pantalla aprobada sin programar | **el lienzo** | es lo último aprobado |
-| un color, un tamaño o un espacio | **`tokens.css` y `themes.css`** | con pruebas |
+| una pantalla en la app | **la app y su ADR** | es lo que se usa |
+| una aprobada sin programar | **el lienzo** | es lo último aprobado |
+| un color, tamaño o espacio | **`tokens.css` y `themes.css`** | con pruebas |
 
 **Para que sigan iguales:**
 
@@ -97,7 +97,7 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, solo en una lista larga. El botón principal siempre se ve.
 - **Sin huecos.** Lo corto, centrado; lo largo, a la izquierda ([400](DECISIONS/400-como-se-distribuye-el-texto.md)).
 - **Con una mano.** Abajo se toca, arriba se lee. **Arriba, volver a la izquierda y cerrar a la derecha.** Las secciones, sin flecha. Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
-- **Guiar, sí; lo obvio, no.** Si sin esa ayuda se entiende igual, no va. Cada pregunta, una vez.
+- **Guiar, sí; lo obvio, no.** Cada pregunta, una vez. Lo que confunde, con [signo de pregunta por nivel](contexto/niveles.md).
 - **Explicar un cobro:** qué es, cuándo pasa, quién paga, quién recibe y un ejemplo con cifras. Antes, qué se puede entender mal ([ver](relevo/cobros-de-la-tarjeta.md)).
 - Ninguna palabra se parte ni cifra se corta. Baja antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5), 3 a 1 en gráficas. Una comparación no parece botón. Color, nunca solo.
@@ -125,6 +125,6 @@ Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, solo si el usuario lo qu
 
 ## 8. Al recibir un diseño aprobado
 
-1. Mirar todos sus casos y compararlo con la app y este archivo. Decir qué choca.
+1. Compararlo, en todos sus casos, con la app y este archivo. Decir qué choca.
 2. Usar lo que hay; lo nuevo, a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
-3. Escribir el ADR, con lo que se apartó del lienzo y por qué. Desde ahí manda.
+3. Escribir el ADR: qué se apartó del lienzo y por qué. Desde ahí manda.

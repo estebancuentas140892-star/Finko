@@ -1,6 +1,6 @@
 # El dato para pagar: la llave, la referencia o el contrato
 
-> **Para qué sirve este archivo:** la propuesta para guardar en cada deuda y pago fijo el dato que se olvida, y copiarlo con un toque. **Estado:** Esteban la pidió el 2026-12-30. La escogió ese día, entre tres opciones; **falta su visto en el lienzo.** Sin programar.
+> **Para qué sirve este archivo:** la propuesta para guardar en cada deuda y pago fijo el dato que se olvida, y copiarlo con un toque. **Estado:** Esteban la pidió el 2026-12-30. La escogió ese día, entre tres opciones; **falta su visto en el lienzo.** En pausa: se deja ahí hasta su turno, porque vamos en Primera impresión (Esteban). Sin programar.
 > Al programarlo lleva su propio ADR, que cambia el [175](../../DECISIONS/175-a-donde-se-paga.md).
 
 ## Lo que pidió
@@ -25,6 +25,7 @@ La deuda perdió el dato al rehacerse su hoja (`modules/ui/recibo-deuda.js` no l
 - **Sin el dato:** "Guarda el dato para pagar". Con una persona empieza en la llave; con una empresa, en la referencia. Es opcional.
 - **Al tocar el dato** se ve completo, y debajo "Cambiar". Ahí también se quita, con "Deshacer".
 - **Cada tipo guarda lo suyo:** alguien puede tener llave y cuenta, cada una con su "Copiar".
+- **En Principiante,** "Su llave de Bre-B" lleva [signo de pregunta](../../contexto/niveles.md). Fuentes: [qué es](https://www.banrep.gov.co/es/bre-b/preguntas-frecuentes/que-es-la-llave-en-bre-b-y-para-que-se-necesita) y [cuáles hay](https://www.banrep.gov.co/es/bre-b/preguntas-frecuentes/cuales-tipos-de-llaves-puedo-tener).
 - **Ya pagado,** el dato sigue ahí. Hoy desaparece.
 - **Descartado:** junto a "Ya lo pagué" (en una deuda toca deslizar) y en una ventana "Ir a pagar" (un toque más).
 
@@ -51,4 +52,4 @@ Claro y oscuro; 320, 360 y 393 px; letra al 130 %; una llave de correo muy larga
 
 **Para rehacerlo:** [`pantallas.js`](pantallas.js) lo dibuja sobre la app y [`tablero.mjs`](tablero.mjs) arma el cuadro `Q-pagar` del lienzo.
 
-**Sigue:** esperar su "aprobado". Después, el ADR, programarlo en `recibo-fijo.js` y `recibo-deuda.js`, y probarlo en los tres niveles.
+**Sigue:** en el turno de Fijos y Deudas, revisarlo con Esteban y esperar su "aprobado". Después, el ADR, programarlo en `recibo-fijo.js` y `recibo-deuda.js`, y probarlo en los tres niveles.

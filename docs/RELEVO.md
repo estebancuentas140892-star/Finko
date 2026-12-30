@@ -66,7 +66,7 @@ Escogido no es aprobado
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242). Tarjeta E.2-2027.
-- **Siguiente paso:** la UVT de `LEGAL_POR_ANIO[2027]`: la prensa dice que ya salió ([dato](relevo/cobros-de-la-tarjeta.md)), falta en la DIAN; el 8 de enero, el IPC.
+- **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, leída, $55.673. El 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
 - En la app desde el PR 298 (SW v1188, [396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
@@ -89,10 +89,8 @@ Escogido no es aprobado
 - **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
 
 ### Fijos y los bancos para escoger (cuenta de Esteban)
-- **Rama:** `claude/project-thread-lug3ai`, ADR 312 y 315. 2026-12-25, 9:30 p. m.
-- **Ya funciona, sin subir:** Fijos, y los bancos con Mercado Pago
-- **Siguiente paso:** probar Fijos completo y publicarlo; después, los bancos
-- **[Dato para pagar](relevo/dato-para-pagar/README.md)** (llave, referencia): rama `claude/project-thread-nuof6j`. En el lienzo
+- **En pausa,** PR 150, ADR 312 y 315. **Sigue:** ajustarlo al 27, probarlo y publicarlo.
+- [Dato para pagar](relevo/dato-para-pagar/README.md), PR 323: en pausa.
 
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
@@ -107,8 +105,12 @@ Escogido no es aprobado
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
+### El 4x1000 y la renta en 2027 (cuenta de Esteban)
+- PR 326, ADR 403: entre cuentas propias no se paga. Listo. **Se espera** ver la ley firmada.
+- **Se espera** su sí: declara quien reciba desde 1.040 UVT (Ley 2646, art. 54; `TOPES_RENTA_UVT`).
+
 ### Los cobros de la tarjeta (cuenta de Esteban)
-- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. Con una duda, nada se carga. **Sigue:** el diseño, después de Primera impresión.
+- [Detalle](relevo/cobros-de-la-tarjeta.md), sin programar. Textos aprobados; los valores, no. **Sigue:** el diseño, después de Primera impresión.
 
 ---
 

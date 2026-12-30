@@ -27,14 +27,15 @@ const FILAS = [
     ['andres', 'copio', 'Toca "Copiar"', 'Ya puede pegarla en la app de su banco. Al volver, el pago sigue abierto.'],
     ['andres', 'ver', 'Toca la llave', 'La ve completa, para compararla. Ahí también la cambia.'],
     ['claro', 'falla', 'El celular no deja copiar', 'Finko se la muestra completa, para escribirla.'],
-    ['dos', 'con', 'Tiene la llave y la cuenta', 'Cada una con su "Copiar".']]],
+    ['dos', 'con', 'Tiene la llave y la cuenta', 'Cada una con su "Copiar".'],
+    ['andres', 'que', 'En Principiante, toca "Su llave de Bre-B"', 'Finko le explica qué es. "Entendido" la cierra.', { nivel: 'principiante' }]]],
   ['quien', 'Con cada quien', [
     ['jfk', 'con', 'Un crédito', 'Hoy no se puede. Guarda la referencia o el número de cuenta para pagar.'],
     ['epm', 'con', 'Un servicio público', 'El contrato, aunque el valor cambie cada mes.'],
     ['claro', 'con', 'Un pago vencido', 'El dato sigue ahí.', { vencido: true }],
     ['claro', 'con', 'Ya lo pagó', 'También sigue ahí, para el próximo mes.', { pagado: true }],
-    ['claro', 'con', 'En Principiante', 'Igual en los tres niveles.', { nivel: 'principiante' }],
-    ['jfk', 'con', 'En Avanzado', 'Igual en los tres niveles.', { nivel: 'avanzado' }]]],
+    ['andres', 'signo', 'En Principiante', 'La palabra "llave" lleva un signo de pregunta.', { nivel: 'principiante' }],
+    ['jfk', 'con', 'En Avanzado', 'Igual, sin signos de pregunta. En Intermedio tampoco.', { nivel: 'avanzado' }]]],
   ['cambiar', 'Corregirlo o quitarlo', [
     ['claro', 'ver', 'Toca el número', 'Lo ve completo, con "Cambiar" debajo.'],
     ['claro', 'cambia', 'Toca "Cambiar"', 'La misma ventana, con lo que ya había escrito.'],

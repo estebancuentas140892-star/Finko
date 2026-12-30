@@ -16,6 +16,10 @@ const CSS = `
 .dp--pide{flex-wrap:nowrap;width:100%;border:0;font:inherit;text-align:left}
 .dp--pide b{font-size:1.0625rem;line-height:1.3;font-weight:700}
 .dp--pide .icon:last-child{--fk-icon-size:18px;margin-right:8px}
+.dp__que{position:relative;display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.dp__que::after{content:'';position:absolute;inset:-14px -8px -8px}
+.dp__que .icon{flex:none;--fk-icon-size:18px}
+.dp-par{margin:0;font-size:1.0625rem;line-height:1.45;color:var(--fk-text-primary)}
 .dp-campo{display:flex;align-items:center;min-height:64px;padding:0 20px;border-radius:28px;background:var(--fk-pz-neutra);box-shadow:inset 0 0 0 2.5px var(--fk-border-focus);font-size:1.375rem;font-weight:700;color:var(--fk-text-primary);overflow-wrap:anywhere}
 .dp-campo i{width:2px;height:28px;margin-left:2px;background:currentColor}
 .dp-rot{margin:0 8px -4px;font-size:1rem;line-height:1.35;color:var(--fk-text-primary)}
@@ -41,12 +45,15 @@ const QUIEN = {
   epm: { a: '¿Con qué número pagas EPM?', d: [ref('Contrato', 'el contrato de EPM', '10293847')] },
   jfk: { a: '¿Con qué número pagas JFK?', d: [ref('Referencia', 'la referencia de JFK', '00457788')] },
 };
-const fila = (d, ver, fin) => `<div class="dp${fin ? ' dp--fin' : ''}">${ico(d.ico)}<div class="dp__txt"><span class="dp__k">${junto(d.rotulo)}</span><button type="button" class="dp__v">${ver ? d.valor : d.tapado}</button>${ver ? '<button type="button" class="dp__cambia">Cambiar</button>' : ''}</div><button type="button" class="dp__copia">Copiar</button></div>`;
+/* El signo de pregunta, según el nivel (docs/contexto/niveles.md): la llave, solo en Principiante. */
+const signo = (t) => `<button type="button" class="dp__que" aria-label="Qué es: llave de Bre-B">${junto(t)} ${ico('i-ayuda')}</button>`;
+const QUE_ES = [['Qué es', 'el dato que te da una persona para que le envíes dinero, aunque use otro banco.'], ['Cuál puede ser', 'su celular, su documento, su correo o un código que empieza con @.'], ['Ten en cuenta', 'una llave no es una clave.']];
+const fila = (d, ver, fin, que) => `<div class="dp${fin ? ' dp--fin' : ''}">${ico(d.ico)}<div class="dp__txt"><span class="dp__k">${que ? signo(d.rotulo) : junto(d.rotulo)}</span><button type="button" class="dp__v">${ver ? d.valor : d.tapado}</button>${ver ? '<button type="button" class="dp__cambia">Cambiar</button>' : ''}</div><button type="button" class="dp__copia">Copiar</button></div>`;
 const pide = (d) => `<button type="button" class="dp dp--pide dp--fin">${ico(d.ico)}<span class="dp__txt"><b>Guarda el dato para pagar</b><span class="dp__k">${d.tipo === 0 ? 'Su llave o su cuenta' : 'La referencia o el contrato'}</span></span>${ico('i-chevron-right')}</button>`;
 const TIPOS = ['Llave de <span style="white-space:nowrap">Bre-B</span>', 'Referencia o contrato', 'Número de cuenta'];
 const PREGUNTA = ['Su llave de Bre-B', 'Cópialo de tu recibo o factura', 'Su número de cuenta'];
 
-/** @param {keyof QUIEN} quien @param {'sin'|'vacio'|'pone'|'mal'|'cuenta'|'con'|'ver'|'copio'|'falla'|'cambia'|'quito'} paso */
+/** @param {keyof QUIEN} quien @param {'sin'|'vacio'|'pone'|'mal'|'cuenta'|'con'|'ver'|'copio'|'falla'|'cambia'|'quito'|'signo'|'que'} paso */
 export async function pintar(quien, paso) {
   const { htmlMiniHoja, abrirMiniHoja } = await import('/modules/ui/mini-hoja.js');
   const { mostrarToast } = await import('/modules/ui/toast.js');
@@ -58,7 +65,7 @@ export async function pintar(quien, paso) {
   const papel = hoja.querySelector('.fijo-papel');
   papel.parentElement.classList.add('dp1');
   const sinDato = ['sin', 'vacio', 'pone', 'mal', 'cuenta', 'quito'].includes(paso);
-  papel.insertAdjacentHTML('afterend', sinDato ? pide(d) : q.d.map((x, i) => fila(x, paso === 'ver' && i === 0, i === q.d.length - 1)).join(''));
+  papel.insertAdjacentHTML('afterend', sinDato ? pide(d) : q.d.map((x, i) => fila(x, paso === 'ver' && i === 0, i === q.d.length - 1, paso === 'signo' || paso === 'que')).join(''));
   if (['vacio', 'pone', 'mal', 'cuenta', 'cambia'].includes(paso)) {
     const tipo = paso === 'cuenta' ? 2 : d.tipo;
     const escrito = { vacio: '', mal: '4111 1111 1111 1111', cuenta: CUENTA.valor }[paso] ?? d.valor;
@@ -66,6 +73,12 @@ export async function pintar(quien, paso) {
       cuerpo: `<p class="dp-rot">${junto(PREGUNTA[tipo])}</p><div class="dp-campo">${escrito}<i></i></div>${paso === 'mal' ? `<p class="dp-mal"><b>${ico('i-alert')} Parece el número de una tarjeta</b><span>Finko no lo guarda</span></p>` : ''}${tipo === 2 ? `<button type="button" class="dp-banco"><span>Bancolombia</span>${ico('i-chevron-down')}</button>` : ''}<div class="dp-tipos" role="group" aria-label="Qué dato es">${TIPOS.map((t, i) => `<button type="button" aria-pressed="${i === tipo}">${t}</button>`).join('')}</div>`,
       pie: `<button type="button" class="ini-boton ini-boton--dinero"${paso === 'vacio' || paso === 'mal' ? ' disabled' : ''}>Guardar</button>${paso === 'cambia' ? `<button type="button" class="ini-hoja__enlace" style="align-self:center;gap:8px">${ico('i-trash')}<span>Quitar este dato</span></button>` : ''}` });
     abrirMiniHoja(document.getElementById('dp-mini'));
+    document.activeElement?.blur();
+  }
+  if (paso === 'que') {
+    hoja.querySelector('#fijo-mini,#deuda-mini').innerHTML = htmlMiniHoja({ id: 'dp-que', titulo: '¿Qué es una llave?', sub: 'Se usa en Bre-B',
+      cuerpo: QUE_ES.map(([a, b]) => `<p class="dp-par"><b>${a}:</b> ${b}</p>`).join(''), pie: '<button type="button" class="ini-boton ini-boton--dinero">Entendido</button>' });
+    abrirMiniHoja(document.getElementById('dp-que'));
     document.activeElement?.blur();
   }
   if (paso === 'copio') mostrarToast({ titulo: `Copiaste ${d.que}` });
