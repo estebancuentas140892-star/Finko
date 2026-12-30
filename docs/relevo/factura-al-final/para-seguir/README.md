@@ -35,7 +35,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 2. Espera su respuesta
 
-1. Si el micrófono se enciende solo tras tres usos (D12).
+Nada más: el micrófono lo enciende siempre la persona (D12).
 
 ## 3. Lo que falta, en orden
 

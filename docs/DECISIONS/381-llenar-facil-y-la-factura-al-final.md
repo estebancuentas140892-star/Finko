@@ -92,7 +92,7 @@ Llenar los datos sobre el dibujo de una factura no se sentía bien en el celular
 - **D50. Al leer un documento o pegar un mensaje también sale la factura** (Carlos Mario, 2026-12-30). Finko llena lo que entendió y se toca lo que se quiera corregir, igual que al hablar (D45). Si falta un dato, lo pide. Descartada: que Tino pregunte uno a uno.
 - **D51. Leer documento y Mensaje, con el aspecto de Gasté** (2026-12-30, `para-seguir/taller/leer.mjs`; propuesta, falta su visto). Tino pide la foto o el mensaje y abajo se toca; mientras lee se ve qué va encontrando y se puede cancelar. Si no se lee o no es un gasto, ofrece repetir o anotar a mano. Reemplaza la ventana encima y la pantalla anterior de "Pegar mensaje". Usa los íconos que ya escogió.
 - **D11. Hablar enseña a decirlo.** Conserva a Tino, los ejemplos y el micrófono apagado del [338](338-la-persona-enciende-el-microfono.md), y suma dos cosas: la frase partida en qué, cuánto y con qué, que cambia al tocar otro ejemplo; y, mientras oye, qué ya entendió y qué falta. Los ejemplos son solo de lo que se escogió: en Gasté, gastos. Una frase sin gasto ("me fue bien hoy") no pone categoría.
-- **D12. Propuesta que cambia el 338 D1:** quien ya habló tres veces entra con el micrófono encendido. Falta el visto.
+- **D12. El micrófono lo enciende siempre la persona** (Carlos Mario, 2026-12-30): sigue el 338 D1. Descartado: que se encienda solo después de hablar tres veces.
 
 ## Alternativas rechazadas
 
