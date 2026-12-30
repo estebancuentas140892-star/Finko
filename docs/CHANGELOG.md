@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-29.
+> Revisado: 2026-12-30.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(primera-impresion): si se equivoca con el nombre · 2026-12-30
+
+SW v1186. [ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D8 y D10, y [392](DECISIONS/392-como-te-llamas-con-paisaje.md) D12. Astrid pidió publicar solo esta parte.
+
+- Lo que falta en el nombre lleva el triángulo naranja con sombrero vueltiao, y la mano de Tino aprieta la casilla dos veces.
+- "Continuar" va en el verde oscuro y con letra más gruesa. En oscuro, la casilla sin aceptar, en arena.
+- Lo demás de la primera vez queda igual: el resto del ADR 394 espera su visto.
+- La pantalla de los niños comparte la mano y el triángulo.
+- Para no pesar más, se fue el estilo viejo de Límites y del menú Más, que nadie usaba.
 
 ### chore(derechos): aviso de derechos · 2026-12-29
 

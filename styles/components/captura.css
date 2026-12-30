@@ -3498,10 +3498,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
     white-space: nowrap;
   }
   #form-gasto-fijo.form-preguntas #gfijo-cuando .gfijo-otras { display: flex; flex-wrap: wrap; }
-  /* "Toda la categoría" o "Solo una parte": juntas si caben; si no, una
-     debajo de la otra, cada una en su línea. */
-  .limite-pasos--lienzo .limite-pasos__modos { display: flex; flex-wrap: wrap; border-radius: 22px; }
-  .limite-pasos--lienzo .limite-pasos__modo { flex: 1 1 calc(50% - 4px); min-width: auto; max-width: 100%; padding-inline: 12px; white-space: nowrap; }
   #form-gasto-fijo.form-preguntas #gfijo-cuando .gfijo-otras .chip-fecha { flex: 1 1 calc(50% - 4px); min-width: auto; max-width: 100%; white-space: nowrap; }
   /* La fila de la fecha: si el rótulo y la fecha no caben juntos, la
      fecha baja, a la derecha. */
@@ -3545,12 +3541,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   #form-gasto-fijo.form-preguntas #gfijo-cuando .gfijo-otras .chip-fecha { min-height: 44px; }
   /* El nombre sin empresa: el campo llena su tarjeta. */
   #form-gasto-fijo .gfijo-sin-empresa .gfijo-servicio__campo { align-self: stretch; min-height: 44px; }
-  /* "Nuevo límite": el riel, las partes y los montos sugeridos conservan su
-     tamaño y su zona llega a 44; el campo del monto, al menos 44 de ancho. */
-  .limite-pasos--lienzo :is(.limite-pasos__modo, .limite-pasos__parte, .limite-monto__sugerido) { position: relative; }
-  .limite-pasos--lienzo .limite-pasos__modo::after { content: ''; position: absolute; inset: -4px 0; }
-  /* El seudo se mide desde dentro del borde: se suma su grosor. */
-  .limite-pasos--lienzo .limite-pasos__parte::after { content: ''; position: absolute; inset: -4px -2px; }
   .limite-monto__sugerido::after { content: ''; position: absolute; inset: -5px -1px; }
   .limite-monto__campo { min-width: 44px; }
   /* La papelera de la ficha del fijo va junto a la ✕, en su misma capa: la
@@ -3565,7 +3555,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   /* Contraste: las iniciales de una persona, el monto de la parte elegida y
      las iniciales del nombre escrito sobre el papel (siempre claro). */
   .deuda-con__avatar { color: color-mix(in srgb, var(--fk-section-accent) 45%, var(--fk-text-primary)); }
-  .limite-pasos--lienzo .limite-pasos__parte--on .limite-pasos__parte-monto { color: var(--fk-text-secondary); }
   #form-gasto-fijo .factura .gfijo-servicio__iniciales {
     background: color-mix(in srgb, var(--fk-familia, #8c5f07) 22%, #fff);
     color: var(--fk-factura-tinta);

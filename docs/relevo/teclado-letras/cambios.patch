@@ -1,0 +1,2411 @@
+diff --git a/docs/DECISIONS/219-captura-guiada.md b/docs/DECISIONS/219-captura-guiada.md
+index 578c696a3..3ec25cd8f 100644
+--- a/docs/DECISIONS/219-captura-guiada.md
++++ b/docs/DECISIONS/219-captura-guiada.md
+@@ -1,6 +1,6 @@
+ # ADR 219 - Captura guiada: siempre hay un control abierto y una sola manera de avanzar
+ 
+-**Estado:** Aceptada. En curso: GUI.1 y GUI.2 cerradas (2026-12-06, publicadas juntas: la fila del paso solo cabe con el pie que GUI.2 quita) GUI.3, GUI.4, GUI.5a y GUI.7 (2026-12-06), GUI.6 entera y GUI.5b (2026-12-09); sigue GUI.5c (la categoría nueva de un gasto); falta probarla en teléfonos reales (GUI.0 y GUI.8).
++**Estado:** Aceptada. En curso: GUI.1 y GUI.2 cerradas (2026-12-06, publicadas juntas: la fila del paso solo cabe con el pie que GUI.2 quita) GUI.3, GUI.4, GUI.5a y GUI.7 (2026-12-06), GUI.6 entera y GUI.5b (2026-12-09); GUI.5c ya no hace falta: el [ADR 393](393-los-nombres-con-el-teclado-del-celular.md) quita el teclado de letras (D4, D5 y D7); falta probarla en teléfonos reales (GUI.0 y GUI.8).
+ **Fecha:** 2026-12-06
+ **Autores:** el pedido de Esteban ("vamos a aplicar los cambios sugeridos en este enlace"), con el lienzo de Claude Design "Finko · Captura guiada" (`https://claude.ai/artifact/PFg3fwBgkFxKyypSrmxwxM`, fuera del repo: diagnóstico, tres alternativas, la recomendación con cinco decisiones, la arquitectura de interacción, los dos teclados, el flujo de una deuda, las transiciones, los estados, la aplicación a cada formulario, los anchos y las etapas); Claude Opus 5.5 (implementación). Las cinco decisiones que el lienzo deja "para tu visto bueno" se toman con la opción que recomienda: el pedido es aplicar el lienzo tal cual, como se hizo con los lienzos anteriores (ADR 218, ADR 216).
+ **Relación:** **Cambia** el [ADR 208](208-papel-y-teclado.md) D1 (sin barra de pasos ni Atrás en el papel) y D7 (el dinero se confirma con "Listo"), el [ADR 218](218-un-teclado-para-cada-dato.md) D1 (el pie aparte bajo el teclado) y D9 (nombres con el teclado del teléfono), y hace una excepción al [ADR 199](199-inicio-gastos-y-movimientos-en-todos-los-telefonos.md) (la zona de 44 px) para las teclas de letras. **Completa** el [ADR 209](209-un-papel-para-cada-operacion.md) y el [ADR 216](216-formularios-de-ahorro-con-la-tarjeta-viva.md) con los formularios que todavía preguntan sin vista previa, y **amplía** el [ADR 142](142-formularios-por-tarea.md) D10 (Tino en la ayuda). **Respeta** el [ADR 156](156-registrar-gasto-en-el-telefono-tablero-integral.md) D4 (Nuevo gasto sin salida al teclado del teléfono), el [ADR 142](142-formularios-por-tarea.md) D8 (guardar es un botón ancho con verbo y cifra) y el contrato de siempre: los cálculos, `validar*`, `normalizar*`, los nombres de los campos, el `FormData` y `fk_v1` no cambian; sin migración. Escritorio no cambia.
+diff --git a/docs/DECISIONS/393-los-nombres-con-el-teclado-del-celular.md b/docs/DECISIONS/393-los-nombres-con-el-teclado-del-celular.md
+new file mode 100644
+index 000000000..76c7073b0
+--- /dev/null
++++ b/docs/DECISIONS/393-los-nombres-con-el-teclado-del-celular.md
+@@ -0,0 +1,22 @@
++# ADR 393: los nombres se escriben con el teclado del celular
++
++- **Fecha:** 2026-12-29
++- **Estado:** En curso. Programado; falta probarlo completo y publicarlo.
++- **Alcance:** toda pregunta que pide un nombre en el teléfono. Reemplaza el [219](219-captura-guiada.md) D4, D5 y D7. El teclado de los valores no cambia ([387](387-el-teclado-hace-cuentas.md)).
++
++## Contexto
++
++Finko traía su propio teclado de letras en nueve preguntas: a quién le debes o le prestaste, la entidad, el gasto fijo sin logo, la categoría nueva, la reserva, la meta, la inversión y el ingreso. Astrid pidió quitarlo: el del celular corrige, completa, trae tildes, dictado y el tamaño que cada persona ya escogió. Quien usa un lector de pantalla también lo tiene aprendido.
++
++## Decisión
++
++- **D1. Un nombre abre el teclado del celular.** Finko solo pone el suyo donde ayuda: los valores, la calculadora y el código de familia.
++- **D2. Lo que Finko ya conoce sigue saliendo,** encima, en la bandeja: "Juan Diego, ya está en Finko". Evita que la misma persona quede dos veces. La fila aparece solo si hay algo que sugerir.
++- **D3. "Siguiente" va en el pie de la bandeja,** siempre a la vista, y Enter del teclado hace lo mismo.
++- **D4. La mayúscula la pone el teclado del celular.** Finko ya no cambia lo que la persona escribe: "CDT" queda "CDT".
++- **D5. Se va todo su código:** la pieza, sus estilos, su ícono y sus pruebas.
++
++## Alternativas rechazadas
++
++- **Dejar los dos, con un botón para cambiar:** es una decisión más en cada pregunta, y casi nadie prefiere el nuestro.
++- **Quitar también las sugerencias:** el celular no sabe a quién le debe la persona.
+diff --git a/docs/DECISIONS/README.md b/docs/DECISIONS/README.md
+index 06ebb89e0..1dafb8b61 100644
+--- a/docs/DECISIONS/README.md
++++ b/docs/DECISIONS/README.md
+@@ -226,7 +226,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
+ | 216 | [Los formularios de Ahorro con la tarjeta viva](216-formularios-de-ahorro-con-la-tarjeta-viva.md) | Vigente |
+ | 217 | [¿Dónde lo guardas?: saldo o separado, y el espacio de cada entidad](217-donde-lo-guardas-por-entidad.md) | Vigente |
+ | 218 | [Un teclado para cada dato: una sola bandeja y el control según el dato](218-un-teclado-para-cada-dato.md) | Vigente |
+-| 219 | [Captura guiada: siempre hay un control abierto y una sola manera de avanzar](219-captura-guiada.md) | Vigente |
++| 219 | [Captura guiada: siempre hay un control abierto y una sola manera de avanzar](219-captura-guiada.md) | Vigente (D4, D5 y D7: ver 393) |
+ | 220 | [Tino sin fondo en toda la app](220-tino-sin-fondo.md) | Vigente |
+ | 221 | [Mostrar centavos, una opción de Configuración](221-mostrar-centavos.md) | Vigente |
+ | 222 | [Gastos fijos en cualquier moneda, con la tasa del día](222-gastos-en-cualquier-moneda.md) | Vigente (fuente del dólar cambiada por el 246) |
+@@ -363,6 +363,7 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
+ | 388 | [Tino saluda de cerca, y todo encaja debajo](388-tino-saluda-de-cerca.md) | Vigente (cambia D7 del 324, el 351 y D2 del 386, solo en el nombre) |
+ | 391 | [El aviso es la pieza del lugar del que habla](391-el-aviso-del-color-del-lugar.md) | Vigente (cambia la caja de 301 D7 y 349) |
+ | 392 | ["¿Cómo te llamas?" con paisaje, y Finko abre de día o de noche](392-como-te-llamas-con-paisaje.md) | En curso (cambia 388 y 348 D5) |
++| 393 | [Los nombres se escriben con el teclado del celular](393-los-nombres-con-el-teclado-del-celular.md) | En curso (reemplaza 219 D4, D5 y D7) |
+ | 384 | [El nivel se escoge en "Tu perfil"](384-el-nivel-en-tu-perfil.md) | Vigente (cambia parte del 267; completa el 370) |
+ | 371 | [La línea del fondo dice con el color qué queda y qué se usa](371-la-linea-del-fondo-con-sus-colores.md) | Vigente (ajusta el 360) |
+ | 372 | [Las cuentas y las tarjetas llevan el aspecto de su banco](372-tarjetas-con-el-aspecto-de-su-banco.md) | Vigente (cambia D1 y D2 del 210 y D1 del 135; completa el 051) |
+diff --git a/docs/HANDOFF.md b/docs/HANDOFF.md
+index 5ded03ac0..9605e5d6b 100644
+--- a/docs/HANDOFF.md
++++ b/docs/HANDOFF.md
+@@ -52,7 +52,7 @@ Tres preguntas y la factura con su sello ([ADR 381](DECISIONS/381-llenar-facil-y
+ 
+ - **Fase actual:** post-v1.0. **Nueva etapa de mejoras** (tarjeta MEJ en [`board/transversal.md`](board/transversal.md)): siguen MEJ.6b, MEJ.7 y MEJ.8; MEJ.4 se afina con mensajes reales. **Lector de recibos** (LEC): LEC.7 lee lo entregado y el cambio; sigue LEC.6b, informe final.
+ - **Niveles** (tarjeta NIV, [ADR 230](DECISIONS/230-niveles-de-experiencia.md)): siguen NIV.2d y NIV.3 a NIV.5; NIV.3 espera el diseño de Análisis.
+-- **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): GUI.1 a GUI.5b, GUI.6 y GUI.7 cerradas; sigue GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
++- **Captura guiada** ([ADR 219](DECISIONS/219-captura-guiada.md)): cerrada, y los nombres van con el teclado del celular ([393](DECISIONS/393-los-nombres-con-el-teclado-del-celular.md)); GUI.0 y GUI.8 esperan un iPhone y el Redmi reales ([`board/transversal.md`](board/transversal.md)).
+ - **Un teclado para cada dato, formularios de Ahorro y dónde lo guardas** ([ADR 218](DECISIONS/218-un-teclado-para-cada-dato.md), [216](DECISIONS/216-formularios-de-ahorro-con-la-tarjeta-viva.md), [217](DECISIONS/217-donde-lo-guardas-por-entidad.md)): aplicados enteros; falta un iPhone y el Redmi al 115 %.
+ - **Orientación del teléfono** ([ADR 215](DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md)): ORI.1 entera; de ORI.2 llegaron seis dibujos de Tino y faltan cinco ([`board/transversal.md`](board/transversal.md)); falta el Redmi al 115 %.
+ - **Ahorro, Calendario y Análisis, Mis cuentas y Me deben** ([ADR 212](DECISIONS/212-ahorro-del-lienzo.md) a [214](DECISIONS/214-compromiso-del-fondo-en-inicio.md), [211](DECISIONS/211-calendario-y-analisis-en-el-telefono.md), [210](DECISIONS/210-mis-cuentas-y-me-deben-en-papel.md)): aplicados; falta el Redmi al 115 %.
+diff --git a/docs/MAPA.md b/docs/MAPA.md
+index 627c48feb..4a6730683 100644
+--- a/docs/MAPA.md
++++ b/docs/MAPA.md
+@@ -311,7 +311,7 @@ Estilos: `primer-uso.css`, `components/nino.css`, `components/aprende.css`.
+ | arrancar la app, responder a un toque, ir a otra sección | `ui/bootstrap.js`, `ui/actions.js`, `ui/shell.js`, `infra/router.js`, `ui/volver.js`, `ui/accion-arranque.js` |
+ | abrir y cerrar una ventana | `ui/modales.js`, `ui/hojas.js`, `ui/mini-hoja.js`, `ui/detalle-fila.js`, `ui/barra-en-hoja.js` |
+ | confirmar o avisar | `ui/confirm.js`, `ui/toast.js`, `ui/celebraciones.js` |
+-| escribir dinero, letras y fechas | `ui/teclado-finko.js`, `ui/calculadora.js` (sus cuentas), `ui/teclado-flotante.js`, `ui/teclado-letras.js`, `ui/teclado.js`, `ui/texto-telefono.js`, `ui/miles.js`, `ui/calendario-finko.js` |
++| escribir dinero, letras y fechas | `ui/teclado-finko.js`, `ui/calculadora.js` (sus cuentas), `ui/teclado-flotante.js`, `ui/sugerencias-al-escribir.js` (lo que Finko ya conoce, sobre el teclado del celular), `ui/teclado.js`, `ui/texto-telefono.js`, `ui/miles.js`, `ui/calendario-finko.js` |
+ | armar un formulario | `ui/preguntas.js`, `ui/papel.js`, `ui/captura-telefono.js`, `ui/formulario-sabido.js` |
+ | decir cómo quedó un pago | `ui/cifras-del-pago.js`, `ui/barra-del-fondo.js`, `ui/cobro-moneda.js` |
+ | comparar varias bolsas | `ui/comparador.js` |
+diff --git a/docs/board/transversal.md b/docs/board/transversal.md
+index ab5706397..bee60b0bd 100644
+--- a/docs/board/transversal.md
++++ b/docs/board/transversal.md
+@@ -46,7 +46,7 @@
+ 
+ > **Iniciativa ENT: un teclado para cada dato, completa** ([ADR 218](../DECISIONS/218-un-teclado-para-cada-dato.md), pedido directo con el lienzo "Finko · Un teclado para cada dato"): ENT.1 a ENT.5 cerradas el 2026-12-06. Falta probarla en un iPhone y el Redmi reales; si algo falla, entra por triaje. Ficha: [`contexto/entrada.md`](../contexto/entrada.md).
+ 
+-> **Iniciativa GUI: captura guiada, en curso** ([ADR 219](../DECISIONS/219-captura-guiada.md), pedido directo con el lienzo "Finko · Captura guiada"; sus CAP.0 a CAP.8 son aquí GUI.0 a GUI.8 porque "CAP.1" ya existía). GUI.1 y GUI.2 cerradas el 2026-12-06 (paso N de M, "Anterior", "Siguiente" entre preguntas y como cuarta columna del teclado); GUI.3, GUI.4, GUI.5a y GUI.7 cerradas el mismo día (teclado de letras de Finko en los nombres de Deudas y Me deben, sus sugerencias, las letras en Metas, Reservas e Inversiones, y la ayuda con Tino) y, el 2026-12-09, GUI.6 (el ingreso fijo con su papel, editar una reserva con la tarjeta viva y Agregar cuenta en el mismo progreso) y GUI.5b (las letras en Gastos fijos). Sigue GUI.5c (letras en la categoría nueva de un gasto). GUI.0 (medir en el teléfono) y GUI.8 (probar con personas) esperan el iPhone y el Redmi reales. Ficha: [`contexto/entrada.md`](../contexto/entrada.md).
++> **Iniciativa GUI: captura guiada, en curso** ([ADR 219](../DECISIONS/219-captura-guiada.md), pedido directo con el lienzo "Finko · Captura guiada"; sus CAP.0 a CAP.8 son aquí GUI.0 a GUI.8 porque "CAP.1" ya existía). GUI.1 y GUI.2 cerradas el 2026-12-06 (paso N de M, "Anterior", "Siguiente" entre preguntas y como cuarta columna del teclado); GUI.3, GUI.4, GUI.5a y GUI.7 cerradas el mismo día (teclado de letras de Finko en los nombres de Deudas y Me deben, sus sugerencias, las letras en Metas, Reservas e Inversiones, y la ayuda con Tino) y, el 2026-12-09, GUI.6 (el ingreso fijo con su papel, editar una reserva con la tarjeta viva y Agregar cuenta en el mismo progreso) y GUI.5b (las letras en Gastos fijos). GUI.5c ya no hace falta: los nombres van con el teclado del celular ([393](../DECISIONS/393-los-nombres-con-el-teclado-del-celular.md)). GUI.0 (medir en el teléfono) y GUI.8 (probar con personas) esperan el iPhone y el Redmi reales. Ficha: [`contexto/entrada.md`](../contexto/entrada.md).
+ 
+ > **Iniciativa ORI.1: orientación, vacíos y Tino en el teléfono** ([ADR 215](../DECISIONS/215-orientacion-vacios-y-tino-en-el-telefono.md), aceptada 2026-12-04, pedido directo con el lienzo "Finko · Orientación, vacíos y Tino (móvil)"). ORI.1a cerrada (D2 a D4: el (?), la hoja "¿Para qué sirve?", el puente y la primera visita como piezas); ORI.1b cerrada (D1, D4 y D6: los vacíos de Ahorro); ORI.1c cerrada (D1, D4 y D6: Mis cuentas y Me deben); ORI.1d cerrada (D3 y D4: los puentes de Gastos); ORI.1e cerrada (D1, D6 y D7: Más, Movimientos, Calendario y Análisis); ORI.1f cerrada (D5: la guía de Inicio, la hamaca y "Atención hoy"); ORI.1g cerrada (D5 a D7: el error de saldo, las poses y el riel). ORI.2a cerrada (seis dibujos); queda ORI.2b, cinco. Ficha: [`contexto/orientacion.md`](../contexto/orientacion.md).
+ 
+diff --git a/docs/contexto/entrada.md b/docs/contexto/entrada.md
+index 2205790ff..ed945c755 100644
+--- a/docs/contexto/entrada.md
++++ b/docs/contexto/entrada.md
+@@ -32,7 +32,7 @@
+ | La bandeja flotante (ADR 251) | `modules/ui/teclado-flotante.js` | `CAMPO_FLOTANTE`, `pideFlotante`, `abrirTecladoFlotante`, `cerrarTecladoFlotante`, `initTecladoFlotante` (bootstrap) | toma todo `input[data-miles]` sin `data-kp-montado` (lo pone `montarTecladoFinko`) y todo `input[data-teclado-flotante]`; deja `html[data-teclado="finko"]` y `--fk-vv-alto` para que la hoja se pegue encima (ADR 115); `.bandeja--flotante` en `captura.css` |
+ | Saltar a mes y año | `modules/ui/calendario-finko.js` | `montarCalendario(raiz, { valor, futura, alElegir })`, `_htmlMeses`, `mesPasado` | `futura` solo en la meta nueva, la reserva nueva y el pago único de una deuda |
+ | El aviso de la tasa baja | `compromisos/logic/modelo.js` + `compromisos/index.js` | `avisoTasaBaja({ tipo, tasa })`; `#comp-tasa-baja` con `[data-tasa-baja="usar\|dejar"]` en `_wireCondicionesColapsable` | también `#comp-tasa-equivale` (interés mensual → E.A. con `tasaMensualToEA`) |
+-| El CSS | `styles/components/captura.css` | bloque "ENT.1 (ADR 218)" antes de "En escritorio no hay papel" | las teclas están en el bloque ".kp" del comienzo (`--kp-alto`, 52, 46 o 44 según el alto); `.kp__cab` es solo del de letras; `[data-recogida] > :not(.bandeja-barra)` con `!important` para ganarles a las reglas de cada formulario |
++| El CSS | `styles/components/captura.css` | bloque "ENT.1 (ADR 218)" antes de "En escritorio no hay papel" | las teclas están en el bloque ".kp" del comienzo (`--kp-alto`, 52, 46 o 44 según el alto); `[data-recogida] > :not(.bandeja-barra)` con `!important` para ganarles a las reglas de cada formulario |
+ 
+ **Riesgos**
+ 
+@@ -52,7 +52,7 @@
+ ## Captura guiada (GUI, ADR 219)
+ 
+ - **Objetivo**          : que en cada paso haya un control abierto y una sola manera de avanzar, y que la bandeja diga dónde estás (lienzo "Finko · Captura guiada"; sus CAP.0 a CAP.8 son aquí GUI.0 a GUI.8).
+-- **Estado actual**     : GUI.1 cerrada (paso N de M, "Anterior", "Siguiente" entre preguntas y "Todo listo"), GUI.2 cerrada ("Siguiente" como cuarta columna del teclado; guardar sigue en el pie), GUI.3 cerrada (el teclado de letras en los nombres de Deudas y Me deben), GUI.4 cerrada (las sugerencias de Finko), GUI.5a cerrada (las letras en Metas, Reservas e Inversiones), GUI.7 cerrada (la ⓘ de Tino junto a la pregunta) y GUI.6 cerrada (el ingreso fijo con su papel, editar una reserva con la tarjeta viva y Agregar cuenta en el mismo progreso) y GUI.5b cerrada (las letras en Gastos fijos). Falta GUI.5c (la categoría nueva de un gasto); GUI.0 y GUI.8 esperan el teléfono real.
++- **Estado actual**     : GUI.1 cerrada (paso N de M, "Anterior", "Siguiente" entre preguntas y "Todo listo"), GUI.2 cerrada ("Siguiente" como cuarta columna del teclado; guardar sigue en el pie), GUI.3 cerrada (el teclado de letras en los nombres de Deudas y Me deben), GUI.4 cerrada (las sugerencias de Finko), GUI.5a cerrada (las letras en Metas, Reservas e Inversiones), GUI.7 cerrada (la ⓘ de Tino junto a la pregunta) y GUI.6 cerrada (el ingreso fijo con su papel, editar una reserva con la tarjeta viva y Agregar cuenta en el mismo progreso) y GUI.5b cerrada (las letras en Gastos fijos). Desde el ADR 393 los nombres van con el teclado del celular. GUI.0 y GUI.8 esperan el teléfono real.
+ - **Verificado contra** : GUI.5b (2026-12-09).
+ 
+ **Dónde vive**
+@@ -66,13 +66,12 @@
+ | La acción en el teclado | `modules/ui/teclado-finko.js` | `htmlTecladoFinko({ accion })`, `ubicarAccion(boton, kp, pie)`; en `montarTecladoFinko`, `.kp--vacio` | mueve el mismo botón; `.kp--accion` en la rejilla y `.kp__accion` en el botón |
+ | Dónde va "Siguiente" | `modules/ui/preguntas.js` | `rotularSeguir()` busca el `.kp` hijo del `[data-kp-zona]` hijo del bloque; `data-pie-vacio` en el pie; `data-vacio-sigue` en lo opcional | con guarda, o sin teclado propio (una tasa anidada), al pie |
+ | Monto · Revisar y la mini-hoja | `modules/ui/captura-telefono.js` | `_ACCION_SIGUIENTE` (`[data-etapa-seguir]`) y `_ACCION_LISTO` (`[data-mini-cerrar][data-vacio-sigue]`) | sin `.modal__footer` en la bandeja |
+-| El teclado de letras | `modules/ui/teclado-letras.js` | `CAPAS` (20 medias columnas), `aplicarTecla()` pura, `htmlTecladoLetras()`, `montarTecladoLetras(raiz)` → `{ conectar(campo), refrescar() }` | sin campo propio: el motor lo une al de la pregunta de ahora; `pointerdown` con `preventDefault` para no quitar el foco |
+-| Quién usa letras | `modules/ui/preguntas.js` | `data-letras` en el bloque; `[data-kl-zona]` antes del pie; `usaLetras(b)`, `form-papel--letras`; `data-letras-parte` pide las letras solo si esa parte se ve y `preguntas:letras` repinta | Deudas, Me deben, Metas, Reservas, Inversiones, Ingreso fijo, Agregar cuenta y Gastos fijos (la empresa sin logo, `#gfijo-sin-empresa`, y la categoría nueva) |
++| Lo que Finko ya conoce | `modules/ui/sugerencias-al-escribir.js` | `htmlSugerencias()`, `montarSugerencias(fila)` → `{ conectar(campo) }`; `[data-sugerencias]`, `.sug__chip` | el nombre se escribe con el teclado del celular ([393](../DECISIONS/393-los-nombres-con-el-teclado-del-celular.md)); el motor une la fila al campo de la pregunta de ahora; `pointerdown` con `preventDefault` para que el teclado no se cierre |
++| Quién pide un nombre | `modules/ui/preguntas.js` | `data-letras` en el bloque; `usaLetras(b)`; `data-letras-parte` lo pide solo si esa parte se ve y `preguntas:letras` repinta | Deudas, Me deben, Metas, Reservas, Inversiones, Ingreso fijo, Agregar cuenta y Gastos fijos |
+ | La ⓘ de Tino | `modules/ui/preguntas.js`, `modules/ui/mini-hoja.js` | `.preg__que` al final del título; `htmlAyudaTino({ id, titulo, texto })` | el bloque dice `data-ayuda-tino="id"` y la mini-hoja `#id` va en el mismo `form`; sin ella no hay ⓘ |
+ | Pasos fuera del formulario | `modules/ui/preguntas.js` | `data-pasos-antes="2"`, `data-pasos-fuera="banco tipo"`; evento `preguntas:antes` | la hoja que abre el formulario los pone y los limpia (Agregar cuenta, `_sinPasosPrevios`) |
+-| Las sugerencias | `modules/infra/sugerencias-nombres.js` | `sugerirNombres`, `sugerirAlEscribir` (la última palabra), `fuentesPersonas`, `fuentesEntidades`, `atributoSugerencias`/`leerSugerencias` | el dominio pone `data-sugiere` en el bloque (`_sugiereEntidades`, `_sugierePersonas` en `formularios.js`; Me deben en `view.js`); el teclado las lee al `conectar` |
+-| El propósito no pisa las letras | `modules/ui/texto-telefono.js` | `vestirTexto` salta `inputmode` con `data-teclado-letras` | el teclado de letras decide `none` o `text` |
+-| El CSS | `styles/components/captura.css` | bloques "GUI.1 (ADR 219)", "GUI.2", "GUI.3" y "GUI.5b" (la pregunta que se desliza sobre las letras) al final | `.preg__anterior` con `z-index: 1` (el título tapaba su margen negativo); entradas en `prefers-reduced-motion: no-preference` |
++| Las sugerencias | `modules/infra/sugerencias-nombres.js` | `sugerirNombres`, `sugerirAlEscribir` (la última palabra), `fuentesPersonas`, `fuentesEntidades`, `atributoSugerencias`/`leerSugerencias` | el dominio pone `data-sugiere` en el bloque (`_sugiereEntidades`, `_sugierePersonas` en `formularios.js`; Me deben en `view.js`); la fila las lee al `conectar` |
++| El CSS | `styles/components/captura.css` | bloques "GUI.1 (ADR 219)", "GUI.2" y las sugerencias (`.sug`) al final | `.preg__anterior` con `z-index: 1` (el título tapaba su margen negativo); entradas en `prefers-reduced-motion: no-preference` |
+ 
+ **Riesgos**
+ 
+@@ -81,13 +80,11 @@
+ - **Un bloque que se muestra u oculta** (Otra entidad) cambia M: la cuenta se rehace en cada `ir()`.
+ - **El botón de seguir no siempre está en el pie**: una prueba lo busca como `[data-preguntas-seguir]` en el formulario, no dentro de `[data-preguntas-pie]` (salvo guardar).
+ - **Con el teclado del teléfono, `.kp` sigue a la vista** si lleva la acción: lo que se esconde son sus teclas (`.kp__k`).
+-- **Las teclas de letras se repiten en las tres capas** ("borrar", "mayúscula"): en una prueba, `:visible`. Las letras con tilde no tienen tecla: tilde y luego la vocal.
+ - **Una sugerencia que elige** necesita el radio en el mismo `form` (`name=valor` de `elige`); si no lo encuentra, solo completa.
+-- **La zona de las letras también lleva `data-pregunta-on`**: una regla para la pregunta de ahora en la bandeja pide `[data-pregunta-id][data-pregunta-on]`.
+-- **La acción de las letras mide 2,5 letras**: bajo 390 px de ancho va sin flecha; un rótulo más largo que "Siguiente" no cabe.
+ 
+ **Cambios realizados**
+ 
++- 2026-12-29 (ADR 393): se quita el teclado de letras de Finko; quedan las sugerencias sobre el del celular.
+ - 2026-12-06 ENT.1 (ADR 218 D1 a D4): la bandeja única, la escala 52/48/46/44, "Ocultar" y la barra recogida, el ícono en Monto · Revisar, sin papel y Límite, mantener "borrar".
+ - 2026-12-06 ENT.2 (ADR 218 D5 y D6): el teclado de porcentaje en las tasas de deuda, Me deben e inversión, con su unidad, su lectura y coma a la vista; el aviso de 0,28 % E.A.
+ - 2026-12-06 ENT.3 (ADR 218 D7): el teclado de cantidad en las cuotas que faltan (1 a 600, aviso ámbar al pasarse) y el plazo de la inversión ("Sin plazo fijo · 0"), con su unidad y su lectura.
+@@ -106,5 +103,4 @@
+ 
+ **Cambios pendientes**
+ 
+-- GUI.5c: las letras en la categoría nueva de un gasto (tarjeta GUI en [`board/transversal.md`](../board/transversal.md)).
+ - El teléfono real: el Redmi con la letra al 115 % y un iPhone.
+diff --git a/index.html b/index.html
+index 78be314e5..e719554ff 100644
+--- a/index.html
++++ b/index.html
+@@ -216,7 +216,6 @@
+     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+     <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+-    <symbol id="i-mayus" viewBox="0 0 24 24"><path d="M12 4.5 4.5 12H9v7h6v-7h4.5z"/></symbol>
+     <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></symbol>
+     <symbol id="il-insignia" viewBox="0 0 120 120"><path d="M42.5 90 L33.75 116.25 L43.75 111.25 L48.75 118.75 L56.25 97.5 Z M77.5 90 L86.25 116.25 L76.25 111.25 L71.25 118.75 L63.75 97.5 Z" fill="currentColor" fill-opacity=".55" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M60 6.25 L105 32.5 V85 L60 111.25 L15 85 V32.5 Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M60 21.25 L92.5 40 V77.5 L60 96.25 L27.5 77.5 V40 Z" fill="currentColor"/><path d="M60 43.75 L64 54.5 L75.5 55 L66.5 62.12 L69.5 73.12 L60 66.88 L50.5 73.12 L53.5 62.12 L44.5 55 L56 54.5 Z" fill="var(--fk-insignia-estrella, var(--fk-bg-surface))"/></symbol>
+     <symbol id="il-audifonos" viewBox="0 0 64 64"><path d="M 14 59 A 18 3 0 1 0 50 59 A 18 3 0 1 0 14 59 Z" fill="var(--fk-il-shade)"/><path d="M 13 38 L 13 31 A 19 19 0 0 1 51 31 L 51 38" fill="none" stroke="var(--fk-il-line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 17 38 L 17 31 A 15 15 0 0 1 47 31 L 47 38" fill="none" stroke="var(--fk-il-line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="34" width="12" height="20" rx="5" fill="currentColor"/><rect x="44" y="34" width="12" height="20" rx="5" fill="currentColor"/><rect x="8" y="34" width="12" height="20" rx="5" fill="none" stroke="var(--fk-il-line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="34" width="12" height="20" rx="5" fill="none" stroke="var(--fk-il-line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+diff --git a/modules/dominio/compromisos/index.js b/modules/dominio/compromisos/index.js
+index 1b10d24c1..bdf2ae318 100644
+--- a/modules/dominio/compromisos/index.js
++++ b/modules/dominio/compromisos/index.js
+@@ -1715,8 +1715,8 @@ function _syncSinEmpresaGastoFijo(form) {
+   const sinEmpresa = Boolean(grupo?.querySelector('[name="marcaId"][value=""]:checked'));
+   const cambia = bloque.hidden === sinEmpresa;
+   bloque.hidden = !sinEmpresa;
+-  // GUI.5b (ADR 219 D7): el nombre se escribe con las letras de Finko; el
+-  // motor pone o quita el teclado cuando la tarjeta aparece o se va.
++  // GUI.5b (ADR 219 D7): el nombre se escribe con el teclado del celular;
++  // el motor muestra lo que Finko conoce cuando la tarjeta aparece o se va.
+   if (cambia) form.dispatchEvent(new CustomEvent('preguntas:letras'));
+   const campo = bloque.querySelector('[name="nombreServicio"]');
+   if (!sinEmpresa && campo) campo.value = '';
+@@ -1724,7 +1724,7 @@ function _syncSinEmpresaGastoFijo(form) {
+   if (!sinEmpresa) return;
+   // La tarjeta del nombre cae debajo de las tejas: se trae a la vista antes
+   // del foco, que no desplaza (el teclado del teléfono ya lo haría a saltos).
+-  // Si la tarjeta no cabe (GUI.5b, la pregunta se desliza sobre las letras),
++  // Si la tarjeta no cabe (GUI.5b, la pregunta se desliza),
+   // al menos el campo.
+   setTimeout(() => {
+     bloque.scrollIntoView?.({ block: 'nearest' });
+diff --git a/modules/dominio/config/index.js b/modules/dominio/config/index.js
+index 868c75d92..b410ff5a6 100644
+--- a/modules/dominio/config/index.js
++++ b/modules/dominio/config/index.js
+@@ -496,7 +496,7 @@ function _toggleCentavos(el) {
+ }
+ 
+ /**
+- * ADR 387 D3: escribir los valores y los nombres con el teclado del teléfono.
++ * ADR 387 D3: escribir los valores con el teclado del teléfono.
+  * @param {HTMLElement} el - el <input type="checkbox">
+  */
+ function _toggleTeclado(el) {
+diff --git a/modules/dominio/config/view.js b/modules/dominio/config/view.js
+index 1ae6ea26e..f7959de9f 100644
+--- a/modules/dominio/config/view.js
++++ b/modules/dominio/config/view.js
+@@ -201,7 +201,7 @@ function _filaTeclado() {
+           <span class="config-fila__teja" aria-hidden="true">${icon('teclado')}</span>
+           <span class="config-fila__textos">
+             <span class="config-fila__nombre">Usar el teclado del teléfono</span>
+-            <span class="config-fila__estado">${activo ? 'Escribes con el de tu celular' : 'Escribes con el de Finko, que hace cuentas'}</span>
++            <span class="config-fila__estado">${activo ? 'Los valores, con el de tu celular' : 'Los valores, con el de Finko, que hace cuentas'}</span>
+           </span>
+           <span class="toggle">
+             <input id="toggle-teclado" type="checkbox" role="switch" data-action="toggle-teclado"${activo ? ' checked' : ''} />
+diff --git a/modules/infra/sugerencias-nombres.js b/modules/infra/sugerencias-nombres.js
+index c360f3c4d..3fe0f1d5c 100644
+--- a/modules/infra/sugerencias-nombres.js
++++ b/modules/infra/sugerencias-nombres.js
+@@ -1,5 +1,5 @@
+ /**
+- * GUI.4 (ADR 219 D6): las sugerencias de Finko sobre el teclado de letras.
++ * GUI.4 (ADR 219 D6): las sugerencias de Finko al escribir un nombre.
+  *
+  * Salen de lo que ya está en el dispositivo: las entidades de la lista y de
+  * Mis cuentas y las personas de Deudas y Me deben. Se comparan sin tildes ni
+@@ -7,8 +7,8 @@
+  * tocar una completa el texto y espera "Siguiente"; si es una opción de la
+  * lista ("Davivienda" en "¿Cuál entidad?"), tocarla la elige como su teja.
+  *
+- * Cada dominio entrega sus fuentes en el campo (`atributoSugerencias`): el
+- * teclado no sabe de dónde salen. Las personas las leen Deudas y Me deben a
++ * Cada dominio entrega sus fuentes en el campo (`atributoSugerencias`): la
++ * fila no sabe de dónde salen. Las personas las leen Deudas y Me deben a
+  * la vez, por eso viven aquí y no en el `logic.js` de uno de los dos
+  * (ADR 060, regla 3).
+  */
+diff --git a/modules/ui/hojas.js b/modules/ui/hojas.js
+index e8e9456f0..4b4150064 100644
+--- a/modules/ui/hojas.js
++++ b/modules/ui/hojas.js
+@@ -218,8 +218,7 @@ function _contenidoDesplazado(desde, panel) {
+ function _bandejaConTeclado(el) {
+   const bandeja = el.closest?.('.papel-teclado, .bandeja');
+   if (!bandeja || 'recogida' in bandeja.dataset) return false;
+-  // GUI.3: el teclado de letras también (`.kl`).
+-  return [...bandeja.querySelectorAll('.kp, .kp-menu, .kl')].some(k => k.getClientRects().length > 0);
++  return [...bandeja.querySelectorAll('.kp, .kp-menu')].some(k => k.getClientRects().length > 0);
+ }
+ 
+ function _alTocar(e) {
+diff --git a/modules/ui/preguntas.js b/modules/ui/preguntas.js
+index f69eda2cf..f25639a6e 100644
+--- a/modules/ui/preguntas.js
++++ b/modules/ui/preguntas.js
+@@ -183,10 +183,9 @@
+  * una ⓘ junto a la pregunta que abre la mini-hoja `#id` de Tino
+  * (`data-mini-ayuda`).
+  * GUI.3 (ADR 219 D4): `data-letras` en un bloque de nombre que el flujo abre
+- * solo: el teclado de letras de Finko, uno por formulario en la bandeja
+- * (`[data-kl-zona]`, antes del pie), se une al campo de la pregunta de ahora;
+- * su pregunta se ve en la bandeja aunque se escriba en el papel y "Siguiente"
+- * va al final de su cuarta fila.
++ * solo: se escribe con el teclado del celular (ADR 393), su pregunta se ve en
++ * la bandeja aunque se escriba en el papel, y encima de "Siguiente" va lo que
++ * Finko ya conoce (`[data-sugerencias]`, una fila por formulario).
+  *
+  * Con pasos con nombre, elegir es seguir (GF.3, ADR 178): tocar una opción,
+  * un día o una opción del desplegable de Finko lleva a la pantalla siguiente
+@@ -208,7 +207,7 @@ import { desdeMiles, miles } from '../infra/miles.js';
+ import { mostrarErroresForm } from '../infra/form-errors.js';
+ import { marcarCambios } from './hojas.js';
+ import { htmlTecladoFinko, montarTecladoFinko, recogerBandeja, ubicarAccion, UNIDADES_TASA, UNIDADES_CANTIDAD } from './teclado-finko.js';
+-import { htmlTecladoLetras, montarTecladoLetras } from './teclado-letras.js';
++import { htmlSugerencias, montarSugerencias } from './sugerencias-al-escribir.js';
+ import { vigilarToques } from './toque.js';
+ import { vigilarTejas, medirTejas } from './tejas.js';
+ import { ajustarCifra } from '../infra/cifra-que-cabe.js';
+@@ -500,20 +499,18 @@ export function montarPreguntas(form, overlay, { reabierta }) {
+   }
+   vigilarTejas(form);
+ 
+-  // GUI.3 (ADR 219 D4): un solo teclado de letras para los nombres que el
+-  // flujo abre solo; el campo lo dice (`data-teclado-letras`) para que su
+-  // propósito no le devuelva el teclado del teléfono.
++  // ADR 393: los nombres que el flujo abre solo (`data-letras`) se escriben
++  // con el teclado del celular; encima, una sola fila con lo que Finko conoce.
+   const conLetras = papel && teclado ? todos().filter(b => 'letras' in b.dataset) : [];
+-  // GUI.5b (ADR 219 D7): si las letras son de una parte de la pregunta
++  // GUI.5b (ADR 219 D7): si el nombre es una parte de la pregunta
+   // (`data-letras-parte`, "No está aquí"), su campo es el de esa parte.
+   const campoTexto = (b) => b?.querySelector('[data-letras-parte] :is(input[type="text"], textarea)')
+     ?? b?.querySelector('input[type="text"], input:not([type]), textarea') ?? null;
+-  for (const b of conLetras) campoTexto(b)?.setAttribute('data-teclado-letras', '');
+-  if (conLetras.length) pieSeguir.insertAdjacentHTML('beforebegin', htmlTecladoLetras());
+-  const zonaLetras = conLetras.length ? pieSeguir.previousElementSibling : null;
+-  const letras = zonaLetras ? montarTecladoLetras(zonaLetras) : null;
+-  /** ¿El bloque escribe con el teclado de letras? */
+-  const usaLetras = (b) => Boolean(zonaLetras && b && 'letras' in b.dataset && !b.querySelector('[data-letras-parte][hidden]'));
++  if (conLetras.length) pieSeguir.insertAdjacentHTML('beforebegin', htmlSugerencias());
++  const filaSugerencias = conLetras.length ? pieSeguir.previousElementSibling : null;
++  const sugerencias = filaSugerencias ? montarSugerencias(filaSugerencias) : null;
++  /** ¿El bloque pide escribir un nombre? */
++  const usaLetras = (b) => Boolean(filaSugerencias && b && 'letras' in b.dataset && !b.querySelector('[data-letras-parte][hidden]'));
+ 
+   // Atrás en la cabecera.
+   let atras = cab?.querySelector('[data-preguntas-atras]');
+@@ -529,7 +526,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
+   let haciaAtras = false; // GUI.1: "Anterior" hace entrar la pregunta desde la izquierda
+ 
+   const mostrar = (on) => {
+-    for (const el of [...todos(), resumen, pie, pieSeguir, zonaLetras].filter(Boolean)) el.toggleAttribute('data-pregunta-on', on.includes(el));
++    for (const el of [...todos(), resumen, pie, pieSeguir, filaSugerencias].filter(Boolean)) el.toggleAttribute('data-pregunta-on', on.includes(el));
+   };
+ 
+   /** ¿Los dos bloques son del mismo paso con nombre? */
+@@ -891,9 +888,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
+     // es una tecla más y el pie se va. Guardar no es una tecla: vuelve al
+     // pie, ancho. El teclado de una tasa anidada (en su grupo) no la lleva.
+     const zona = guarda || !bloque ? null : [...bloque.children].find(el => el.matches('[data-kp-zona]'));
+-    // GUI.3: en un nombre, al final de la cuarta fila del teclado de letras.
+-    const kp = zona ? [...zona.children].find(el => el.classList.contains('kp')) ?? null
+-      : (!guarda && usaLetras(bloque) ? zonaLetras.querySelector('.kl') : null);
++    const kp = zona ? [...zona.children].find(el => el.classList.contains('kp')) ?? null : null;
+     ubicarAccion(btnSeguir, kp, pieSeguir);
+     pieSeguir.toggleAttribute('data-pie-vacio', Boolean(kp) && btnSaltar.hidden);
+   };
+@@ -1046,7 +1041,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
+     if (papel) {
+       enPapel = id === 'resumen' ? null : todos().find(b => idDe(b) === id && 'papelEscribe' in b.dataset) ?? null;
+       escribeAhora = Boolean(enPapel);
+-      // GUI.3 (ADR 219 D4): con el teclado de letras, la pregunta se ve en la
++      // GUI.3 (ADR 219 D4): al escribir un nombre, la pregunta se ve en la
+       // bandeja aunque se escriba en el papel.
+       const letrasAhora = usaLetras(id === 'resumen' ? null : todos().find(b => idDe(b) === id));
+       form.classList.toggle('form-papel--letras', letrasAhora);
+@@ -1067,7 +1062,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
+       grupoPapel = null;
+       if (papel) {
+         mostrar([pie]);
+-        letras?.conectar(null);
++        sugerencias?.conectar(null);
+         ubicarAccion(btnSeguir, null, pieSeguir);
+         pieSeguir.removeAttribute('data-pie-vacio');
+       } else {
+@@ -1091,8 +1086,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
+         const plegado = bloque.closest('.form-disclosure__panel');
+         if (plegado) plegado.hidden = false;
+       }
+-      mostrar(usaLetras(bloque) ? [bloque, pieSeguir, zonaLetras] : [bloque, pieSeguir]);
+-      letras?.conectar(usaLetras(bloque) ? campoTexto(bloque) : null);
++      mostrar(usaLetras(bloque) ? [bloque, pieSeguir, filaSugerencias] : [bloque, pieSeguir]);
++      sugerencias?.conectar(usaLetras(bloque) ? campoTexto(bloque) : null);
+       if (papel) _pintarAtajos(bloque);
+       medirTejas(bloque);
+       pintarProgreso(opcional ? total : i, total, opcional ? null : bloque.dataset.paso);
+@@ -1163,8 +1158,8 @@ export function montarPreguntas(form, overlay, { reabierta }) {
+       haciaAtras = false;
+       pintarPapel();
+       ajustarTira();
+-      // GUI.5b (ADR 219 D7): con las letras, si la bandeja no cabe ni con la
+-      // pregunta en su alto mínimo, empieza abajo: el teclado se ve entero.
++      // GUI.5b (ADR 219 D7): en un nombre, si la bandeja no cabe ni con la
++      // pregunta en su alto mínimo, empieza abajo: "Siguiente" se ve entero.
+       if (teclado && form.classList.contains('form-papel--letras')) {
+         teclado.scrollTop = teclado.scrollHeight;
+         finTeclado();
+@@ -1395,7 +1390,7 @@ export function montarPreguntas(form, overlay, { reabierta }) {
+       if (e.target.closest?.('[data-pregunta-on]')) seguirTrasElegir();
+     });
+     // GUI.5b (ADR 219 D7): la parte con letras de la pregunta apareció o se
+-    // fue ("No está aquí"): la pregunta se repinta con o sin el teclado.
++    // fue ("No está aquí"): la pregunta se repinta con o sin sugerencias.
+     form.addEventListener('preguntas:letras', () => {
+       if (actual && actual !== 'resumen') ir(actual, { foco: false });
+     });
+diff --git a/modules/ui/sugerencias-al-escribir.js b/modules/ui/sugerencias-al-escribir.js
+new file mode 100644
+index 000000000..b6c2cdef3
+--- /dev/null
++++ b/modules/ui/sugerencias-al-escribir.js
+@@ -0,0 +1,108 @@
++/**
++ * sugerencias-al-escribir.js - lo que Finko ya conoce, mientras se escribe un
++ * nombre (GUI.4, ADR 219 D6; sin teclado de letras propio desde el ADR 393).
++ *
++ * Los nombres se escriben con el teclado del celular, que trae corrector,
++ * dictado y tildes. Encima, en la bandeja de la pregunta, van hasta tres
++ * nombres que ya están en el dispositivo (`infra/sugerencias-nombres.js`):
++ * así no queda la misma persona dos veces. Las fuentes las deja el dominio en
++ * el contenedor del campo (`data-sugiere`). Tocar una completa el texto; si es
++ * una opción de la lista, la elige y sigue. Tocarla no le quita el foco al
++ * campo: el teclado no se cierra.
++ */
++
++import { marcarCambios } from './hojas.js';
++import { sugerirAlEscribir, leerSugerencias } from '../infra/sugerencias-nombres.js';
++import { resolverMarca, tejaMarca } from '../infra/marcas.js';
++import { esc } from '../infra/utils.js';
++
++const _iniciales = (n) => String(n ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
++  .map(p => p.charAt(0).toLocaleUpperCase('es')).join('');
++
++/**
++ * GUI.4: un chip de sugerencia: su teja (su ícono, el logo de la entidad o
++ * las iniciales), el nombre y de dónde sale ("en la lista", "ya está en Finko").
++ * @param {import('../infra/sugerencias-nombres.js').FuenteNombre} s
++ * @param {number} i
++ * @returns {string}
++ */
++function _chip(s, i) {
++  const marca = s.clase === 'entidad' && !s.icono ? resolverMarca(s.n) : null;
++  const teja = s.icono
++    ? `<span class="sug__chip-teja sug__chip-teja--icono" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#${esc(s.icono)}"/></svg></span>`
++    : marca
++    ? `<span class="sug__chip-teja" aria-hidden="true">${tejaMarca(marca)}</span>`
++    : `<span class="sug__chip-ini${s.clase === 'entidad' ? ' sug__chip-ini--entidad' : ''}" aria-hidden="true">${esc(_iniciales(s.n))}</span>`;
++  return `<button type="button" class="sug__chip" data-sugerencia="${i}" aria-label="${esc(`${s.n}, ${s.nota}`)}">`
++    + `${teja}<span class="sug__chip-n">${esc(s.n)}</span><span class="sug__chip-nota">${esc(s.nota)}</span></button>`;
++}
++
++/**
++ * La fila de sugerencias de la bandeja.
++ * @returns {string}
++ */
++export function htmlSugerencias() {
++  return '<div class="sug" role="group" aria-label="Sugerencias de Finko" data-sugerencias hidden></div>';
++}
++
++/**
++ * Monta la fila `sug` (`[data-sugerencias]`). No tiene campo propio:
++ * `conectar(campo)` la une al de la pregunta de ahora (el motor lo cambia en
++ * cada pregunta).
++ * @param {HTMLElement} sug
++ * @returns {{ conectar: (campo: HTMLInputElement|HTMLTextAreaElement|null) => void }}
++ */
++export function montarSugerencias(sug) {
++  let campo = null;
++  let fuentes = [];
++  let sugeridas = [];
++  let desde = 0;
++
++  const pintarSugerencias = () => {
++    ({ sugeridas, desde } = campo ? sugerirAlEscribir(campo.value, fuentes) : { sugeridas: [], desde: 0 });
++    const html = sugeridas.map(_chip).join('');
++    if (sug.innerHTML !== html) sug.innerHTML = html;
++    sug.hidden = sugeridas.length === 0;
++  };
++  const usarSugerencia = (s, e) => {
++    if (!campo || !s) return;
++    const igual = String(s.elige ?? '').indexOf('=');
++    const opcion = igual > 0
++      ? campo.form?.querySelector(`input[type="radio"][name="${CSS.escape(s.elige.slice(0, igual))}"][value="${CSS.escape(s.elige.slice(igual + 1))}"]`)
++      : null;
++    if (opcion) {
++      // Una opción de la lista es elegir: marca su teja y sigue, como tocarla.
++      campo.value = '';
++      campo.dispatchEvent(new Event('input', { bubbles: true }));
++      opcion.checked = true;
++      opcion.dispatchEvent(new Event('change', { bubbles: true }));
++      if (e?.isTrusted) marcarCambios(campo);
++      campo.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
++      return;
++    }
++    // Lo demás solo completa el texto (o su última palabra) y espera "Siguiente".
++    campo.value = campo.value.slice(0, desde) + s.n;
++    campo.dispatchEvent(new Event('input', { bubbles: true }));
++    if (e?.isTrusted) marcarCambios(campo);
++    const fin = campo.value.length;
++    try { campo.setSelectionRange(fin, fin); } catch { /* un campo sin selección */ }
++  };
++
++  sug.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
++  sug.addEventListener('click', (e) => {
++    const chip = e.target.closest('[data-sugerencia]');
++    if (chip) usarSugerencia(sugeridas[Number(chip.dataset.sugerencia)], e);
++  });
++
++  return {
++    conectar(nuevo) {
++      if (campo === nuevo) return;
++      campo?.removeEventListener('input', pintarSugerencias);
++      campo = nuevo;
++      fuentes = leerSugerencias(campo?.closest('[data-sugiere]'));
++      campo?.addEventListener('input', pintarSugerencias);
++      campo?.setAttribute('autocomplete', 'off');
++      pintarSugerencias();
++    },
++  };
++}
+diff --git a/modules/ui/teclado-finko.js b/modules/ui/teclado-finko.js
+index 76c59f409..dac50654f 100644
+--- a/modules/ui/teclado-finko.js
++++ b/modules/ui/teclado-finko.js
+@@ -142,10 +142,9 @@ export function htmlTecladoFinko({ etiqueta = '', sistema = true, modo = '', ocu
+  * GUI.2 (ADR 219 D3): pone el botón que avanza como una tecla más del
+  * teclado `kp` (`.kp--accion`, `.kp__accion`) o, con `kp` null, lo devuelve
+  * al final de `pie`. Mueve el mismo botón: su rótulo, su estado y quien lo
+- * escucha no cambian. GUI.3: también al final de la cuarta fila del teclado
+- * de letras (`.kl`).
++ * escucha no cambian.
+  * @param {HTMLElement|null} boton
+- * @param {HTMLElement|null} kp El `.kp` (o el `.kl`) de la pregunta de ahora.
++ * @param {HTMLElement|null} kp El `.kp` de la pregunta de ahora.
+  * @param {HTMLElement|null} pie
+  */
+ export function ubicarAccion(boton, kp, pie) {
+@@ -260,9 +259,6 @@ export function recogerBandeja(bandeja, recoger, { pregunta = '', valor = '', fo
+ /** Las bandejas que ya escuchan la barra y el gesto de recoger. */
+ const _bandejasVivas = new WeakSet();
+ 
+-/** GUI.3 (ADR 219 D4): el teclado de letras vigila su bandeja igual. */
+-export { _vigilarBandeja as vigilarBandeja };
+-
+ /**
+  * La barra recogida se abre con un toque; deslizar hacia abajo la bandeja
+  * con el teclado a la vista la recoge como su "Ocultar" (ADR 218 D3).
+@@ -301,8 +297,7 @@ function _vigilarBandeja(bandeja) {
+  */
+ export function tecladoALaVista(bandeja) {
+   if (!bandeja || 'recogida' in bandeja.dataset) return false;
+-  // GUI.3: el teclado de letras también.
+-  return [...bandeja.querySelectorAll('.kp, .kp-menu, .kl')].some(k => k.getClientRects().length > 0);
++  return [...bandeja.querySelectorAll('.kp, .kp-menu')].some(k => k.getClientRects().length > 0);
+ }
+ 
+ /** Lo que rodea a un campo de dinero: la operación va debajo de eso. */
+diff --git a/modules/ui/teclado-letras.js b/modules/ui/teclado-letras.js
+deleted file mode 100644
+index 28369db32..000000000
+--- a/modules/ui/teclado-letras.js
++++ /dev/null
+@@ -1,421 +0,0 @@
+-/**
+- * teclado-letras.js - el teclado de letras de Finko (GUI.3, ADR 219 D4 y D5).
+- *
+- * Un QWERTY en español dentro de la bandeja, solo para los nombres que el
+- * flujo abre solo ("¿A quién le debes?", "¿Cuál entidad?", "¿A quién le
+- * prestaste?"). Mide lo mismo que el de números (232 px desde 760 de alto),
+- * escribe en el mismo campo con `inputmode="none"` y despacha `input`, como
+- * si se hubiera tecleado; el teclado del teléfono queda a un toque y la
+- * elección se recuerda en `S.config.tecladoTelefono`, la misma del de
+- * números.
+- *
+- * - Cuatro filas en una rejilla de 20 medias columnas: 10 letras con la ñ en
+- *   su lugar; mayúscula, 7 letras y borrar; "123", tilde, espacio, punto y la
+- *   acción (el mismo botón de seguir del motor, `ubicarAccion`).
+- * - Mayúscula automática según el propósito del campo (`data-texto`): un
+- *   nombre, en cada palabra; una nota, al empezar una frase. Un toque en
+- *   mayúscula, la próxima letra; dos toques seguidos, todas.
+- * - La tilde tiene su tecla (la próxima vocal sale con tilde) y mantener una
+- *   vocal ofrece sus variantes: sin gestos obligatorios.
+- * - "123" trae números y signos (con ¿ y ¡); "#+=", lo poco común; "ABC"
+- *   vuelve a las letras.
+- * - Tocar una tecla no le quita el foco al campo: el lector lee lo escrito y
+- *   un teclado físico sigue escribiendo.
+- * - GUI.4 (ADR 219 D6): encima, hasta tres sugerencias de Finko con lo que ya
+- *   está en el dispositivo (`infra/sugerencias-nombres.js`). Las fuentes las
+- *   deja el dominio en el contenedor del campo (`data-sugiere`). Tocar una
+- *   completa el texto; si es una opción de la lista, la elige y sigue.
+- *
+- * Funciones puras (probadas en `teclado-letras.test.js`): `aplicarTecla`,
+- * `mayusculaSugerida`, `siguienteMayus`. El montaje: `htmlTecladoLetras` y
+- * `montarTecladoLetras`.
+- */
+-
+-import { S } from '../core/state.js';
+-import { save } from '../core/storage.js';
+-import { marcarCambios } from './hojas.js';
+-import { recogerBandeja, vigilarBandeja } from './teclado-finko.js';
+-import { sugerirAlEscribir, leerSugerencias } from '../infra/sugerencias-nombres.js';
+-import { resolverMarca, tejaMarca } from '../infra/marcas.js';
+-import { esc } from '../infra/utils.js';
+-
+-const MQ_MOVIL = '(max-width: 1023.98px)';
+-const _esMovil = () => window.matchMedia?.(MQ_MOVIL).matches === true;
+-
+-/** Dos toques en mayúscula, dentro de este tiempo, la dejan fija. */
+-export const DOBLE_TOQUE_MS = 400;
+-/** Lo que hay que mantener una vocal para ver sus variantes. */
+-export const MANTENER_MS = 450;
+-
+-/** Las tres capas: sus tres primeras filas. La cuarta es de todas. */
+-export const CAPAS = Object.freeze({
+-  letras: Object.freeze([
+-    ...'qwertyuiop', ...'asdfghjklñ', 'mayus', ...'zxcvbnm', 'borrar',
+-  ]),
+-  numeros: Object.freeze([
+-    ...'1234567890', '-', '/', ':', ';', '(', ')', '$', '&', '@', '"',
+-    'signos', '.', ',', '?', '!', "'", '¿', '¡', 'borrar',
+-  ]),
+-  signos: Object.freeze([
+-    '[', ']', '{', '}', '#', '%', '^', '*', '+', '=',
+-    '_', '\\', '|', '~', '<', '>', '€', '£', '¥', '•',
+-    'numeros', '.', ',', '?', '!', "'", 'º', 'ª', 'borrar',
+-  ]),
+-});
+-
+-/** La vocal con tilde. */
+-const TILDES = Object.freeze({ a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' });
+-/** Lo que ofrece mantener una tecla. */
+-export const VARIANTES = Object.freeze({ a: ['á'], e: ['é'], i: ['í'], o: ['ó'], u: ['ú', 'ü'], n: ['ñ'] });
+-
+-/** Los nombres de las teclas que no son una letra (lo que dice el lector). */
+-const NOMBRES = Object.freeze({
+-  mayus: 'Mayúscula', borrar: 'Borrar', espacio: 'Espacio', tilde: 'Tilde: la próxima vocal sale con tilde',
+-  numeros: 'Números y signos', signos: 'Más signos', letras: 'Letras',
+-  '.': 'Punto', ',': 'Coma', '?': 'Signo de cierre de pregunta', '¿': 'Signo de apertura de pregunta',
+-  '!': 'Signo de cierre de exclamación', '¡': 'Signo de apertura de exclamación', '-': 'Guion',
+-  '/': 'Barra', ':': 'Dos puntos', ';': 'Punto y coma', '(': 'Abre paréntesis', ')': 'Cierra paréntesis',
+-  '"': 'Comillas', "'": 'Apóstrofo', '@': 'Arroba', '&': 'Y comercial', $: 'Pesos', '#': 'Numeral',
+-  '%': 'Por ciento', '*': 'Asterisco', '+': 'Más', '=': 'Igual', _: 'Guion bajo', '\\': 'Barra invertida',
+-  '|': 'Barra vertical', '~': 'Virgulilla', '<': 'Menor que', '>': 'Mayor que', '•': 'Viñeta',
+-  '[': 'Abre corchete', ']': 'Cierra corchete', '{': 'Abre llave', '}': 'Cierra llave', '^': 'Circunflejo',
+-  '€': 'Euros', '£': 'Libras', '¥': 'Yenes', º: 'Ordinal masculino', ª: 'Ordinal femenino',
+-});
+-
+-/** Lo que se ve en una tecla de función. */
+-const ROTULOS = Object.freeze({ numeros: '123', signos: '#+=', letras: 'ABC', espacio: 'espacio', tilde: '´' });
+-
+-const _esLetra = (t) => /^\p{L}$/u.test(t);
+-
+-/**
+- * ¿La próxima letra va en mayúscula, según el propósito? Un nombre
+- * (`persona`, `entidad`) la lleva al empezar cada palabra; una nota, al
+- * empezar o tras ". ", "? " o "! ". Lo demás (referencias, llaves), nunca.
+- * @param {string} antes Lo escrito antes del cursor.
+- * @param {string} [proposito] El `data-texto` del campo.
+- * @returns {boolean}
+- */
+-export function mayusculaSugerida(antes, proposito = 'persona') {
+-  const v = String(antes ?? '');
+-  if (proposito === 'persona' || proposito === 'entidad') return v === '' || /\s$/.test(v);
+-  if (proposito === 'nota') return v.trim() === '' || /[.?!¿¡]\s+$/.test(v);
+-  return false;
+-}
+-
+-/**
+- * El estado de mayúscula tras tocar su tecla: `no` → `una`; `una` → `fija`
+- * con un segundo toque seguido, o `no`; `fija` → `no`.
+- * @param {'no'|'una'|'fija'} actual
+- * @param {boolean} dobleToque
+- * @returns {'no'|'una'|'fija'}
+- */
+-export function siguienteMayus(actual, dobleToque) {
+-  if (actual === 'no') return 'una';
+-  if (actual === 'una') return dobleToque ? 'fija' : 'no';
+-  return 'no';
+-}
+-
+-/**
+- * Lo que produce una tecla sobre lo escrito. Pura: escribe en la selección
+- * (`inicio` a `fin`), borra la selección o el carácter de antes, y aplica la
+- * tilde pendiente y la mayúscula. Tras escribir, la mayúscula de un toque se
+- * apaga y la sugerida se recalcula; la fija se queda.
+- * @param {{ valor?: string, inicio?: number, fin?: number, mayus?: 'no'|'una'|'fija', tilde?: boolean, proposito?: string }} estado
+- * @param {string} tecla Una letra o signo, `espacio`, `borrar` o `tilde`.
+- * @returns {{ valor: string, cursor: number, mayus: 'no'|'una'|'fija', tilde: boolean }}
+- */
+-export function aplicarTecla(estado, tecla) {
+-  const valor = String(estado.valor ?? '');
+-  const inicio = Math.max(0, Math.min(estado.inicio ?? valor.length, valor.length));
+-  const fin = Math.max(inicio, Math.min(estado.fin ?? inicio, valor.length));
+-  const mayus = estado.mayus ?? 'no';
+-  const tilde = Boolean(estado.tilde);
+-  const proposito = estado.proposito ?? 'persona';
+-  const tras = (nuevo, cursor, t = false) => {
+-    const sugerida = mayusculaSugerida(nuevo.slice(0, cursor), proposito);
+-    return { valor: nuevo, cursor, mayus: mayus === 'fija' ? 'fija' : (sugerida ? 'una' : 'no'), tilde: t };
+-  };
+-  if (tecla === 'tilde') return { valor, cursor: fin, mayus, tilde: !tilde };
+-  if (tecla === 'borrar') {
+-    if (inicio !== fin) return tras(valor.slice(0, inicio) + valor.slice(fin), inicio);
+-    if (inicio === 0) return { valor, cursor: 0, mayus, tilde: false };
+-    // Un carácter entero, aunque sea de dos unidades (un emoji pegado).
+-    const previo = Array.from(valor.slice(0, inicio)).pop() ?? '';
+-    const desde = inicio - previo.length;
+-    return tras(valor.slice(0, desde) + valor.slice(inicio), desde);
+-  }
+-  let ch = tecla === 'espacio' ? ' ' : tecla;
+-  if (tilde && TILDES[ch.toLowerCase()]) {
+-    const con = TILDES[ch.toLowerCase()];
+-    ch = ch === ch.toUpperCase() && _esLetra(ch) && ch !== ch.toLowerCase() ? con.toUpperCase() : con;
+-  }
+-  if (mayus !== 'no' && _esLetra(ch)) ch = ch.toLocaleUpperCase('es');
+-  const nuevo = valor.slice(0, inicio) + ch + valor.slice(fin);
+-  return tras(nuevo, inicio + ch.length);
+-}
+-
+-/** Una tecla de la rejilla. */
+-function _tecla(t) {
+-  if (t === 'mayus') {
+-    return '<button type="button" class="kl__k kl__k--fn kl__k--ancha" data-l="mayus" aria-label="Mayúscula" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mayus"/></svg></button>';
+-  }
+-  if (t === 'borrar') {
+-    return '<button type="button" class="kl__k kl__k--fn kl__k--ancha" data-l="borrar" aria-label="Borrar"><svg class="icon" aria-hidden="true"><use href="#i-borrar"/></svg></button>';
+-  }
+-  if (t === 'numeros' || t === 'signos' || t === 'letras') {
+-    return `<button type="button" class="kl__k kl__k--fn kl__k--ancha kl__k--capa" data-capa-a="${t}" aria-label="${NOMBRES[t]}">${ROTULOS[t]}</button>`;
+-  }
+-  const esc = t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+-  const nombre = NOMBRES[t] ?? t;
+-  return `<button type="button" class="kl__k${_esLetra(t) ? ' kl__k--letra' : ''}" data-l="${esc}" data-ver="${esc}" aria-label="${nombre.replace(/"/g, '&quot;')}">${esc}</button>`;
+-}
+-
+-const _iniciales = (n) => String(n ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
+-  .map(p => p.charAt(0).toLocaleUpperCase('es')).join('');
+-
+-/**
+- * GUI.4: un chip de sugerencia: su teja (su ícono, el logo de la entidad o
+- * las iniciales), el nombre y de dónde sale ("en la lista", "ya está en Finko").
+- * @param {import('../infra/sugerencias-nombres.js').FuenteNombre} s
+- * @param {number} i
+- * @returns {string}
+- */
+-function _chip(s, i) {
+-  const marca = s.clase === 'entidad' && !s.icono ? resolverMarca(s.n) : null;
+-  const teja = s.icono
+-    ? `<span class="kl__chip-teja kl__chip-teja--icono" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#${esc(s.icono)}"/></svg></span>`
+-    : marca
+-    ? `<span class="kl__chip-teja" aria-hidden="true">${tejaMarca(marca)}</span>`
+-    : `<span class="kl__chip-ini${s.clase === 'entidad' ? ' kl__chip-ini--entidad' : ''}" aria-hidden="true">${esc(_iniciales(s.n))}</span>`;
+-  return `<button type="button" class="kl__chip" data-sugerencia="${i}" aria-label="${esc(`${s.n}, ${s.nota}`)}">`
+-    + `${teja}<span class="kl__chip-n">${esc(s.n)}</span><span class="kl__chip-nota">${esc(s.nota)}</span></button>`;
+-}
+-
+-/**
+- * El teclado de letras, su fila de sugerencias (GUI.4) y la cabecera de la
+- * bandeja (el ícono del teclado del teléfono y "Ocultar", ADR 218 D2).
+- * La acción no va aquí: el motor pone su botón al final (`ubicarAccion`).
+- * @param {{ etiqueta?: string }} [opciones]
+- * @returns {string}
+- */
+-export function htmlTecladoLetras({ etiqueta = 'Teclado de letras de Finko' } = {}) {
+-  const capas = Object.entries(CAPAS).map(([nombre, teclas]) =>
+-    `<div class="kl__capa" data-capa="${nombre}"${nombre === 'letras' ? '' : ' hidden'}>${teclas.map(_tecla).join('')}</div>`).join('');
+-  return `
+-    <div class="kl-zona" data-kl-zona>
+-      <div class="kl__sugiere" role="group" aria-label="Sugerencias de Finko" data-kl-sugiere aria-hidden="true"></div>
+-      <div class="kl" role="group" aria-label="${etiqueta}" data-sin-arrastre data-mayus="no">
+-        ${capas}
+-        <button type="button" class="kl__k kl__k--fn kl__k--ancha kl__k--capa" data-capa-a="numeros" data-kl-cambia aria-label="${NOMBRES.numeros}">123</button>
+-        <button type="button" class="kl__k kl__k--fn" data-l="tilde" aria-label="${NOMBRES.tilde}" aria-pressed="false">´</button>
+-        <button type="button" class="kl__k kl__k--espacio" data-l="espacio" aria-label="Espacio">espacio</button>
+-        <button type="button" class="kl__k" data-l="." data-ver="." aria-label="Punto">.</button>
+-      </div>
+-      <div class="kp__cab">
+-        <button type="button" class="kp__sistema kp__sistema--icono" data-kp-sistema aria-label="Usar el teclado del teléfono"><svg class="icon" aria-hidden="true"><use href="#i-teclado"/></svg></button>
+-        <button type="button" class="kp__ocultar" data-kp-ocultar aria-label="Ocultar el teclado"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+-      </div>
+-    </div>`;
+-}
+-
+-/**
+- * Monta el teclado de letras de `raiz` (`[data-kl-zona]`). No tiene campo
+- * propio: `conectar(campo)` lo une al de la pregunta de ahora (el motor lo
+- * cambia en cada pregunta). En el teléfono el campo queda con
+- * `inputmode="none"`, salvo que la persona haya elegido el del sistema.
+- * @param {HTMLElement} raiz
+- * @returns {{ conectar: (campo: HTMLInputElement|HTMLTextAreaElement|null) => void, refrescar: () => void }}
+- */
+-export function montarTecladoLetras(raiz) {
+-  const kl = raiz.querySelector('.kl');
+-  const sistema = raiz.querySelector('[data-kp-sistema]');
+-  const cambia = kl.querySelector('[data-kl-cambia]');
+-  const tildeK = kl.querySelector('[data-l="tilde"]');
+-  const mayusK = kl.querySelector('[data-l="mayus"]');
+-  const sug = raiz.querySelector('[data-kl-sugiere]');
+-  let campo = null;
+-  let fuentes = [];
+-  let sugeridas = [];
+-  let desde = 0;
+-  let mayus = 'no';
+-  let tilde = false;
+-  let ultimoMayus = 0;
+-  let largo = false;
+-  let reloj = 0;
+-  const usarSistema = () => !_esMovil() || S.config?.tecladoTelefono === true;
+-  const proposito = () => campo?.dataset.texto || 'persona';
+-
+-  const pintar = () => {
+-    kl.dataset.mayus = mayus;
+-    mayusK.setAttribute('aria-pressed', String(mayus !== 'no'));
+-    tildeK.setAttribute('aria-pressed', String(tilde));
+-    for (const k of kl.querySelectorAll('.kl__k--letra')) {
+-      const l = k.dataset.l;
+-      k.dataset.ver = mayus === 'no' ? l : l.toLocaleUpperCase('es');
+-    }
+-  };
+-  const capa = (nombre) => {
+-    for (const c of kl.querySelectorAll('[data-capa]')) c.hidden = c.dataset.capa !== nombre;
+-    // La primera tecla de la cuarta fila va y vuelve: "123" o "ABC".
+-    const a = nombre === 'letras' ? 'numeros' : 'letras';
+-    cambia.dataset.capaA = a;
+-    cambia.textContent = ROTULOS[a];
+-    cambia.setAttribute('aria-label', NOMBRES[a]);
+-  };
+-  const aplicarModo = () => {
+-    const sis = usarSistema();
+-    raiz.classList.toggle('kl-oculto', sis);
+-    if (campo) campo.inputMode = sis ? 'text' : 'none';
+-    sistema.setAttribute('aria-label', sis ? 'Usar el teclado de Finko' : 'Usar el teclado del teléfono');
+-  };
+-  const sugerirMayus = () => {
+-    if (!campo || mayus === 'fija') return;
+-    const fin = campo.selectionStart ?? campo.value.length;
+-    mayus = mayusculaSugerida(campo.value.slice(0, fin), proposito()) ? 'una' : 'no';
+-  };
+-  const cerrarVariantes = () => raiz.querySelector('.kl__var')?.remove();
+-
+-  // GUI.4 (ADR 219 D6): hasta tres nombres que Finko ya conoce, encima.
+-  const pintarSugerencias = () => {
+-    ({ sugeridas, desde } = campo ? sugerirAlEscribir(campo.value, fuentes) : { sugeridas: [], desde: 0 });
+-    const html = sugeridas.map(_chip).join('');
+-    if (sug.innerHTML !== html) sug.innerHTML = html;
+-    sug.setAttribute('aria-hidden', String(sugeridas.length === 0));
+-  };
+-  const usarSugerencia = (s, e) => {
+-    if (!campo || !s) return;
+-    const igual = String(s.elige ?? '').indexOf('=');
+-    const opcion = igual > 0
+-      ? campo.form?.querySelector(`input[type="radio"][name="${CSS.escape(s.elige.slice(0, igual))}"][value="${CSS.escape(s.elige.slice(igual + 1))}"]`)
+-      : null;
+-    if (opcion) {
+-      // Una opción de la lista es elegir: marca su teja y sigue, como tocarla.
+-      campo.value = '';
+-      campo.dispatchEvent(new Event('input', { bubbles: true }));
+-      opcion.checked = true;
+-      opcion.dispatchEvent(new Event('change', { bubbles: true }));
+-      if (e?.isTrusted) marcarCambios(campo);
+-      campo.dispatchEvent(new CustomEvent('preguntas:elegido', { bubbles: true }));
+-      return;
+-    }
+-    // Lo demás solo completa el texto (o su última palabra) y espera "Siguiente".
+-    campo.value = campo.value.slice(0, desde) + s.n;
+-    campo.dispatchEvent(new Event('input', { bubbles: true }));
+-    if (e?.isTrusted) marcarCambios(campo);
+-    const fin = campo.value.length;
+-    try { campo.setSelectionRange(fin, fin); } catch { /* un campo sin selección */ }
+-  };
+-
+-  const escribir = (tecla, e) => {
+-    if (!campo) return;
+-    const r = aplicarTecla({
+-      valor: campo.value,
+-      inicio: campo.selectionStart ?? campo.value.length,
+-      fin: campo.selectionEnd ?? campo.value.length,
+-      mayus, tilde, proposito: proposito(),
+-    }, tecla);
+-    if (r.valor !== campo.value) {
+-      campo.value = r.valor;
+-      campo.dispatchEvent(new Event('input', { bubbles: true }));
+-      if (e?.isTrusted) marcarCambios(campo);
+-    }
+-    try { campo.setSelectionRange(r.cursor, r.cursor); } catch { /* un campo sin selección */ }
+-    mayus = r.mayus;
+-    tilde = r.tilde;
+-    pintar();
+-  };
+-
+-  // Tocar una tecla no le quita el foco al campo.
+-  raiz.addEventListener('pointerdown', (e) => {
+-    if (e.target.closest('.kl button, .kl__var button, .kl__sugiere button')) e.preventDefault();
+-    const k = e.target.closest('.kl__k--letra');
+-    clearTimeout(reloj);
+-    largo = false;
+-    if (!k || e.button > 0) return;
+-    const opciones = VARIANTES[k.dataset.l];
+-    if (!opciones) return;
+-    reloj = setTimeout(() => {
+-      largo = true;
+-      cerrarVariantes();
+-      const ver = (v) => (mayus === 'no' ? v : v.toLocaleUpperCase('es'));
+-      k.insertAdjacentHTML('beforeend', `<span class="kl__var" role="group" aria-label="Variantes de ${k.dataset.l}">${opciones.map(v => `<button type="button" class="kl__var-k" data-variante="${v}">${ver(v)}</button>`).join('')}</span>`);
+-    }, MANTENER_MS);
+-  });
+-  for (const tipo of ['pointerup', 'pointercancel', 'pointerleave']) raiz.addEventListener(tipo, () => clearTimeout(reloj));
+-  raiz.addEventListener('contextmenu', (e) => { if (e.target.closest('.kl')) e.preventDefault(); });
+-
+-  raiz.addEventListener('click', (e) => {
+-    const chip = e.target.closest('[data-sugerencia]');
+-    if (chip) {
+-      usarSugerencia(sugeridas[Number(chip.dataset.sugerencia)], e);
+-      return;
+-    }
+-    const variante = e.target.closest('[data-variante]');
+-    if (variante) {
+-      e.stopPropagation();
+-      const v = variante.dataset.variante;
+-      cerrarVariantes();
+-      largo = false;
+-      // La variante ya trae su tilde: la tilde pendiente no se suma.
+-      tilde = false;
+-      escribir(v, e);
+-      return;
+-    }
+-    const k = e.target.closest('.kl__k');
+-    if (k) {
+-      if (largo) { largo = false; return; }
+-      cerrarVariantes();
+-      if (k.dataset.capaA) { capa(k.dataset.capaA); return; }
+-      const t = k.dataset.l;
+-      if (t === 'mayus') {
+-        const ahora = Date.now();
+-        mayus = siguienteMayus(mayus, ahora - ultimoMayus < DOBLE_TOQUE_MS);
+-        ultimoMayus = ahora;
+-        pintar();
+-        return;
+-      }
+-      escribir(t, e);
+-      return;
+-    }
+-    cerrarVariantes();
+-    if (e.target.closest('[data-kp-ocultar]')) {
+-      if (document.activeElement === campo) campo.blur();
+-      const bandeja = raiz.closest('.papel-teclado, .bandeja');
+-      const pregunta = bandeja?.querySelector('[data-preguntas-t]')?.textContent.trim() ?? '';
+-      recogerBandeja(bandeja, true, { pregunta, valor: campo?.value.trim() || 'Sin escribir' });
+-      return;
+-    }
+-    if (e.target.closest('[data-kp-sistema]')) {
+-      S.config.tecladoTelefono = S.config.tecladoTelefono !== true;
+-      save();
+-      aplicarModo();
+-      campo?.focus();
+-    }
+-  });
+-
+-  const alEscribirFuera = () => { sugerirMayus(); pintar(); pintarSugerencias(); };
+-  const bandeja = raiz.closest('.papel-teclado, .bandeja');
+-  if (bandeja) vigilarBandeja(bandeja);
+-
+-  return {
+-    conectar(nuevo) {
+-      if (campo === nuevo) { aplicarModo(); return; }
+-      campo?.removeEventListener('input', alEscribirFuera);
+-      campo = nuevo;
+-      fuentes = leerSugerencias(campo?.closest('[data-sugiere]'));
+-      tilde = false;
+-      mayus = 'no';
+-      capa('letras');
+-      cerrarVariantes();
+-      if (campo) {
+-        campo.addEventListener('input', alEscribirFuera);
+-        campo.setAttribute('autocomplete', 'off');
+-      }
+-      sugerirMayus();
+-      aplicarModo();
+-      pintar();
+-      pintarSugerencias();
+-    },
+-    refrescar() { aplicarModo(); sugerirMayus(); pintar(); },
+-  };
+-}
+diff --git a/modules/ui/texto-telefono.js b/modules/ui/texto-telefono.js
+index 5d0ba17f2..c1b82dd91 100644
+--- a/modules/ui/texto-telefono.js
++++ b/modules/ui/texto-telefono.js
+@@ -81,8 +81,6 @@ export function vestirTexto(input, tipoLlave) {
+   const a = atributosTexto(proposito, tipo);
+   if (!a) return;
+   for (const [k, v] of Object.entries(a)) {
+-    // GUI.3 (ADR 219 D4): el teclado de letras de Finko decide su inputmode.
+-    if (k === 'inputmode' && 'tecladoLetras' in input.dataset) continue;
+     input.setAttribute(k, v);
+   }
+ }
+diff --git a/styles/components/captura.css b/styles/components/captura.css
+index b278d0bf4..8c5e29cb1 100644
+--- a/styles/components/captura.css
++++ b/styles/components/captura.css
+@@ -3920,11 +3920,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
+    solo queda ese teclado. */
+ html[data-teclado] .form-papel--escribe :is(.papel-teclado, .papel-ranura) { display: none; }
+ 
+-/* El dinero: el teclado de Finko, y junto a la pregunta "Ocultar" y el ícono
+-   que lo cambia por el del teléfono (ENT.1, ADR 218: más abajo, la bandeja
+-   única). La cifra se escribe en el papel. */
+-.papel-teclado:has(> [data-pregunta-on] .kp__cab) .preg__fila,
+-.papel-teclado:has(> .limite-monto__teclado .kp__cab) .preg__fila { padding-inline-end: 84px; }
++/* El dinero: el teclado de Finko. La cifra se escribe en el papel. */
+ .papel-teclado :is(.monto-hero__label, .monto-hero__box, .deuda-monto) { display: none; }
+ .papel-teclado [data-pregunta-on]:has(.kp-oculto) :is(.monto-hero__box, .deuda-monto) { display: flex; }
+ 
+@@ -4066,29 +4062,6 @@ html[data-teclado="finko"] body { padding-bottom: var(--fk-kp-flotante); }
+   .kp :is(.kp__k, button) { border: 1px solid ButtonText; }
+ }
+ 
+-/* D2: la cabecera de la bandeja, junto a la pregunta: el ícono del teclado
+-   del teléfono y "Ocultar". Desde el ADR 387, solo en el de letras. */
+-.kp__cab { display: flex; }
+-:is(.papel-teclado, .bandeja) .kp__cab { position: absolute; top: 7px; right: 10px; z-index: 1; }
+-.kp__cab :is(.kp__sistema--icono, .kp__ocultar) {
+-  display: grid;
+-  place-items: center;
+-  width: 44px;
+-  height: 44px;
+-  min-height: 44px;
+-  padding: 0;
+-  border: 0;
+-  border-radius: 12px;
+-  background: none;
+-  color: var(--fk-text-secondary);
+-  cursor: pointer;
+-  -webkit-tap-highlight-color: transparent;
+-}
+-.kp__cab .icon { width: 22px; height: 22px; }
+-.kp__cab button:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
+-/* Con el teclado del teléfono, su ícono queda marcado. */
+-.kp-oculto .kp__cab .kp__sistema--icono { background: var(--fk-bg-active); color: var(--fk-text-primary); }
+-
+ /* D3: recogida, la bandeja es una barra con la pregunta, lo escrito y
+    "Seguir"; el papel toma todo el alto. Recoger no borra ni valida. */
+ :is(.papel-teclado, .bandeja):not([data-recogida]) > .bandeja-barra { display: none; }
+@@ -5171,7 +5144,8 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
+ .papel-teclado .pers-monto > :is(label[for="pers-monto"], #pers-monto) { display: none; }
+ .papel-teclado .pers-monto[data-pregunta-on]:has(.kp-oculto) > #pers-monto { display: block; }
+ /* "Ya le has prestado a": fichas con sus iniciales, solo mientras se escribe a quién. */
+-#form-personal[data-pregunta-actual="persona"] .papel-teclado > .pers-fichas { display: flex; flex-direction: column; gap: 8px; }
++/* Mientras Finko sugiere al escribir, las fichas se guardan: serían las mismas personas dos veces. */
++#form-personal[data-pregunta-actual="persona"] .papel-teclado:not(:has(.sug:not([hidden]))) > .pers-fichas { display: flex; flex-direction: column; gap: 8px; }
+ .pers-fichas__t { margin: 0; font-size: 0.75rem; font-weight: var(--fk-font-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fk-text-secondary); }
+ .pers-fichas__lista { display: flex; flex-wrap: wrap; gap: 8px; }
+ .pers-ficha {
+@@ -6332,8 +6306,7 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
+    nueva entra desde la derecha (con "Anterior", desde la izquierda) y el
+    control, con un fundido corto. a11y.css lo apaga con movimiento reducido.
+    ════════════════════════════════════════════════════════════ */
+-.preg__paso { display: flex; align-items: center; gap: 10px; min-height: 20px; margin-bottom: 2px; padding-inline-end: 92px; }
+-.papel-teclado:not(:has(> [data-pregunta-on] .kp__cab)) .preg__paso { padding-inline-end: 0; }
++.preg__paso { display: flex; align-items: center; gap: 10px; min-height: 20px; margin-bottom: 2px; }
+ .preg__anterior {
+   position: relative;
+   z-index: 1;
+@@ -6398,191 +6371,27 @@ span.tviva__teja { font-size: 1.5rem; line-height: 1; cursor: default; }
+ .kp-oculto .kp > .btn.kp__accion { grid-column: auto; min-height: 48px; border-radius: var(--fk-radius-full); }
+ .preguntas__pie[data-pie-vacio] { display: none !important; }
+ 
+-/* ════════════════════════════════════════════════════════════
+-   GUI.3 (ADR 219 D4 y D5): el teclado de letras de Finko. Cuatro filas en
+-   una rejilla de 20 medias columnas: una letra ocupa 2, mayúscula, borrar y
+-   "123" 3, el espacio 8 y la acción 5 (2,5 letras). Casi todo el ancho de la
+-   bandeja (6 px a los lados). Teclas de 44 de alto desde 760 px de alto (el
+-   bloque mide 232, lo mismo que el de números) y 40 debajo; de 25 a 36 de
+-   ancho: la excepción a la zona de 44 del ADR 199 (WCAG 2.2, 2.5.8, pide 24).
+-   Al tocar, la letra se agranda sobre la tecla.
+-   ════════════════════════════════════════════════════════════ */
+-.kl-zona { display: flex; flex-direction: column; gap: 6px; margin-inline: -14px; }
+-.kl__sugiere { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 6px; overflow-x: auto; scrollbar-width: none; }
+-.kl__sugiere::-webkit-scrollbar { display: none; }
+-.kl {
+-  display: grid;
+-  grid-template-columns: repeat(20, minmax(0, 1fr));
+-  grid-auto-rows: 44px;
+-  gap: 6px;
+-  padding: 0 6px;
+-}
+-.kl__capa { display: contents; }
+-.kl__k {
+-  position: relative;
+-  grid-column: span 2;
+-  display: grid;
+-  place-items: center;
+-  min-width: 0;
+-  height: 100%;
+-  padding: 0;
+-  border: 0;
+-  border-radius: 10px;
+-  background: var(--fk-tecla-bg);
+-  color: var(--fk-text-primary);
+-  font-family: var(--fk-font-display);
+-  font-size: min(1.25rem, 23px);
+-  font-weight: var(--fk-font-medium);
+-  line-height: 1;
+-  box-shadow: var(--fk-shadow-filo);
+-  cursor: pointer;
+-  touch-action: manipulation;
+-  user-select: none;
+-  -webkit-user-select: none;
+-  -webkit-tap-highlight-color: transparent;
+-}
+-.kl__k--ancha { grid-column: span 3; }
+-.kl__k--fn {
+-  background: color-mix(in srgb, var(--fk-text-primary) 7%, transparent);
+-  box-shadow: none;
+-  font-size: min(0.9375rem, 17.25px);
+-  font-weight: var(--fk-font-bold);
+-}
+-.kl__k--fn .icon { width: 22px; height: 22px; }
+-.kl__k[data-l="tilde"] { padding-top: 8px; font-size: min(1.5rem, 27.6px); }
+-.kl__k--espacio { grid-column: span 8; font-family: inherit; font-size: 0.875rem; color: var(--fk-text-secondary); }
+-.kl:not(.kp--accion) .kl__k--espacio { grid-column: span 13; }
+-.kl[data-mayus="una"] .kl__k--letra,
+-.kl[data-mayus="fija"] .kl__k--letra { text-transform: uppercase; }
+-.kl__k[aria-pressed="true"] { background: var(--fk-text-primary); color: var(--fk-bg-elevated); }
+-.kl[data-mayus="fija"] .kl__k[data-l="mayus"]::after {
+-  content: '';
+-  position: absolute;
+-  inset-inline: 32%;
+-  bottom: 7px;
+-  height: 2px;
+-  border-radius: 1px;
+-  background: currentColor;
+-}
+-.kl__k:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 1px; }
+-/* La acción: 2,5 letras al final de la cuarta fila. */
+-.kl > .btn.kp__accion {
+-  position: relative;
+-  grid-column: span 5;
+-  min-width: 0;
+-  min-height: 0;
+-  height: 100%;
+-  margin: 0;
+-  padding: 0 6px;
+-  gap: 6px;
+-  border: 0;
+-  border-radius: 10px;
+-  font-family: var(--fk-font-display);
+-  /* Crece con la letra del sistema hasta el 115 %, y a 320 px de ancho cede
+-     para que "Siguiente" quepa en sus 2,5 letras. */
+-  font-size: min(0.8125rem, 14.95px, 3.6vw);
+-  font-weight: var(--fk-font-bold);
+-  box-shadow: none;
+-  white-space: nowrap;
+-}
+-.kl > .kp__accion .icon { flex: none; width: 18px; height: 18px; }
+-/* Al tocar, la letra se agranda sobre la tecla. */
+-.kl__k[data-ver]:active::before {
+-  content: attr(data-ver);
+-  position: absolute;
+-  bottom: calc(100% + 4px);
+-  left: 50%;
+-  z-index: 2;
+-  display: grid;
+-  place-items: center;
+-  min-width: 44px;
+-  height: 52px;
+-  padding: 0 8px;
+-  border-radius: 12px;
+-  background: var(--fk-tecla-bg);
+-  color: var(--fk-text-primary);
+-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--fk-border-subtle);
+-  font-size: min(1.75rem, 32.2px);
+-  font-weight: var(--fk-font-semibold);
+-  transform: translateX(-50%);
+-  pointer-events: none;
+-}
+-/* Mantener una vocal: sus variantes, sobre la tecla. */
+-.kl__var {
+-  position: absolute;
+-  bottom: calc(100% + 4px);
+-  left: 50%;
+-  z-index: 3;
+-  display: flex;
+-  gap: 4px;
+-  padding: 4px;
+-  border-radius: 14px;
+-  background: var(--fk-bg-elevated);
+-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--fk-border-subtle);
+-  transform: translateX(-50%);
+-}
+-.kl__var-k {
+-  display: grid;
+-  place-items: center;
+-  min-width: 44px;
+-  height: 48px;
+-  padding: 0;
+-  border: 0;
+-  border-radius: 10px;
+-  background: var(--fk-tecla-bg);
+-  color: var(--fk-text-primary);
+-  font-family: var(--fk-font-display);
+-  font-size: min(1.5rem, 27.6px);
+-  font-weight: var(--fk-font-semibold);
+-  cursor: pointer;
+-}
+-@media (prefers-reduced-motion: no-preference) {
+-  .kl__k[data-ver]:active::before { animation: kl-crece 90ms ease-out both; }
+-}
+-@keyframes kl-crece { from { opacity: 0; transform: translateX(-50%) scale(0.7); } }
+-@media (max-height: 759.98px) {
+-  .kl { grid-auto-rows: 40px; }
+-  /* D5: las letras bajan a 40 de alto, como el lienzo; mayúscula, borrar,
+-     "123", espacio y la acción se siguen tocando en 44: 2 px más arriba y
+-     abajo, dentro del espacio entre filas. */
+-  .kl :is(.kl__k--ancha, .kl__k--espacio)::before,
+-  .kl > .btn.kp__accion::before { content: ''; position: absolute; inset: -2px 0; }
+-}
+-/* Bajo 390 px de ancho, 2,5 letras no alcanzan para "Siguiente" y su flecha:
+-   queda la palabra (el lienzo mide la acción a 393, 90,8 px). */
+-@media (max-width: 389.98px) {
+-  .kl > .kp__accion .icon { display: none; }
+-  .kl > .btn.kp__accion { padding: 0 4px; }
+-}
+-/* Con el teclado del teléfono (o en escritorio), las teclas se van y la
+-   acción queda como el botón ancho de siempre, con la pregunta encima. */
+-.kl-oculto .kl__sugiere,
+-.kl-oculto .kl:not(.kp--accion) { display: none; }
+-.kl-oculto .kl.kp--accion { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+-.kl-oculto .kl > :not(.kp__accion) { display: none; }
+-.kl-oculto .kl > .btn.kp__accion {
+-  grid-column: auto;
+-  min-height: 48px;
+-  padding: 0 var(--fk-space-4);
+-  border-radius: var(--fk-radius-full);
+-  font-size: var(--fk-text-sm);
+-}
+-.kl-oculto { margin-inline: 0; }
+-/* Con el teclado del teléfono abierto, la bandeja de un nombre queda como
+-   una barra sobre él: la pregunta, la vuelta al de Finko y "Siguiente". */
++/* ADR 393: con el teclado del celular abierto, la bandeja de un nombre queda
++   como una barra sobre él: la pregunta, lo que Finko conoce y "Siguiente". */
+ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { display: flex; }
+ /* La dirección del dinero en la bandeja (ORI.1d), ahora con la pregunta y
+-   el teclado de letras: un poco hacia el texto, para no quedar en el 4,5:1
++   lo que Finko conoce: un poco hacia el texto, para no quedar en el 4,5:1
+    justo sobre el fondo oscuro (queda en 5,2:1). */
+ .papel-teclado .deuda-direccion { color: color-mix(in srgb, var(--fk-dom-compromisos-text) 85%, var(--fk-text-primary)); }
+ .papel-teclado .deuda-direccion--te-debe { color: color-mix(in srgb, var(--fk-dom-personales-text) 85%, var(--fk-text-primary)); }
+ /* ════════════════════════════════════════════════════════════
+-   GUI.4 (ADR 219 D6): las sugerencias de Finko sobre el teclado de letras.
+-   Chips de 32 px en la fila que GUI.3 ya reservaba: la teja (el logo de la
+-   entidad o las iniciales), el nombre y, en pequeño, de dónde sale. Como
+-   las teclas, la excepción a la zona de 44 (WCAG 2.2, 2.5.8, pide 24).
++   GUI.4 (ADR 219 D6): lo que Finko ya conoce, sobre el teclado del celular.
++   Chips de 32 px con zona de toque de 44: la teja (el logo de la entidad o
++   las iniciales), el nombre y, en pequeño, de dónde sale.
+    ════════════════════════════════════════════════════════════ */
+-.kl__chip {
++.sug { display: flex; flex: none; align-items: center; gap: 8px; margin-inline: -14px; padding: 6px 14px; overflow-x: auto; scrollbar-width: none; }
++.sug[hidden] { display: none; }
++/* Con el teclado del celular abierto queda lo que se escribe, lo que Finko sugiere
++   y "Siguiente". */
++html[data-teclado="abierto"] .form-preguntas .papel-teclado > .deuda-direccion { display: none; }
++.sug::-webkit-scrollbar { display: none; }
++.sug__chip {
++  position: relative;
+   flex: none;
+   display: flex;
+   align-items: center;
+@@ -6602,9 +6411,10 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
+   touch-action: manipulation;
+   -webkit-tap-highlight-color: transparent;
+ }
+-.kl__chip:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 1px; }
+-.kl__chip-nota { font-size: 0.75rem; font-weight: var(--fk-font-medium); color: var(--fk-text-secondary); }
+-.kl__chip-teja {
++.sug__chip::after { content: ''; position: absolute; inset: -6px -4px; }
++.sug__chip:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 1px; }
++.sug__chip-nota { font-size: 0.75rem; font-weight: var(--fk-font-medium); color: var(--fk-text-secondary); }
++.sug__chip-teja {
+   display: grid;
+   flex: none;
+   place-items: center;
+@@ -6614,10 +6424,10 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
+   border-radius: 6px;
+   box-shadow: 0 0 0 1px var(--fk-border-subtle);
+ }
+-.kl__chip-teja .bank-avatar { width: 100%; height: 100%; border-radius: 0; font-size: 0.5rem; }
+-.kl__chip-teja--icono { background: var(--fk-bg-elevated); color: var(--fk-text-secondary); box-shadow: none; }
+-.kl__chip-teja--icono .icon { width: 16px; height: 16px; }
+-.kl__chip-ini {
++.sug__chip-teja .bank-avatar { width: 100%; height: 100%; border-radius: 0; font-size: 0.5rem; }
++.sug__chip-teja--icono { background: var(--fk-bg-elevated); color: var(--fk-text-secondary); box-shadow: none; }
++.sug__chip-teja--icono .icon { width: 16px; height: 16px; }
++.sug__chip-ini {
+   display: grid;
+   flex: none;
+   place-items: center;
+@@ -6633,12 +6443,12 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
+ /* Las iniciales de una persona (el chip y la ficha de "Ya le has prestado
+    a") en rosa puro no llegan a 4,5:1 ni sobre la tecla oscura ni sobre la
+    clara: un poco hacia el texto, como la dirección de la deuda. */
+-:is(.kl__chip-ini, .pers-ficha__ini) { color: color-mix(in srgb, var(--fk-dom-personales-text) 60%, var(--fk-text-primary)); }
+-.kl__chip-ini--entidad { border-radius: 6px; background: var(--fk-bg-elevated); color: var(--fk-text-secondary); }
++:is(.sug__chip-ini, .pers-ficha__ini) { color: color-mix(in srgb, var(--fk-dom-personales-text) 60%, var(--fk-text-primary)); }
++.sug__chip-ini--entidad { border-radius: 6px; background: var(--fk-bg-elevated); color: var(--fk-text-secondary); }
+ @media (prefers-reduced-motion: no-preference) {
+-  .kl__chip { animation: kl-chip 140ms ease-out both; }
++  .sug__chip { animation: sug-chip 140ms ease-out both; }
+ }
+-@keyframes kl-chip { from { opacity: 0; transform: translateY(4px); } }
++@keyframes sug-chip { from { opacity: 0; transform: translateY(4px); } }
+ /* ════════════════════════════════════════════════════════════
+    GUI.7 (ADR 219 D9): "¿Qué significa?" junto a la pregunta, en la tasa,
+    las cuotas que faltan, el 4x1000, la cuota de manejo y el plazo. Mide 32
+@@ -6700,17 +6510,17 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
+ /* ════════════════════════════════════════════════════════════
+    GUI.6c (ADR 219 D8): "Agregar cuenta" entra al mismo progreso. Sus dos
+    pasos llevan la fila de paso del formulario ("Anterior", "N de M" y sus
+-   segmentos), sin el espacio de las teclas de arriba.
++   segmentos).
+    ════════════════════════════════════════════════════════════ */
+-.agregar-cuenta__paso { padding-inline-end: 0; margin-bottom: var(--fk-space-2); }
++.agregar-cuenta__paso { margin-bottom: var(--fk-space-2); }
+ .agregar-cuenta__paso .preg__anterior { margin-inline-start: -10px; }
+ 
+ /* ════════════════════════════════════════════════════════════
+-   GUI.5b (ADR 219 D7): con las letras de Finko, una pregunta alta (los
++   GUI.5b (ADR 219 D7): al escribir un nombre, una pregunta alta (los
+    logos con "No está aquí", los íconos de la categoría nueva) se desliza
+-   sola entre su cabecera y el teclado: "Anterior", el paso y los botones
+-   del teclado no se van por arriba. La pregunta es la que tiene
+-   data-pregunta-id (la zona del teclado también lleva data-pregunta-on).
++   sola entre su cabecera y "Siguiente": "Anterior" y el paso no se van por
++   arriba. La pregunta es la que tiene data-pregunta-id (la fila de
++   sugerencias también lleva data-pregunta-on).
+    Guarda el alto de una etiqueta y su campo; si ni así cabe (320 x 568 con
+    la letra al 115 %), la bandeja entera se desliza y empieza abajo.
+    ════════════════════════════════════════════════════════════ */
+@@ -6723,7 +6533,7 @@ html[data-teclado] .form-papel--escribe.form-papel--letras .papel-teclado { disp
+   scrollbar-width: none;
+ }
+ .form-papel--tira.form-papel--letras .papel-teclado > [data-pregunta-id][data-pregunta-on]::-webkit-scrollbar { display: none; }
+-/* Solo se encoge la pregunta: el teclado, la cabecera y lo de adentro de la
++/* Solo se encoge la pregunta: las sugerencias, la cabecera y lo de adentro de la
+    pregunta guardan su alto. */
+ .form-papel--tira.form-papel--letras .papel-teclado > :not([data-pregunta-id][data-pregunta-on]),
+ .form-papel--tira.form-papel--letras .papel-teclado > [data-pregunta-id][data-pregunta-on] > * { flex-shrink: 0; }
+diff --git a/tests/e2e/a11y-gastos.test.js b/tests/e2e/a11y-gastos.test.js
+index c84d27b03..c1f6b4a6f 100644
+--- a/tests/e2e/a11y-gastos.test.js
++++ b/tests/e2e/a11y-gastos.test.js
+@@ -32,15 +32,12 @@ async function violaciones(page) {
+ }
+ 
+ /**
+- * Los controles habilitados cuya zona de toque real queda bajo 44 px. Las
+- * letras, el punto y la tilde del teclado de Finko son la excepción del
+- * ADR 219 D5 (GUI.5b las trae a "No está aquí").
++ * Los controles habilitados cuya zona de toque real queda bajo 44 px.
+  */
+ function zonasChicas() {
+   const raiz = [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1) ?? document.querySelector('main');
+   const visible = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[hidden], [inert]'); };
+-  const letra = (e) => e.matches('.kl .kl__k--letra, .kl [data-l="."], .kl [data-l="tilde"]');
+-  const controles = [...raiz.querySelectorAll('button:not(:disabled), a[href], input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), select, textarea, label:has(> input[type="radio"]), label:has(> input[type="checkbox"])')].filter(e => visible(e) && !e.closest('.kp__aparte')).filter(e => !letra(e));
++  const controles = [...raiz.querySelectorAll('button:not(:disabled), a[href], input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]), select, textarea, label:has(> input[type="radio"]), label:has(> input[type="checkbox"])')].filter(e => visible(e) && !e.closest('.kp__aparte'));
+   const out = [];
+   for (const c of controles) {
+     c.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+diff --git a/tests/e2e/ahorro-tarjeta-viva.test.js b/tests/e2e/ahorro-tarjeta-viva.test.js
+index f48dd4a6d..3aace65b6 100644
+--- a/tests/e2e/ahorro-tarjeta-viva.test.js
++++ b/tests/e2e/ahorro-tarjeta-viva.test.js
+@@ -89,9 +89,6 @@ function zonasChicas() {
+     let dn = 0; while (dn < 30 && es(cx, cy + dn + 1)) dn++;
+     let lf = 0; while (lf < 30 && es(cx - lf - 1, cy)) lf++;
+     let rt = 0; while (rt < 30 && es(cx + rt + 1, cy)) rt++;
+-    // Las letras, la tilde y el punto del teclado de letras son la excepción
+-    // a la zona de 44 (ADR 219 D5); sus demás teclas, no.
+-    if (c.matches('.kl__k:not(.kl__k--ancha):not(.kl__k--espacio)')) continue;
+     if (lf + rt + 1 < 44 || up + dn + 1 < 44) out.push(`${lf + rt + 1}x${up + dn + 1}: ${nombre}`);
+   }
+   return out;
+diff --git a/tests/e2e/captura-guiada.test.js b/tests/e2e/captura-guiada.test.js
+index 3f40b22f8..5b6c3969a 100644
+--- a/tests/e2e/captura-guiada.test.js
++++ b/tests/e2e/captura-guiada.test.js
+@@ -10,15 +10,13 @@
+  *   alto, y el pie se va; gris sin escribir (y responde); con el teclado del
+  *   teléfono, un botón ancho; guardar sigue en el pie; Monto · Revisar y la
+  *   mini-hoja de un monto suelto; claro y oscuro.
+- * - GUI.3 (D4 y D5): el teclado de letras de Finko en "¿A quién le debes?",
+- *   "¿Cuál entidad?" y "¿A quién le prestaste?": medidas del lienzo, la
+- *   mayúscula por palabra, la tilde, "123", el teclado del teléfono como
+- *   barra con "Siguiente", 320 x 568 y axe.
+- * - GUI.4 (D6): las sugerencias sobre las letras: una persona de Finko
++ * - GUI.3 (ADR 393): los nombres se escriben con el teclado del celular en
++ *   "¿A quién le debes?", "¿Cuál entidad?" y "¿A quién le prestaste?":
++ *   "Siguiente" siempre a la vista, también con el teclado abierto.
++ * - GUI.4 (D6): las sugerencias al escribir: una persona de Finko
+  *   completa y espera "Siguiente"; una entidad de la lista con teja se elige
+- *   y el formulario sigue; Me deben lee las personas de Deudas y la fila se
+- *   va con el teclado del teléfono.
+- * - GUI.5a (D7): las letras en "¿Qué quieres lograr?" de una meta, en
++ *   y el formulario sigue; Me deben lee las personas de Deudas.
++ * - GUI.5a (D7): "¿Qué quieres lograr?" de una meta, en
+  *   "Escribir otro" de una reserva (las plantillas se eligen desde la
+  *   sugerencia) y en "¿Cómo la llamas?" de una inversión (los bancos de la
+  *   lista completan por la última palabra).
+@@ -321,150 +319,71 @@ test.describe('GUI.2 (ADR 219 D3): guardar no es una tecla; Monto · Revisar y l
+ });
+ 
+ 
+-/** Las letras, la tilde y el punto (la excepción a la zona de 44, ADR 219 D5) no cuentan. */
+-const sinLetras = (zonas) => zonas.filter(z => !/^\d+x\d+: (?:\p{Ll}|Punto|Tilde: .*)$/u.test(z));
++/** Escribe en el campo de la pregunta de ahora, como con el teclado del celular. */
++const teclear = (form, texto) => form.locator('[data-pregunta-on] :is(input[type="text"], textarea):visible').first().pressSequentially(texto);
+ 
+-/** Escribe con el teclado de letras de Finko. */
+-async function teclear(form, texto) {
+-  for (const ch of texto) {
+-    const tecla = ch === ' ' ? 'espacio' : ch.toLowerCase();
+-    await form.locator(`.kl [data-l="${tecla}"]:visible`).first().click();
+-  }
++/** Abre el formulario de una acción sobre un estado con una cuenta. */
++async function abrirForm(page, accion) {
++  await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
++  await page.goto('/#dash');
++  await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
++  await abrir(page, accion);
++  return page.locator('.modal-overlay[data-open]').last().locator('form');
+ }
+ 
+-test.describe('GUI.3 (ADR 219 D4 y D5): el teclado de letras de Finko', () => {
+-  test('¿A quién le debes?: las letras en la bandeja, la mayúscula por palabra y "Siguiente" en la cuarta fila', async ({ page }) => {
+-    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+-    await page.goto('/#dash');
+-    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+-    await abrir(page, 'nuevo-compromiso');
+-    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
++test.describe('GUI.3 (ADR 393): los nombres, con el teclado del celular', () => {
++  test('¿A quién le debes?: el campo abre el teclado del celular, y "Siguiente" y "Anterior" siguen ahí', async ({ page }) => {
++    const form = await abrirForm(page, 'nuevo-compromiso');
+     await form.locator('.deuda-con__op', { hasText: 'persona' }).first().click();
+     const titulo = form.locator('[data-preguntas-t]');
+     await expect(titulo).toHaveText('¿A quién le debes?');
+-    await expect(titulo).toBeVisible();
+     const nombre = form.locator('.papel #comp-descripcion');
+-    await expect(nombre).toHaveAttribute('inputmode', 'none');
+-    await expect(nombre).toBeFocused();
+-    const kl = form.locator('.kl');
+-    await expect(kl).toBeVisible();
+-    await expect(kl).toHaveAttribute('aria-label', 'Teclado de letras de Finko');
+-    // Medidas del lienzo a 393 x 873: letras de 44 de alto y de 25 a 36 de ancho; el bloque de 194 (sin sugerencias).
+-    const q = await caja(kl.locator('[data-l="q"]'));
+-    expect(q.h).toBe(44);
+-    expect(q.w).toBeGreaterThanOrEqual(25);
+-    expect(q.w).toBeLessThanOrEqual(36);
+-    expect((await caja(kl)).h).toBe(194);
+-    const accion = kl.locator('> [data-preguntas-seguir]');
+-    await expect(accion).toHaveText('Siguiente');
+-    await expect(form.locator('[data-preguntas-pie]')).toBeHidden();
+-    await teclear(form, 'juan diego');
+-    await expect(nombre).toHaveValue('Juan Diego');
+-    await expect(nombre).toBeFocused();
++    await expect(nombre).toBeVisible();
++    expect(await nombre.evaluate(e => e.inputMode)).not.toBe('none');
++    await expect(form.locator('.kl')).toHaveCount(0);
++    await teclear(form, 'Juan Diego');
+     await expect(form.locator('#comp-papel-teja')).toHaveText('JD');
+-    await kl.locator('[data-l="borrar"]:visible').click();
+-    await expect(nombre).toHaveValue('Juan Dieg');
+-    await teclear(form, 'o');
+     await foto(page, 'gui3-1-persona');
+     await page.waitForTimeout(250);
+     expect(await violaciones(page)).toEqual([]);
+-    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
++    expect(await page.evaluate(zonasChicasBandeja)).toEqual([]);
++    const accion = form.locator('[data-preguntas-seguir]:visible');
++    await expect(accion).toHaveCount(1);
+     await accion.click();
+     await expect(titulo).toHaveText('¿Quién es para ti?');
+     await expect(form.locator('#comp-papel-nombre')).toHaveText('Juan Diego');
+-    await expect(kl).toBeHidden();
+-    // "Anterior" vuelve al nombre con las letras.
+     await form.locator('.preg__anterior').click();
+     await expect(titulo).toHaveText('¿A quién le debes?');
+-    await expect(kl).toBeVisible();
++    await expect(nombre).toHaveValue('Juan Diego');
+   });
+ 
+-  test('¿Cuál entidad?: la tilde, "123" y el teclado del teléfono como barra con "Siguiente"', async ({ page }) => {
+-    const form = await (async () => {
+-      await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+-      await page.goto('/#dash');
+-      await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+-      await abrir(page, 'nuevo-compromiso');
+-      const f = page.locator('.modal-overlay[data-open]').last().locator('form');
+-      if (await f.locator('.deuda-con').count()) await f.locator('.deuda-con__op', { hasText: 'entidad' }).first().click();
+-      await f.locator('.deuda-entidad__op--otra').click();
+-      return f;
+-    })();
+-    const titulo = form.locator('[data-preguntas-t]');
+-    await expect(titulo).toHaveText('¿Cuál entidad?');
+-    const otra = form.locator('.papel #comp-entidad-otra');
+-    await expect(otra).toHaveAttribute('inputmode', 'none');
+-    const kl = form.locator('.kl');
+-    await teclear(form, 'fondo de empleados ');
+-    await kl.locator('[data-l="tilde"]').click();
+-    await expect(kl.locator('[data-l="tilde"]')).toHaveAttribute('aria-pressed', 'true');
+-    await teclear(form, 'a');
+-    await kl.locator('[data-kl-cambia]').click();
+-    await kl.locator('[data-capa="numeros"] [data-l="1"]').click();
+-    await kl.locator('[data-kl-cambia]').click();
+-    await expect(otra).toHaveValue('Fondo De Empleados Á1');
+-    await foto(page, 'gui3-2-entidad');
+-    // El teclado del teléfono: las letras se van y queda "Siguiente" ancho bajo la pregunta.
+-    await form.locator('.kl-zona [data-kp-sistema]').click();
+-    await expect(otra).toHaveAttribute('inputmode', 'text');
+-    await expect(kl.locator('[data-l="q"]')).toBeHidden();
+-    const accion = kl.locator('> [data-preguntas-seguir]');
+-    await expect(accion).toBeVisible();
+-    expect((await caja(accion)).w).toBeGreaterThan(300);
+-    await expect(titulo).toBeVisible();
+-    await form.locator('.kl-zona [data-kp-sistema]').click();
+-    await expect(kl.locator('[data-l="q"]')).toBeVisible();
+-    await accion.click();
+-    await expect(titulo).toHaveText('¿Qué crédito es?');
++  test('¿Cuál entidad?: tildes y números, y Enter del teclado sigue', async ({ page }) => {
++    const form = await abrirForm(page, 'nuevo-compromiso');
++    if (await form.locator('.deuda-con').count()) await form.locator('.deuda-con__op', { hasText: 'entidad' }).first().click();
++    await form.locator('.deuda-entidad__op--otra').click();
++    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuál entidad?');
++    await teclear(form, 'Cooperativa Ánimo 21');
++    await expect(form.locator('.papel #comp-entidad-otra')).toHaveValue('Cooperativa Ánimo 21');
++    await page.keyboard.press('Enter');
++    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué crédito es?');
+   });
+ 
+-  test('a 320 x 568: letras de 40 de alto y nada fuera de la pantalla', async ({ page }) => {
+-    await page.setViewportSize({ width: 320, height: 568 });
+-    await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+-    await page.goto('/#dash');
+-    await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+-    await abrir(page, 'nuevo-personal');
+-    const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+-    await expect(form.locator('[data-preguntas-t]')).toHaveText('¿A quién le prestaste?');
+-    const kl = form.locator('.kl');
+-    await expect(kl).toBeVisible();
+-    const q = await caja(kl.locator('[data-l="q"]'));
+-    expect(q.h).toBe(40);
+-    expect(q.w).toBeGreaterThanOrEqual(24);
+-    // La hoja termina de subir antes de medir.
+-    await page.waitForTimeout(300);
+-    const accion = kl.locator('> [data-preguntas-seguir]');
+-    const a = await caja(accion);
+-    expect(a.x + a.w).toBeLessThanOrEqual(320);
+-    expect(a.y + a.h).toBeLessThanOrEqual(568);
+-    // "Siguiente" cabe en sus 2,5 letras: sin la flecha bajo 390 de ancho.
+-    await expect(accion.locator('.icon')).toBeHidden();
+-    expect(await accion.evaluate(b => b.scrollWidth <= b.clientWidth)).toBe(true);
+-    await teclear(form, 'ana');
+-    await expect(form.locator('.papel #pers-persona')).toHaveValue('Ana');
+-    await foto(page, 'gui3-3-me-deben-320');
+-    expect(await violaciones(page)).toEqual([]);
+-  });
+-  test.describe('tema claro', () => {
+-    test.use({ colorScheme: 'light' });
+-    test('¿A quién le prestaste?: las teclas en claro, con axe', async ({ page }) => {
+-      await page.addInitScript(() => { localStorage.setItem('fk_theme', 'light'); });
+-      await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+-      await page.goto('/#dash');
+-      await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+-      await abrir(page, 'nuevo-personal');
+-      const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+-      await expect(form.locator('.kl')).toBeVisible();
+-      await teclear(form, 'ana mar');
+-      await form.locator('.kl [data-l="tilde"]').click();
+-      await teclear(form, 'ia');
++  for (const tema of ['light', 'dark']) {
++    test(`¿A quién le prestaste?: a 320 x 568 y con el teclado abierto (${tema}), el campo y "Siguiente" se ven enteros`, async ({ page }) => {
++      await page.addInitScript(t => { localStorage.setItem('fk_theme', t); }, tema);
++      await page.setViewportSize({ width: 320, height: 568 });
++      const form = await abrirForm(page, 'nuevo-personal');
++      await expect(form.locator('[data-preguntas-t]')).toHaveText('¿A quién le prestaste?');
++      await teclear(form, 'Ana María');
+       await expect(form.locator('.papel #pers-persona')).toHaveValue('Ana María');
+-      await foto(page, 'gui3-4-claro');
+-      await page.waitForTimeout(250);
++      await page.waitForTimeout(300);
+       expect(await violaciones(page)).toEqual([]);
+-      expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
++      expect(await page.evaluate(zonasChicasBandeja)).toEqual([]);
++      const accion = form.locator('[data-preguntas-seguir]:visible');
++      await expect(accion).toBeInViewport({ ratio: 1 });
++      expect(await accion.evaluate(b => b.scrollWidth <= b.clientWidth)).toBe(true);
+     });
+-  });
++  }
+ });
+ 
+ 
+@@ -480,16 +399,13 @@ test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
+     await abrir(page, 'nuevo-compromiso');
+     const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+     await form.locator('.deuda-con__op', { hasText: 'persona' }).first().click();
+-    const fila = form.locator('[data-kl-sugiere]');
+-    // La fila ya mide sus 32: el bloque, 232 como el de números.
+-    expect((await caja(fila)).h).toBe(32);
+-    expect((await caja(form.locator('.kl-zona .kl'))).h + 32 + 6).toBe(232);
+-    await expect(fila.locator('.kl__chip')).toHaveCount(0);
++    const fila = form.locator('[data-sugerencias]');
++    await expect(fila).toBeHidden();
+     await teclear(form, 'ju');
+-    const chip = fila.locator('.kl__chip');
++    const chip = fila.locator('.sug__chip');
+     await expect(chip).toHaveCount(1);
+     await expect(chip).toHaveAccessibleName('Juan Diego, ya está en Finko');
+-    await expect(chip.locator('.kl__chip-ini')).toHaveText('JD');
++    await expect(chip.locator('.sug__chip-ini')).toHaveText('JD');
+     await foto(page, 'gui4-1-persona');
+     await page.waitForTimeout(250);
+     expect(await violaciones(page)).toEqual([]);
+@@ -499,7 +415,7 @@ test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
+     await expect(nombre).toBeFocused();
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿A quién le debes?');
+     await expect(chip).toHaveCount(0);
+-    await form.locator('.kl > [data-preguntas-seguir]').click();
++    await form.locator('[data-preguntas-seguir]:visible').click();
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Quién es para ti?');
+   });
+ 
+@@ -513,7 +429,7 @@ test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
+     await form.locator('.deuda-entidad__op--otra').click();
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuál entidad?');
+     await teclear(form, 'davi');
+-    const chips = form.locator('[data-kl-sugiere] .kl__chip');
++    const chips = form.locator('[data-sugerencias] .sug__chip');
+     await expect(chips).toHaveCount(2);
+     await expect(chips.nth(0)).toHaveAccessibleName('Davivienda, en la lista');
+     await expect(chips.nth(1)).toHaveAccessibleName('Daviplata, en la lista');
+@@ -531,7 +447,7 @@ test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Con qué entidad es?');
+   });
+ 
+-  test('Me deben: las personas de Deudas también; con el teclado del teléfono la fila se va', async ({ page }) => {
++  test('Me deben: las personas de Deudas también', async ({ page }) => {
+     await sembrar(page, estadoBase({
+       cuentas: [CUENTA],
+       compromisos: [{ id: 'd1', tipo: 'deuda-personal', descripcion: 'Mamá', saldoTotal: 500_000, cuotaMensual: 0, diaPago: 10, frecuencia: 'Mensual', categoria: 'Familiar', activo: true, fechaCreacion: '2026-11-01T00:00:00.000Z' }],
+@@ -542,13 +458,9 @@ test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
+     await abrir(page, 'nuevo-personal');
+     const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿A quién le prestaste?');
+-    await form.locator('.kl [data-l="m"]:visible').click();
+-    const chip = form.locator('[data-kl-sugiere] .kl__chip');
++    await teclear(form, 'm');
++    const chip = form.locator('[data-sugerencias] .sug__chip');
+     await expect(chip).toHaveAccessibleName('Mamá, ya está en Finko');
+-    await form.locator('.kl-zona [data-kp-sistema]').click();
+-    await expect(form.locator('[data-kl-sugiere]')).toBeHidden();
+-    await form.locator('.kl-zona [data-kp-sistema]').click();
+-    await expect(chip).toBeVisible();
+   });
+   test.describe('tema claro', () => {
+     test.use({ colorScheme: 'light' });
+@@ -563,9 +475,8 @@ test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
+       await page.waitForSelector('#sec-dash.active', { timeout: 10_000 });
+       await abrir(page, 'nuevo-personal');
+       const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+-      await expect(form.locator('.kl')).toBeVisible();
+       await teclear(form, 'ju');
+-      await expect(form.locator('[data-kl-sugiere] .kl__chip')).toHaveAccessibleName('Juan Diego, ya está en Finko');
++      await expect(form.locator('[data-sugerencias] .sug__chip')).toHaveAccessibleName('Juan Diego, ya está en Finko');
+       await foto(page, 'gui4-4-claro');
+       await page.waitForTimeout(250);
+       expect(await violaciones(page)).toEqual([]);
+@@ -574,28 +485,24 @@ test.describe('GUI.4 (ADR 219 D6): las sugerencias de Finko', () => {
+ });
+ 
+ 
+-test.describe('GUI.5 (ADR 219 D7): las letras en Metas, Reservas e Inversiones', () => {
+-  test('nueva meta: "¿Qué quieres lograr?" con las letras en la tarjeta viva', async ({ page }) => {
++test.describe('GUI.5 (ADR 219 D7): los nombres en Metas, Reservas e Inversiones', () => {
++  test('nueva meta: "¿Qué quieres lograr?" en la tarjeta viva', async ({ page }) => {
+     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+     await page.goto('/#metas');
+     await page.waitForSelector('#sec-metas.active', { timeout: 10_000 });
+     await abrir(page, 'nueva-meta');
+     const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Qué quieres lograr?');
+-    const kl = form.locator('.kl');
+-    await expect(kl).toBeVisible();
+-    await expect(form.locator('#meta-nombre')).toHaveAttribute('inputmode', 'none');
+-    await teclear(form, 'viaje');
++    await teclear(form, 'Viaje');
+     await expect(form.locator('#meta-nombre')).toHaveValue('Viaje');
+     await foto(page, 'gui5-1-meta');
+     await page.waitForTimeout(250);
+     expect(await violaciones(page)).toEqual([]);
+-    await kl.locator('> [data-preguntas-seguir]').click();
++    await form.locator('[data-preguntas-seguir]:visible').click();
+     await expect(form.locator('[data-preguntas-t]')).not.toHaveText('¿Qué quieres lograr?');
+-    await expect(kl).toBeHidden();
+   });
+ 
+-  test('nueva reserva: "Escribir otro" abre las letras y una plantilla sugerida se elige', async ({ page }) => {
++  test('nueva reserva: "Escribir otro" y una plantilla sugerida se elige', async ({ page }) => {
+     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+     await page.goto('/#apartados');
+     await page.waitForSelector('#sec-apartados.active', { timeout: 10_000 });
+@@ -603,11 +510,10 @@ test.describe('GUI.5 (ADR 219 D7): las letras en Metas, Reservas e Inversiones',
+     const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+     await form.locator('.reserva-teja--otro').click();
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cómo se llama ese pago?');
+-    await expect(form.locator('.kl')).toBeVisible();
+     await teclear(form, 'matr');
+-    const chip = form.locator('[data-kl-sugiere] .kl__chip');
++    const chip = form.locator('[data-sugerencias] .sug__chip');
+     await expect(chip.first()).toHaveAccessibleName(/^Matrícula/);
+-    await expect(chip.first().locator('.kl__chip-teja--icono use')).toHaveCount(1);
++    await expect(chip.first().locator('.sug__chip-teja--icono use')).toHaveCount(1);
+     await foto(page, 'gui5-2-reserva');
+     await page.waitForTimeout(250);
+     expect(await violaciones(page)).toEqual([]);
+@@ -616,7 +522,7 @@ test.describe('GUI.5 (ADR 219 D7): las letras en Metas, Reservas e Inversiones',
+     await expect(form.locator('#apartado-nombre')).toHaveValue(/^Matrícula/);
+   });
+ 
+-  test('nueva inversión: "CDT Banc" sugiere Bancolombia y deja "Cdt Bancolombia"', async ({ page }) => {
++  test('nueva inversión: "CDT Banc" sugiere Bancolombia y deja "CDT Bancolombia"', async ({ page }) => {
+     await sembrar(page, estadoBase({ cuentas: [CUENTA], inversiones: [], config: { ultimaVersionVista: 9999 } }));
+     await page.goto('/#inversion');
+     await page.waitForSelector('#sec-inversion.active', { timeout: 10_000 });
+@@ -624,14 +530,14 @@ test.describe('GUI.5 (ADR 219 D7): las letras en Metas, Reservas e Inversiones',
+     const form = page.locator('.modal-overlay[data-open]').last().locator('form');
+     await form.locator('.inv-teja', { hasText: 'CDT' }).click();
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cómo la llamas?');
+-    await teclear(form, 'cdt banc');
+-    const chips = form.locator('[data-kl-sugiere] .kl__chip');
++    await teclear(form, 'CDT banc');
++    const chips = form.locator('[data-sugerencias] .sug__chip');
+     await expect(chips.first()).toHaveAccessibleName('Bancolombia, en la lista');
+     await chips.first().click();
+-    await expect(form.locator('#inv-nombre')).toHaveValue('Cdt Bancolombia');
++    await expect(form.locator('#inv-nombre')).toHaveValue('CDT Bancolombia');
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cómo la llamas?');
+     await foto(page, 'gui5-3-inversion');
+-    await form.locator('.kl > [data-preguntas-seguir]').click();
++    await form.locator('[data-preguntas-seguir]:visible').click();
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cuánto invertiste?');
+   });
+ });
+@@ -761,10 +667,9 @@ test.describe('GUI.6a (ADR 219 D8): el ingreso fijo con su papel', () => {
+     expect(await violaciones(page)).toEqual([]);
+     await form.locator('.ingreso-teja', { hasText: /^\s*Salario\s*$/ }).click();
+     await expect(titulo).toHaveText('¿Cómo lo llamas?');
+-    await expect(form.locator('.kl')).toBeVisible();
+-    await teclear(form, 'salario empresa');
++    await teclear(form, 'Salario empresa');
+     await expect(form.locator('#ingreso-desc')).toHaveValue('Salario empresa');
+-    await form.locator('.kl > [data-preguntas-seguir]').click();
++    await form.locator('[data-preguntas-seguir]:visible').click();
+     await expect(titulo).toHaveText('¿Cuánto recibes?');
+     for (const t of ['2', '5', '0', '0', '000']) await form.locator(`[data-pregunta-on] [data-tecla="${t}"]`).click();
+     await form.locator('[data-preguntas-seguir]:visible').click();
+@@ -932,7 +837,7 @@ test.describe('GUI.6c: Agregar cuenta entra al mismo progreso (ADR 219 D8)', ()
+     await expect(hoja.locator('[data-action="cuenta-agregar-continuar"]')).toHaveText('Continuar con Bancolombia');
+   });
+ 
+-  test('"¿No está tu entidad?" la escribe con las letras de Finko, en el mismo progreso', async ({ page }) => {
++  test('"¿No está tu entidad?" la escribe en el mismo progreso', async ({ page }) => {
+     await sembrar(page, estadoBase({ cuentas: [CUENTA] }));
+     const hoja = await abrirAgregar(page);
+     await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="corriente"]').click();
+@@ -942,15 +847,12 @@ test.describe('GUI.6c: Agregar cuenta entra al mismo progreso (ADR 219 D8)', ()
+     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Cómo se llama tu entidad?');
+     // El nombre suma un paso: 3 de 5 (el tipo ya lo dijo la hoja).
+     await expect(form.locator('[data-preguntas-paso-t]')).toHaveText('3 de 5');
+-    const kl = form.locator('.kl');
+-    await expect(kl).toBeVisible();
+-    for (const l of ['c', 'o', 'n', 'f', 'i', 'a', 'r']) await kl.locator(`[data-l="${l}"]`).click();
++    await teclear(form, 'Confiar');
+     await expect(form.locator('#cuenta-entidad-nombre')).toHaveValue('Confiar');
+     await expect(form.locator('#cuenta-papel-banco')).toContainText('Confiar');
+-    // Las letras, la tilde y el punto miden menos de 44 (ADR 219 D5).
+     await page.waitForTimeout(250);
+     expect(await violaciones(page)).toEqual([]);
+-    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
++    expect(await page.evaluate(zonasChicasBandeja)).toEqual([]);
+     await foto(page, 'gui6c-entidad');
+     await form.locator('[data-preguntas-seguir]:visible').click();
+     await expect(form).toHaveAttribute('data-pregunta-actual', 'saldo');
+@@ -970,7 +872,7 @@ test.describe('GUI.6c: Agregar cuenta entra al mismo progreso (ADR 219 D8)', ()
+     await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="corriente"]').click();
+     await hoja.locator('[data-action="cuenta-agregar-escribir"]').click();
+     const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+-    await form.locator('.kl [data-l="x"]').click();
++    await teclear(form, 'x');
+     await page.locator('#modal-cuenta [data-action="modal-close"]').first().click();
+     // Con algo escrito, el teléfono pregunta antes de salir (ADR 142 D8).
+     await page.getByRole('button', { name: 'Salir sin guardar' }).click();
+@@ -982,7 +884,7 @@ test.describe('GUI.6c: Agregar cuenta entra al mismo progreso (ADR 219 D8)', ()
+   });
+ });
+ 
+-test.describe('GUI.5b (ADR 219 D7): las letras en Gastos fijos', () => {
++test.describe('GUI.5b (ADR 219 D7): los nombres en Gastos fijos', () => {
+   const hastaQuePagas = async (page) => {
+     await sembrar(page, estadoBase({ cuentas: [CUENTA], config: { ultimaVersionVista: 9999 } }));
+     await page.goto('/#fijos');
+@@ -994,41 +896,35 @@ test.describe('GUI.5b (ADR 219 D7): las letras en Gastos fijos', () => {
+     return form;
+   };
+ 
+-  test('"No está aquí" escribe la empresa con las letras; elegir un logo las quita', async ({ page }) => {
++  test('"No está aquí" escribe la empresa; elegir un logo quita la tarjeta', async ({ page }) => {
+     const form = await hastaQuePagas(page);
+     await form.locator('.chip-cat', { hasText: 'Servicios públicos' }).click();
+     await expect(form).toHaveAttribute('data-pregunta-actual', 'empresa');
+-    const kl = form.locator('.kl');
+-    await expect(kl).toBeHidden();
+     await form.locator('[data-plataforma-grupo]:not([hidden]) .chip-cat--sin').click();
+     await expect(form.locator('#gfijo-sin-empresa')).toBeVisible();
+-    await expect(kl).toBeVisible();
+-    await expect(form.locator('.kl > [data-preguntas-seguir]')).toBeVisible();
+-    await teclear(form, 'agua del conjunto');
+-    await expect(form.locator('#gfijo-servicio')).toHaveValue('Agua Del Conjunto');
+-    await expect(form.locator('#gfijo-papel-que')).toHaveText('Agua Del Conjunto');
++    await expect(form.locator('[data-preguntas-seguir]:visible')).toBeVisible();
++    await teclear(form, 'Agua del conjunto');
++    await expect(form.locator('#gfijo-servicio')).toHaveValue('Agua del conjunto');
++    await expect(form.locator('#gfijo-papel-que')).toHaveText('Agua del conjunto');
+     await page.waitForTimeout(250);
+     expect(await violaciones(page)).toEqual([]);
+-    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
++    expect(await page.evaluate(zonasChicasBandeja)).toEqual([]);
+     await foto(page, 'gui5b-1-sin-empresa');
+-    // Elegir una empresa de la lista quita la tarjeta y las letras.
++    // Elegir una empresa de la lista quita la tarjeta.
+     await form.locator('[data-plataforma-grupo]:not([hidden]) .chip-cat--marca').first().click();
+     await expect(form.locator('#gfijo-sin-empresa')).toBeHidden();
+-    await expect(kl).toBeHidden();
+   });
+ 
+-  test('"Crea tu categoría" escribe su nombre con las letras; sus íconos se deslizan sobre el teclado', async ({ page }) => {
++  test('"Crea tu categoría" escribe su nombre; sus íconos se deslizan sobre el teclado', async ({ page }) => {
+     const form = await hastaQuePagas(page);
+     await form.locator('.chip-cat', { hasText: 'Crear categoría' }).click();
+     await expect(form).toHaveAttribute('data-pregunta-actual', 'nueva');
+-    const kl = form.locator('.kl');
+-    await expect(kl).toBeVisible();
+-    await teclear(form, 'parqueadero');
++    await teclear(form, 'Parqueadero');
+     await expect(form.locator('#gfijo-categoria-nueva-nombre')).toHaveValue('Parqueadero');
+-    await expect(form.locator('.kl > [data-preguntas-seguir]')).toBeVisible();
++    await expect(form.locator('[data-preguntas-seguir]:visible')).toBeVisible();
+     await page.waitForTimeout(250);
+     expect(await violaciones(page)).toEqual([]);
+-    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
++    expect(await page.evaluate(zonasChicasBandeja)).toEqual([]);
+     await foto(page, 'gui5b-2-categoria');
+     // Los íconos se deslizan entre la pregunta y el teclado: "Anterior" y
+     // el teclado siguen en su sitio, y cada ícono se toca entero.
+@@ -1036,14 +932,13 @@ test.describe('GUI.5b (ADR 219 D7): las letras en Gastos fijos', () => {
+     await pregunta.evaluate(e => { e.scrollTop = e.scrollHeight; });
+     await page.waitForTimeout(150);
+     await expect(form.locator('[data-preguntas-volver]:visible')).toBeInViewport({ ratio: 1 });
+-    expect(sinLetras(await page.evaluate(zonasChicasBandeja))).toEqual([]);
++    expect(await page.evaluate(zonasChicasBandeja)).toEqual([]);
+     const ultimo = form.locator('.icono-picker__btn').last();
+     await ultimo.click();
+     await expect(ultimo).toHaveAttribute('aria-pressed', 'true');
+     await foto(page, 'gui5b-3-iconos');
+-    await form.locator('.kl > [data-preguntas-seguir]').click();
++    await form.locator('[data-preguntas-seguir]:visible').click();
+     await expect(form).toHaveAttribute('data-pregunta-actual', 'cuando');
+-    await expect(form.locator('.kl')).toBeHidden();
+   });
+ 
+   test('con la letra al 115 %: a 360 x 640 todo en su sitio; a 320 x 568 la bandeja empieza abajo con el campo y el teclado enteros', async ({ page }) => {
+@@ -1060,7 +955,7 @@ test.describe('GUI.5b (ADR 219 D7): las letras en Gastos fijos', () => {
+       // El campo cabe justo en el alto mínimo de la pregunta: medio píxel de
+       // redondeo no cuenta.
+       await expect(form.locator('#gfijo-servicio')).toBeInViewport({ ratio: 0.98 });
+-      await expect(form.locator('.kl > [data-preguntas-seguir]')).toBeInViewport({ ratio: 1 });
++      await expect(form.locator('[data-preguntas-seguir]:visible')).toBeInViewport({ ratio: 1 });
+       if (cabe) await expect(form.locator('[data-preguntas-volver]:visible')).toBeInViewport({ ratio: 1 });
+       await foto(page, `gui5b-4-${w}`);
+     }
+diff --git a/tests/e2e/formularios-telefono.test.js b/tests/e2e/formularios-telefono.test.js
+index 929d777ed..60f2b7563 100644
+--- a/tests/e2e/formularios-telefono.test.js
++++ b/tests/e2e/formularios-telefono.test.js
+@@ -229,7 +229,7 @@ test.describe('Agregar cuenta por tipo y por entidad (GAS.8h, ADR 182 D8)', () =
+     await hoja.locator('[data-action="cuenta-agregar-tipo"][data-tipo="corriente"]').click();
+     await expect(hoja.locator('.agregar-cuenta__grupo-t')).toHaveText(['Bancos']);
+     // GUI.6c (ADR 219 D8): el nombre se escribe en el formulario, como su
+-    // primera pregunta, con las letras de Finko.
++    // primera pregunta.
+     await hoja.locator('[data-action="cuenta-agregar-escribir"]').click();
+     const form = page.locator('#modal-cuenta[data-open] #form-cuenta');
+     await expect(form).toHaveAttribute('data-pregunta-actual', 'entidad');
+diff --git a/tests/unit/preguntas.test.js b/tests/unit/preguntas.test.js
+index b7df156cb..97c990b85 100644
+--- a/tests/unit/preguntas.test.js
++++ b/tests/unit/preguntas.test.js
+@@ -1099,37 +1099,33 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
+       overlay.dataset.open = '';
+       return overlay.querySelector('form');
+     };
+-    const zona = (form) => form.querySelector('[data-kl-zona]');
++    const fila = (form) => form.querySelector('[data-sugerencias]');
+ 
+-    it('un solo teclado en la bandeja, antes del pie; la pregunta se ve y "Siguiente" va en su cuarta fila', () => {
++    it('se escribe con el teclado del celular: la pregunta se ve en la bandeja y "Siguiente" queda en el pie', () => {
+       const form = conLetras();
+-      expect(form.querySelectorAll('[data-kl-zona]')).toHaveLength(1);
+-      expect(zona(form).parentElement.classList.contains('papel-teclado')).toBe(true);
+-      expect(zona(form).nextElementSibling.matches('[data-preguntas-pie]')).toBe(true);
+-      expect(zona(form).hasAttribute('data-pregunta-on')).toBe(true);
++      expect(form.querySelectorAll('[data-sugerencias]')).toHaveLength(1);
++      expect(fila(form).parentElement.classList.contains('papel-teclado')).toBe(true);
++      expect(fila(form).nextElementSibling.matches('[data-preguntas-pie]')).toBe(true);
++      expect(fila(form).hasAttribute('data-pregunta-on')).toBe(true);
+       expect(form.querySelector('.preguntas__cab').hidden).toBe(false);
+       expect(form.classList.contains('form-papel--letras')).toBe(true);
+-      const campo = form.querySelector('#n');
+-      expect(campo.hasAttribute('data-teclado-letras')).toBe(true);
+-      expect(campo.inputMode).toBe('none');
+-      expect(form.querySelector('[data-preguntas-seguir]').parentElement.classList.contains('kl')).toBe(true);
+-      expect(form.querySelector('[data-preguntas-pie]').hasAttribute('data-pie-vacio')).toBe(true);
++      expect(form.querySelector('#n').inputMode).toBe('text');
++      expect(form.querySelector('[data-preguntas-seguir]').parentElement.matches('[data-preguntas-pie]')).toBe(true);
++      expect(form.querySelector('[data-preguntas-pie]').hasAttribute('data-pie-vacio')).toBe(false);
+     });
+ 
+-    it('las teclas escriben en el campo del papel; al seguir, el teclado se va y el botón vuelve al pie', () => {
++    it('al seguir, la fila de sugerencias se va', () => {
+       const form = conLetras();
+-      for (const l of ['j', 'u', 'a', 'n']) zona(form).querySelector(`[data-capa="letras"] [data-l="${l}"]`).click();
+-      expect(form.querySelector('#n').value).toBe('Juan');
++      form.querySelector('#n').value = 'Juan';
+       seguir(form);
+       expect(titulo(form)).toBe('¿Quién es para ti?');
+-      expect(zona(form).hasAttribute('data-pregunta-on')).toBe(false);
++      expect(fila(form).hasAttribute('data-pregunta-on')).toBe(false);
+       expect(form.classList.contains('form-papel--letras')).toBe(false);
+-      expect(form.querySelector('[data-preguntas-seguir]').parentElement.matches('[data-preguntas-pie]')).toBe(true);
+     });
+ 
+-    it('sin `data-letras`, el nombre sigue como antes: sin teclado de letras y la pregunta en su renglón', () => {
++    it('sin `data-letras`, el nombre sigue como antes: la pregunta en su renglón', () => {
+       const form = abrir();
+-      expect(form.querySelector('[data-kl-zona]')).toBeNull();
++      expect(fila(form)).toBeNull();
+       expect(form.querySelector('.preguntas__cab').hidden).toBe(true);
+     });
+   });
+@@ -1146,9 +1142,9 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
+       return overlay.querySelector('form');
+     };
+ 
+-    it('con la parte escondida no hay letras; al aparecer y avisar con `preguntas:letras`, el teclado escribe en su campo', () => {
++    it('con la parte escondida no pide un nombre; al aparecer y avisar con `preguntas:letras`, sí', () => {
+       const form = conParte();
+-      expect(form.querySelectorAll('[data-kl-zona]')).toHaveLength(1);
++      expect(form.querySelectorAll('[data-sugerencias]')).toHaveLength(1);
+       expect(form.dataset.preguntaActual).toBe('nombre');
+       expect(form.classList.contains('form-papel--letras')).toBe(false);
+       const campo = form.querySelector('#n');
+@@ -1156,9 +1152,7 @@ describe('DEU.2 (ADR 208): papel y teclado', () => {
+       form.dispatchEvent(new CustomEvent('preguntas:letras'));
+       expect(form.dataset.preguntaActual).toBe('nombre');
+       expect(form.classList.contains('form-papel--letras')).toBe(true);
+-      expect(campo.hasAttribute('data-teclado-letras')).toBe(true);
+-      form.querySelector('[data-kl-zona] [data-capa="letras"] [data-l="a"]').click();
+-      expect(campo.value).toBe('A');
++      expect(campo.inputMode).not.toBe('none');
+       form.querySelector('#parte').hidden = true;
+       form.dispatchEvent(new CustomEvent('preguntas:letras'));
+       expect(form.classList.contains('form-papel--letras')).toBe(false);
+diff --git a/tests/unit/sugerencias-al-escribir.test.js b/tests/unit/sugerencias-al-escribir.test.js
+new file mode 100644
+index 000000000..efb8dff97
+--- /dev/null
++++ b/tests/unit/sugerencias-al-escribir.test.js
+@@ -0,0 +1,90 @@
++/**
++ * sugerencias-al-escribir.test.js - lo que Finko ya conoce, sobre el teclado
++ * del celular (GUI.4, ADR 219 D6 y ADR 393): la fila con sus chips, completar
++ * y elegir un radio.
++ */
++
++import { describe, it, expect, beforeEach } from 'vitest';
++import { htmlSugerencias, montarSugerencias } from '../../modules/ui/sugerencias-al-escribir.js';
++import { atributoSugerencias, NOTA_LISTA, NOTA_FINKO } from '../../modules/infra/sugerencias-nombres.js';
++
++describe('GUI.4 (ADR 219 D6): las sugerencias de Finko al escribir un nombre', () => {
++  let campo;
++  let raiz;
++  let sugerencias;
++  let form;
++  let elegidos;
++  const chips = () => [...raiz.querySelectorAll('[data-sugerencia]')];
++  const fila = () => raiz;
++  const escribir = (texto) => {
++    campo.value = texto;
++    campo.dispatchEvent(new Event('input', { bubbles: true }));
++  };
++
++  beforeEach(() => {
++    const fuentes = [
++      { n: 'Juan Diego', nota: NOTA_FINKO, clase: 'persona' },
++      { n: 'Davivienda', nota: NOTA_LISTA, clase: 'entidad', elige: 'entidad=Davivienda' },
++      { n: 'Daviplata', nota: NOTA_LISTA, clase: 'entidad' },
++    ];
++    document.body.innerHTML = `<form>
++      <label><input type="radio" name="entidad" value="Davivienda" /> Davivienda</label>
++      <label><input type="radio" name="entidad" value="otra" checked /> Otra</label>
++      <div class="papel-teclado">
++        <div data-pregunta-on${atributoSugerencias(fuentes)}><input id="n" type="text" data-texto="entidad" /></div>
++        <div><input id="sin" type="text" data-texto="persona" /></div>
++        ${htmlSugerencias()}
++      </div></form>`;
++    form = document.querySelector('form');
++    campo = document.getElementById('n');
++    raiz = document.querySelector('[data-sugerencias]');
++    sugerencias = montarSugerencias(raiz);
++    sugerencias.conectar(campo);
++    elegidos = 0;
++    form.addEventListener('preguntas:elegido', () => { elegidos++; });
++  });
++  it('la fila no sale sin texto; con texto, hasta tres chips con su teja y su nota', () => {
++    expect(fila().hidden).toBe(true);
++    expect(chips()).toHaveLength(0);
++    escribir('Davi');
++    expect(chips().map(c => c.getAttribute('aria-label'))).toEqual(['Davivienda, en la lista', 'Daviplata, en la lista']);
++    expect(fila().hidden).toBe(false);
++    expect(chips()[0].querySelector('.sug__chip-teja .bank-avatar')).not.toBeNull();
++    expect(chips()[0].querySelector('.sug__chip-n').textContent).toBe('Davivienda');
++    expect(chips()[0].querySelector('.sug__chip-nota').textContent).toBe('en la lista');
++  });
++
++  it('una persona lleva sus iniciales', () => {
++    escribir('Ju');
++    expect(chips().map(c => c.getAttribute('aria-label'))).toEqual(['Juan Diego, ya está en Finko']);
++    expect(chips()[0].querySelector('.sug__chip-ini').textContent).toBe('JD');
++  });
++
++  it('tocar una persona completa el texto y espera "Siguiente"', () => {
++    escribir('ju');
++    chips()[0].click();
++    expect(campo.value).toBe('Juan Diego');
++    expect(elegidos).toBe(0);
++    expect(chips()).toHaveLength(0);
++  });
++
++  it('tocar una opción de la lista la elige: marca su radio, borra lo escrito y avisa al motor', () => {
++    let cambios = 0;
++    form.addEventListener('change', (e) => { if (e.target.name === 'entidad') cambios++; });
++    escribir('davi');
++    chips()[0].click();
++    expect(form.querySelector('[value="Davivienda"]').checked).toBe(true);
++    expect(campo.value).toBe('');
++    expect(cambios).toBe(1);
++    expect(elegidos).toBe(1);
++  });
++
++  it('un campo sin fuentes no sugiere nada', () => {
++    escribir('davi');
++    sugerencias.conectar(document.getElementById('sin'));
++    expect(chips()).toHaveLength(0);
++    campo = document.getElementById('sin');
++    escribir('davi');
++    expect(chips()).toHaveLength(0);
++  });
++});
+diff --git a/tests/unit/teclado-letras.test.js b/tests/unit/teclado-letras.test.js
+deleted file mode 100644
+index 38bc400fe..000000000
+--- a/tests/unit/teclado-letras.test.js
++++ /dev/null
+@@ -1,347 +0,0 @@
+-/**
+- * teclado-letras.test.js - el teclado de letras de Finko (GUI.3, ADR 219 D4
+- * y D5).
+- *
+- * - `aplicarTecla`: escribir en la selección, borrar, la tilde, la mayúscula
+- *   de un toque y la fija, la mayúscula sugerida tras escribir.
+- * - `mayusculaSugerida`: por propósito (nombre, nota, referencia).
+- * - `siguienteMayus`: un toque, dos toques y apagar.
+- * - `htmlTecladoLetras`: cuatro filas en 20 medias columnas, la ñ en su
+- *   lugar, nombres para el lector.
+- * - `montarTecladoLetras`: escribe en el campo con `inputmode="none"`,
+- *   despacha `input`, cambia de capa, la tilde, mantener una vocal, el
+- *   teclado del teléfono y "Ocultar".
+- * - GUI.4 (ADR 219 D6): la fila de sugerencias con sus chips, completar y
+- *   elegir un radio.
+- */
+-
+-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+-import {
+-  aplicarTecla, mayusculaSugerida, siguienteMayus, htmlTecladoLetras, montarTecladoLetras,
+-  CAPAS, MANTENER_MS,
+-} from '../../modules/ui/teclado-letras.js';
+-import { atributoSugerencias, NOTA_LISTA, NOTA_FINKO } from '../../modules/infra/sugerencias-nombres.js';
+-import { S } from '../../modules/core/state.js';
+-
+-describe('mayusculaSugerida()', () => {
+-  it('un nombre la lleva al empezar cada palabra', () => {
+-    expect(mayusculaSugerida('', 'persona')).toBe(true);
+-    expect(mayusculaSugerida('Juan', 'persona')).toBe(false);
+-    expect(mayusculaSugerida('Juan ', 'persona')).toBe(true);
+-    expect(mayusculaSugerida('Banco ', 'entidad')).toBe(true);
+-  });
+-
+-  it('una nota, al empezar una frase; una referencia, nunca', () => {
+-    expect(mayusculaSugerida('', 'nota')).toBe(true);
+-    expect(mayusculaSugerida('Pagué ', 'nota')).toBe(false);
+-    expect(mayusculaSugerida('Pagué. ', 'nota')).toBe(true);
+-    expect(mayusculaSugerida('', 'referencia')).toBe(false);
+-    expect(mayusculaSugerida('', 'llave')).toBe(false);
+-  });
+-});
+-
+-describe('siguienteMayus()', () => {
+-  it('no → una; una → no o, con dos toques, fija; fija → no', () => {
+-    expect(siguienteMayus('no', false)).toBe('una');
+-    expect(siguienteMayus('una', false)).toBe('no');
+-    expect(siguienteMayus('una', true)).toBe('fija');
+-    expect(siguienteMayus('fija', true)).toBe('no');
+-  });
+-});
+-
+-describe('aplicarTecla()', () => {
+-  const base = { valor: '', mayus: 'una', proposito: 'persona' };
+-
+-  it('escribe al final con mayúscula al empezar la palabra y la apaga tras la letra', () => {
+-    let r = aplicarTecla(base, 'j');
+-    expect(r).toEqual({ valor: 'J', cursor: 1, mayus: 'no', tilde: false });
+-    r = aplicarTecla({ ...base, ...r, inicio: r.cursor }, 'u');
+-    expect(r.valor).toBe('Ju');
+-    r = aplicarTecla({ ...base, ...r, inicio: r.cursor }, 'espacio');
+-    expect(r.valor).toBe('Ju ');
+-    // Tras el espacio, la palabra que sigue va en mayúscula.
+-    expect(r.mayus).toBe('una');
+-    r = aplicarTecla({ ...base, ...r, inicio: r.cursor }, 'd');
+-    expect(r.valor).toBe('Ju D');
+-  });
+-
+-  it('escribe en la selección y en medio de lo escrito', () => {
+-    expect(aplicarTecla({ valor: 'Juan', inicio: 1, fin: 3, mayus: 'no' }, 'o')).toMatchObject({ valor: 'Jon', cursor: 2 });
+-    expect(aplicarTecla({ valor: 'Jan', inicio: 1, fin: 1, mayus: 'no' }, 'u')).toMatchObject({ valor: 'Juan', cursor: 2 });
+-  });
+-
+-  it('borrar quita la selección o el carácter de antes, entero', () => {
+-    expect(aplicarTecla({ valor: 'Juan', mayus: 'no' }, 'borrar')).toMatchObject({ valor: 'Jua', cursor: 3 });
+-    expect(aplicarTecla({ valor: 'Juan', inicio: 0, fin: 2, mayus: 'no' }, 'borrar')).toMatchObject({ valor: 'an', cursor: 0 });
+-    expect(aplicarTecla({ valor: '', mayus: 'una' }, 'borrar')).toMatchObject({ valor: '', cursor: 0 });
+-    expect(aplicarTecla({ valor: 'Hola 😀', mayus: 'no' }, 'borrar')).toMatchObject({ valor: 'Hola ', cursor: 5 });
+-    // Al borrar hasta el principio, la mayúscula vuelve.
+-    expect(aplicarTecla({ valor: 'J', mayus: 'no', proposito: 'persona' }, 'borrar').mayus).toBe('una');
+-  });
+-
+-  it('la tilde queda pendiente y se pone en la próxima vocal, también en mayúscula', () => {
+-    let r = aplicarTecla({ valor: 'Mar', mayus: 'no' }, 'tilde');
+-    expect(r.tilde).toBe(true);
+-    expect(r.valor).toBe('Mar');
+-    r = aplicarTecla({ valor: 'Mar', mayus: 'no', tilde: true }, 'i');
+-    expect(r).toMatchObject({ valor: 'Marí', tilde: false });
+-    expect(aplicarTecla({ valor: '', mayus: 'una', tilde: true }, 'a').valor).toBe('Á');
+-    // Sobre una consonante, la tilde se pierde y la letra sale tal cual.
+-    expect(aplicarTecla({ valor: '', mayus: 'no', tilde: true }, 'n')).toMatchObject({ valor: 'n', tilde: false });
+-    // Tocar la tilde dos veces la quita.
+-    expect(aplicarTecla({ valor: '', mayus: 'no', tilde: true }, 'tilde').tilde).toBe(false);
+-  });
+-
+-  it('la mayúscula fija se queda; los signos no cambian con ella', () => {
+-    let r = aplicarTecla({ valor: '', mayus: 'fija' }, 'b');
+-    expect(r).toMatchObject({ valor: 'B', mayus: 'fija' });
+-    r = aplicarTecla({ valor: 'B', mayus: 'fija' }, 'ñ');
+-    expect(r.valor).toBe('BÑ');
+-    expect(aplicarTecla({ valor: '', mayus: 'una' }, '¿').valor).toBe('¿');
+-  });
+-
+-  it('en una referencia no hay mayúscula sugerida', () => {
+-    expect(aplicarTecla({ valor: 'ab', mayus: 'no', proposito: 'referencia' }, 'espacio').mayus).toBe('no');
+-  });
+-});
+-
+-describe('htmlTecladoLetras()', () => {
+-  beforeEach(() => { document.body.innerHTML = htmlTecladoLetras(); });
+-
+-  it('tres capas de 20 medias columnas por fila y la cuarta fila común', () => {
+-    const ancho = (t) => (t === 'mayus' || t === 'borrar' || t === 'numeros' || t === 'signos' || t === 'letras' ? 3 : 2);
+-    for (const teclas of Object.values(CAPAS)) {
+-      expect(teclas.reduce((s, t) => s + ancho(t), 0)).toBe(60);
+-    }
+-    expect(document.querySelectorAll('.kl__capa')).toHaveLength(3);
+-    expect(document.querySelectorAll('.kl__capa:not([hidden])')).toHaveLength(1);
+-    // La ñ, junto a la l.
+-    const letras = [...document.querySelectorAll('[data-capa="letras"] [data-l]')].map(k => k.dataset.l);
+-    expect(letras.indexOf('ñ')).toBe(letras.indexOf('l') + 1);
+-    // La cuarta fila: "123", tilde, espacio y punto (la acción la pone el motor).
+-    const cuarta = [...document.querySelectorAll('.kl > .kl__k')].map(k => k.dataset.l ?? k.dataset.capaA);
+-    expect(cuarta).toEqual(['numeros', 'tilde', 'espacio', '.']);
+-  });
+-
+-  it('cada tecla es un botón con nombre; el teclado es un grupo con el suyo', () => {
+-    expect(document.querySelector('.kl').getAttribute('aria-label')).toBe('Teclado de letras de Finko');
+-    for (const k of document.querySelectorAll('.kl button')) expect(k.getAttribute('aria-label')).toBeTruthy();
+-    expect(document.querySelector('[data-l="mayus"]').getAttribute('aria-label')).toBe('Mayúscula');
+-    expect(document.querySelector('[data-l="espacio"]').getAttribute('aria-label')).toBe('Espacio');
+-    expect(document.querySelector('.kp__cab [data-kp-sistema]')).not.toBeNull();
+-  });
+-});
+-
+-describe('montarTecladoLetras()', () => {
+-  const matchMediaReal = window.matchMedia;
+-  let campo;
+-  let raiz;
+-  let teclado;
+-  const tocar = (sel) => raiz.querySelector(sel).click();
+-  const letra = (l) => tocar(`.kl__capa:not([hidden]) [data-l="${l}"], .kl > [data-l="${l}"]`);
+-
+-  beforeEach(() => {
+-    vi.useFakeTimers();
+-    window.matchMedia = () => ({ matches: true, addEventListener() {} }); // teléfono
+-    S.config.tecladoTelefono = undefined;
+-    document.body.innerHTML = `<form><div class="papel-teclado">
+-      <h3 data-preguntas-t>¿A quién le debes?</h3>
+-      <textarea id="n" data-texto="persona" rows="1"></textarea>
+-      ${htmlTecladoLetras()}
+-    </div></form>`;
+-    campo = document.getElementById('n');
+-    raiz = document.querySelector('[data-kl-zona]');
+-    teclado = montarTecladoLetras(raiz);
+-    teclado.conectar(campo);
+-  });
+-  afterEach(() => {
+-    vi.useRealTimers();
+-    window.matchMedia = matchMediaReal;
+-    delete S.config.tecladoTelefono;
+-  });
+-
+-  it('en el teléfono el campo no abre el teclado del sistema; las teclas escriben y despachan input', () => {
+-    expect(campo.inputMode).toBe('none');
+-    let eventos = 0;
+-    campo.addEventListener('input', () => { eventos++; });
+-    for (const l of ['j', 'u', 'a', 'n']) letra(l);
+-    letra('espacio');
+-    letra('d');
+-    expect(campo.value).toBe('Juan D');
+-    expect(eventos).toBe(6);
+-    tocar('[data-l="borrar"]');
+-    expect(campo.value).toBe('Juan ');
+-    // Tras el espacio, la letra que sigue se ve en mayúscula.
+-    expect(raiz.querySelector('.kl').dataset.mayus).toBe('una');
+-    expect(raiz.querySelector('[data-l="q"]').dataset.ver).toBe('Q');
+-  });
+-
+-  it('dos toques en mayúscula la dejan fija; "123" y "#+=" cambian de capa y "ABC" vuelve', () => {
+-    letra('a');
+-    tocar('[data-l="mayus"]');
+-    tocar('[data-l="mayus"]');
+-    expect(raiz.querySelector('.kl').dataset.mayus).toBe('fija');
+-    letra('b');
+-    letra('c');
+-    expect(campo.value).toBe('ABC');
+-    tocar('[data-kl-cambia]');
+-    expect(raiz.querySelector('[data-capa="numeros"]').hidden).toBe(false);
+-    expect(raiz.querySelector('[data-kl-cambia]').textContent).toBe('ABC');
+-    letra('1');
+-    tocar('[data-capa="numeros"] [data-capa-a="signos"]');
+-    expect(raiz.querySelector('[data-capa="signos"]').hidden).toBe(false);
+-    letra('#');
+-    tocar('[data-kl-cambia]');
+-    expect(raiz.querySelector('[data-capa="letras"]').hidden).toBe(false);
+-    expect(campo.value).toBe('ABC1#');
+-  });
+-
+-  it('la tilde y mantener una vocal; la variante elegida se escribe', () => {
+-    letra('m');
+-    tocar('[data-l="tilde"]');
+-    expect(raiz.querySelector('[data-l="tilde"]').getAttribute('aria-pressed')).toBe('true');
+-    letra('a');
+-    expect(campo.value).toBe('Má');
+-    // Mantener la u: sus variantes; el toque que suelta no escribe la u.
+-    const u = raiz.querySelector('[data-l="u"]');
+-    u.dispatchEvent(new window.PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+-    vi.advanceTimersByTime(MANTENER_MS + 10);
+-    expect([...raiz.querySelectorAll('.kl__var [data-variante]')].map(b => b.dataset.variante)).toEqual(['ú', 'ü']);
+-    u.click();
+-    expect(campo.value).toBe('Má');
+-    raiz.querySelector('[data-variante="ü"]').click();
+-    expect(campo.value).toBe('Máü');
+-    expect(raiz.querySelector('.kl__var')).toBeNull();
+-  });
+-
+-  it('el ícono pasa al teclado del teléfono y lo recuerda; "Ocultar" recoge con lo escrito', () => {
+-    letra('a');
+-    tocar('[data-kp-sistema]');
+-    expect(S.config.tecladoTelefono).toBe(true);
+-    expect(campo.inputMode).toBe('text');
+-    expect(raiz.classList.contains('kl-oculto')).toBe(true);
+-    expect(raiz.querySelector('[data-kp-sistema]').getAttribute('aria-label')).toBe('Usar el teclado de Finko');
+-    tocar('[data-kp-sistema]');
+-    expect(campo.inputMode).toBe('none');
+-    tocar('[data-kp-ocultar]');
+-    const bandeja = document.querySelector('.papel-teclado');
+-    expect('recogida' in bandeja.dataset).toBe(true);
+-    expect(bandeja.querySelector('.bandeja-barra__q').textContent).toBe('¿A quién le debes?');
+-    expect(bandeja.querySelector('.bandeja-barra__v').textContent).toBe('A');
+-  });
+-
+-  it('conectar otro campo empieza en letras, sin tilde, con la mayúscula de su propósito', () => {
+-    tocar('[data-kl-cambia]');
+-    tocar('[data-l="tilde"]');
+-    const ref = document.createElement('input');
+-    ref.dataset.texto = 'referencia';
+-    document.querySelector('.papel-teclado').appendChild(ref);
+-    teclado.conectar(ref);
+-    expect(raiz.querySelector('[data-capa="letras"]').hidden).toBe(false);
+-    expect(raiz.querySelector('[data-l="tilde"]').getAttribute('aria-pressed')).toBe('false');
+-    expect(raiz.querySelector('.kl').dataset.mayus).toBe('no');
+-    letra('a');
+-    expect(ref.value).toBe('a');
+-    expect(campo.value).toBe('');
+-  });
+-
+-  it('en escritorio no se usa: el campo conserva su teclado', () => {
+-    window.matchMedia = () => ({ matches: false, addEventListener() {} });
+-    teclado.refrescar();
+-    expect(raiz.classList.contains('kl-oculto')).toBe(true);
+-    expect(campo.inputMode).toBe('text');
+-  });
+-});
+-
+-
+-describe('GUI.4 (ADR 219 D6): las sugerencias de Finko sobre el teclado', () => {
+-  const matchMediaReal = window.matchMedia;
+-  let campo;
+-  let raiz;
+-  let teclado;
+-  let form;
+-  let elegidos;
+-  const chips = () => [...raiz.querySelectorAll('[data-sugerencia]')];
+-  const fila = () => raiz.querySelector('[data-kl-sugiere]');
+-  const escribir = (texto) => {
+-    campo.value = texto;
+-    campo.dispatchEvent(new Event('input', { bubbles: true }));
+-  };
+-
+-  beforeEach(() => {
+-    window.matchMedia = () => ({ matches: true, addEventListener() {} }); // teléfono
+-    S.config.tecladoTelefono = undefined;
+-    const fuentes = [
+-      { n: 'Juan Diego', nota: NOTA_FINKO, clase: 'persona' },
+-      { n: 'Davivienda', nota: NOTA_LISTA, clase: 'entidad', elige: 'entidad=Davivienda' },
+-      { n: 'Daviplata', nota: NOTA_LISTA, clase: 'entidad' },
+-    ];
+-    document.body.innerHTML = `<form>
+-      <label><input type="radio" name="entidad" value="Davivienda" /> Davivienda</label>
+-      <label><input type="radio" name="entidad" value="otra" checked /> Otra</label>
+-      <div class="papel-teclado">
+-        <div data-pregunta-on${atributoSugerencias(fuentes)}><input id="n" type="text" data-texto="entidad" /></div>
+-        <div><input id="sin" type="text" data-texto="persona" /></div>
+-        ${htmlTecladoLetras()}
+-      </div></form>`;
+-    form = document.querySelector('form');
+-    campo = document.getElementById('n');
+-    raiz = document.querySelector('[data-kl-zona]');
+-    teclado = montarTecladoLetras(raiz);
+-    teclado.conectar(campo);
+-    elegidos = 0;
+-    form.addEventListener('preguntas:elegido', () => { elegidos++; });
+-  });
+-  afterEach(() => {
+-    window.matchMedia = matchMediaReal;
+-    delete S.config.tecladoTelefono;
+-  });
+-
+-  it('la fila está reservada y callada sin texto; con texto, hasta tres chips con su teja y su nota', () => {
+-    expect(fila().hidden).toBe(false);
+-    expect(fila().getAttribute('aria-hidden')).toBe('true');
+-    expect(chips()).toHaveLength(0);
+-    escribir('Davi');
+-    expect(chips().map(c => c.getAttribute('aria-label'))).toEqual(['Davivienda, en la lista', 'Daviplata, en la lista']);
+-    expect(fila().getAttribute('aria-hidden')).toBe('false');
+-    expect(chips()[0].querySelector('.kl__chip-teja .bank-avatar')).not.toBeNull();
+-    expect(chips()[0].querySelector('.kl__chip-n').textContent).toBe('Davivienda');
+-    expect(chips()[0].querySelector('.kl__chip-nota').textContent).toBe('en la lista');
+-  });
+-
+-  it('las teclas también sugieren; una persona lleva sus iniciales', () => {
+-    raiz.querySelector('[data-capa="letras"] [data-l="j"]').click();
+-    raiz.querySelector('[data-capa="letras"] [data-l="u"]').click();
+-    expect(campo.value).toBe('Ju');
+-    expect(chips().map(c => c.getAttribute('aria-label'))).toEqual(['Juan Diego, ya está en Finko']);
+-    expect(chips()[0].querySelector('.kl__chip-ini').textContent).toBe('JD');
+-  });
+-
+-  it('tocar una persona completa el texto y espera "Siguiente"', () => {
+-    escribir('ju');
+-    chips()[0].click();
+-    expect(campo.value).toBe('Juan Diego');
+-    expect(elegidos).toBe(0);
+-    expect(chips()).toHaveLength(0);
+-  });
+-
+-  it('tocar una opción de la lista la elige: marca su radio, borra lo escrito y avisa al motor', () => {
+-    let cambios = 0;
+-    form.addEventListener('change', (e) => { if (e.target.name === 'entidad') cambios++; });
+-    escribir('davi');
+-    chips()[0].click();
+-    expect(form.querySelector('[value="Davivienda"]').checked).toBe(true);
+-    expect(campo.value).toBe('');
+-    expect(cambios).toBe(1);
+-    expect(elegidos).toBe(1);
+-  });
+-
+-  it('un campo sin fuentes no sugiere nada', () => {
+-    escribir('davi');
+-    teclado.conectar(document.getElementById('sin'));
+-    expect(chips()).toHaveLength(0);
+-    campo = document.getElementById('sin');
+-    escribir('davi');
+-    expect(chips()).toHaveLength(0);
+-  });
+-});

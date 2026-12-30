@@ -843,6 +843,8 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     const antes = await alto();
     await continuar.click();
     await expect(page.locator('#onboarding-falta-nombre')).toBeVisible();
+    // El aviso del nombre lleva el triángulo con sombrero, y Continuar, el verde de la selva (ADR 394 D8 y D10).
+    await expect(onb(page).locator('#onboarding-falta-nombre use')).toHaveAttribute('href', '#i-aviso-sombrero');
     expect(await alto()).toBe(antes);
 
     await teclado(true);
@@ -860,7 +862,8 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     const pieza = onb(page).locator('.pu-aceptar');
     await expect(pieza).toHaveCSS('outline-style', 'none');
     const mano = () => onb(page).locator('.pu-casilla__marca').evaluate((m) => getComputedStyle(m, '::before').backgroundImage);
-    expect(await mano()).toContain('mano.svg');
+    expect(await mano()).toContain('tino-mano.webp');
+    await expect(onb(page).locator('[type="submit"]')).toHaveCSS('background-image', /^radial-gradient/);
     // Con un teclado de verdad, la línea vuelve.
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');

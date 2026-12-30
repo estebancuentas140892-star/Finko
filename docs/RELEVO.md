@@ -47,19 +47,19 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
-**Vamos en:** Primera impresión. Las cuatro cuentas ([METODO](METODO.md), 3). Sigue Inicio.
+**Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390). **Se espera de Astrid** el Tino de "¿Dónde tienes tu dinero?" (389; prompt 35).
-- "Entra con tu familia" (ADR 390): en la app. **Falta** probarla con dos teléfonos.
-- **"¿Cómo te llamas?" con paisaje** (392): en la app. **Se espera** [su mano](relevo/prompts-de-tino.md) (43).
-- **Ese estilo en las demás** (394): rama `claude/project-thread-qj7g1a`, en el lienzo. **Se espera** su visto. Sigue: 393.
-- **Regla estricta para todos:** [un boceto por apartado y nada de pruebas hasta "aprobado"](relevo/lienzo-al-dia.md). El lienzo ya quedó así.
+- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
+- **"Si se equivoca con el nombre"** (394 D8 y D10), en la app: SW v1186. **Falta** probar "Entra con tu familia" con dos teléfonos.
+- **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md). La 1 se está armando así.
+- La 4.1 es [el ejemplo](DISENO.md); cada logo, [en sus tamaños](contexto/niveles.md).
+- **Se espera** su visto: la ventana 1 completa, los colores de las secciones (395) y el triángulo en rojo. Sigue: 393.
 - **Para seguir, se lee** [`primera-impresion.md`](relevo/primera-impresion.md): qué falta y los pasos.
 
 ### Primera impresión, segunda ronda (cuenta de Carlos Mario)
 - **En la app** (PR 253, ADR 385), con el saludo de Tino.
-- Su recorrido está en el lienzo. Termina cuando quede vacío. **Se espera:** que apruebe del 2 al 9 por su número y qué errores se corrigen; el responsable y el correo de los textos legales.
+- Su recorrido pasa a la ventana 1. **Se espera:** el responsable y el correo de los textos legales.
 
 ### El nivel en el perfil, publicado (cuenta de Carlos Mario)
 - En la app desde el PR 258 (ADR 384), con su visto bueno. **Se espera:** más adelante quiere cambiar este apartado; él dice cuándo y qué.

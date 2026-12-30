@@ -170,9 +170,9 @@ const _teja = (id) => `<span class="pu-teja" aria-hidden="true">${_logo(id)}</sp
 
 export const nombreDelLugar = (l) => l.nombre.trim() || _base(l.id).nombre;
 
-/** Un aviso de lo que falta: ícono y texto, sin rojo. */
-export const htmlFalta = (id, texto) =>
-  `<p class="pu-falta" id="${id}" role="alert">${icon('alert')}<span>${texto}</span></p>`;
+/** Un aviso de lo que falta: ícono y texto, sin rojo. El del nombre lleva sombrero (ADR 394 D8). */
+export const htmlFalta = (id, texto, icono = 'alert') =>
+  `<p class="pu-falta" id="${id}" role="alert">${icon(icono)}<span>${texto}</span></p>`;
 
 /** La pregunta de un valor raro, con sus dos respuestas. */
 function _htmlDuda(duda, monto) {
