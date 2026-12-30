@@ -155,8 +155,8 @@
     text-decoration: none;
   }
   .mas-parte__figura { display: flex; }
-  /* El dibujo de la parte (ADR 320): plateado en oscuro, del color de la parte en claro. */
-  .mas-dibujo.icon { --fk-icon-size: 52px; flex: none; border-radius: 28%; }
+  /* El dibujo de la parte (ADR 396). */
+  .mas-dibujo.icon { --fk-icon-size: 52px; flex: none; }
   .mas-parte__textos { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: flex-end; gap: 3px; min-width: 0; }
   .mas-parte > .mas-parte__textos { flex: none; }
   .mas-parte__nombre { font-family: var(--fk-font-display); font-size: clamp(1.0625rem, 5.1vw, 1.25rem); line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }
@@ -176,7 +176,6 @@
 
   .mas-renglon { box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 16px 12px 20px; border: 0; border-radius: var(--fk-forma-compacta); background: var(--parte); color: var(--fk-text-primary); font-family: inherit; text-align: left; text-decoration: none; cursor: pointer; }
   .mas-renglon--bien { background: var(--fk-pz-bien); }
-  .mas-renglon__icono { --fk-icon-size: 26px; flex: none; margin-inline: 7px; }
   .mas-renglon > .mas-dibujo { --fk-icon-size: 40px; }
   .mas-renglon__ir { --fk-icon-size: 20px; flex: none; }
   .mas-renglon__nombre { font-family: var(--fk-font-display); font-size: 1.125rem; line-height: 1.25; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; }

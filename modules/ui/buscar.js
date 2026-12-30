@@ -10,7 +10,7 @@
 
 import { S, EventBus } from '../core/state.js';
 import { f, esc, hoy, fechaLegible, formateadorFecha } from '../infra/utils.js';
-import { icon, tejaCategoria } from '../infra/icons.js';
+import { icon, iconoCategoria, tejaCategoria } from '../infra/icons.js';
 import { htmlTinoSol } from '../infra/ilustraciones.js';
 import { montosOcultos } from '../infra/privacidad.js';
 import { seOfreceLugar } from '../infra/nivel.js';
@@ -49,7 +49,10 @@ function _ir(p, clase, dentro) {
     : `<a class="${clase}" data-parte="${p.id}" href="#${p.id}">${dentro}</a>`;
 }
 
-const _ficha = (p) => `<li>${_ir(p, 'ficha-parte', `<span class="parte-icono" aria-hidden="true">${icon(p.icono)}</span>${p.nombre}`)}</li>`;
+/** El ícono de su parte (ADR 396). Lo que solo sale al buscar no es una parte y conserva el suyo. */
+const _icono = p => (PARTES.includes(p) ? iconoCategoria(`p-parte-${p.id}`) : icon(p.icono));
+
+const _ficha = (p) => `<li>${_ir(p, 'ficha-parte', `<span class="parte-icono" aria-hidden="true">${_icono(p)}</span>${p.nombre}`)}</li>`;
 
 /** Antes de escribir: todas las partes, agrupadas como en la barra. */
 export function htmlFichas(ofrece = seOfreceLugar) {
@@ -59,7 +62,7 @@ export function htmlFichas(ofrece = seOfreceLugar) {
 }
 
 const _htmlParte = (p) => `<li>${_ir(p, 'buscar-parte', `
-          <span class="parte-icono" aria-hidden="true">${icon(p.icono)}</span>
+          <span class="parte-icono" aria-hidden="true">${_icono(p)}</span>
           <span class="buscar-parte__textos"><b>${p.nombre}</b><span>${p.para}</span></span>
           <span class="buscar-parte__donde">En ${p.grupo}</span>`)}</li>`;
 

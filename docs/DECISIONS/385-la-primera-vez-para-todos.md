@@ -26,7 +26,7 @@ Carlos Mario pidió una segunda ronda: usar la primera impresión como cualquier
 - **D9. El código, en ocho cuadros,** en dos grupos de cuatro y sin línea alrededor. Solo se marca el cuadro donde se sigue escribiendo. Por dentro es un solo campo: se pega, se dicta y lo lee un lector de pantalla.
 - **D10. Volver es la punta de la pantalla,** con su curva dorada, y se toca toda.
 - **D11. Con lugares puestos, todo baja** junto al pulgar y Tino espera arriba. Si no cabe grande, no sale.
-- **D12. "¿Dónde más?":** todas las puntas llevan la misma curva. "Cerrar" va sin sello: debajo, a lo ancho, si la última fila está llena; en el cuadro que falta, si falta uno; y a medias con "Otro", si faltan dos.
+- **D12. "¿Dónde más?":** todas las puntas llevan la misma curva (cambia con el [397](397-las-puntas-en-cuadricula.md)). "Cerrar" va sin sello: debajo, a lo ancho, si la última fila está llena; en el cuadro que falta, si falta uno; y a medias con "Otro", si faltan dos.
 - **D13. Las secciones no llevan flecha de volver.** La barra, Más y Buscar llegan a todo. Queda en ventanas, formularios y Buscar. El gesto y el botón del teléfono siguen devolviendo.
 - **D14. Los logos de la lista,** con la forma de Finko: el primero en punta hacia afuera, el último en espejo, los demás suaves.
 - **D16. Un conjunto lo cierra solo su última pieza,** y todas van a la misma distancia. Con un lugar abierto, "Agregar otro lugar" va en medio y "Ver mi dinero" cierra. En "¿Cómo te llamas?", "Continuar" va en medio y cierran las dos salidas.

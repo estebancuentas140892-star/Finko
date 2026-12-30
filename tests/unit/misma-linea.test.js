@@ -84,7 +84,7 @@ describe('el mismo diseño', () => {
   it('un color nuevo se define en tokens.css o themes.css, no en la hoja de una sección', () => {
     const sobran = [];
     for (const ruta of listar('styles', '.css')) {
-      if (/\/(tokens|themes)\.css$/.test(ruta)) continue;
+      if (/\/(tokens|themes|iconos)\.css$/.test(ruta)) continue; // iconos.css lo escribe scripts/metal-iconos.js
       const css = leer(ruta).replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '');
       const n = (css.match(/:[^;{}]*?(?:#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\()/gi) ?? []).length;
       if (n > (A_MANO[ruta] ?? 0)) sobran.push(`${ruta}: ${n}, tenía ${A_MANO[ruta] ?? 0}`);

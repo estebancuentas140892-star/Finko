@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Escoger los íconos de Finko</title>
+<meta name="claude:search" content="Página para escoger los íconos de las categorías de gastos. Cada categoría muestra varios dibujos de un solo metal sobre su casilla, en grande y en pequeño, uno sugerido, y la opción de pedir más ideas con una nota. Al final arma un resumen para copiar. Selector, votación de íconos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dcebe1,#0a241c);--ink:light-dark(#0d3327,#eaf3ee);--suave:light-dark(#3a5a4e,#b3cabf);--placa:light-dark(#edf5f0,#12352a);--hondo:light-dark(#cfe0d6,#0a2119);--oro:#e5b64a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Onest,system-ui,sans-serif;overflow-x:clip}
+header,footer{background:linear-gradient(160deg,#0f4a39,#07281f);color:#fff}
+header>div,footer>div,main{width:100%;max-width:1160px;margin:auto;padding:22px 16px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:#d5e6dd;max-width:60ch}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px;padding-bottom:28px}
+section{background:var(--placa);border-radius:26px;padding:14px;box-shadow:0 8px 20px -6px rgb(5 40 28/.3)}
+.t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 10px}
+h2{font-size:21px;margin:0}.t span{font-size:15px;color:var(--suave);text-align:right}.t .ya{color:var(--ink);font-weight:600}
+.h{padding-top:0!important}#hermanos{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));max-width:760px;gap:7px;margin-top:8px}#hermanos div,.o button{color:light-dark(#0d3327,#f3f7f5);background:light-dark(#fbfdfb,#3a434b)}#hermanos div{border-radius:14px;padding:10px 2px 8px;text-align:center;font-size:13px;font-weight:600}#hermanos svg{width:46px;height:46px;display:block;margin:0 auto 6px}
+.o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+button{font:inherit;border:0;cursor:pointer;color:#0d3327;-webkit-tap-highlight-color:transparent}
+.o button{position:relative;display:grid;justify-items:center;align-content:space-between;gap:9px;min-height:168px;padding:30px 4px 11px;border-radius:7px;background:linear-gradient(170deg,light-dark(#fff,#4d565f),light-dark(#f9fbf9,#3a424a) 50%,light-dark(#dde6e0,#2b3239));box-shadow:inset 0 2px 0 light-dark(#fff,#6d7780),inset 0 -3px 0 rgb(13 74 56/.2),0 7px 13px -3px light-dark(rgb(13 60 44/.4),rgb(0 0 0/.6));font-weight:600;font-size:clamp(13px,3.7vw,15px);line-height:1.15}
+.o button:first-child{border-top-left-radius:20px}.o button:nth-child(3){border-top-right-radius:20px}
+.o svg{width:min(76px,19vw);height:min(76px,19vw);overflow:visible}
+.o p{margin:0;height:26px}.o p svg{width:24px;height:24px}
+.o i{position:absolute;top:7px;left:11px;font-style:normal;font-weight:700;font-size:17px}
+.o button:nth-child(2) i,.o button:nth-child(3) i{left:9px}
+.o em{position:absolute;top:8px;right:7px;font-style:normal;font-size:13px;font-weight:600;color:light-dark(#6a4a00,#ffd77a)}
+button[aria-pressed=true]{outline:4px solid var(--oro);outline-offset:-4px}
+.o button[aria-pressed=true]::after{content:"✓";position:absolute;right:7px;bottom:9px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#0f5a44;color:#fff;font-size:17px}
+.s{display:block;width:100%;min-height:48px;margin-top:7px;border-radius:7px 7px 20px 20px;color:#0d3327;background:linear-gradient(180deg,#e3ede7,#bfd0c7);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 rgb(13 74 56/.2);font-weight:600}
+.r{margin:10px 4px 0;font-size:15px;color:var(--suave)}
+label{display:block;margin:10px 4px 0;font-size:15px;font-weight:600}
+textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:0;border-radius:12px;background:var(--hondo);color:var(--ink);font:inherit;font-weight:400;box-shadow:inset 0 3px 7px rgb(0 40 30/.3);resize:vertical}
+textarea::placeholder{color:var(--suave);opacity:1}
+[hidden]{display:none!important}
+footer h2{margin-bottom:8px}
+#resumen{min-height:150px;background:#041a13;color:#fff;font-size:16px;line-height:1.5;resize:none}
+.a{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.a button{min-height:50px;padding:0 24px;border-radius:25px;background:linear-gradient(180deg,#2fae83,#0e6e51);color:#fff;font-weight:700;box-shadow:inset 0 1px 0 #8fe0c2,inset 0 -3px 0 rgb(0 0 0/.25)}
+.a #borrar{background:none;box-shadow:none;color:#d5e6dd;font-weight:600;padding:0 12px}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
+</style></head><body>
+<header><div><h1>Escoge los íconos</h1><p>Toca el que más te guste en cada categoría. Debajo está el mismo dibujo en el tamaño de una lista. Si ninguno te convence, pide más ideas.</p></div><div class="h"><p>Van al lado de los que ya escogiste</p><div id="hermanos"></div></div></header>
+<main id="lista"></main>
+<footer><div><h2 id="cuenta" aria-live="polite"></h2>
+<textarea id="resumen" readonly aria-label="Resumen de lo que escogiste"></textarea>
+<div class="a"><button id="copiar">Copiar resumen</button><button id="borrar">Empezar de nuevo</button><span id="aviso" role="status"></span></div></div></footer>
+<script>{
+const DATOS=/*DATOS*/[],HERMANOS=/*HERMANOS*/[];
+const LLAVE='finko-iconos-una-familia',$=i=>document.getElementById(i),hot=window.claude?.hot;
+let e={},antes=null;
+const caja=$('lista');
+let u=0;
+const dibujo=c=>d=>{const k='k'+(++u),g='g'+k,t=c.tonos;return `<svg viewBox="0 0 64 64" aria-hidden="true" style="--c:light-dark(${t[0][5]},${t[1][5]});filter:drop-shadow(0 1px 0 var(--c)) drop-shadow(0 1px 0 var(--c)) drop-shadow(0 3px 3px rgb(20 18 10/.35))"><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="58" y2="60">${[0,.3,.5,.7,1].map((o,i)=>`<stop offset="${o}" style="stop-color:light-dark(${t[0][i]},${t[1][i]})"/>`).join('')}</linearGradient><mask id="${k}" maskUnits="userSpaceOnUse" x="-4" y="-4" width="72" height="72">${d}</mask><rect x="-4" y="-4" width="72" height="72" fill="url(#${g})" mask="url(#${k})"/></svg>`};
+const boton=(c,n,i)=>{const o=c.op[i],r=c.rec===i+1;return `<button data-v="${i+1}" aria-pressed="false" aria-label="${c.nombre}, ${i+1}: ${o}${r?', sugerido':''}"><i>${i+1}</i>${r?'<em>Sugerido</em>':i>=c.op.length-c.nuevas?'<em>Nuevo</em>':''}${dibujo(c)(c.d[i])}<span>${o}</span><p>${dibujo(c)(c.d[i])}</p></button>`};
+$('hermanos').innerHTML=HERMANOS.map(c=>`<div>${dibujo(c)(c.d[0])}${c.nombre}</div>`).join('');
+caja.innerHTML=DATOS.map((c,n)=>`<section data-n="${n}"><div class="t"><h2>${c.nombre}</h2><span></span></div><div class="o">${c.num.map(i=>boton(c,n,i-1)).join('')}</div><button class="s" data-v="otro" aria-pressed="false">Quiero ver más ideas</button><label hidden>¿Qué te gustaría ver?<textarea id="nota-${n}" rows="2" maxlength="200" placeholder="Si quieres, cuéntame una idea"></textarea></label><p class="r">Sugiero el ${c.rec}. ${c.por}</p></section>`).join('');
+const de=c=>e[c.id]||{};
+const texto=()=>{const f=DATOS.filter(c=>!de(c).v).map(c=>c.nombre);
+ return ['Mis íconos:',...DATOS.filter(c=>de(c).v).map(c=>{const {v,nota}=de(c),x=(nota||'').trim().replace(/\s+/g,' ');return `- ${c.nombre}: `+(v==='otro'?'quiero ver más ideas'+(x?` (${x})`:''):`${v}, ${c.op[v-1]}`)}),...(f.length?['Me falta: '+f.join('; ')]:[])].join('\n')};
+const pintar=()=>{DATOS.forEach((c,n)=>{const s=caja.children[n],{v,nota}=de(c);
+ s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))));
+ s.querySelector('label').hidden=v!=='otro';const t=s.querySelector('textarea');if(t.value!==(nota||''))t.value=nota||'';
+ const m=s.querySelector('.t span');m.textContent=v==='otro'?'Busco más ideas':v?`Escogiste el ${v}`:'Por escoger';m.className=v?'ya':''});
+ const k=DATOS.filter(c=>de(c).v).length;$('cuenta').textContent=k===DATOS.length?'Ya está todo. Copia el resumen y pégalo en el chat':`Llevas ${k} de ${DATOS.length}`;
+ $('resumen').value=k?texto():'Aquí se va armando el resumen con lo que escojas';$('copiar').disabled=!k;$('copiar').style.opacity=k?1:.5};
+const guardar=()=>{try{localStorage.setItem(LLAVE,JSON.stringify(e))}catch{}hot?.snapshot?.(()=>e);$('aviso').textContent='';pintar()};
+const suelto=()=>{antes=null;$('borrar').textContent='Empezar de nuevo'};
+caja.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const c=DATOS[b.closest('section').dataset.n],a=de(c),v=b.dataset.v==='otro'?'otro':+b.dataset.v;suelto();e[c.id]={...a,v:a.v===v?null:v,de:c.op.length};guardar()});
+caja.addEventListener('input',ev=>{const c=DATOS[ev.target.closest('section').dataset.n];e[c.id]={...de(c),nota:ev.target.value};guardar()});
+$('borrar').onclick=()=>{if(antes){e=antes;suelto()}else{antes=e;e={};$('borrar').textContent='Deshacer'}guardar()};
+$('copiar').onclick=async()=>{const t=$('resumen');let ok=true;try{await navigator.clipboard.writeText(t.value)}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{ok=false}}
+ $('aviso').textContent=ok?'Copiado. Pégalo en el chat':'Mantén oprimido el texto y toca Copiar'};
+// Si pidio seguir buscando y ya hay dibujos nuevos, vuelve a quedar por escoger y sin la nota vieja
+const abrir=d=>{try{e=JSON.parse(localStorage.getItem(LLAVE))||d||{}}catch{e=d||{}}DATOS.forEach(c=>{const x=de(c);if(x.v==='otro'&&x.de!==c.op.length)delete e[c.id]});pintar()};
+abrir(hot?.data);hot?.ready?.(d=>abrir(d));
+}</script></body></html>

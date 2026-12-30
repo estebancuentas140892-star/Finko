@@ -79,7 +79,7 @@
   .fac__fila > b { display: flex; align-items: center; gap: 8px; max-width: 100%; min-width: 0; margin-left: auto; font-weight: 500; -webkit-text-stroke: 0.35px currentColor; overflow-wrap: anywhere; text-align: right; }
   .fac__fila > b > :is(.bank-avatar, .ano-logo) { flex: none; width: 26px; height: 26px; }
   .fac__fila > b > .ano-logo { border-radius: 8px; background: none; }
-  .fac__fila .ano-logo > .icon.icono-propio { --canto-alto: 2px; --fk-icon-size: 26px; }
+  .fac__fila .ano-logo > .icon.icono-propio { --canto-alto: 1px; --fk-icon-size: 26px; }
   .fac__fila > b > .icon:last-child { --fk-icon-size: 16px; flex: none; color: var(--fk-text-secondary); }
   .fac__fila--falta > b { min-height: 34px; }
   .fac__fila--falta > b > .icon:first-child { flex: none; color: inherit; stroke-width: 2.3; }
