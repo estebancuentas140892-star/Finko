@@ -20,6 +20,7 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 | ¿Cuándo fue? y Otro día | [ver](pantallas/7-cuando-fue.webp), [otro día](pantallas/7b-otro-dia.webp) |
 | ¿Quieres agregar algo más? | [ver](pantallas/8-algo-mas.webp) |
 | Escribir qué fue | [al abrir](pantallas/8b-escribir-que-fue.webp), [con el teclado](pantallas/8c-escribiendo.webp) |
+| Ya escrito, con su chulito, y con el recibo | [ver](pantallas/8d-ya-escrito.webp) |
 | La factura: sin sello, se arranca y se sella | [antes](pantallas/9-factura-sin-anotar.webp), [después](pantallas/9b-factura-anotada.webp) |
 | Hablar, como un audio para Tino | [al abrir](pantallas/10-hablar.webp), [oyendo](pantallas/10b-hablar-oyendo.webp) |
 
@@ -27,18 +28,16 @@ Escoger no es aprobar: falta su visto en Rediseño, donde la función se llama "
 
 ## 2. Espera su respuesta
 
-1. **Cómo se ve ya escrito qué fue:** [tres opciones](pantallas/por-escoger-ya-escrito.webp). Recomendada: la 1, con su chulito, como en Hablar.
-2. Que al leer un documento o pegar un mensaje también salga la factura para corregirla tocándola. Se lo propuso Rediseño, en "Qué encontré".
-3. Si el micrófono se enciende solo tras tres usos (D12).
+1. Que al leer un documento o pegar un mensaje también salga la factura para corregirla tocándola. Se lo propuso Rediseño, en "Qué encontré".
+2. Si el micrófono se enciende solo tras tres usos (D12).
 
 ## 3. Lo que falta, en orden
 
-1. Montar en Rediseño la opción que escoja de "ya escrito".
-2. **"Cambiar una respuesta":** tres opciones. Sin empezar.
-3. La factura cuando se abre después: Corregir, Borrar y Ver el documento.
-4. Los casos: vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Ver más, celular pequeño y letra grande.
-5. Que apruebe la sección. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
-6. Después, con el mismo recorrido y de a uno: Recibí, Presté, Retiré y Transferí. El café es de Gasté; en otro formulario va el color de ese.
+1. **"Cambiar una respuesta":** tres opciones. Sin empezar.
+2. La factura cuando se abre después: Corregir, Borrar y Ver el documento.
+3. Los casos: vacío, valor en cero o exagerado, no le alcanza, volver, cerrar a la mitad, Deshacer, Ver más, celular pequeño y letra grande.
+4. Que apruebe la sección. Ahí se trae `main` (choca en 11 archivos; mandan sus reglas), se programa, se prueba todo en los tres niveles y se publica.
+5. Después, con el mismo recorrido y de a uno: Recibí, Presté, Retiré y Transferí. El café es de Gasté; en otro formulario va el color de ese.
 
 **Al programar, corregir también:** al hablar, "me fue bien hoy" pone "Bien" como categoría; y en Gasté, Hablar da ejemplos de otros tipos.
 
