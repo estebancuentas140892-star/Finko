@@ -59,7 +59,7 @@ Escogido no es aprobado
 - **"Decir tu nombre"** y **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
 - **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
 - **Se espera** su visto: las otras cuatro funciones, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
-- Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
+- Seguir y lo preguntado: [`primera-impresion.md`](relevo/primera-impresion.md).
 
 ### Lo publicado (cuenta de Carlos Mario)
 - Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado.

@@ -3,6 +3,32 @@
 > Una sola pregunta: **qué falta en cada pantalla y cuál es el paso siguiente.** Lo aprobado: [APROBADO](../APROBADO.md), ventana 1.
 > Revisado: 2026-12-30.
 
+## Dónde quedó (2026-12-30, 9:40 a. m.)
+
+**En la app:** SW v1190, con "Decir tu nombre" y "Entrar con tu familia".
+
+**En la rama `claude/project-thread-qj7g1a` (PR 309, en borrador), sin publicar.** Trae `main` del 2026-12-30, 9:12 a. m.:
+
+- "Decir dónde está tu dinero", "Decir cuánto hay", "Agregar otro lugar" y "Llegar a Inicio", con el teclado nuevo de día y de noche.
+- **Los avisos** ([imagen](../aprobado/avisos-al-centro.jpg), [391](../DECISIONS/391-el-aviso-del-color-del-lugar.md) D8 y D9): dibujo suelto, "Deshacer" como botón azul y el texto al centro. Pasarse de un límite va en ámbar.
+- **Probado:** las 9.299 pruebas internas y las 474 del navegador que miran avisos. **Sin correr:** la prueba completa del navegador y los tres niveles; van después del visto.
+
+**Preguntado a Astrid, sin respuesta:**
+
+| Qué | Si dice que sí |
+|---|---|
+| Publicar los avisos en la app | Van solos: `modules/ui/toast.js`, `styles/aspecto.css`, los textos de cada sección y sus pruebas |
+| Cada una de las cuatro funciones | Se publica esa, con la esquina del [sol y la luna](sol-y-luna/README.md) y la [franja de las lomas](para-astrid.md) (sección 4), si le gustan |
+| El sol, la luna y la franja, de Carlos Mario | Se programan con la primera función que apruebe. No están en el código |
+| El título esmeralda en las demás ventanas que se abren | Regla para todas, cada una en su turno. Hoy solo va en los documentos (PR 303, ADR 398) |
+| Las mejoras de "Decir tu nombre", abajo | La 5 ya va en el PR 303; las otras, por programar |
+
+**Siguiente paso exacto:** con su visto a los avisos o a una función, correr todas las pruebas y los tres niveles, subir la versión del SW, publicar solo eso y quitarlo del lienzo. Tino, de último.
+
+**Cuando el PR 303 llegue a `main`:** traerlo a la rama (choca en `styles/saludo.css` y `styles/components/domain.css`: se conserva lo suyo), quitar del lienzo "Leer lo que aceptas" y seguir con los textos cortos que faltan (ADR 400).
+
+**El lienzo** admite 512 archivos y va en 450: varias capturas se juntan en una sola tira. Lo que se quitó y las herramientas para armarlas están en los archivos del proyecto, `lienzo-respaldo-2026-12-30/`.
+
 ## Qué falta, por pantalla
 
 | Pantalla | Hoy | Falta |
