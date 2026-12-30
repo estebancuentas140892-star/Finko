@@ -84,10 +84,20 @@ index 5623c58a..700ce972 100644
          <button type="submit" class="pu-boton">Aceptar y continuar</button>
        </form>`;
 diff --git a/styles/saludo.css b/styles/saludo.css
-index 338e22d0..148de308 100644
+index 338e22d0..409d89a7 100644
 --- a/styles/saludo.css
 +++ b/styles/saludo.css
-@@ -293,7 +293,7 @@ body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { posit
+@@ -285,21 +285,21 @@ body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp
+    En los documentos y "Lo que aceptas", el título es una casilla más: del verde de los
+    botones, con el logo. Todas miden igual, no tocan los lados y encajan. Sin líneas. */
+ .sello-finko { position: absolute; top: 50%; left: 18px; width: 26px; height: 30px; transform: translateY(-50%); filter: var(--fk-emblema-sombra); }
+-body:not(.kid) :is(#modal-legal .modal, #aceptacion-legal .modal, .pu-hoja.pu-hoja.pu-hoja--leer) { background: var(--fk-emblema-fondo); }
+-body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal { padding-top: 10px; box-shadow: var(--fk-hoja-luz); }
++body:not(.kid) :is(#modal-legal .modal, #aceptacion-legal .modal, .pu-hoja.pu-hoja.pu-hoja--leer) { background: var(--fk-emblema-fondo); box-shadow: var(--fk-saludo-abajo-luz); }
++body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal { padding-top: 14px; }
+ body:not(.kid) :is(#modal-legal .modal__header.modal__header, .acepta__cabeza) { position: relative; justify-content: center; min-height: 62px; margin: 0 10px; padding: 6px var(--fk-esquina-ancho); border: 0; border-radius: 24px 24px 0 0; background: var(--fk-emblema-alto); }
+ body:not(.kid) :is(#modal-legal .modal__title, .pu-hoja--leer > .pu-hoja__cabeza > h2, #aceptacion-legal-titulo) { padding-bottom: 0.1em; background: var(--fk-emblema-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 7vw); text-align: center; max-width: none; filter: var(--fk-emblema-sombra); }
+ body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 24px 0 var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: var(--fk-esquina-honda); color: var(--fk-pz-sobre); }
  body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal__body { padding: 0 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
  .legal-doc .legal-doc__resumen { margin: 0 0 6px; padding: 4px 10px 16px; border-radius: 0 0 7px 7px; background: var(--fk-emblema-bajo); color: var(--fk-pz-sobre); }
  .legal-doc .legal-doc__resumen + div > details:first-child { border-radius: 7px; }
@@ -96,6 +106,13 @@ index 338e22d0..148de308 100644
  body:not(.kid) #modal-legal .legal-doc details { box-shadow: var(--fk-emblema-pieza); }
  body:not(.kid) #modal-legal .legal-doc details[open] > summary { border-radius: 7px 7px 0 0; background: var(--fk-emblema-solo); color: var(--fk-pz-sobre); }
  body:not(.kid) #modal-legal .legal-doc details[open] > summary::after { border-color: var(--fk-pz-girasol); }
+ body:not(.kid) #modal-legal .legal-doc details[open] > div { padding-top: 14px; }
+ body:not(.kid) #modal-legal .modal::before { position: absolute; top: 3px; left: calc(50% - 20px); margin: 0; }
+-body:not(.kid) .pu-hoja.pu-hoja.pu-hoja--leer { gap: 6px; padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
++body:not(.kid) .pu-hoja.pu-hoja.pu-hoja--leer { gap: 6px; padding: 14px 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
+ body:not(.kid) .pu-hoja--leer > .pu-hoja__cabeza.pu-hoja__cabeza { position: relative; justify-content: center; min-height: 72px; margin: 0; padding: 4px var(--fk-esquina-ancho); border-radius: 24px 24px 7px 7px; background: var(--fk-emblema-solo); }
+ body:not(.kid) .pu-hoja--leer > .pu-leer-doc.pu-leer-doc { border-radius: 7px; box-shadow: var(--fk-emblema-pieza); }
+ body:not(.kid) .pu-hoja--leer > .pu-leer-doc.pu-leer-doc:last-child { border-radius: 7px 7px 24px 24px; }
 @@ -307,22 +307,25 @@ body:not(.kid) .pu-hoja--leer .pu-hoja__cerrar.pu-hoja__cerrar { position: absol
  #onboarding-leer-titulo:focus-visible, #aceptacion-legal-titulo:focus-visible { outline: none; }
  /* "Lo que cambió": quien ya usa Finko acepta de nuevo, con las mismas piezas (ADR 398 D11). */
@@ -115,7 +132,7 @@ index 338e22d0..148de308 100644
  .acepta .pu-casilla > .pu-aceptar.pu-aceptar { box-shadow: var(--fk-emblema-pieza); }
  .acepta > .pu-boton { border-radius: 7px 7px 24px 24px; }
 -body:not(.light-theme) .acepta { --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco); }
-+.light-theme .acepta { --fk-pieza-nombre: #e3f3da; --fk-aceptar-hueco: #3b6a3f; }
++.light-theme .acepta { --fk-pieza-nombre: var(--fk-loma-1); --fk-aceptar-hueco: var(--fk-loma-2); }
 +body:not(.light-theme) .acepta { --fk-pz-neutra: var(--fk-noche-abajo-2); --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco); }
  /* Acostado, lo que cambió a un lado y lo que se toca al otro: todo a la vista. */
  @media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
@@ -130,7 +147,7 @@ index 338e22d0..148de308 100644
    #form-aceptacion-legal .pu-casilla { display: grid; }
    #form-aceptacion-legal .pu-boton { border-radius: 7px 7px 24px; }
 diff --git a/styles/themes.css b/styles/themes.css
-index e370da70..4b8e1529 100644
+index e370da70..47c67ec8 100644
 --- a/styles/themes.css
 +++ b/styles/themes.css
 @@ -112,6 +112,7 @@ body.light-theme {
@@ -141,20 +158,45 @@ index e370da70..4b8e1529 100644
    --fk-ruta-telefono-1: #8fbfd6; --fk-ruta-telefono-2: #3f83a4; --fk-ruta-telefono-3: #1d5872; --fk-ruta-telefono-4: #6aa5c0; --fk-ruta-telefono-5: #0a3346;
    /* El triángulo con sombrero (ADR 394 D8). */
    --fk-aviso-1: #ffab4a; --fk-aviso-2: #e57300; --fk-aviso-3: #b04f00; --fk-aviso-4: #f58a1f; --fk-aviso-5: #5c2600;
-@@ -119,7 +120,7 @@ body.light-theme {
+@@ -119,7 +120,8 @@ body.light-theme {
    --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
    --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
    --fk-saludo-hueco: #7fa793;
 -  --fk-emblema-fondo: linear-gradient(#bfd9c7, #bfd9c7);   /* claro, y las casillas blancas se ven (ADR 398 D10) */
++  --fk-loma-1: #e3f3da; --fk-loma-2: #3b6a3f;
 +  --fk-emblema-fondo: radial-gradient(110% 60% at top, #d6efcb, transparent 75%), linear-gradient(#b9deb0, #a4d09b 55%, #8dc085);   /* las lomas (ADR 398 D10) */
    --fk-emblema-pieza: inset 0 -8px 8px -8px rgba(13, 74, 56, 0.16), 0 3px 6px -1px rgba(13, 60, 44, 0.38);
    --fk-saludo-abajo: linear-gradient(180deg, #d2e5d8, #d9e9de 90px, var(--fk-bg-base) 260px);
    --fk-nombre-halo: 0 0 9px rgba(13, 60, 44, 0.42);
+@@ -132,7 +134,6 @@ body.light-theme {
+   --fk-pz-bien-icono:  #1b6a51;
+   --fk-pz-bien-sobre:  #ffffff;
+   --fk-pz-bien-boton:  #bfe1cf;
+-  --fk-pz-entra:       #cde6da;
+   --fk-pz-suave:       #e3eee8;
+   --fk-pz-limite:      #b97a08;
+   --fk-pz-limite-paso: #7a4700;
 diff --git a/styles/tokens.css b/styles/tokens.css
-index c9b17df4..73f4151b 100644
+index c9b17df4..76ef572b 100644
 --- a/styles/tokens.css
 +++ b/styles/tokens.css
-@@ -479,8 +479,6 @@
+@@ -255,7 +255,6 @@
+   --fk-shadow-sobre-banda: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+   --fk-shadow-marca:       0 4px 12px -4px rgba(0, 0, 0, 0.4);
+   --fk-shadow-sol:         0 10px 24px -12px rgba(0, 0, 0, 0.45);
+-  --fk-shadow-fab-claro:   0 10px 22px -6px rgba(24, 78, 64, 0.55);
+ 
+   /* El café de Tino (ADR 128): el grano que el guatín levanta en
+      "celebra grande", con los colores del dibujo original. Llena los
+@@ -309,7 +308,6 @@
+   --fk-pz-bien-sobre:    #1a2d26;   /* el dibujo sobre `bien-icono` */
+   --fk-pz-bien-teja:     linear-gradient(150deg, #23805f, #175a45);   /* el ícono de Finko te aconseja; el dibujo va en blanco */
+   --fk-pz-bien-boton:    #335546;   /* su botón */
+-  --fk-pz-entra:         #1f4a3c;
+   --fk-pz-suave:         #24382f;   /* el botón de apoyo */
+   --fk-pz-limite:        #d9a03a;
+   --fk-pz-limite-paso:   #ffd27a;   /* pasado: ámbar; el rojo es de lo vencido */
+@@ -479,8 +477,6 @@
    --fk-metal-placa-1: rgba(0, 0, 0, 0.26);
    --fk-metal-placa: radial-gradient(60% 120% at 0 0, rgba(255, 255, 255, 0.07), transparent), linear-gradient(180deg, var(--fk-metal-placa-1), rgba(0, 0, 0, 0.5));
    --fk-metal-placa-borde: inset 0 -2px 0 #e9bd48, inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.3);
@@ -163,7 +205,7 @@ index c9b17df4..73f4151b 100644
    --fk-metal-oro-tinta: #3a2703;
    --fk-metal-ambar: linear-gradient(160deg, #ffd873, #eba92c 55%, #c98512);  /* el sello de un aviso (ADR 385 D18) */
    /* La sección abierta: hundida en la placa, con la luz dorada de la barra (ADR 352). */
-@@ -540,6 +538,7 @@
+@@ -540,6 +536,7 @@
    --fk-ruta-placa: radial-gradient(60% 80% at 88% 0, rgba(255, 255, 255, 0.16), transparent), linear-gradient(165deg, #66717c, #4d5761 50%, #3b444c);
    --fk-ruta-ajustes-1: #ffffff; --fk-ruta-ajustes-2: #e4e0d6; --fk-ruta-ajustes-3: #aaa596; --fk-ruta-ajustes-4: #ece8de; --fk-ruta-ajustes-5: #4a463c;
    --fk-ruta-familia-1: #ffe3ef; --fk-ruta-familia-2: #f0a0c6; --fk-ruta-familia-3: #cc5f94; --fk-ruta-familia-4: #f5b9d4; --fk-ruta-familia-5: #6a1a41;

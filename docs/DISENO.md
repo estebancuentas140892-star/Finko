@@ -66,7 +66,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Se mira antes 
 
 ## 5. Cómo se ve
 
-**Antes, mirar** el [manual](marca/README.md) y ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande y con gracia; paisaje; pocas palabras.
+**Mirar** el [manual](marca/README.md) y ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande; paisaje; pocas palabras.
 
 **Un solo estilo** ([301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest; [factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), tarjetas blancas y [barra](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche.
 
@@ -81,7 +81,7 @@ Regla del usuario ([298](DECISIONS/298-el-mas-solo-registra.md)). Se mira antes 
 - **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; oro, el +; luz dorada, dónde estás; plata deshace; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** color de su banco.
 - **Pocas cajas.** La cifra manda.
-- **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. Papel, solo la factura.
+- **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. Hojas: verde lomas y luz dorada arriba. Papel, solo la factura.
 - **Oscuro:** [cada espacio, su color](DECISIONS/392-como-te-llamas-con-paisaje.md); nunca todo de uno.
 - **Todo flota:** relieve, brillo y sombra; contorno, solo foco.
 - **Logos,** en metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
