@@ -29,6 +29,7 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **D14. Con las teclas arriba, la casilla del valor es un hueco verde claro,** con la caneca en su esquina hundida. Sin teclas rige D9.
 - **D15. "¿Cómo te llamas?", más clara** ([cómo](../relevo/franjas/README.md), Esteban, 2026-12-31). "Tu nombre" va suave y con la rayita de escribir. De día, las rayitas del habla de Tino van en cobre, y nunca encima de una palmera; de noche siguen amarillas. De noche, el verde de lo principal baja en toda la primera vez y en "Listo", y la casilla de los términos lleva un filo.
 - **D16. El texto de una franja de abajo va en la mitad de su franja,** parado y acostado (Esteban, 2026-12-31).
+- **D17. Quitar un lugar es una caneca hundida en la esquina de su casilla,** como el botón de volver (Esteban, 2026-12-31). Escogió la de tapa abierta; descartó el canasto tejido y la bolsa amarrada. Y lo que sigue se llama **"Continuar"**, no "Ver mi dinero". [Cómo](../relevo/franjas/README.md).
 
 ## Alternativas rechazadas
 
@@ -42,5 +43,5 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 
 ## Consecuencias
 
-- En la app: D1 y D2, desde el SW v1195. **D3 a D16 están en el lienzo:** entran con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
+- En la app: D1 y D2, desde el SW v1195. **D3 a D17 están en el lienzo:** entran con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
 - Un color nuevo se prueba en `portadas.test.js` sobre el azul y sobre la piedra.
