@@ -1483,7 +1483,7 @@ EDITA la imagen 1. No hagas un personaje nuevo ni vuelvas a dibujar a Tino desde
 Te adjunto cuatro imágenes:
 1. TINO PARA EDITAR (1-tino-para-editar): esta es la base. Es el personaje correcto.
 2. TINO ORIGINAL (2-tino-original): el mismo personaje de cuerpo entero. Úsalo para ver el hocico y la boca completos, y cómo son sus brazos delgados.
-3. LA BILLETERA (3-billetera): la billetera que va en la cabeza.
+3. LA BILLETERA (3-billetera): la billetera que va en la cabeza. Le falta una esquina a la izquierda: complétala.
 4. EL CARRIEL BOCA ABAJO (4-carriel-boca-abajo): el carriel de Tino, ya volteado. Así se ve cuando lo sacude. Copia solo el carriel.
 
 LO QUE NO CAMBIA, déjalo exactamente como en la imagen 1:
