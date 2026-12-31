@@ -24,7 +24,7 @@
 | Casilla con aviso | `#f0c26b` a `#f6d38c`, letra `#3d2300` | `#4a3615` a `#5d4620`, letra `#ffe9bd` |
 
 - **Arriba:** el saludo, pequeño, junto a volver, sin el sol ni la luna (Esteban, 2026-12-31: van solo en "¿Cómo te llamas?"); la pregunta, en grande, con el nombre del lugar.
-- **El paisaje y las teclas se tocan, sin separación** (Esteban, 2026-12-31): el paisaje llega recto hasta abajo y las teclas, con sus dos curvas de 28 px, se montan sobre él. Sin franja, sombra, filo claro ni resplandor dorado. Acostado conserva su separación.
+- **Entre el paisaje y las teclas va la separación** (Esteban, 2026-12-31: la echó de menos cuando se quitó). Debe verse pareja de lado a lado, sin que se asome otro color en las curvas.
 - **Tino escribe detrás de la casilla.** Solo la libreta pasa por delante. Con un aviso o el total arriba, se apoya en el borde y no tapa el texto.
 - **"Ver mi dinero" y "Agregar otro lugar"** salen al tocar "Listo".
 - **Si la cuenta no da** (dividir entre cero), "Listo" se apaga: queda en el tono de la franja.
@@ -40,4 +40,4 @@ Solo dibujado, de día y de noche: 320x568 con letra al 130 %, 360x640, 393x873,
 
 **Falta:** las pruebas, un celular de verdad, medir el contraste, y que cada número suelto muestre que se tocó y dónde está el foco, sin achicar el espacio para tocarlo (44 px o más).
 
-**Descartado** (Esteban): teclas con caja, con curvas y puntas, "Listo" en verde oscuro, "Listo" como botón aparte, y la casilla tostada con las teclas arriba.
+**Descartado** (Esteban): teclas con caja, con curvas y puntas, "Listo" en verde oscuro, "Listo" como botón aparte, la casilla tostada con las teclas arriba, y el paisaje pegado a las teclas, sin separación.
