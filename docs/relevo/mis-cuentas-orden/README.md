@@ -28,6 +28,8 @@
 
 **Falta su visto** de los cinco billetes.
 
+**Descartado el billete único** (Esteban, 2026-12-31): el verde con sombrero, medallón y cinta tricolor, igual para cualquier valor. Lo reemplazan los cinco de la tabla. El sombrero sigue solo en el naranja.
+
 **Descartado:** arriba, el cuero azul o café, el paisaje, el estuche de monedas y el cajero. Para señalar el bolsillo, el parche, la marquilla y la placa. En el sueldo, el gancho dorado, los billetes en abanico, la fecha sobre los billetes, la billetera pequeña, el bolsillo, el carriel, el sobre, el almanaque, las monedas, el camino del mes y la línea amarilla. En los íconos, marranito, libreta, mata, mochila, tienda y celular. Los nombres "Lo tuyo", "Débito" y "Prestado".
 
 **Siguiente paso, cuando Esteban retome:**
