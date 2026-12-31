@@ -141,7 +141,7 @@ function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'C
    Descartados: la lista debajo del sueldo, el recibo largo, y el calendario en caja blanca, de cuero, de pared, en jean, con el mes de entrada. */
 const FOTO = '<svg class="icon rc-foto" role="img" aria-label="Tiene foto"><use href="#i-camara"/></svg>';
 const IZQ = '<svg class="icon iz" aria-hidden="true"><use href="#i-chevron-right"/></svg>', ABRE = '<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>';
-const PAGOS = { 2: 20, 3: 90, 5: 30, 7: 35, 9: 45, 10: 110, 12: 50, 14: 40, 15: 60, 16: 70, 18: 20, 19: 100, 21: 80, 22: 50, 23: 120, 26: 60, 28: 60, 29: 45, 30: 120, 31: 35 };
+const PAGOS = { 2: 20, 3: 90, 5: 30, 7: 35, 9: 45, 10: 110, 12: 50, 14: 40, 15: 60, 16: 70, 18: 20, 19: 100, 21: 80, 22: 50, 23: 120, 26: 60, 28: 60, 30: 120, 31: 35 };
 const buscar = (q) => `<div class="rc-busca"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="${q ? 'ya' : ''}">${q || 'Quién te pagó o por qué'}</span></div>`;
 /* Un pago: su día a la izquierda, sin cuadro (Esteban, 2026-12-31). `cuando` es '30 mié', o '30 dic' al buscar. */
 const renglon = ([cuando, a, b, v, f]) => { const [d, n] = cuando.split(' '); return `<button type="button" data-ir="${f ? 'H-recibo' : 'H-sin'}"><i><b>${d}</b>${n}</i><span><b>${a}</b><small>${b}</small></span>${f ? FOTO : ''}<strong>${pesos(v)}</strong></button>`; };
@@ -157,10 +157,10 @@ const ESTA = [28, 29, 30, 31, 1, 2, 3];
 const mesDe = (t, v, hueco, cuantos, pagos, fin) => `${buscar()}${cabeza(t, v, fin)}<div class="ca ca-b abierto">${[...'LMMJVSD'].map((d) => `<i>${d}</i>`).join('')}${'<span></span>'.repeat(hueco)}${Array.from({ length: cuantos }, (_, k) => `<button type="button" class="${pagos[k + 1] ? 'con' : ''}${fin && k === 30 ? ' ya' : ''}"><b>${k + 1}</b>${billetico((pagos[k + 1] ?? 0) * 1000)}</button>`).join('')}</div>`;
 const halla = (q, t, v, lista) => `${buscar(q)}<p class="ca-r"><b>${t}</b>${v ? `Suman <strong>${pesos(v)}</strong>` : 'Prueba con otra palabra'}</p>${renglones(lista)}`;
 const LLEGO = {
-  dia: () => semana({ dias: ESTA, pagos: { 28: 60000, 29: 45000, 30: 120000, 31: 35000 }, ya: 31, lista: [['31 hoy', 'Domicilios', 'A Nequi', 35000], ['30 mié', 'Arreglé una nevera', 'De Marta', 120000, 1], ['29 mar', 'Domicilios', 'A Nequi', 45000], ['28 lun', 'Vendí una bicicleta', 'De Julián', 60000, 1]] }),
+  dia: () => semana({ dias: ESTA, pagos: { 28: 60000, 30: 120000, 31: 35000 }, ya: 31, lista: [['31 hoy', 'Domicilios', 'A Nequi', 35000], ['30 mié', 'Arreglé una nevera', 'De Marta', 120000, 1], ['28 lun', 'Vendí una bicicleta', 'De Julián', 60000, 1]] }),
   antes: () => semana({ t: 'Del 21 al 27', dias: [21, 22, 23, 24, 25, 26, 27], pagos: { 21: 80000, 22: 50000, 23: 120000, 26: 60000 }, fin: false, lista: [['26 sáb', 'Arreglé una estufa', 'En efectivo', 60000], ['23 mié', 'Domicilios', 'A Nequi', 120000], ['22 mar', 'Domicilios', 'A Nequi', 50000], ['21 lun', 'Pinté una reja', 'De Doña Rosa', 80000, 1]] }),
   undia: () => semana({ t: 'Del 7 al 13', dias: [7, 8, 9, 10, 11, 12, 13], pagos: { 7: 35000, 9: 45000, 10: 110000, 12: 50000 }, ya: 10, fin: false, lista: [['10 jue', 'Instalé una lavadora', 'De Andrés', 75000, 1], ['10 jue', 'Domicilios', 'A Nequi', 35000]] }),
-  mes: () => mesDe('Diciembre', 1240000, 1, 31, PAGOS, true),
+  mes: () => mesDe('Diciembre', 1195000, 1, 31, PAGOS, true),
   agosto: () => mesDe('Agosto', 910000, 5, 31, { 1: 60, 3: 45, 6: 120, 8: 80, 11: 35, 14: 90, 17: 50, 20: 110, 22: 70, 25: 100, 29: 90, 31: 60 }, false),
   busca: () => halla('Marta', 'Te pagó 3 veces', 290000, [['30 dic', 'Arreglé una nevera', 'De Marta, a Nequi', 120000, 1], ['14 nov', 'Arreglé una lavadora', 'De Marta, a Nequi', 90000, 1], ['3 oct', 'Arreglé una estufa', 'De Marta, en efectivo', 80000]]),
   nada: () => halla('Marcos', 'No hay nada con "Marcos"', 0, []),
