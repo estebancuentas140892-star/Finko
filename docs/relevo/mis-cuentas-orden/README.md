@@ -47,6 +47,14 @@ Pedido por Esteban el 2026-12-31. **Falta su visto.** Dibujo: `pantallas.js`, ve
 
 - **Dos ingresos fijos:** la correa muestra el que llega primero y nombra el otro. Al tocarla salen los dos.
 
+## El historial de lo que llega
+
+Pedido por Esteban el 2026-12-31: consultar qué día le pagaron y guardar la foto de la consignación. **Falta que escoja** cómo se ve en la sección (`llegado()` en `orden.js`: día por día, los últimos o barras) y su visto al historial (ventanas `H-*`).
+
+- Para quien se rebusca, y para quien tiene sueldo y un extra. Se llena solo con el + y el sueldo confirmado; no se anota dos veces. Movimientos lee lo mismo.
+- Busca por quién pagó o por qué, en todos los meses, y suma lo encontrado. Una cámara señala los que tienen foto.
+- Cada ingreso abre su factura, con "Agregar la foto". Usa el almacén de documentos del teléfono (ADR 232) y lo planeado en el PR 122 (ADR 296): la foto no va a la nube ni a la copia de seguridad.
+
 ## Los avisos y las esquinas, los últimos
 
 Esteban vio el 2026-12-31 un aviso anterior. Ahora salen de la rama del PR 309, que no está en la app: el aviso del [ADR 391](../../DECISIONS/391-el-aviso-del-color-del-lugar.md) (D6 a D9) y la X en la esquina (394 D21). Volver es la esquina de enfrente. Un traslado entre dos cuentas va en verde.

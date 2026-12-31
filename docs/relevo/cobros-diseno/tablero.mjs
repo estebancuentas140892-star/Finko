@@ -109,6 +109,13 @@ const FILAS = [
     ['mis', 'Queda su sueldo fijo', 'Aparece la correa con el próximo.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000 }],
     ['I-cada', 'Celular muy pequeño', 'Las cinco respuestas caben.', { v: 'cuentas', pago: null, w: 320, h: 568 }]]],
   ['prueba', 'Lo que llega sin fecha', [1, 2, 3].flatMap((op) => [false, true].map((fijo) => ['mis', `${op}`, '', { v: 'cuentas', llega: { op, fijo } }]))],
+  ['historial', 'Consultar lo que le ha llegado', [
+    ['H-todo', 'Toca la correa', 'Todo lo que le llegó, por mes. La cámara dice cuáles tienen foto.', { v: 'cuentas', llega: { op: 1 } }],
+    ['H-busca', 'Busca "Marta"', 'Todas las veces que le pagó, y cuánto suman.', { v: 'cuentas', llega: { op: 1 } }],
+    ['H-sin', 'Toca un ingreso', 'Su factura. Puede agregar la foto de la consignación, ese día o después.', { v: 'cuentas', llega: { op: 1 } }],
+    ['H-recibo', 'Ya tiene la foto', 'Queda pegada a su factura.', { v: 'cuentas', llega: { op: 1 } }],
+    ['H-foto', 'Toca la foto', 'Se ve completa. Se puede descargar o quitar.', { v: 'cuentas', llega: { op: 1 } }],
+    ['H-todo', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', llega: { op: 1 }, w: 320, h: 640 }]]],
   ['prueba2', 'El historial', [['L-mes', '', '', { v: 'cuentas', llega: { op: 1 } }], ['L-fijo', '', '', { v: 'cuentas', llega: { op: 1, fijo: true } }]]],
   ['dos', 'Tiene dos ingresos fijos', [
     ['mis', 'Da clases y tiene un sueldo', 'La correa muestra el que llega primero. El otro, en una línea.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
