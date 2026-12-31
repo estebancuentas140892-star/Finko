@@ -149,24 +149,20 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas-paisaje.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
-| ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Lleva una torre de siete granos de café tostados en la cabeza y no se ha dado cuenta | **Por cambiar, en pausa** (Astrid, 2026-12-30): no la convence, y se retoma al final. Abajo, por qué. [Este dibujo](tino/tino-donde.svg) no está en `main`. Va como Astrid lo dibujó: Claude le había cambiado los granos y la oreja, y lo devolvió (2026-12-29). Solo se le pone el pelo, sin mover sus colores ([cómo se hace](tino/donde/pelo.py)). Prompts 35 y 44. En la app sigue `anota` |
+| ¿Dónde tienes tu dinero? | Sacude el carriel vacío, boca abajo, y no cae nada: "¡ay, no, mi dinero!". Tiene la billetera en la cabeza y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/la-referencia.jpg)) y puesto en el lienzo. Falta en la app. [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, cómo se pone en la app |
 | Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **[dibujado](tino/tino-escribe.svg)** con los prompts 38 y 39 (las cejas, 2026-12-29), medido (se aleja 1 a 2 %) y **en la app** (`escribe`). `anota` no se borra: sale en otras |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 
-**Por qué no encaja el de "¡Mucho gusto, Laura!"** (Astrid, 2026-12-30). Lo comparó con el del [saludo](../aprobado/como-te-llamas-paisaje.jpg), que le encanta: "quedó perfecto". Pide que cada escena juegue con su espacio y no estorbe a lo demás. No sabe si son los granos, casi pegados al texto. Lo que vio Claude en [la pantalla](../aprobado/la-referencia.jpg), a ojo y sin su visto:
+**El de "¿Dónde tienes tu dinero?"** (Esteban, 2026-12-31). Reemplaza al del billete en la oreja. **No se redibuja ni se ajusta.**
 
-| | El saludo | "¡Mucho gusto, Laura!" |
-|---|---|---|
-| Aire entre el texto y Tino | cerca de 95 px | cerca de 13 px: la torre de granos se lo come |
-| Qué hace | una sola cosa: saluda | tres a la vez: granos, mano en la barbilla y carriel |
-| A quién mira | a la persona | al carriel |
-| La pose | abierta: un brazo a cada lado y una mano en la línea | cerrada: brazos, tapa y carriel se juntan al centro |
-
-**Al retomarlo,** cuando el texto y las casillas estén aprobados, también con la letra al doble:
-
-1. Mirar primero si basta con lo que ya existe, con otro tamaño o encuadre.
-2. Si hace falta dibujo nuevo, idea de Claude: partir del saludo, sin nada en la cabeza, mirando a la persona y con un solo gesto que lleve a las casillas.
+- **Es el mismo Tino,** comparado a ojo con el original. No se midió con la tabla de la regla 6.
+- **El corte:** trae cuerpo de sobra. La línea pasa al 95,2 % del alto. Por delante solo van la punta de la tapa, unas rayas y el polvo, sin tocar las casillas.
+- **La billetera** (Esteban, 2026-12-31): de día, suela; de noche, suela apagada, más oscura y sin brillo. Descartó la miel, que parecía de oro, y los tonos claros de noche. [`billetera.py`](tino/donde/billetera.py) saca el dibujo de día y una capa de noche, que va encima y solo en oscuro. El original no se toca.
+- **Los bigotes y las rayas que sacuden el carriel** (Esteban, 2026-12-31): de noche, los bigotes en cobre, como su pelo, y las rayas en arena suave, porque el trazo oscuro se perdía con el fondo. El polvo baja un tono. Descartó el crema: se veían blancos. Los saca el mismo archivo.
+- **La luz** (Esteban, 2026-12-31): escogió "Luz suave" entre la de hoy y una más integrada, que de noche lo dejaba opaco. De día, el contorno pasa a café y el naranja se suaviza; de noche bajan el naranja y los blancos, sin apagar los ojos. [`luz.py`](tino/donde/luz.py), después de `billetera.py`, deja los cuatro dibujos finales: atrás y adelante, de día y de noche (150 KB en total; cada tema carga solo los suyos). En el lienzo, los dos temas.
+- **Para la app** (rama del PR 309): los cuatro dibujos de `luz.py` en `assets/tino/`, y cada tema usa sus dos; `donde: { ancho: 760, alto: 839 }` en `ilustraciones.js`; en `saludo.css`, `--tino-ancho` pasa de `min(322px, 82vw, ...)` a `min(350px, 89vw, ...)`, `1.2306` a `1.0512` y el recorte de abajo a `inset(0 0 4.79%)`.
+- **Visto en claro y oscuro:** 320, 360, 393 y 430 px, acostado, bajito y con contraste alto. En 390 x 410 no sale, como manda la regla 2. Sin probar: en un celular de verdad.
 
 **Las demás ventanas** usan los de la sección 5, y se revisan con estas reglas cuando llegue su turno.
 
@@ -246,7 +242,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 - Se pinta con `htmlTinoSol('<pose>')`, detrás del cuadro. Es un adorno: el lector de pantalla lo salta.
 - El ancho y el corrimiento van en porcentaje del dibujo, para que sirvan en cualquier celular. Gasté va 0,6 % a la derecha, y así el dedo cae entre las dos casillas, y 9,2 % hacia abajo, para que solo la mano y el carriel pasen del borde. Su carriel llegó bajando 4,5 % y rozaba Hablar: se le subió la base 1,3 % en el SVG, sin tocar a Tino. Retiré va 2,5 % a la izquierda y se achica en los celulares angostos, para que la boquilla se apoye toda en la parte recta: lo que va sobre la línea nunca pisa la curva de la esquina, que ocupa 26 px a cada lado (Astrid, 2026-12-28). Me llegó va al centro y 3,3 % hacia abajo: el carriel se ve completo, apoyado por delante del borde, y no toca las casillas (lo notó Astrid al verlo cortado). **El carriel baja 3,4 % como máximo:** en el primer dibujo de Retiré bajaba 10 % y pisaba Hablar.
 - La regla de la altura es `acomodarTino()`, en `modules/ui/entrada.js`: mira el espacio libre y, si es menos del 55 % del ancho, lo quita.
-- El dibujo es el mismo en claro y en oscuro, pero **una parte puede llevar otro color en cada tema** si así se distingue mejor (Esteban, 2026-12-31), como la billetera de "¿Dónde tienes tu dinero?". Tino no cambia de color. Se revisa que las orejas y los bigotes se distingan en los dos.
+- El dibujo es el mismo en claro y en oscuro, pero **Tino combina con cada tema** (Esteban, 2026-12-31): lleva la "Luz suave" de "¿Dónde tienes tu dinero?" ([`luz.py`](tino/donde/luz.py)), y una parte puede cambiar de color si así se distingue mejor, como la billetera. Cambian los colores, nunca el dibujo. Los que ya están en la app la reciben después, con su muestra. Las orejas, los bigotes y las rayas de movimiento se tienen que ver en los dos: de noche, los trazos sueltos toman un tono de su pelo o arena, que se note sin brillar; nunca blanco ni crema (Esteban, 2026-12-31).
 
 **Las pruebas**
 
