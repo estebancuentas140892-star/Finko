@@ -25,12 +25,13 @@ import { renderAll } from '../infra/render.js';
 import { announce } from '../infra/a11y.js';
 import { esc, f, hoy } from '../infra/utils.js';
 import { icon, isotipo } from '../infra/icons.js';
-import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
+import { htmlTinoSol, LUNA, SOL } from '../infra/ilustraciones.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { conMayuscula, noEsNombre } from '../infra/nombre-persona.js';
 import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
 import { NOMBRE_MAX } from '../infra/perfiles.js';
 import { registrarAccion } from './actions.js';
+import { toggleTheme } from './shell.js';
 import { mostrarToast } from './toast.js';
 import { vigilarHoja } from './hojas.js';
 import { DIGITOS_MAX } from './calculadora.js';
@@ -63,6 +64,7 @@ export function initOnboarding() {
   registrarAccion('onboarding-nino', () => _cambiarPara(true));
   registrarAccion('onboarding-adulto', () => _cambiarPara(false));
   registrarAccion('onboarding-volver', _volver);
+  registrarAccion('onboarding-tema', () => toggleTheme());
   registrarAccion('onboarding-leer', _abrirLeer);
   registrarAccion('onboarding-leer-cerrar', _cerrarLeer);
   registrarAccion('onboarding-despues', _dejarParaDespues);
@@ -107,6 +109,10 @@ export function initOnboarding() {
   });
 
   window.addEventListener('storage', _enOtraVentana);
+  // Al girar el celular, y al llegar la letra de Finko, el nombre vuelve a buscar su tamaño.
+  const acomodar = () => _acomodarNombre(document.getElementById('onboarding-nombre'));
+  window.addEventListener('resize', acomodar);
+  document.fonts?.ready.then(acomodar);
 
   const sinCuentas = !(S.cuentas ?? []).some(c => c.activa !== false);
   if (!S.onboarded) {
@@ -228,7 +234,7 @@ function _pintar(html, foco) {
   cuerpo.innerHTML = html;
   _cambioLaPantalla();
   permitirAtras();
-  _ajustarNombre(cuerpo.querySelector('#onboarding-nombre'));
+  _acomodarNombre(cuerpo.querySelector('#onboarding-nombre'));
   const el = cuerpo.querySelector(foco);
   el?.focus({ preventScroll: el.tabIndex < 0 });
   if (el?.tabIndex < 0) _overlay().scrollTop = 0;
@@ -236,14 +242,16 @@ function _pintar(html, foco) {
 
 // ── 1. EL NOMBRE ─────────────────────────────────────────────────
 
-const _NO_ES_NOMBRE = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.' };
+const _NO_ES_NOMBRE = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.', mensaje: 'Es un mensaje.' };
 
 /** En la del niño, en un celular pequeño no cabe la frase de abajo: ahí Tino se presenta en el saludo (ADR 386). */
-const _saludoDeTino = (nombre, nino) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : nino ? '¡Hola<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>!' : '¡Hola!<span class="pu-globo__tino"> Soy Tino</span>');
+const _saludoDeTino = (nombre, nino) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : nino ? '¡Hola<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>!' : '¡Hola! Soy Tino');
 
-/** Tino se presenta en el saludo; con el nombre ya escrito, lo hace en la frase de abajo (ADR 388 D3).
- *  Donde él no se ve, el estilo muestra la de Finko (ADR 392 D3). */
-const _fraseDeTino = (nombre) => `<span class="pu-globo__tino">${_aQuien(nombre) ? 'Soy Tino y te ayudo con tu dinero' : 'El guatín que te ayuda con tu dinero'}</span><span class="pu-globo__finko">Finko te ayuda con tu dinero</span>`;
+/** El sol o la luna: el estilo muestra el que va con el tema, y su texto dice a cuál pasa. */
+const _HTML_TEMA = `<button type="button" class="pu__tema" data-action="onboarding-tema"><span>${SOL}<span class="sr-only">Cambiar a tema oscuro</span></span><span>${LUNA}<span class="sr-only">Cambiar a tema claro</span></span></button>`;
+
+/** El cuerpo y, por delante del cuadro, la mano. El estilo pone el dibujo de día o el de noche. */
+const _HTML_TINO = '<span class="pu__tino" data-pose="balcon" aria-hidden="true"><i></i><i></i></span>';
 
 /**
  * La primera pantalla (ADR 324): Tino saluda y, debajo, todo lo que se toca.
@@ -258,28 +266,30 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.', falta: 'Escribe su nombre para seguir.',
         acepto: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos',
         aceptar: 'Toca aquí para decir que lo cuidas y aceptar los términos', datos: 'Sus datos' }
-    : { titulo: '¿Cómo te llamas?', campo: '¿Cómo te llamas?', ejemplo: 'Tu nombre', tino: _fraseDeTino(nombre), falta: 'Escribe tu nombre para seguir.',
+    : { titulo: '¿Cómo te llamas?', campo: '¿Cómo te llamas?', ejemplo: 'Tu nombre', tino: 'Te ayudo con tu dinero', falta: 'Escribe tu nombre para seguir',
         acepto: 'Acepto los términos y el tratamiento de mis datos',
         aceptar: 'Toca aquí para aceptar los términos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
   const otro = noEsNombre(nombre);
-  const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${nino ? 'su' : 'tu'} nombre.` : t.falta;
+  const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${nino ? 'su nombre.' : 'solo tu nombre'}` : t.falta;
   const faltaCasilla = falta.includes('casilla');
+  const titulo = `<h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>`;
   return `
     <form class="pu pu--nombre${nino ? '' : ' pu--saludo'}" id="form-onboarding" novalidate>
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
         <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(_aQuien(nombre))}">${_saludoDeTino(nombre, nino)}</b><span>${t.tino}</span></p>
-        ${nino ? htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' }) : htmlTinoEnCapas('balcon', 'pu__tino')}
+        ${nino ? htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' }) : `${titulo}${_HTML_TINO}${_HTML_TEMA}`}
       </div>
       <div class="pu-cuadro">
-        <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
+        ${nino ? titulo : ''}
         <section class="pu-nombre">
           <label for="onboarding-nombre">${t.campo}</label>
           ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre, 'aviso-sombrero') : ''}
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
                     autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
                     aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
+          ${nino ? '' : `<span class="pu-nombre__ejemplo" aria-hidden="true">${t.ejemplo}</span>`}
         </section>
         <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
           <label class="pu-aceptar">
@@ -354,9 +364,41 @@ function _enviarNombre() {
   _pintarLugares();
 }
 
+/** Achica la letra de `el` desde su tamaño hasta que `cabe` diga que sí, sin bajar de `minimo`. */
+function _achicar(el, minimo, cabe) {
+  el.style.fontSize = '';
+  let px = Math.floor(parseFloat(getComputedStyle(el).fontSize));
+  while (!cabe(px) && px > minimo) { px -= 1; el.style.fontSize = `${px}px`; }
+}
+
+/**
+ * En el teléfono el nombre se lee siempre completo (ADR 407 D3): en un renglón mientras la letra
+ * no baje de 20 px; si no cabe, en varios. Nunca de menos de 16: el iPhone acercaría la pantalla.
+ */
+function _acomodarNombre(campo) {
+  if (!campo) return;
+  if (!campo.closest('.pu--saludo') || !window.matchMedia?.('(max-width: 1023px)').matches) { campo.style.fontSize = ''; _ajustarNombre(campo); return; }
+  const caja = parseFloat(getComputedStyle(campo.parentElement).minHeight) - 12;
+  let alto = 0;
+  const medir = () => { campo.style.height = '0'; alto = campo.scrollHeight; return alto; };
+  let unRenglon = false;
+  _achicar(campo, 20, (px) => { unRenglon = medir() < px * 1.8; return unRenglon; });
+  if (!unRenglon) _achicar(campo, 16, (px) => px <= 22 && medir() <= caja);
+  campo.style.height = `${alto}px`;
+  _acomodarSaludo(document.getElementById('onboarding-saludo'));
+}
+
+/** El saludo no toca el logo ni la esquina, y un nombre no se parte: si ni pequeño cabe, saluda sin él. */
+function _acomodarSaludo(b) {
+  const cabe = () => b.scrollWidth <= b.clientWidth + 1 && b.scrollHeight <= b.clientHeight + 1;
+  _achicar(b, 14, cabe);
+  if (cabe()) return;
+  b.textContent = '¡Hola!';
+  b.style.fontSize = '';
+}
+
 /** El campo crece con el nombre, hasta cuatro renglones, y la letra baja si es largo. */
 function _ajustarNombre(campo) {
-  if (!campo) return;
   const n = campo.value.length;
   campo.dataset.largo = n > 22 ? 'largo' : n > 12 ? 'medio' : 'corto';
   campo.style.height = 'auto';
@@ -528,11 +570,10 @@ function _alEscribir(e) {
   _toque = null; // quien escribió ya vio la pantalla nueva
   if (campo.closest('#form-onboarding') && campo.hasAttribute('aria-invalid') && (campo.type === 'checkbox' ? campo.checked : campo.value.trim() && !noEsNombre(campo.value))) _quitarFalta(campo);
   if (campo.id === 'onboarding-nombre') {
-    _ajustarNombre(campo);
     const b = document.getElementById('onboarding-saludo');
     b.innerHTML = _saludoDeTino(campo.value, _paso1.nino);
     b.dataset.largo = largoDelSaludo(_aQuien(campo.value));
-    if (!_paso1.nino) b.nextElementSibling.innerHTML = _fraseDeTino(campo.value);
+    _acomodarNombre(campo);
     return;
   }
   if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;

@@ -500,6 +500,7 @@
   /* El saludo de Tino, sin cuadro (ADR 348). */
   --fk-saludo-oro: linear-gradient(180deg, #fff3c4, #f6cb50 48%, #e0a62c);
   --fk-rayitas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='17' stroke-linecap='round'%3E%3Cpath d='M24 69 41 17M61 96l69-49M75 140h55'/%3E%3C/svg%3E");
+  --fk-rayitas-gruesas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='24' stroke-linecap='round'%3E%3Cpath d='M26 68 41 19M62 95l67-47M76 137h52'/%3E%3C/svg%3E");
   /* La pantalla del nombre (ADR 351): dónde se escribe, aceptar y las salidas. */
   --fk-pieza-nombre: var(--fk-aviso-pieza);
   --fk-pieza-escribir: var(--fk-aviso-pieza);
@@ -515,6 +516,42 @@
   --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
   --fk-paisaje-suelo: #0f2a26;
+  /* "¿Cómo te llamas?", en el teléfono (ADR 405 y 407). */
+  --fk-nom-suelo: #142f21;
+  --fk-nom-saludo: #f6cf62;
+  --fk-nom-tinta: #ffffff;
+  --fk-nom-rayitas: var(--fk-pz-girasol);
+  --fk-nom-esquina: rgba(8, 18, 30, 0.42);
+  --fk-nom-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
+  --fk-nom-sombra: 0 -8px 20px -2px rgba(0, 4, 8, 0.85), 0 -2px 5px rgba(0, 4, 8, 0.6);
+  --fk-nom-separa: #1f6b6e;
+  --fk-nom-astro: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.25));
+  --fk-nom-mano: drop-shadow(0 2px 2px rgba(40, 20, 0, 0.5));
+  --fk-nom-letra: #f3f7f4;
+  --fk-nom-ejemplo: #8fa2b5;
+  --fk-nom-raya: #8bdcb0;
+  --fk-nom-casilla: linear-gradient(#0c1829, #16263c);
+  --fk-nom-casilla-honda: inset 0 4px 9px -2px rgba(0, 4, 12, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.18), 0 1.5px 0 rgba(165, 198, 228, 0.2);
+  --fk-nom-corregir: linear-gradient(#4a3615, #5d4620);
+  --fk-nom-corregir-honda: inset 0 5px 9px -2px rgba(0, 0, 0, 0.7), 0 1.5px 0 rgba(255, 214, 140, 0.25);
+  --fk-nom-corregir-letra: #ffe9bd;
+  --fk-nom-marca: linear-gradient(#081220, #101d30);
+  --fk-nom-marca-honda: inset 0 5px 8px -2px rgba(0, 2, 8, 0.95), 0 2px 0 rgba(165, 198, 228, 0.5), 0 0 0 1px rgba(165, 198, 228, 0.16);
+  --fk-nom-aceptada: linear-gradient(135deg, #1c6a4f, #2f9470);
+  --fk-nom-aceptada-luz: inset 0 1.5px 0 rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.35);
+  --fk-nom-falta: linear-gradient(#e2a63c, #f2c05c 45%, #f8d17a);
+  --fk-nom-falta-filo: 0 2px 0 rgba(165, 198, 228, 0.38);
+  --fk-nom-falta-honda: inset 0 8px 9px -4px rgba(70, 34, 0, 0.85), inset 5px 0 6px -4px rgba(92, 48, 0, 0.5), inset -5px 0 6px -4px rgba(92, 48, 0, 0.5), inset 0 0 0 1px rgba(110, 62, 0, 0.2);
+  --fk-nom-falta-apretada: inset 0 12px 12px -4px rgba(60, 28, 0, 0.9), inset 6px 0 7px -4px rgba(80, 40, 0, 0.6), inset -6px 0 7px -4px rgba(80, 40, 0, 0.6), inset 0 0 0 40px rgba(150, 86, 0, 0.2);
+  --fk-nom-documento: #9fdcbd;
+  --fk-nom-linea: rgba(165, 198, 228, 0.26);
+  --fk-nom-seguir: linear-gradient(100deg, #48a07a, #66bb92);
+  --fk-nom-seguir-luz: inset 0 2px 0 rgba(255, 255, 255, 0.22), 0 -5px 12px -4px rgba(0, 4, 12, 0.45);
+  --fk-nom-seguir-honda: inset 0 6px 12px -2px rgba(0, 20, 12, 0.6);
+  --fk-nom-seguir-letra: #08281d;
+  --fk-nom-franja: linear-gradient(#0d1828, #121f33);
+  --fk-nom-franja-honda: inset 0 5px 8px -4px rgba(0, 4, 12, 0.8), 0 -1.5px 0 rgba(165, 198, 228, 0.2);
+  --fk-nom-apretada: inset 0 6px 12px -2px rgba(0, 2, 8, 0.9), inset 0 0 0 40px rgba(0, 2, 8, 0.3);
   /* El cielo que se ve mientras Finko abre por primera vez (ADR 392 D15). */
   --fk-llegada-dia: linear-gradient(180deg, #d8ecf3, #eff5ee 45%, #cce7d9);
   --fk-llegada-noche: linear-gradient(180deg, #152436, #233447 45%, #142f21);
