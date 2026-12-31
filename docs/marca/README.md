@@ -77,7 +77,7 @@
 
 ![Cómo habla](laminas/Palabras.jpg)
 
-**La app, en claro y en oscuro.** En claro, un verde muy claro y parejo, sin gris ni negro. En oscuro, cada espacio con su color, nunca todo de uno. El papel es solo de la factura. Toda pantalla se revisa en los dos.
+**La app, en claro y en oscuro.** En claro, crema con durazno y tarjetas de marfil, sin gris ni negro. En oscuro, cada espacio con su color, nunca todo de uno. El papel es solo de la factura. Toda pantalla se revisa en los dos.
 
 ![La app, en claro y en oscuro](laminas/ClaroYOscuro.jpg)
 

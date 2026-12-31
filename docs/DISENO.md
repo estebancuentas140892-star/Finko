@@ -79,7 +79,7 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; el de "¿Cómo te llamas?", deshacer; oro, el +; luz dorada, dónde estás; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** de su banco.
 - **Pocas cajas,** por color. La cifra manda.
-- **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel, solo la factura.
+- **Claro:** [crema con durazno, y tarjetas de marfil](DECISIONS/406-el-fondo-de-dia.md), sin gris ni negro. El papel, solo la factura.
 - **Oscuro:** [azul de fondo y piedra en tarjetas y teclas](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
 - **Separación** (405), en la primera vez, Registrar y el teclado: verde de día, petróleo de noche, sin línea dorada. Acostado, las dos mitades curvas.
 - **Todo flota:** relieve, brillo y sombra; contorno, solo foco.

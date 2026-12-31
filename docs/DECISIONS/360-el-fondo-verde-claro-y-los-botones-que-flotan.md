@@ -1,7 +1,7 @@
 # ADR 360: El fondo verde claro y los botones que flotan
 
 - **Fecha:** 2026-12-27
-- **Estado:** Vigente. Ajusta el [ADR 357](357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md): D1 (el blanco con tres luces), D2 (el filo de la plata) y D5 (los colores de la barra del fondo).
+- **Estado:** Vigente, menos D1: el fondo lo cambia el [406](406-el-fondo-de-dia.md). Ajusta el [ADR 357](357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md): D1 (el blanco con tres luces), D2 (el filo de la plata) y D5 (los colores de la barra del fondo).
 - **Alcance:** el teléfono, en los tres niveles. El fondo es del tema claro; los metales y su lectura, de los dos. El computador y el modo niño conservan los suyos.
 
 ## Contexto
