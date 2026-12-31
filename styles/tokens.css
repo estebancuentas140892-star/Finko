@@ -515,7 +515,6 @@
   --fk-volver-cielo: rgba(8, 18, 30, 0.42);
   --fk-esquina-honda: inset 0 6px 12px rgba(0, 0, 0, 0.5), inset 7px -7px 12px -6px rgba(0, 0, 0, 0.45);
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
-  --fk-paisaje-suelo: #0f2a26;
   /* "¿Cómo te llamas?", en el teléfono (ADR 405 y 407). */
   --fk-nom-suelo: #142f21;
   --fk-nom-saludo: #f6cf62;
@@ -556,8 +555,6 @@
   --fk-llegada-dia: linear-gradient(180deg, #d8ecf3, #eff5ee 45%, #cce7d9);
   --fk-llegada-noche: linear-gradient(180deg, #152436, #233447 45%, #142f21);
   /* El paisaje y lo de abajo flotan: brillo dorado difuminado en el borde y sombra, sin línea (ADR 392 D9). */
-  --fk-saludo-flota: 0 6px 16px rgba(0, 0, 0, 0.5);
-  --fk-saludo-brillo: inset 0 -16px 20px -15px rgba(255, 200, 74, 0.5);
   --fk-saludo-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.45), 0 -6px 16px rgba(0, 0, 0, 0.42);
   --fk-saludo-hueco: #040d0b;
   --fk-teclas-separa: var(--fk-saludo-hueco);
@@ -591,7 +588,6 @@
   --fk-boton-letra: 0 1.5px 2px rgba(0, 25, 15, 0.55);
   --fk-selva: radial-gradient(70% 120% at 80% 0, #3b8a70, transparent), linear-gradient(180deg, #256552, #133d30);
   --fk-franja-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -3px 0 rgba(0, 0, 0, 0.42), 0 2px 3px rgba(0, 0, 0, 0.3), 0 7px 12px rgba(0, 0, 0, 0.36);
-  --fk-noche-farol: radial-gradient(circle at 50% 45%, #c6b48b, #a08c62 62%, #766441);
   --fk-noche-borde: inset 0 1.5px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 0 8px rgba(0, 0, 0, 0.35), 0 7px 14px rgba(0, 0, 0, 0.42);
   --fk-noche-hundida: inset 0 5px 9px rgba(0, 0, 0, 0.55), inset 0 0 7px rgba(0, 0, 0, 0.5), inset 0 -1.5px 1px rgba(255, 255, 255, 0.1);
   --fk-noche-abajo: linear-gradient(180deg, #343c44, #15181c);
@@ -600,8 +596,6 @@
   --fk-noche-abajo-2: #1f2429;
   --fk-noche-hueco: #14181b;
   --fk-noche-separa: #050607;
-  --fk-noche-suelo: #12291f;
-  --fk-noche-brillo: inset 0 -16px 20px -15px rgba(255, 200, 74, 0.28);
   --fk-noche-abajo-luz: inset 0 16px 20px -15px rgba(255, 200, 74, 0.22), 0 -6px 16px rgba(0, 0, 0, 0.42);
   /* El aviso de lo que pasó y sus piezas (ADR 349). */
   /* El aviso (ADR 391): su pieza de arriba, iguales en los dos temas, y lo que se ve entre piezas. */

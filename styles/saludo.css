@@ -80,8 +80,8 @@ html[data-llegada] #app { visibility: hidden; }
 @media (max-width: 1023px) {
   body:not(.kid, .light-theme) .primer-uso :is(.pu-hoja--leer, .pu-hoja--codigo) {
     --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); --fk-metal-plata-borde: var(--fk-noche-borde); --fk-metal-plata-hundida: var(--fk-noche-hundida);
-    --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco); --fk-paisaje-suelo: var(--fk-noche-suelo);
-    --fk-saludo-abajo: var(--fk-noche-abajo); --fk-saludo-abajo-luz: var(--fk-noche-abajo-luz); --fk-saludo-hueco: var(--fk-noche-separa); --fk-saludo-brillo: var(--fk-noche-brillo);
+    --fk-metal-esmeralda: var(--fk-noche-esmeralda); --fk-pieza-nombre: var(--fk-noche-renglon); --fk-aceptar-hueco: var(--fk-noche-hueco);
+    --fk-saludo-abajo: var(--fk-noche-abajo); --fk-saludo-abajo-luz: var(--fk-noche-abajo-luz); --fk-saludo-hueco: var(--fk-noche-separa);
   }
   body:not(.kid, .light-theme) .primer-uso:has(.pu--saludo) { --fk-bg-base: var(--fk-noche-fondo); }
   body:not(.kid, .light-theme) .primer-uso :is(.pu-hoja--leer, .pu-hoja--codigo) { --fk-portada-inicio-1: var(--fk-noche-abajo-1); --fk-portada-inicio-2: var(--fk-noche-abajo-2); }

@@ -178,6 +178,6 @@
    El sistema quita sombras y fondos: el borde lo marca una línea. */
 @media (forced-colors: active) and (max-width: 1023px) {
   #form-onboarding.pu--saludo > .pu-cuadro { border-top: 1px solid CanvasText; }
-  #form-onboarding.pu--saludo > .pu-llegada { background-image: none; }
+  :is(.light-theme, body) #form-onboarding.pu--saludo > .pu-llegada { background-image: none; }
   #form-onboarding.pu--saludo .pu-nombre:focus-within { outline: 3px solid Highlight; }
 }
