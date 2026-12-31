@@ -1,6 +1,7 @@
 /* Primera impresion: letra, separacion, los lugares en Inicio y el celular acostado (Esteban, 2026-12-31).
+   La separacion es solo espacio y dos curvas: sin linea, filo, sombra ni resplandor (405 D3).
    De noche va antes el bloque "noche". Se pone sobre la rama del PR 309. */
-body.light-theme{--fk-teclas-hueco:var(--fondo);--fk-saludo-hueco:#a9d3a0;--fk-teclas-separa:#a9d3a0;--fk-saludo-flota:0 4px 12px rgba(13,60,44,.32);--fk-saludo-abajo-luz:inset 0 16px 20px -14px rgba(255,212,100,.6),0 -3px 11px rgba(13,60,44,.24);
+body.light-theme{--fk-teclas-hueco:var(--fondo);--fk-saludo-hueco:#8cc08f;--fk-teclas-separa:#8cc08f;--fk-saludo-flota:none;--fk-saludo-abajo-luz:none;
 --fk-teclas-luz:inset 0 2px 0 #fff,0 -3px 11px rgb(13 60 44/.24);--fk-tecla-serena:#fff;--fk-tecla-loma:linear-gradient(165deg,#dcebdf,#cbe2d2 50%,#b5d2bf);--fk-tecla-borde:inset 0 1.5px 0 #fff,inset 0 -2.5px 0 rgb(13 74 56/.13),0 1px 2px rgb(13 60 44/.2),0 5px 10px -2px rgb(13 60 44/.32)}
 body #onboarding .pu-boton.pu-boton:not(.pu-boton--otro), body .pu-hoja--codigo .pu-boton.pu-boton{font-size:min(1.25rem,6vw)!important;font-weight:600!important}
 body.light-theme #onboarding .pu-boton.pu-boton{color:#eaf2ee!important}
@@ -27,10 +28,9 @@ body:not(.kid) #sec-dash .ini-lugares .pu-llegada .pu-globo.pu-globo.pu-globo > 
 @media (orientation:landscape) and (max-height:520px) and (max-width:1023px){
 html body:not(.kid) .modal-overlay.primer-uso.primer-uso,html body:not(.kid) .modal-overlay.primer-uso.primer-uso .modal--onboarding{background:var(--fk-saludo-hueco)!important}
 html body:not(.kid) .primer-uso .pu > .pu-llegada.pu-llegada.pu-llegada{border-radius:0 28px 28px 0!important}
-html body:not(.kid) .primer-uso .pu > .pu-cuadro.pu-cuadro.pu-cuadro::before{content:''!important;display:block!important;position:absolute;inset:0 0 0 9px!important;z-index:-1;clip-path:none!important;border-radius:28px 0 0 28px!important;background:var(--fk-saludo-abajo)!important;box-shadow:inset 1.5px 0 0 rgb(255 255 255/.55),-1px 0 4px rgb(13 60 44/.14)!important}
-html body:not(.kid):not(.light-theme) .primer-uso .pu > .pu-cuadro.pu-cuadro.pu-cuadro::before{box-shadow:inset 1.5px 0 0 rgb(255 255 255/.16),-1px 0 4px rgb(0 0 0/.16)!important}
+html body:not(.kid) .primer-uso .pu > .pu-cuadro.pu-cuadro.pu-cuadro::before{content:''!important;display:block!important;position:absolute;inset:0 0 0 9px!important;z-index:-1;clip-path:none!important;border-radius:28px 0 0 28px!important;background:var(--fk-saludo-abajo)!important;box-shadow:none!important}
 html[data-teclado] body:not(.kid) .primer-uso .pu > .pu-cuadro.pu-cuadro.pu-cuadro::before{border-radius:28px!important;right:4px!important}
-html[data-teclado] body:not(.kid) #onboarding[data-open] ~ .bandeja--flotante{border-radius:28px 0 0 28px!important;margin-left:5px!important;box-shadow:inset 1.5px 0 0 rgb(255 255 255/.4),-1px 0 4px rgb(0 0 0/.14)!important}
+html[data-teclado] body:not(.kid) #onboarding[data-open] ~ .bandeja--flotante{border-radius:28px 0 0 28px!important;margin-left:5px!important;box-shadow:none!important}
 html body:not(.kid) .primer-uso .pu:is(.pu--saludo:not(.pu--lugares),.pu--abierto,.pu--lista) > .pu-cuadro.pu-cuadro.pu-cuadro{padding-left:21px!important}
 html body:not(.kid) .primer-uso .pu:is(.pu--pregunta) > .pu-cuadro.pu-cuadro.pu-cuadro{padding:20px 20px 27px 29px!important}
 html[data-teclado] body:not(.kid) .primer-uso .pu > .pu-cuadro.pu-cuadro.pu-cuadro{padding-right:16px!important}
@@ -38,8 +38,8 @@ html body:not(.kid) .primer-uso .pu .pu-cuadro > :is(.pu__salidas.pu__salidas,.p
 html body:not(.kid) .primer-uso .pu .pu__salidas.pu__salidas::before,html body:not(.kid) .primer-uso .pu .pu__salidas.pu__salidas::after{display:none!important}
 html body:not(.kid) #sec-dash.active[data-llegada="lugares"] .ini-lugares .pu-llegada.pu-llegada.pu-llegada::before{border-radius:0 28px 28px 0!important;right:-5px!important;z-index:-1}
 html body:not(.kid) #sec-dash.active[data-llegada="lugares"] .ini-lugares.ini-lugares{position:relative;isolation:isolate}
-html body:not(.kid) #sec-dash.active[data-llegada="lugares"] .ini-lugares.ini-lugares::before{content:'';position:absolute;z-index:-2;inset:-30px calc(50% - 50vw) 0;background:var(--fk-saludo-hueco,#a9d3a0)}
-html body:not(.kid) #sec-dash.active[data-llegada="lugares"] .ini-lugares .pu-cuadro.pu-cuadro.pu-cuadro{border-radius:28px 0 0 28px!important;overflow:hidden;box-shadow:inset 1.5px 0 0 rgb(255 255 255/.3)!important}
+html body:not(.kid) #sec-dash.active[data-llegada="lugares"] .ini-lugares.ini-lugares::before{content:'';position:absolute;z-index:-2;inset:-30px calc(50% - 50vw) 0;background:var(--fk-saludo-hueco,#8cc08f)}
+html body:not(.kid) #sec-dash.active[data-llegada="lugares"] .ini-lugares .pu-cuadro.pu-cuadro.pu-cuadro{border-radius:28px 0 0 28px!important;overflow:hidden;box-shadow:none!important}
 }
 @media (orientation:landscape) and (max-height:520px) and (max-width:660px){
 html[data-teclado] body:not(.kid) .primer-uso .pu > .pu-cuadro.pu-cuadro.pu-cuadro{padding-left:14px!important;padding-right:9px!important}
@@ -63,3 +63,10 @@ html body .muestra-tema.muestra-tema{border-top-right-radius:28px!important}
 /* noche */
 body:not(.light-theme){--fk-noche-separa:#1f6b6e;--fk-saludo-hueco:#1f6b6e;--fk-teclas-separa:#1f6b6e;--fk-noche-abajo:radial-gradient(110% 60% at 50% 0,#34506f,transparent 75%),linear-gradient(180deg,#22374f,#17273c 55%,#0e1927);--fk-noche-fondo:#0e1927;--fk-noche-abajo-1:#22374f;--fk-noche-abajo-2:#17273c;--fk-noche-hueco:#0e1927;--fk-noche-abajo-luz:inset 0 1.5px 0 rgba(255,255,255,.16),0 -2px 6px rgba(0,0,0,.22);--fk-teclas-luz:inset 0 1.5px 0 rgba(255,255,255,.16),0 -2px 6px rgba(0,0,0,.22);--fk-saludo-flota:0 2px 6px rgba(0,0,0,.25)}
 body #onboarding .pu-boton.pu-boton:not(.pu-boton--otro), body .pu-hoja--codigo .pu-boton.pu-boton{font-size:min(1.25rem,6vw)!important;font-weight:600!important}
+
+/* Parado: el panel empieza curvo y su sombra maciza rellena el espacio entre las dos curvas, tambien de noche. */
+body:not(.light-theme):not(.kid){--fk-saludo-hueco:#1f6b6e}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu > .pu-llegada.pu-llegada.pu-llegada{box-shadow:none!important;filter:none!important}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu > .pu-llegada.pu-llegada.pu-llegada::after{box-shadow:none!important}
+@media (orientation:portrait){html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu > .pu-cuadro.pu-cuadro.pu-cuadro::before{border-radius:28px 28px 0 0!important;box-shadow:0 0 0 48px var(--fk-saludo-hueco)!important}}
+@media (orientation:landscape){html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu > .pu-cuadro.pu-cuadro.pu-cuadro::before{box-shadow:none!important}}

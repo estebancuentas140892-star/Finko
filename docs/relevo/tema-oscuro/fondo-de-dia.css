@@ -8,7 +8,7 @@ body.light-theme:not(.kid) {
   --fk-metal-plata-en-cuadro: linear-gradient(180deg, #fbf0de, #f4e6d1 50%, #e2cda9);
   /* La parte de abajo y la separacion */
   --fk-saludo-abajo: var(--fondo);
-  --fk-saludo-hueco: #a9d3a0;
+  --fk-saludo-hueco: #8cc08f;
   --fk-saludo-abajo-luz: inset 0 1.5px 0 rgb(255 255 255 / .7), 0 -3px 11px rgb(60 52 26 / .24);
 }
 @media (forced-colors: active) {

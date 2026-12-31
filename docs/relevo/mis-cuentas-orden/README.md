@@ -79,7 +79,7 @@ Esteban vio el 2026-12-31 un aviso anterior. Ahora salen de la rama del PR 309, 
 
 Escogido por Esteban el 2026-12-31, 9:22 a. m., sin la luz nocturna del computador y viéndolo junto a los otros: `#eed8ba`, la mitad entre la crema `#e2dac6` y el durazno `#fbdaaf`. Reemplazó el verde de la app (`#e2e9df`). **En la app.**
 
-- Las casillas pasan a marfil (`#fffaf3`). Bancos, billetes, jean y cuero no cambian. La franja verde `#a9d3a0` entre las dos partes se queda.
+- Las casillas pasan a marfil (`#fffaf3`). Bancos, billetes, jean y cuero no cambian. La separación verde (405 D3) entre las dos partes se queda.
 - Está en `orden.js` y en los ocho cuadros de Mis cuentas del lienzo.
 - **La calculadora** lleva el mismo fondo, sin dorado ([valores](../teclado-fondo-de-dia/README.md)). En la app desde el SW v1196 ([ADR 406](../../DECISIONS/406-el-fondo-de-dia.md)).
 - **Descartado:** verde, guayaba, crema sola, durazno solo y cremas más oscuras.
