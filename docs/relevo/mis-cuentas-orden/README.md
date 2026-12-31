@@ -18,7 +18,9 @@
 | De $20.000 a $49.999 | El sombrero vueltiao | naranja |
 | De $50.000 a $99.999 | La orquídea | morado |
 | $100.000 o más | Las palmas del Cocora | verde |
-| Nada | Ninguno: se ve el forro vacío | cuero |
+| $0 | Ninguno: solo ese lugar queda vacío, con el forro a la vista | cuero |
+
+**El billete es solo el efectivo** (Esteban, 2026-12-31). Con $0 en efectivo no sale billete, y las tarjetas y cuentas se siguen viendo en la billetera, con su valor.
 
 **Cuántos billetes salen** en el sueldo y en cada día de "Me llegó" (Esteban, 2026-12-31): entre más dinero, más billetes. Adelante, el que corresponde al valor según la tabla; detrás, los de menor valor, cada uno de otro color. Uno; dos desde $50.000; tres desde $100.000; cuatro desde $500.000; cinco desde $1.000.000. Los cortes los propuso Claude. Está en `billetico()`.
 
