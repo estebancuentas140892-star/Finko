@@ -28,6 +28,8 @@
 - **El borde, con sombra suave:** de día `0 -7px 16px -2px rgb(38 62 20/.42), 0 -2px 4px rgb(38 62 20/.28)`; de noche `0 -8px 20px -2px rgb(0 4 8/.85), 0 -2px 5px rgb(0 4 8/.6)`. Solo hacia arriba.
 - **Las capas:** paisaje, cuerpo de Tino, lo de abajo con su sombra y, por delante, la mano o el carriel (`finales/*-f-*.webp`).
 - **Acostado,** 9 px lisos entre las dos mitades, sin sombra: `#8cc08f` de día y `#1f6b6e` de noche.
+- **"¿Cómo te llamas?", acostado, sin "Leer"** (Esteban, 2026-12-31): los tres documentos van a la vista, en un renglón debajo de la casilla: "Términos y condiciones", "Tratamiento de mis datos" y "Política de privacidad". Cada uno abre el suyo (`abrir-legal`), sin pasar por la lista. 48 px de alto; letra de 15 px, y 14 en el pequeño. Parado sigue "Leer". Descartado: en su propia franja.
+- **Acostado, con la letra muy grande,** los textos tienen tope según el ancho: ninguno se parte ni toca la esquina del sol.
 - **Con contraste alto,** la sombra desaparece: el borde lo marca una línea.
 - **"¿Dónde más tienes?":** Tino grande, de la barriga hacia arriba, sin rayitas. Con cinco lugares no cabe y no sale.
 - **"Tu nombre":** más delgado, con la rayita de escribir (`#2f7d5b` de día, `#8bdcb0` de noche). Lo que escribe la persona va grueso.
