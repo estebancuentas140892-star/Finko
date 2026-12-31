@@ -26,6 +26,7 @@
 - **Arriba:** el saludo, pequeño, junto a volver, sin el sol ni la luna (Esteban, 2026-12-31: van solo en "¿Cómo te llamas?"); la pregunta, en grande, con el nombre del lugar.
 - **Parado, el paisaje sigue por detrás de las teclas,** sin separación ni línea (Esteban, 2026-12-31). Una sombra suave marca dónde empiezan: de día `0 -7px 16px -2px rgb(38 62 20/.42), 0 -2px 4px rgb(38 62 20/.28)`; de noche `0 -8px 20px -2px rgb(0 4 8/.85), 0 -2px 5px rgb(0 4 8/.6)`.
 - **Acostado,** siguen 9 px lisos entre las mitades: `#8cc08f` de día y `#1f6b6e` de noche, sin sombra.
+- **La caneca, con la tapa abierta y en metal, como Volver** (Esteban, 2026-12-31): [`caneca.svg`](caneca.svg), de 31 px en una esquina de 58. De día, verde (`#0f3829`, `#2a7257`); de noche, plateada (`#b9c4ce`, blanco). Con aviso, café de día y crema de noche.
 - **Tino escribe detrás de la casilla.** Solo la mano y la libreta pasan por delante. Con un aviso o el total arriba, todo él va detrás y no tapa el texto.
 - **"Continuar"** (antes, "Ver mi dinero") **y "Agregar otro lugar"** salen al tocar "Listo".
 - **Si la cuenta no da** (dividir entre cero), "Listo" se apaga: queda en el tono de la franja.
@@ -39,6 +40,6 @@ Estilos: [`con-teclas.css`](con-teclas.css). Cómo se armó sobre la app: [`mont
 
 Solo dibujado, de día y de noche: 320x568 con letra al 130 %, 360x640, 393x873, 430x932, 780x360 y 568x320. Con una cuenta, dividir entre cero, sin valor, cero, un valor muy alto y el total arriba. Todo cabe sin deslizar.
 
-**Falta:** la caneca nueva, que Esteban está escogiendo; las pruebas, un celular de verdad, medir el contraste, y que cada número suelto muestre que se tocó y dónde está el foco, sin achicar el espacio para tocarlo (44 px o más).
+**Falta:** las pruebas, un celular de verdad, medir el contraste, y que cada número suelto muestre que se tocó y dónde está el foco, sin achicar el espacio para tocarlo (44 px o más).
 
 **Descartado** (Esteban): teclas con caja, con curvas y puntas, "Listo" en verde oscuro, "Listo" como botón aparte, la casilla tostada con las teclas arriba, y los 9 px de separación con el celular parado.
