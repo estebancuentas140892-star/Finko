@@ -128,7 +128,7 @@ const CSS = `
 .zz-fecha:first-child{border-radius:28px 28px 14px 14px}.zz-fecha:last-of-type{border-radius:14px 14px 28px 28px}
 .zz-fecha p{margin:0;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}.zz-fecha p:first-child{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px;font-weight:700}
 `;
-const SOMBRILLA = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zz-sombrilla" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.6c.6 0 1.1.5 1.1 1.1v.6c4.900.5 8.900 4.200 9.300 9.100 0 .6-.6.9-1.100.6-1.300-.9-3-.9-4.200.1-.4.300-.9.300-1.300 0-.8-.6-1.700-.9-2.700-.9v7c0 1.900-1.300 3.200-3 3.200-1.600 0-2.900-1.200-3-2.800 0-.7.500-1.200 1.100-1.200s1 .4 1.100 1c.1.500.4.800.8.800.5 0 .8-.4.800-1v-7c-1 0-1.900.3-2.700.9-.4.300-.9.300-1.300 0-1.200-1-2.900-1-4.200-.1-.5.300-1.100 0-1.100-.6.400-4.900 4.400-8.600 9.300-9.100v-.6c0-.6.500-1.100 1.100-1.100z"/></symbol></svg>';
+const SOMBRILLA = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zz-sombrilla" viewBox="0 0 24 24"><path d="M2 13a10 10 0 0 1 20 0c-1.6-1.7-5-1.7-6.7 0-1.7-1.7-4.9-1.7-6.6 0-1.7-1.7-5.1-1.7-6.7 0z" fill="currentColor" fill-opacity=".22"/><path d="M12 3V1.5M12 12.5v7a2.6 2.6 0 0 1-5.2 0"/></symbol></svg>';
 
 const ico = (i, c = '') => `<svg class="icon ${c}" aria-hidden="true"><use href="#${i}"/></svg>`;
 const parr = (l) => l.map(([k, t]) => `<p class="zz-t"><b>${k}:</b> ${t}</p>`).join('');

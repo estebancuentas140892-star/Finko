@@ -42,7 +42,7 @@
 - **Para rehacerlo:** [`pantallas.js`](cobros-diseno/pantallas.js) lo dibuja sobre la app y [`tablero.mjs`](cobros-diseno/tablero.mjs) arma los tres cuadros del lienzo.
 - **Al programarlo:** en Inicio, Deudas y Calendario "vence" se usa para el pago de una deuda; para la tarjeta se cambia por "paga hasta". El vencimiento va en la deuda de la tarjeta: viaja en la copia de seguridad y, con cuenta de Finko, a la nube.
 - **Privacidad** (para el [PR 303](https://github.com/estebancuentas140892-star/Finko/pull/303), de Astrid): "Lo que anotas" no nombra las llaves de Bre-B ni el número de cuenta, que hoy ya se guardan y se sincronizan. Propuesta: "Si los escribes: tus llaves de Bre-B y tu número de cuenta. Nunca te pedimos claves, los números de tus tarjetas ni el código de seguridad". Al publicar esto se suma cuándo vence la tarjeta.
-- **Falta escoger:** el ícono del seguro, entre varias ideas. La sombrilla es provisional.
+- **Escogido por Esteban, 2026-12-31:** el ícono del seguro es la sombrilla, como en Seguros. Su trazo: `SOMBRILLA`, en `cobros-diseno/pantallas.js`. Descartados: el escudo y la hoja con corazón.
 
 ## La explicación de cada cobro
 
