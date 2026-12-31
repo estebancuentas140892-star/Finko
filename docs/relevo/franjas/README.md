@@ -1,6 +1,6 @@
 # La primera vez, sin botones ovalados
 
-> Tres ventanas: "¿Cómo te llamas?", el valor cuando bajan las teclas y "¿Dónde más tienes?". Las escogió Esteban el 2026-12-31. **"¿Cómo te llamas?", aprobada ese día en claro y oscuro; las otras dos esperan su visto.** Faltan en la app. Las programa quien lleva la ventana 1.
+> Tres ventanas, escogidas por Esteban el 2026-12-31. **"¿Cómo te llamas?" ya está en la app** ([407](../../DECISIONS/407-decir-tu-nombre-en-la-app.md)): sus colores son `--fk-nom-*` y su hoja, `styles/nombre.css`. De ahí parten las otras dos, el valor cuando bajan las teclas y "¿Dónde más tienes?", que esperan su visto. Las programa quien lleva la ventana 1.
 > El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D3, D8 a D10, D15 y D16. Imagen: [las tres, de día y de noche](../../aprobado/primera-impresion-franjas.jpg). Estilos: [`ventanas.css`](ventanas.css), con [`capas.js`](capas.js) para el paisaje y Tino por detrás.
 > Se borra cuando esté en la app.
 
@@ -52,7 +52,7 @@ Cambia el tamaño y el lugar del ADR 392, D12; lo demás sigue igual.
 
 Solo dibujado, de día y de noche: 320x568, 360x640, 360x780, 393x873, 430x932, 780x360 y 568x320, con letra al 130 %, nombre largo, un mensaje pegado como nombre, un valor muy alto, uno muy bajo, cinco lugares y sin espacio en el celular. Todo cabe sin deslizar. El ejemplo sobre el tostado da cerca de 5 a 1, y "Continuar" de noche, 4,95 o más.
 
-**Falta:** las pruebas, un celular de verdad, que las franjas se hundan al tocarlas y que el foco del teclado se vea.
+**Falta, en las otras dos:** las pruebas, un celular de verdad, que las franjas se hundan al tocarlas y que el foco del teclado se vea.
 
 ## Qué no cambia
 
