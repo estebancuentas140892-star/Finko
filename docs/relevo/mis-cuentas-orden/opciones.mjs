@@ -28,9 +28,9 @@ const CASOS = TIPO ? [['Solo de ahorros', 'light', 'ahorro', {}], ['Solo corrien
 const OPC = TIPO ? [['Con un solo tipo de cuenta', 'Las pestañas no salen. Cada tarjeta dice si es de ahorros o corriente']] : PAGO ? [
   ['Tu sueldo, en una billetera como la tuya', 'La misma forma y el mismo cuero, llena de billetes. El día de pago, la fecha se pone dorada'],
 ] : SENAL ? [
-  ['1. El parche de los jeans', 'Más grande y de cuero claro, con el nombre quemado, como el de atrás de un jean', true],
-  ['2. La solapa de cuero', 'El bolsillo escogido tiene su solapa, con broche'],
-  ['3. La placa de cobre', 'Del mismo metal de los taches, con el nombre grabado'],
+  ['1. La billetera asomada', 'En el bolsillo que ves está la billetera, con billetes o con tarjetas. El otro queda vacío'],
+  ['2. El nombre en el cuero', 'La billetera sale más y el nombre va grabado en ella'],
+  ['3. Abierto y cerrado', 'El que ves está abierto, con la billetera. El otro, cerrado con su solapa y su botón', true],
 ] : [
   ['La billetera, sin puntadas', 'Cuero liso con un surco marcado y el borde oscuro'],
 ];
