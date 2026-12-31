@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1194';
+const CACHE_NAME = 'finko-v1195';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -87,6 +87,7 @@ const CORE_ASSETS = [
   './styles/dinero-pasa.css',
   './styles/botones-y-ventanas.css',
   './styles/claro.css',
+  './styles/oscuro.css',
   './styles/saludo.css',
   './styles/fijos.css',
   './styles/deudas.css',
