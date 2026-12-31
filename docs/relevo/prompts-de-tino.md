@@ -1406,7 +1406,7 @@ Si algo falla, corrígelo antes de entregar.
 
 ## 45. "¿Dónde tienes tu dinero?", con el billete en la oreja
 
-Idea de Esteban, 2026-12-31: sin café, un billete en una oreja y la cabeza más inclinada. Se le entregó para la 2, la recomendada de [tres](tino/donde/billete-opciones.webp); **falta su visto y el dibujo.** Se adjuntan cinco: el [boceto](tino/donde/billete-boceto.webp) (`node docs/relevo/tino/boceto-billete.cjs`, con [esta pose](tino/donde/billete-pose.webp) en PNG), el [Tino de hoy](tino/tino-donde.svg), el [original](../../assets/tino/tino-saluda.svg), el billete del sombrero (ya no: ver 46) y la [ventana vacía](tino/donde/billete-ventana.webp).
+Idea de Esteban, 2026-12-31: sin café, un billete en una oreja y la cabeza más inclinada. Se adjuntan cinco: el [boceto](tino/donde/billete-boceto.webp) (`node docs/relevo/tino/boceto-billete.cjs`, con [esta pose](tino/donde/billete-pose.webp) en PNG), el [Tino de hoy](tino/tino-donde.svg), el [original](../../assets/tino/tino-saluda.svg), el billete del sombrero (ya no: ver 46) y la [ventana vacía](tino/donde/billete-ventana.webp).
 
 ```text
 Te adjunto cinco archivos y cada uno sirve para una cosa distinta.
@@ -1490,6 +1490,8 @@ Si algo falla, corrígelo antes de entregar.
 ```
 
 ## 47. El billete en la oreja, solo lo que falta
+
+**No usar todavía:** a Esteban no le parece que el billete se vea puesto en la oreja. Falta que escoja [cómo se sostiene](tino/donde/billete-opciones.webp); después se cambia el punto 1.
 
 **Llegó el segundo dibujo** ([cómo venía](tino/donde/billete-segundo.webp), 2026-12-31), medido: la cabeza ya va 11 grados inclinada, y el hocico (1,2) y el ancho del carriel (1,2) son los del original. **Falla el billete,** que copió el modelo enrollado que hizo Claude, y la correa, el pecho y la espalda, que copiaron las uniones del boceto. Por eso **ya no se adjunta el boceto:** solo el [billete](tino/donde/billete.webp) y la [correa](tino/donde/correa.webp) de un Tino anterior.
 
