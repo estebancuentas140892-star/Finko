@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | el tema oscuro "Azul y piedra" (SW v1195) |
+| **Publicado** | el tema oscuro "Azul y piedra" (SW v1195, [405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)) |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros (PR 322 y 328). El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
 | **Sigue** | terminar Primera impresión; después, Inicio |
@@ -113,12 +113,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
-### El tema oscuro de toda la app (cuenta de Esteban)
-- En la app ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)).
+### El tema oscuro (Esteban)
 - **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** separación, letra y acostado. [Qué toma cada PR](relevo/tema-oscuro/README.md).
 
-### La letra y el color en toda la app (cuenta de Esteban)
-- Rama `claude/project-thread-9w3bpc`, ADR 406, [muestra](relevo/letra-y-color/README.md). **Se espera** que escoja.
+### La letra y el color de la app (Esteban)
+- PR 336, ADR 406, [muestra](relevo/letra-y-color/README.md). **Se espera** que escoja.
 
 ### Mis cuentas: tarjetas, cuentas y cobros (cuenta de Esteban)
 **En pausa.** Sin programar. En el lienzo, "Otras ventanas", tres cuadros.
