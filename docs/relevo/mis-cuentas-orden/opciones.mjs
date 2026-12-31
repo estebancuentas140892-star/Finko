@@ -21,19 +21,19 @@ async function foto([rotulo, tema, vista, pago], k) {
     document.querySelectorAll('.cuenta-card--abierta').forEach((x) => { if (v !== 'credito' || x.dataset.id !== 't1') x.classList.remove('cuenta-card--abierta'); });
     await (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar('mis', { vista: v, ...orden });
     scrollTo(0, 0);
-  }, [vista, QUE === 'dias' ? { arriba: 2, pago: { ...pago, dias: k } } : { arriba: k, archivadas: 1 }]);
+  }, [vista, QUE === 'dias' ? { arriba: 1, pago: { ...pago, dias: k } } : { arriba: k, archivadas: 1, pago: { dias: 1 } }]);
   await p.waitForTimeout(400);
   const src = `data:image/png;base64,${(await p.screenshot(QUE === 'dias' ? { clip: await p.evaluate(() => ({ x: 0, y: document.querySelector('.or-caja').getBoundingClientRect().top - 118, width: 393, height: 370 })) } : {})).toString('base64')}`; await c.close(); return { rotulo, src };
 }
 const CASOS = QUE === 'dias' ? [['Falta un mes', 'light', 'cuentas', { faltan: 30 }], ['Faltan 3 días', 'light', 'cuentas', { faltan: 3 }], ['Es hoy', 'light', 'cuentas', { faltan: 0 }], ['De noche', 'dark', 'cuentas', { faltan: 30 }]] : [['Cuentas', 'light', 'cuentas'], ['Crédito', 'light', 'credito'], ['Cuentas, de noche', 'dark', 'cuentas'], ['Crédito, de noche', 'dark', 'credito']];
 const OPC = QUE === 'dias' ? [
-  ['1. Todo en la correa, con sus taches', 'Los días son monedas de plata y tu sueldo, la de oro. Lo que falta también va grabado', true],
-  ['2. La correa delgada y las monedas sueltas', 'La correa queda como la escogiste, y las monedas van sobre el fondo'],
-  ['3. Dos correas', 'Las monedas van montadas en una correa café, del cuero de la billetera'],
+  ['1. Monedas de verdad', 'Con el canto rayado y el número en relieve. Hoy es la de dos metales, y tu sueldo, la de oro', true],
+  ['2. Tu sueldo es una pila de monedas', 'Los días son monedas sueltas y al final está la pila'],
+  ['3. Solo hoy y tu sueldo', 'La costura los une y en el medio dice cuánto falta. En la última semana salen los días'],
 ] : [
-  ['1. La correa bajo el azul', 'Cuentas y Crédito van en la correa. Un pasador café marca lo que estás viendo'],
-  ['2. Sin bloque azul', 'El valor va sobre el fondo, y las dos correas enmarcan la billetera', true],
-  ['3. La solapa de la billetera', 'Baja en curva y cierra con su broche. Los nombres van a los lados'],
+  ['1. El bolsillo del jean', 'La billetera sale del jean, con su costura y sus taches. De lo que escoges se asoma un billete o una tarjeta', true],
+  ['2. El estuche de monedas', 'Terciopelo vinotinto. Lo que escoges es la moneda de oro, como en tu sueldo'],
+  ['3. El cajero', 'De acero: la pantalla dice cuánto tienes y las teclas escogen'],
 ];
 for (const [k, [t, s, la]] of OPC.entries()) {
   const f = await Promise.all(CASOS.map((x) => foto(x, k + 1)));

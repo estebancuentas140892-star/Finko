@@ -95,14 +95,15 @@ const CSS = `
 .bols{position:relative;z-index:1;margin:-52px -5px 0;height:var(--alto);filter:drop-shadow(0 -2px 3px rgb(0 0 0/.4)) drop-shadow(0 7px 7px rgb(0 0 0/.35))}
 .bols svg.cuero{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .bols>div{position:absolute;inset:auto 8px 11px;display:grid;grid-template-columns:1fr 1fr}
-.bols>div span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;color:#fff;font-size:1.0625rem;font-weight:700;white-space:nowrap}
-.bols>div span+span{flex-direction:row-reverse;border-left:1.5px dashed color-mix(in srgb,var(--hilo),transparent 15%)}
-.bols .ic{flex:none;width:32px;height:32px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
+.bols>div span{--b:20px;position:relative;display:grid;place-items:center;min-height:52px;padding-left:calc(var(--b) + 32px);color:#fff;font-size:1.0625rem;font-weight:700;white-space:nowrap}
+.bols>div span+span{padding:0 calc(var(--b) + 32px) 0 0;border-left:1.5px dashed color-mix(in srgb,var(--hilo),transparent 15%)}
+.bols .ic{position:absolute;left:var(--b);width:32px;height:32px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .zz .tj:not(.ab):nth-last-child(2){padding-bottom:62px}
+.bols>div span+span .ic{right:var(--b);left:auto}
 .ab+.bols{margin-top:-20px}
 
-@container (max-width:19.5rem){.bols .ic{width:25px;height:25px}.bols>div span{gap:6px;font-size:1rem}}
-@container (max-width:16rem){.bols .ic,.chip{display:none}}
+@container (max-width:19.5rem){.bols .ic{width:25px;height:25px}.bols>div span{--b:9px;padding-left:34px;font-size:1rem}.bols>div span+span{padding:0 34px 0 0}}
+@container (max-width:16rem){.bols .ic,.chip{display:none}.bols>div span,.bols>div span+span{padding:0}}
 `;
 
 /** El bolsillo de cuero, con su costura y la muesca del dedo. */
