@@ -144,24 +144,18 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas-paisaje.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
-| ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Lleva una torre de siete granos de café tostados en la cabeza y no se ha dado cuenta | **Por cambiar, en pausa** (Astrid, 2026-12-30): no la convence, y se retoma al final. Abajo, por qué. [Este dibujo](tino/tino-donde.svg) no está en `main`. Va como Astrid lo dibujó: Claude le había cambiado los granos y la oreja, y lo devolvió (2026-12-29). Solo se le pone el pelo, sin mover sus colores ([cómo se hace](tino/donde/pelo.py)). Prompts 35 y 44. **Esteban lo retomó el 2026-12-31:** sin café ni lápiz, el billete de $100.000 en la oreja rosada, la cabeza más inclinada y el carriel del tamaño del original. Se esperan tres bocetos de la otra IA para que él escoja (prompt 45). En la app sigue `anota` |
+| ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Tiene un billete enrollado en la oreja y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/tino-donde.jpg)) y puesto en el lienzo. Falta en la app. [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, sus medidas y cómo se pone en la app |
 | Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **[dibujado](tino/tino-escribe.svg)** con los prompts 38 y 39 (las cejas, 2026-12-29), medido (se aleja 1 a 2 %) y **en la app** (`escribe`). `anota` no se borra: sale en otras |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 
-**Por qué no encaja el de "¡Mucho gusto, Laura!"** (Astrid, 2026-12-30). Lo comparó con el del [saludo](../aprobado/como-te-llamas-paisaje.jpg), que le encanta: "quedó perfecto". Pide que cada escena juegue con su espacio y no estorbe a lo demás. No sabe si son los granos, casi pegados al texto. Lo que vio Claude en [la pantalla](../aprobado/la-referencia.jpg), a ojo y sin su visto:
+**El de "¿Dónde tienes tu dinero?"** (Esteban, 2026-12-31). Reemplaza al de los granos de café, que no convencía a Astrid porque la torre quedaba pegada al texto. **No se redibuja ni se ajusta.**
 
-| | El saludo | "¡Mucho gusto, Laura!" |
-|---|---|---|
-| Aire entre el texto y Tino | cerca de 95 px | cerca de 13 px: la torre de granos se lo come |
-| Qué hace | una sola cosa: saluda | tres a la vez: granos, mano en la barbilla y carriel |
-| A quién mira | a la persona | al carriel |
-| La pose | abierta: un brazo a cada lado y una mano en la línea | cerrada: brazos, tapa y carriel se juntan al centro |
-
-**Al retomarlo,** cuando el texto y las casillas estén aprobados, también con la letra al doble:
-
-1. Mirar primero si basta con lo que ya existe, con otro tamaño o encuadre.
-2. Si hace falta dibujo nuevo, idea de Claude: partir del saludo, sin nada en la cabeza, mirando a la persona y con un solo gesto que lleve a las casillas.
+- **Medidas, a ojo y contra el original:** la cabeza, unos 10 grados más inclinada; hocico, brazo, nariz y carriel, dentro del 10 %. Se salen el ojo del fondo, más angosto, y el contorno, más grueso.
+- **Detalles que se le dijeron,** por si lo corrige: la línea de la espalda se corta un tramo pequeño en la nuca; el billete parece un dólar, no el de $100.000; el borde de la oreja, junto al billete, va irregular.
+- **El carriel cuelga 4,8 %,** más que la guía de 3,4 %, y no toca las casillas en ningún tamaño probado.
+- **Para la app** (rama del PR 309): las dos capas en `assets/tino/`; `donde: { ancho: 760, alto: 945 }` en `ilustraciones.js`; en `saludo.css`, `1.2306` pasa a `1.1834` y el recorte de abajo a `inset(0 0 4.84%)`.
+- **Probado en claro y oscuro:** 320, 360, 393 y 430 px, acostado y con contraste alto. Sin probar: en un celular de verdad.
 
 **Las demás ventanas** usan los de la sección 5, y se revisan con estas reglas cuando llegue su turno.
 

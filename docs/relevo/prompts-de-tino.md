@@ -1368,7 +1368,7 @@ ANTES DE ENTREGAR, compara tu dibujo con la imagen 1, uno al lado del otro. Si l
 
 ## 44. "¿Dónde tienes tu dinero?", la corrección
 
-**Por cambiar, en pausa** (Astrid, 2026-12-30): [por qué](dibujos-de-tino.md), sección 3. [El dibujo](tino/tino-donde.svg).
+**Ya no se usa** (2026-12-31): lo reemplazó [el de Esteban](tino/tino-donde.svg).
 
 **Llegó el primer dibujo del prompt 35** (2026-12-29, [cómo venía](tino/donde-para-corregir.webp)). A Astrid le encanta la expresión: esa no se toca. No le gustaron el carriel (parecía una olla), los granos ni la espalda, que se ve doble. **Se pega en el mismo chat,** con dos imágenes de carrieles suyos ya aprobados: [el frente](tino/carriel-frente.webp) y [abierto](tino/carriel-abierto.webp).
 
@@ -1404,38 +1404,6 @@ ANTES DE ENTREGAR, REVISA:
 Si algo falla, corrígelo antes de entregar.
 ```
 
-## 45. "¿Dónde tienes tu dinero?", con el billete en la oreja: tres bocetos
+## 45. "¿Dónde tienes tu dinero?", con el billete en la oreja
 
-Idea de Esteban, 2026-12-31: sin café ni lápiz, el billete de $100.000 en la oreja rosada, la cabeza más inclinada y el carriel del tamaño del original. **Los bocetos los hace la otra IA y él escoge: Claude no los monta.** Se copiaban las uniones y el billete de Claude, no el de la app. **Se pega en un chat nuevo,** con el [original](../../assets/tino/tino-saluda.svg), el [dibujo que ya salió](tino/donde/billete-segundo.webp) y el [billete](tino/donde/billete.webp) (`suelto(4)`, en `docs/relevo/billete/billetes.mjs`, PR 322).
-
-Medido el dibujo que ya salió: cabeza 11 grados más inclinada; hocico y ancho del carriel, 1,2 alturas de cabeza, como el original. **Por corregir al terminar el que escoja:** la correa doble, los restos en el pecho, la línea cortada de la espalda y los puntos sueltos del fondo.
-
-```text
-Quiero que me propongas 3 BOCETOS distintos de Tino, un guatín, para una pantalla de una app de finanzas de Colombia. Yo escojo uno y después lo terminas.
-
-Te adjunto tres archivos:
-1. EL TINO ORIGINAL (1-tino-original): es el personaje, y es el que manda.
-2. EL DIBUJO QUE VOY A MEJORAR (2-tino-actual): conserva su pose, su cara, la inclinación de la cabeza y el tamaño del carriel. El billete de ahí está mal: parece un tubo que le atraviesa la cabeza. No lo copies.
-3. EL BILLETE (3-billete): es el billete de la app, plano. Es el único modelo del billete.
-
-LA ESCENA: la app dice "Dime dónde está tu dinero". Tino mira adentro de su carriel, con la mano en la barbilla, y piensa: "¿dónde lo habré dejado?". Lo tiene en la oreja y no se ha dado cuenta. Está pensativo y tierno: no está triste, ni preocupado, ni bravo.
-
-LO QUE TIENES QUE RESOLVER: cómo lleva el billete en la oreja rosada, donde el Tino original lleva el lápiz.
-- Se tiene que ver puesto de verdad: se nota dónde lo sostiene la oreja, que tiene peso y que sigue la forma de la cabeza. No flota, no va tieso y no atraviesa la cabeza.
-- Tú decides cómo se dobla, se enrolla o cae. Es papel: con dobleces, bordes sueltos y curvas suaves. Nada de tubos lisos con espiral.
-- Se reconoce el billete adjunto por su verde, su borde tejido y su sello o sus palmas. Simplifica las líneas finas.
-- No tapa los ojos ni sube más que las orejas.
-
-LOS 3 BOCETOS: cada uno con una forma distinta de llevar el billete. No me des la misma con cambios pequeños. En los tres, Tino es igual y del mismo tamaño: solo cambia el billete.
-
-NO CAMBIES AL PERSONAJE:
-- La misma cabeza, con el hocico corto, y el cuello, el cuerpo y los brazos delgados, como en el original.
-- La cabeza, inclinada hacia el carriel. La nariz no toca la tapa.
-- El carriel, del tamaño del que lleva el original: abierto, con piel de vaca y pliegues amarillos. Una sola correa con una sola hebilla.
-- Una sola línea para la espalda, sin cortes. Dos orejas, dos brazos y dos manos del mismo tamaño.
-- Sin lápiz y sin granos de café.
-
-ESTILO: caricatura plana, como el original: contorno grueso café muy oscuro, nunca negro, y colores lisos. Sin textura de pelo, brillos, degradados ni sombra en el piso. El cuerpo termina abajo en un corte recto, y solo el carriel cuelga un poco más.
-
-ENTRÉGAME una sola imagen con los 3 bocetos, uno al lado del otro, del mismo tamaño, con fondo liso claro y los números 1, 2 y 3 debajo. Nada más: ni textos, ni flechas, ni monedas, ni otros personajes. Después dime en una línea cómo se sostiene el billete en cada uno, y espera a que yo escoja.
-```
+**Resuelto el 2026-12-31:** Esteban trajo [el dibujo definitivo](tino/tino-donde.svg). El prompt ya no se usa.
