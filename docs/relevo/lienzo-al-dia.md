@@ -1,7 +1,7 @@
 # El lienzo: una sola ventana por sección
 
 > Regla estricta del usuario (2026-12-29), igual para las cuatro cuentas. "Finko · Rediseño" muestra **lo que todavía no está publicado,** y nada más.
-> Revisado: 2026-12-30.
+> Revisado: 2026-12-31.
 
 ## Para qué sirve este archivo
 
@@ -21,7 +21,9 @@
 
 - **Lo que escoge en el chat pasa al lienzo apenas lo escoge,** aunque falte su visto. Lo sube quien lleva esa sección, no "después".
 - **Toda muestra, opción o comparación parte del lienzo,** no de la app publicada, también en íconos, colores y formas. Si hace falta mostrar lo publicado, se rotula "En la app hoy".
-- **Lo que en el lienzo todavía no tiene diseño nuevo se rotula** `DISEÑO ANTERIOR`.
+- **Lo que todavía no tiene diseño nuevo** se muestra como está en la app y se rotula `DISEÑO ANTERIOR` o `LA APP DE HOY, SIN DISEÑO NUEVO`.
+- **Apenas se acuerda un diseño, queda ese y se borra lo que había ahí de la app** (Esteban, 2026-12-31). También en los fondos, en "Qué encontré" y en otros cuadros donde salga esa pantalla. El lienzo es para los cambios, no para mostrar la app.
+- **Sus imágenes también se borran,** apenas ninguna pantalla las usa. Al lienzo le caben 512 archivos: lleno, no deja subir nada. Se guarda copia antes, y **la copia se borra cuando el diseño ya está en la app** (Esteban, 2026-12-31).
 
 **Escoger una opción o decir "me encanta" no es aprobar:** es el paso 2. Si pide publicar solo una parte, sale esa, sin arrastrar lo demás.
 
@@ -66,7 +68,7 @@ Y en estos casos: claro y oscuro; celular muy pequeño, mediano, grande y acosta
 
 **Solo si cumple las tres:** el usuario la vio ahí, la aprobó y ya está en la app, comprobada.
 
-- Se copia antes en los archivos del proyecto, en `lienzo/aprobado/`.
+- Se copia antes en los archivos del proyecto, en `lienzo/aprobado/`. Esa copia se borra cuando esté comprobada en la app: no se guarda de relleno.
 - Las demás conservan su número. Quita cada cuenta lo suyo: lo que otra tiene a medias, nunca.
 - Se anota en "Cómo van" y en [APROBADO](../APROBADO.md).
 

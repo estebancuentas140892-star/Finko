@@ -1,7 +1,3 @@
-/* Parche del lienzo, no se copia tal cual: se reparte en sus archivos y sus medidas pasan a --fk-*.
-   Los !important solo sirven para dibujar encima de la app de hoy. Lee antes el README.
-   z: la mitad de abajo. zl: la de arriba. zg: saludo y pregunta. zac: acostado. zbajo: arriba queda poco espacio.
-   cu: contenido. campo: casilla (amb: ambar). ok: franja principal. fr: franja de abajo. ter: terminos (h1: con la mano). */
 
 .z{--h:linear-gradient(#0d1828,#121f33);--hs:inset 0 5px 8px -4px rgb(0 4 12/.8),0 -1.5px 0 rgb(165 198 228/.2);--c:linear-gradient(#0c1829,#16263c);--cs:inset 0 4px 9px -2px rgb(0 4 12/.85),inset 0 0 0 1px rgb(0 0 0/.18),0 1.5px 0 rgb(165 198 228/.2);--t:#f3f7f4;--s:#bccbd8;--r:rgb(165 198 228/.26);--v:linear-gradient(100deg,#1c5743,#35876a);--vs:inset 0 1.5px 0 rgb(255 255 255/.22),inset 0 -3px 0 rgb(0 0 0/.22),0 6px 12px -3px rgb(0 0 0/.5);--ph:#9fb1c2}
 .light-theme .z{--h:linear-gradient(#e2c8a1,#e7cfac);--hs:inset 0 5px 8px -4px rgb(92 54 18/.34),0 -1.5px 0 rgb(255 251 242/.85);--c:linear-gradient(#fbf1e0,#fffaf1);--cs:inset 0 4px 8px -2px rgb(92 54 18/.42),inset 0 0 0 1px rgb(92 54 18/.1),0 1.5px 0 rgb(255 251 242/.9);--t:#0f3d2b;--s:#35584a;--r:rgb(92 54 18/.24);--v:linear-gradient(100deg,#0f3d30,#2a6353);--vs:inset 0 1.5px 0 rgb(255 255 255/.2),inset 0 -3px 0 rgb(0 0 0/.24),0 6px 12px -3px rgb(60 36 10/.5);--ph:#4d6c5f}
@@ -62,10 +58,12 @@ body:not(.light-theme) .zg small{color:#f6cf62}body:not(.light-theme) .zg em,bod
 .zac .sol{position:absolute;right:0;top:0}
 
 /* la mano, mas pequena */
-.z .ter.h1 i,.z .ter.h2 i,
+.z .ter.h1 i,.z .ter.h2 i,.z .ter.h3 i{background:var(--c)!important;box-shadow:var(--cs)!important}
 .z .ter.h1 i{width:44px;height:44px;border-radius:14px;overflow:hidden}.z .ter.h1 i .m{width:33px;height:37px;left:7px;top:-3px;bottom:auto;filter:drop-shadow(0 2px 2px rgb(40 20 0/.5))}
-.z .ter.h1 i::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 6px 7px -3px rgb(60 30 6/.6)}
-.z .ter.h1.hondo i,
+.z .ter.h1 i::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 5px 7px -3px rgb(110 62 0/.45)}
+
+.z .ter.h2 i .m{width:28px;height:32px;left:15px;top:-4px;bottom:auto;rotate:180deg;scale:-1 1;filter:drop-shadow(0 -1px 2px rgb(40 20 0/.35))}
+.z .ter.h3 i .m{background:none;filter:none;inset:0;width:auto;height:auto;border-radius:12px;box-shadow:0 0 0 3px rgb(214 122 20/.85),0 0 0 8px rgb(214 122 20/.22);transform-origin:50% 50%}.z .ter.h3.hondo i .m{transform:none!important;box-shadow:0 0 0 2px rgb(214 122 20/.5),0 0 0 10px rgb(214 122 20/.13)}
 
 /* afinado */
 .z .campo{column-gap:9px}
@@ -106,3 +104,11 @@ body.light-theme:not(.kid) .primer-uso .pu.pu.pu.zbajo.zbajo{--pu-paisaje:var(--
 .zg:not(.ab) small{margin:0 48px}
 .zac .zg:not(.ab) small{margin:0 46px}@media (max-width:640px) and (orientation:landscape){.zac .zg:not(.ab) small{margin:0 44px;height:52px}}
 .zac .zg:not(.ab):has(~ .sol) small{margin:0 58px}
+/* faltan los terminos: ambar claro, de dia y de noche (Esteban, 2026-12-31) */
+.z .ter.h1.falta i{filter:none;background:linear-gradient(#f3c25f,#fadb95)!important;box-shadow:inset 0 5px 9px -2px rgb(110 62 0/.55),0 1.5px 0 rgb(255 251 242/.5)!important}
+body:not(.light-theme) .z .ter.h1.falta i{box-shadow:inset 0 5px 9px -2px rgb(110 62 0/.55),0 1.5px 0 rgb(255 214 140/.25)!important}
+/* el sol y la luna, solo en "¿Como te llamas?" (Esteban, 2026-12-31) */
+.sol{width:66px!important;height:59px!important;display:grid;place-items:center;border-radius:0 0 0 34px!important;background:var(--fk-volver-cielo);box-shadow:var(--fk-esquina-honda-izq)!important}
+.sol svg{width:30px;height:30px;overflow:visible;filter:drop-shadow(0 1.5px 1.5px rgb(0 0 0/.25))}
+.zac .sol{border-radius:0 28px 0 34px!important}
+@media (max-width:640px) and (orientation:landscape){.zac .sol{width:56px!important;height:50px!important}}

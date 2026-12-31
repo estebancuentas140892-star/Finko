@@ -18,7 +18,7 @@
 - **"En total tienes"** va sin barra: el primer renglón, con una línea verde debajo.
 - **Los lugares que faltan** van en la misma fila, solo con el logo. "Otro lugar" va debajo de "Ver mi dinero".
 - **Acostado,** cada mitad es una pieza entera: la de Tino, curva a la derecha; el panel, curvo a la izquierda (28 px), y 9 px parejos entre las dos. Las franjas se recortan con el panel: **nada cruza la separación.** Tino llega hasta el borde de abajo.
-- **El sol o la luna,** en la mitad de Tino. En "¿Cómo te llamas?" no va.
+- **El sol o la luna,** solo en "¿Cómo te llamas?". Acostado, en la mitad de Tino.
 - **Tino** es el de siempre en cada ventana, con la luz suave.
 
 ## La mano de Tino
@@ -26,7 +26,7 @@
 Cambia el tamaño y el lugar del ADR 392, D12; lo demás sigue igual.
 
 - Sale solo si toca "Continuar" sin aceptar, con "Toca aquí para aceptar los términos".
-- Va **dentro de la casilla**, que mide 44 px y no se sale de ella. La casilla sigue tostada o azul: no pasa a ámbar.
+- Va **dentro de la casilla**, que mide 44 px y no se sale de ella. La casilla pasa a ámbar claro, `#f3c25f` a `#fadb95`, igual de día y de noche; al aceptar, a verde con el chulo.
 - Aprieta dos veces y se queda quieta. Con menos movimiento, no se mueve.
 - **Solo señala: nunca marca la casilla.** Acepta la persona.
 
