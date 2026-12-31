@@ -72,6 +72,8 @@ body.light-theme:not(.kid) #zz .con-mini .mini-hoja__panel{--fk-pz-neutra:#fffaf
 .lle-d{display:flex;margin:4px 0 0;padding:6px 0 12px}.lle-d span{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:6px;font-size:.875rem}.lle-d b{font-size:1rem;line-height:1.1;font-weight:700;letter-spacing:-.02em}.lle-d .hoy{font-weight:700}.lle-d .no b{opacity:.55;font-weight:500}
 .lle-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 6px;font-size:1rem}.lle-f small{display:block;margin-top:1px;font-size:.875rem;color:var(--fk-text-secondary)}.lle-f b{font-weight:700;white-space:nowrap}.lle-f span{font-weight:600}
 .lle-b{display:flex;align-items:flex-end;gap:10px;height:74px;margin:8px 6px 10px}.lle-b span{flex:1;display:grid;justify-items:center;gap:4px;font-size:.875rem}.lle-b i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(#3f9a5c,#1f6b3f);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 2px 3px rgb(0 0 0/.25)}.lle-b .hoy{font-weight:700}
+.hs{margin:16px 0 0}.hs-t{margin:0 6px 8px;font-size:1.125rem;color:var(--fk-text-primary)}.hs-c{padding:2px 16px;border-radius:26px;background:var(--fk-ini-hoja-ficha);box-shadow:0 1px 2px rgb(74 46 13/.16),0 14px 26px -8px rgb(74 46 13/.36)}
+.hs-f{display:flex;align-items:center;gap:10px;min-height:56px;padding:7px 0;color:var(--fk-text-primary);font-size:1rem}.hs-f+.hs-f{border-top:1px solid color-mix(in srgb,var(--fk-text-primary) 14%,transparent)}.hs-f span{flex:1;min-width:0}.hs-f b{display:block;font-weight:600;line-height:1.25}.hs-f small{display:block;font-size:.875rem;color:var(--fk-text-secondary)}.hs-f strong{font-weight:700;white-space:nowrap}.hs-f .icon{flex:none;--fk-icon-size:20px;width:20px;height:20px}.hs-f .hs-foto{--fk-icon-size:24px;width:24px;height:24px;color:#1f7a4d}body:not(.light-theme) .hs-f .hs-foto{color:#7fd6a6}
 /* Sin cuentas: la billetera abierta y su único botón. */
 .zz .tj.or-bil:has(.or-sola){height:150px;margin-top:0}.or-forro.or-sola{margin-top:8px;padding:22px 16px;text-align:center;justify-content:center}.or-sola b{margin-bottom:4px;font-size:1.1875rem}
 .or-pon{position:absolute;inset:auto 8px 9px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0;border:0;background:none;color:#ffe3b3;font:700 1.125rem Onest,sans-serif;text-shadow:0 -1px 0 rgb(0 0 0/.6)}.or-pon .icon{--fk-icon-size:24px;width:24px;height:24px}
@@ -122,7 +124,13 @@ function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'C
 const ULTIMOS = [['Domicilios', 'Hoy, a Nequi', 35000], ['Arreglé una nevera', 'Ayer, en efectivo', 120000], ['Domicilios', 'Martes, a Nequi', 45000]];
 const renglones = (l) => l.map(([a, b, v]) => `<div class="lle-f"><span>${a}<small>${b}</small></span><b>${pesos(v)}</b></div>`).join('');
 const correa = (t, v) => `<span class="ren correa"><svg aria-hidden="true">${grano('grl')}${costura(41)}</svg><span class="t">${t}</span><b class="v">${pesos(v)}</b>${FLECHA}</span>`;
-function llegado({ op = 1, fijo = false }) {
+/* El historial, en la misma pantalla: lo último y la entrada al resto. */
+const FOTO = '<svg class="icon hs-foto" aria-hidden="true"><use href="#i-camara"/></svg>';
+const historial = (fijo) => `<div class="hs"><p class="hs-t"><b>Lo último que te llegó</b></p><div class="hs-c">${(fijo
+  ? [['Tu sueldo', 'Ayer, a Bancolombia', 2600000], ['Clases de inglés', 'Ayer, a Nequi', 200000, 1], ['Vendí una bicicleta', 'Martes 15, de Julián', 150000, 1]]
+  : [['Domicilios', 'Hoy, a Nequi', 35000], ['Arreglé una nevera', 'Ayer, de Marta', 120000, 1], ['Domicilios', 'Martes 29, a Nequi', 45000]]).map(([a, b, v, f]) => `<div class="hs-f"><span><b>${a}</b><small>${b}</small></span>${f ? FOTO : ''}<strong>${pesos(v)}</strong></div>`).join('')}<div class="hs-f hs-v"><span><b>Ver todo el historial</b></span>${FLECHA}</div></div></div>`;
+function llegado({ op = 1, fijo = false, hist = false }) {
+  if (hist) return (fijo ? sueldo({}) : llegado({ op }).replace('<span>Ver todo</span>', '')) + historial(fijo);
   if (fijo) {
     const linea = `<div class="or-arch or-mas"><b>Extra este mes</b><span style="display:flex;align-items:center;gap:6px"><b>$350.000</b>${FLECHA}</span></div>`;
     if (op === 1) return sueldo({}) + linea;
