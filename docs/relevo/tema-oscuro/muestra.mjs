@@ -32,6 +32,10 @@ try {
       await page.locator(pant.listo).first().waitFor();
       await asentar(page);
       if (process.env.MIRAR) console.log(n, await page.evaluate(anchoDeMas));
+      if (process.env.AXE) {
+        await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
+        for (const f of await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast'] } })).violations.flatMap((v) => v.nodes.map((x) => `${x.target.join(' ')} ${x.any[0]?.data?.contrastRatio} ${x.any[0]?.data?.fgColor} sobre ${x.any[0]?.data?.bgColor}`)))) console.log(process.env.NIVEL ?? '', n, f);
+      }
       await page.screenshot({ path: `${salida}/${n}--${op}.png`, animations: 'disabled', caret: 'hide' });
     } catch (e) { console.log(op, n, String(e.message).split('\n')[0]); }
     await ctx.close();
