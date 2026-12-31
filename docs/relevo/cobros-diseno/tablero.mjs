@@ -89,6 +89,20 @@ const FILAS = [
     ['S-inicio', 'Celular pequeño', 'El aviso no se corta.', { corriente: { saldo: 0, usado: 80000 }, w: 360, h: 740 }],
     ['S-deudas', 'Celular muy pequeño, en Deudas', 'El nombre y el valor caben.', { corriente: { saldo: 0, usado: 80000 }, w: 320, h: 640 }],
     ['S-detalle', 'Letra al 130 %', 'Nada se corta.', { corriente: { saldo: 0, usado: 80000 }, letra: 130 }]]],
+  ['llega', 'Le llega el sueldo que esperaba', [
+    ['I-ficha', 'Toca "Tu sueldo fijo"', 'Cuánto, cada cuánto y a qué cuenta. Si le llegó antes, lo marca aquí.', { v: 'cuentas', pago: { faltan: 3 } }],
+    ['I-hoy', 'Lo toca el día de pago', 'Finko no lo da por hecho: pregunta. Si pasa el día y no contesta, sigue preguntando.', { v: 'cuentas', pago: { faltan: 0 } }],
+    ['mis', 'Responde "Sí, completo"', 'Sube su cuenta y el total. La correa pasa al próximo sueldo. Se puede deshacer.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000, aviso: ['Te llegó el sueldo', 'Ahora hay $3.950.000', 'Bancolombia'] }],
+    ['I-otro', 'Le llegó otro valor', 'Lo escribe y dice si cambió para siempre.', { v: 'cuentas', pago: { faltan: 0 } }],
+    ['mis', 'Le llegó menos', 'Se anota lo que de verdad llegó. El próximo sigue igual.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3800000, aviso: ['Te llegó el sueldo', 'Ahora hay $3.800.000', 'Bancolombia'] }],
+    ['I-hoy', 'Celular muy pequeño', 'Las tres respuestas se ven sin deslizar.', { v: 'cuentas', pago: { faltan: 0 }, w: 320, h: 568 }]]],
+  ['nuevo', 'Anota un ingreso con el +', [
+    ['I-mas', 'Toca el + en Mis cuentas', 'Escoge qué anota. El valor y la cuenta se llenan en Registrar, como en Gasté.', { v: 'cuentas', pago: null }],
+    ['I-cada', 'Ya escribió cuánto y a dónde', 'Lo único nuevo: cada cuánto le llega.', { v: 'cuentas', pago: null }],
+    ['mis', 'Responde "Solo esta vez"', 'Una venta o un regalo: sube la cuenta y nada más.', { v: 'cuentas', pago: null, nequi: 670000, aviso: ['Te llegaron $250.000', 'Ahora hay $670.000', 'Nequi'] }],
+    ['I-dia', 'Responde "Cada mes"', 'Pregunta el día. El que se usó va de primero.', { v: 'cuentas', pago: null }],
+    ['mis', 'Queda su sueldo fijo', 'Aparece la correa con el próximo.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000 }],
+    ['I-cada', 'Celular muy pequeño', 'Las cinco respuestas caben.', { v: 'cuentas', pago: null, w: 320, h: 568 }]]],
   ['crear', 'Lo que se pregunta al crear una cuenta', [
     ['recibe', '¿Aquí le pagan?', 'Si dice que sí, al guardar Finko le ofrece anotar ese ingreso.', { cerrada: true }],
     ['exenta', 'Si es de ahorros', 'Tres respuestas y ninguna viene puesta. La ayuda sale si dijo que ahí le pagan.', { cerrada: true }],
@@ -159,6 +173,10 @@ const TABLEROS = [
     ['Hoy Finko no deja gastar más de lo que hay.', 'Esto solo cambia en una cuenta corriente con sobregiro. Las demás siguen igual.'],
     ['El botón verde es la otra cuenta.', 'Usar el sobregiro endeuda, así que va de segundo.'],
     ['Finko no dice cuánto cobra.', 'Cada banco pone sus intereses. La persona los anota si se los cobran.']] },
+  { archivo: 'Q-ingreso.dc.html', orden: ['oscuro', 'claro'], titulo: 'Cuando te llega dinero', filas: ['llega', 'nuevo'], encontre: [
+    ['Finko nunca suma el sueldo solo.', 'Pregunta si llegó. Si lo sumara sin preguntar, el total podría ser mentira.'],
+    ['Cuánto y a dónde se escriben en Registrar.', 'Ese dibujo lo lleva la cuenta de Carlos Mario. Aquí solo va lo que falta: cada cuánto y qué día.'],
+    ['Falta repartir lo que llegó.', 'Hoy "Distribuir mi ingreso" parece un formulario. Se dibuja aparte, en pasos cortos.']] },
   { archivo: 'Q-cobros.dc.html', titulo: 'Los cobros de la tarjeta', filas: ['palabras', 'cuota', 'cobros', 'mas', 'otros'], encontre: [
     ['Se sugiere lo que cambia rara vez.', 'La cuota de manejo, con su fecha, y la persona confirma. En los bancos sin valor comprobado, ella la escribe.'],
     ['Los demás valores son inventados.', 'Solo es real la cuota de Bancolombia Clásica. Los de otros bancos esperan tu visto.']] },
@@ -173,13 +191,13 @@ const NOCHE = process.env.FK_NOCHE ? await readFile(process.env.FK_NOCHE, 'utf8'
 
 /* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
 const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregiro', 'manejo'];
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const S = id[0] === 'S' && id !== 'S-entra', deudaS = ['S-inicio', 'S-deudas', 'S-detalle'].includes(id);
   const conLlave = (i) => (i === cuenta && llaves ? { datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Correo', valor: 'laura@ejemplo.com' }, { tipo: 'Alfanumérica', valor: '@laura123' }].slice(0, llaves) } } : {});
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : nivel, tema },
-    cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true, ...conLlave(0) }, ...(corriente ? [{ id: 'c3', nombre: 'Banco de Bogotá', banco: 'Banco de Bogotá', tipo: 'Corriente', saldo: 860000, activa: true, sinCuotaManejo: true, sobregiro: 500000, ...corriente, ...conLlave(1) }] : []), { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 1350000, activa: true, sinCuotaManejo: true, exenta4x1000: gmf, recibe, ...conLlave(corriente ? 2 : 1) }],
+    cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: nequi, activa: true, ...conLlave(0) }, ...(corriente ? [{ id: 'c3', nombre: 'Banco de Bogotá', banco: 'Banco de Bogotá', tipo: 'Corriente', saldo: 860000, activa: true, sinCuotaManejo: true, sobregiro: 500000, ...corriente, ...conLlave(1) }] : []), { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: ahorros, activa: true, sinCuotaManejo: true, exenta4x1000: gmf, recibe, ...conLlave(corriente ? 2 : 1) }],
     compromisos: S ? (deudaS ? [{ id: 'sg', tipo: 'deuda', subtipo: 'entidad', categoria: 'Libre inversión', descripcion: 'Sobregiro Banco de Bogotá', acreedor: 'Banco de Bogotá', montoTotal: 80000, saldoTotal: 80000, valorCuota: 80000, cuotaMensual: 80000, monto: 80000, diaPago: 2, frecuencia: 'Mensual', activo: true, tasa: 0, fechaCreacion: '2026-12-20' }] : []) : sinTarjetas ? [] : [...(bancos ? [['t3', 'Davivienda', 3000000, 85000, 620000], ['t4', 'Banco de Bogotá', 5000000, 310000, 2150000]].map(([i, b, cupoTotal, v, saldoTotal]) => ({ id: i, tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: b, acreedor: b, cupoTotal, saldoTotal, valorCuota: v, cuotaMensual: v, monto: v, diaPago: 12, diaCorte: 22, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-12-20' })) : []), ...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : corte, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
     gastos: vencida || S ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: id === 'ini' ? '2026-12-02' : '2026-12-10', cuentaId: 'c2' }] }));
   const ini = id === 'ini' || id === 'S-inicio';
@@ -209,8 +227,9 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   if (baja) await p.evaluate(() => { const b = [...document.querySelectorAll('.bols')].at(-1); b.style.scrollMarginBottom = '130px'; b.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (cara) await p.evaluate(() => document.querySelector('.tj-bot button:last-child').click());
   if (id === 'otro') await p.evaluate(() => document.querySelector('.tj .cuenta-card__pide').click());
+  if (aviso) await p.evaluate(async ([titulo, detalle, banco]) => (await import('/modules/ui/toast.js')).mostrarToast({ titulo, detalle, lugar: { banco }, accion: { texto: 'Deshacer', alTocar() {} } }), aviso);
   if (toca) await p.evaluate((s) => document.querySelector(s).click(), toca);
-  await p.waitForTimeout(id === 'otro' || toca ? 1300 : 350);
+  await p.waitForTimeout(id === 'otro' || toca || aviso ? 1300 : 350);
   const src = `data:image/png;base64,${(await p.screenshot()).toString('base64')}`;
   await c.close();
   return { src, w, h };

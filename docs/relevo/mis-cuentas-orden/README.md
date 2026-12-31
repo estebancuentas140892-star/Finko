@@ -35,3 +35,14 @@
 - "Repartir mi ingreso" queda adentro, al tocar el sueldo.
 
 **Lo que queda por mirar:** con varias cuentas, la fecha del sueldo queda abajo y hay que deslizar.
+
+## Cuando llega dinero
+
+Pedido por Esteban el 2026-12-31. **Falta su visto.** Dibujo: `pantallas.js`, ventanas `I-*`, en [cobros-diseno](../cobros-diseno/).
+
+- La correa se toca. Antes del pago muestra el sueldo, con "Ya me llegó" y "Cambiar estos datos". El día de pago pregunta "¿Ya te llegó el sueldo?".
+- **Finko nunca suma el sueldo solo:** espera la respuesta. Con otro valor, pregunta si los próximos también serán así.
+- Al confirmar suben la cuenta y el total, y la correa pasa al próximo. Se puede deshacer.
+- El + de esta sección pregunta qué se anota. El valor y la cuenta se escriben en Registrar (PR 281); lo nuevo es "¿Cada cuánto te llega?" y "¿Qué día te llega?". "Solo esta vez" no crea sueldo fijo.
+
+**Falta dibujar en Mis cuentas** (de [`mis-cuentas.md`](../mis-cuentas.md)): repartir lo que llegó, la sección vacía, corregir el saldo, archivar y volver a usar una cuenta, y dos ingresos fijos.
