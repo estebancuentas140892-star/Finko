@@ -1511,20 +1511,26 @@ ANTES DE ENTREGAR, ponla al lado de la imagen 1 y compara: ¿son la misma cabeza
 
 ## 48. "¿Dónde tienes tu dinero?", la expresión
 
-**El prompt 47 sí dio a Tino** ([así llegó](tino/donde/expresion-para-corregir.webp)): editar un dibujo bueno funciona mejor que pedir uno nuevo. A Esteban le gustó mucho más, pero quedó con la cara pensativa del dibujo anterior (2026-12-31). De paso se corrigen la correa, que parece doble, y la pelusa, que pasa del corte. **Se pega en el mismo chat.**
+**El prompt 47 sí dio a Tino:** editar un dibujo bueno funciona mejor que pedir uno nuevo. Primero quedó con la cara pensativa del dibujo anterior; después, con una boquita redonda y la mirada caída ([así va](tino/donde/expresion-para-corregir.webp)), y a Esteban no le gustó. **Escogió cara de tragedia** (2026-12-31), como la de su imagen de la idea: ojos muy abiertos, pupila pequeña y mandíbula caída. Es de comedia, por la billetera en la cabeza: el chiste es de Tino, nunca de la persona.
+
+**Se pega en un chat nuevo,** con el Tino de hoy y la cara de la idea (solo la tiene él).
 
 ```text
-Este sí es Tino. Edita esta misma imagen y cambia solo tres cosas. Todo lo demás queda idéntico: la cabeza, el hocico, las orejas, el cuerpo, los brazos, la billetera, los colores y el contorno.
+Edita la imagen 1 y cambia SOLO la expresión de la cara. Todo lo demás queda idéntico: la forma de la cabeza, el hocico largo, las orejas, el cuerpo, los brazos, la billetera, el carriel, la correa, la pelusa, los colores y el contorno grueso.
 
-1. LA EXPRESIÓN. Ahora se ve serio y molesto, y tiene que verse extrañado y tierno: acaba de voltear el carriel, no cayó nada y piensa "¿ah? ¡pero si yo lo guardé aquí!".
-- Las cejas: las dos levantadas y curvas, separadas de los ojos, una un poco más alta que la otra. La del ojo del fondo hoy baja hacia la nariz y lo hace ver bravo: esa es la que más cambia.
-- Los ojos: del mismo tamaño y en el mismo lugar, bien abiertos, con la pupila grande y el brillo, mirando el carriel. El párpado no los corta por abajo ni por arriba.
-- La boca: quita la línea larga que baja por el hocico. Pon una boca pequeña, entreabierta y redondeada, como cuando uno dice "¿ah?". Sin dientes y sin lengua.
-- No está triste, asustado, bravo ni sonriendo.
+Te adjunto dos imágenes:
+1. TINO (1-tino): es el personaje y la base que vas a editar.
+2. LA EXPRESIÓN (2-expresion): copia de ahí solo la emoción: los ojos, las cejas y la boca. Es otro animal: no copies su cabeza corta, su hocico, sus colores, su estilo a lápiz ni lo que lleva en la oreja.
 
-2. LA CORREA. Hoy parecen dos, una a cada lado, como las de un morral. Es una sola: sale de un lado del carriel, cuelga en una curva y termina en el otro lado.
+LA EMOCIÓN: tragedia de comedia. Tino volteó el carriel, no cayó nada y piensa "¡nooo, mi platica!". Es exagerado y da risa, porque tiene la billetera en la cabeza. No está llorando ni sufriendo de verdad.
 
-3. LA PELUSA Y LA CORREA quedan un poco más arriba del corte recto del cuerpo. Nada pasa más abajo de ese corte.
+- LOS OJOS: muy abiertos, con mucho blanco alrededor de la pupila. La pupila, pequeña: la mitad de la de ahora, con su brillo, completa y mirando al carriel. No toca el borde de abajo. El contorno del ojo queda del mismo tamaño y en el mismo lugar. Sin párpados caídos.
+- LAS CEJAS: las dos muy arriba, lejos de los ojos, con la punta de adentro levantada, como de "¡ay, no!". Ninguna baja hacia la nariz.
+- LA BOCA: abierta y grande, con la mandíbula caída y las puntas hacia abajo. Se abre en la parte de abajo del hocico, desde la mitad hacia el cuello, donde un guatín abre la boca. Adentro, oscuro, con un poco de lengua rosada. Sin dientes. No es la boquita redonda de ahora.
 
-Entrégame una sola imagen PNG, de 2000 px de alto o más, con fondo transparente. Antes, ponla al lado de esta y compara: solo deben cambiar la expresión, la correa y la pelusa.
+La emoción se tiene que entender en un segundo, aunque el dibujo se vea pequeño en un celular.
+
+NO CAMBIES el largo ni la punta del hocico para abrir la boca: solo baja la mandíbula. La mandíbula no toca el carriel.
+
+Entrégame una sola imagen PNG, de 2000 px de alto o más, con fondo transparente. Antes, ponla al lado de la imagen 1 y compara: ¿sigue siendo el mismo Tino y solo cambió la cara?
 ```
