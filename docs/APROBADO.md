@@ -44,8 +44,8 @@
   - Claude nunca lo dibuja: entrega boceto y prompt. El usuario lo dibuja, uno a la vez.
   - 2026-12-29. Primero, entrañable. Actúa según el lugar, también con la cara; lo gracioso, solo cuando haga falta, sin burlarse de nadie. "¿Dónde tienes tu dinero?", [el de Esteban](aprobado/tino-donde.jpg), falta en la app. En la app: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada la escena de Me llegó: ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice qué cambió, con el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
-- **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el carro, la palma estirada en Me llegó, y otra pose en "¿Qué quieres anotar?": es la de hoy, corregida.
-- **Sigue:** lo último de cada ventana (2026-12-30): primero la información; después se ve si cabe y dónde. De a uno: Me llegó, Presté y Transferí (falta su visto de esas). **Primero,** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md).
+- **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en Carro, la palma estirada en Me llegó, otra pose en "¿Qué quieres anotar?": es la de hoy, corregida.
+- **Sigue:** lo último de cada ventana (2026-12-30): primero la información; después se ve si cabe y dónde. De a uno: Me llegó, Presté y Transferí (falta su visto). **Primero,** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md).
 
 ---
 

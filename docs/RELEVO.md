@@ -57,7 +57,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros (PR 322 y 328). El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
 
-### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:15 a. m.)
+### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
