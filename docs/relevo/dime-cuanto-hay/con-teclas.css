@@ -222,3 +222,9 @@ html[data-teclado] body:not(.kid) #onboarding[data-open]:has(.op2)~.bandeja--flo
 /* Con aviso o con el total, Tino se asoma por detras de la casilla: la libreta no tapa el texto y no queda en el aire. */
 html[data-teclado] body:not(.kid) .op2.op2:has(.pu-falta,.pu-total:not([hidden]),#lugar-nombre) .pu__tino.pu__tino.pu__tino{--posa:-2px!important}
 html[data-teclado] body:not(.kid) .op2.op2:has(.pu-falta,.pu-total:not([hidden]),#lugar-nombre) .pu__tino.pu__tino>img:last-child{display:none!important}
+/* La caneca con tapa abierta (Esteban, 2026-12-31), en metal como Volver. Su dibujo: caneca.svg */
+body{--c1:#0f3829;--c2:#2a7257;--c3:#0f3829;--cb:0 1px 0 rgb(248 255 238/.7)}
+body:not(.light-theme){--c1:#b9c4ce;--c2:#fff;--c3:#aab6c2;--cb:0 1.5px 1px rgb(0 0 0/.6)}
+.pu-dato:has(.pu-falta){--c1:#4a2b00;--c2:#7c4d0c;--c3:#4a2b00;--cb:0 1px 0 rgb(255 240 214/.5)}
+body:not(.light-theme) .pu-dato:has(.pu-falta){--c1:#ecc987;--c2:#fff0cf;--c3:#e3bd78;--cb:0 1.5px 1px rgb(0 0 0/.6)}
+html[data-teclado] body:not(.kid) .op2.op2.op2.op2 .pu-abierto__quitar.pu-abierto__quitar svg.caneca.caneca{width:31px!important;height:31px!important;fill:url(#cqg)!important;stroke:none!important;filter:drop-shadow(var(--cb))!important}
