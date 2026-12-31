@@ -142,10 +142,10 @@
 - **Estado:** en diseño
 - **Aprobado:**
   - 2026-12-27. Cada cuenta y tarjeta, con los colores de su banco, montadas como en una billetera ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
-  - 2026-12-31. Jean con tres bolsillos ("Me llegó", por semanas), billetera de cuero, pestañas, billetes según el valor y el sueldo que se acerca ([detalle](relevo/mis-cuentas-orden/README.md)). Falta su visto.
+  - 2026-12-31. Jean con tres bolsillos ("Me llegó", por semanas), billetera de cuero, pestañas, billetes por valor y el sueldo que se acerca ([detalle](relevo/mis-cuentas-orden/README.md)).
   - 2026-12-23. La tarjeta de crédito es un medio de pago ([pedido](relevo/tarjeta-de-credito.md)).
-  - 2026-12-30. Tarjeta [mate](relevo/tarjetas-ideas/README.md) ([imagen](aprobado/mis-cuentas-tarjeta.jpg)), y sus datos, los cobros y la llave de Bre-B ([detalle](relevo/cobros-de-la-tarjeta.md)). Falta su visto.
-- **Sigue:** su turno. El pedido: [`mis-cuentas.md`](relevo/mis-cuentas.md).
+  - 2026-12-30. Tarjeta [mate](relevo/tarjetas-ideas/README.md) ([imagen](aprobado/mis-cuentas-tarjeta.jpg)), sus datos, los cobros y la llave ([detalle](relevo/cobros-de-la-tarjeta.md)). Falta el visto de todo.
+- **Sigue:** su turno, desde ese [detalle](relevo/mis-cuentas-orden/README.md).
 
 ## 14. Movimientos
 

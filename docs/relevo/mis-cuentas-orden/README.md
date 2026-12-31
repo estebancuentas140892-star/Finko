@@ -1,6 +1,6 @@
 # El orden de Mis cuentas
 
-> **Para qué sirve este archivo:** cómo se ordena y se ve la sección, según lo que escogió Esteban el 2026-12-30 y el 31. Escogido no es aprobado: nada está programado.
+> **Para qué sirve este archivo:** cómo se ordena y se ve la sección, según lo que escogió Esteban el 2026-12-30 y el 31. Escogido no es aprobado: nada está programado. **En pausa** (Esteban, 2026-12-31): la revisa cuando termine Primera impresión.
 
 **Escogido** (se ve en [`orden.js`](orden.js), que usa [`cobros-diseno`](../cobros-diseno/)):
 
@@ -30,7 +30,12 @@
 
 **Descartado:** arriba, el cuero azul o café, el paisaje, el estuche de monedas y el cajero. Para señalar el bolsillo, el parche, la marquilla y la placa. En el sueldo, el gancho dorado, los billetes en abanico, la fecha sobre los billetes, la billetera pequeña, el bolsillo, el carriel, el sobre, el almanaque, las monedas, el camino del mes y la línea amarilla. En los íconos, marranito, libreta, mata, mochila, tienda y celular. Los nombres "Lo tuyo", "Débito" y "Prestado".
 
-**Siguiente paso:** esperar que lo revise en el lienzo (tablero `Q-orden`) y diga "aprobado".
+**Siguiente paso, cuando Esteban retome:**
+
+1. Que revise los ocho cuadros en el lienzo, "Otras ventanas". El de "Cuando te llega dinero" y el de "Mover, repartir, corregir y dejar de usar" son propuesta de Claude y no los ha comentado.
+2. Mostrarle los íconos de Ahorros y Corrientes, y la tabla de lo que cobra cada banco ([cobros](../cobros-de-la-tarjeta.md)), que aprueba él.
+3. Preguntarle si está de acuerdo con que los traslados entre cuentas propias no sumen para la renta (ADR 404, D4).
+4. Con su "aprobado": ADR (el sobregiro es excepción al 163), programar, probar en los tres niveles y publicar. Ahí se corrigen BUG-069 y BUG-071, y Privacidad nombra las llaves de Bre-B y el vencimiento (PR 303).
 
 **Propuesto por Claude, sin respuesta:**
 
@@ -68,15 +73,15 @@ Pedido por Esteban el 2026-12-31: consultar qué día le pagaron y guardar la fo
 
 Esteban vio el 2026-12-31 un aviso anterior. Ahora salen de la rama del PR 309, que no está en la app: el aviso del [ADR 391](../../DECISIONS/391-el-aviso-del-color-del-lugar.md) (D6 a D9) y la X en la esquina (394 D21). Volver es la esquina de enfrente. Un traslado entre dos cuentas va en verde.
 
-**Para tomar las fotos,** correr `tablero.mjs` desde una copia con esa rama unida, hasta que se publique. Esa copia lleva también el `styles/claro.css` de esta rama: si no, las ventanas que salen desde Gasté, Inicio o Deudas quedan con el verde de antes.
+**Para tomar las fotos,** correr `tablero.mjs` desde una copia con esa rama unida, hasta que se publique. Esa copia lleva también el `styles/claro.css` de `main`: si no, las ventanas que salen desde Gasté, Inicio o Deudas quedan con el verde de antes.
 
 ## El fondo de día, crema con durazno
 
-Escogido por Esteban el 2026-12-31, 9:22 a. m., sin la luz nocturna del computador y viéndolo junto a los otros: `#eed8ba`, la mitad entre la crema `#e2dac6` y el durazno `#fbdaaf`. Reemplaza el verde de la app (`#e2e9df`). **Falta su visto.**
+Escogido por Esteban el 2026-12-31, 9:22 a. m., sin la luz nocturna del computador y viéndolo junto a los otros: `#eed8ba`, la mitad entre la crema `#e2dac6` y el durazno `#fbdaaf`. Reemplazó el verde de la app (`#e2e9df`). **En la app.**
 
 - Las casillas pasan a marfil (`#fffaf3`). Bancos, billetes, jean y cuero no cambian. La franja verde `#a9d3a0` entre las dos partes se queda.
 - Está en `orden.js` y en los ocho cuadros de Mis cuentas del lienzo.
-- **La calculadora** lleva el mismo fondo, sin dorado ([valores](../teclado-fondo-de-dia/README.md)). Las demás ventanas siguen en verde.
+- **La calculadora** lleva el mismo fondo, sin dorado ([valores](../teclado-fondo-de-dia/README.md)). En la app desde el SW v1196 ([ADR 406](../../DECISIONS/406-el-fondo-de-dia.md)).
 - **Descartado:** verde, guayaba, crema sola, durazno solo y cremas más oscuras.
 
 ## Mover, repartir, corregir y dejar de usar

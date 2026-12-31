@@ -54,7 +54,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 | | Qué |
 |---|---|
 | **Publicado** | el tema oscuro "Azul y piedra" y el fondo de día crema con durazno (SW v1196) |
-| **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros (PR 322 y 328). El dato para pagar (PR 323). Fijos (PR 150) |
+| **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
@@ -119,7 +119,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Oscuro, en la app ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### Mis cuentas (cuenta de Esteban)
-- **PR 322,** rama `claude/project-thread-c3kyib`. Sin programar. En el lienzo, "Otras ventanas", ocho cuadros, con "Me llegó". **En pausa:** la revisa tras Primera impresión. Las tarjetas, PR 328. **Error de hoy:** BUG-071.
+- **En pausa** hasta terminar Primera impresión. Dibujada completa: ocho cuadros en el lienzo, "Otras ventanas". Sin programar. **Para seguir:** [qué se escogió y qué falta](relevo/mis-cuentas-orden/README.md). Muestras de tarjetas: PR 328. **Error de hoy:** BUG-071.
 - **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube.
 - **La renta:** pasar dinero entre cuentas propias no suma como consignación (ADR 404, D4). **Se espera** si está de acuerdo.
 
