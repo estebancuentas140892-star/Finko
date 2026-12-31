@@ -89,6 +89,7 @@ const CSS = `
 .zz-cuenta p b{font-weight:600;white-space:nowrap}
 .zz-cuenta p:last-child{margin:6px -18px 0;padding:10px 18px;background:var(--fk-pz-suave);font-weight:600}
 .zz-cuenta p:last-child b{font-size:1.625rem;font-weight:800;letter-spacing:-.03em}
+.zz-partes{display:grid;gap:14px;padding:16px 18px;border-radius:28px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary)}.zz-partes p{display:flex;justify-content:space-between;margin:0 0 6px;font-size:1rem}.zz-partes i{display:block;height:10px;border-radius:5px;background:var(--fk-pz-suave)}.zz-partes u{display:block;height:100%;border-radius:5px;background:currentColor}.zz-partes small{display:block;margin-top:4px;font-size:.875rem;color:var(--fk-text-secondary)}
 .zz-rot{margin:0 6px -4px;font-size:.875rem;color:var(--fk-text-secondary)}
 .zz-cifra{text-align:center;padding:4px 0 6px}
 .zz-cifra strong{display:block;font-size:3rem;line-height:1.05;font-weight:800;letter-spacing:-.045em;color:var(--fk-text-primary)}
@@ -180,6 +181,15 @@ export function pantalla(id) {
     mas: { t: '¿Qué quieres anotar?', s: 'En Mis cuentas', c: lista([['i-me-llego', 'Me llegó dinero', 'Sueldo, una venta'], ['i-transferi', 'Pasé dinero', 'Entre tus cuentas'], ['i-cuentas', 'Una cuenta o tarjeta', 'Banco, billetera o crédito']].map(([ico2, t, x]) => fila({ ico: ico2 }, t, x, 'mis')).join('')) },
     cada: { t: '¿Cada cuánto te llega?', s: '$2.600.000 a Bancolombia', c: opciones('Solo esta vez', 'Cada mes', 'Cada quincena', 'Cada semana', 'Otra') },
     dia: { t: '¿Qué día te llega?', s: 'Cada mes', atras: 'I-cada', c: opciones('El 30', 'El último día del mes', 'Otro día') },
+  }[cual];
+  if (op === 'T') return {
+    que: { t: '¿Qué hiciste con el dinero?', s: 'Salió de una de tus cuentas', c: opciones('Lo pasé a otra cuenta mía', 'Le pagué algo a alguien', 'Le presté a alguien') },
+    falta: { t: 'No te alcanza en Nequi', s: 'Escoge cómo seguir', c: suma({ cuenta: [['Quieres pasar', '$600.000'], ['Tienes', '$420.000'], ['Te faltan', '$180.000']] }), p: `<button class="btn btn-primary" ${ir('mis')}>Pasar solo $420.000</button><button class="zz-solo" ${ir('mis')}>Escoger otra cuenta</button>` },
+    cajero: { t: '¿Te cobró el cajero?', s: 'Sacaste $100.000 de Bancolombia', c: opciones('No me cobró', 'Sí, escribo cuánto', 'No sé, lo miro después') },
+  }[cual];
+  if (op === 'E') return {
+    parte: { t: 'Cómo se reparte tu dinero', s: 'En total tienes $1.850.000', c: `<div class="zz-partes">${[['Bancolombia', 1350000, 73], ['Nequi', 420000, 23], ['Efectivo', 80000, 4]].map(([a, v, n]) => `<div><p><b>${a}</b><span>${pesos(v)}</span></p><i><u style="width:${n}%"></u></i><small>${n} de cada $100</small></div>`).join('')}</div>`, p: listo() },
+    cobros: { t: 'Lo que te cobraron en 2026', s: 'Por tus cuentas', c: `${suma({ cuenta: [['Cuota de manejo', '$144.000'], ['4x1000', '$68.000'], ['Cajeros', '$21.000'], ['En total', '$233.000']] })}<p class="zz-t" style="margin:4px 6px 0">Es lo que anotaste. La cuota de manejo es lo que más pesa: pregúntale a tu banco cómo no pagarla.</p>`, p: listo() },
   }[cual];
   if (op === 'R') return {
     plan: { t: 'Reparte tus $2.600.000', s: 'Con lo que tienes anotado', c: `${suma({ cuenta: [['Tus pagos de este mes', '$1.140.000'], ['Para guardar', '$260.000'], ['Para gastar', '$1.200.000']] })}<p class="zz-t" style="margin:4px 6px 0">Son unos $40.000 al día hasta el próximo sueldo.</p>`, p: `<button class="btn btn-primary" ${ir('mis')}>Así está bien</button><button class="zz-solo" ${ir('R-cuanto')}>Cambiar lo que guardo</button>` },

@@ -112,6 +112,18 @@ const FILAS = [
     ['mis', 'Da clases y tiene un sueldo', 'La correa muestra el que llega primero. El otro, en una línea.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
     ['D', 'Toca la correa', 'Ve los dos y cuánto suman al mes. Toca uno para cambiarlo.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
     ['mis', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' }, w: 320, h: 900 }]]],
+  ['mueve', 'Transferir y retirar', [
+    ['T-que', 'Toca "Transferir"', 'Cada respuesta va a su lugar: otra cuenta, un gasto o Me deben. Cuánto y a dónde se escribe en Registrar.', { v: 'cuentas' }],
+    ['T-falta', 'No le alcanza', 'Dice cuánto falta y ofrece pasar lo que sí tiene.', { v: 'cuentas' }],
+    ['mis', 'Pasó $200.000 a otra cuenta', 'Baja una y sube la otra. El total no cambia.', { v: 'cuentas', nequi: 220000, ahorros: 1550000, aviso: ['Pasaste $200.000', 'De Nequi a Bancolombia', 'Bancolombia'] }],
+    ['T-cajero', 'Toca "Retirar"', 'Ya escribió cuánto. Lo único que falta es si le cobraron.', { v: 'cuentas' }],
+    ['mis', 'El cajero le cobró $7.000', 'El efectivo sube $100.000 y la cuenta baja $107.000.', { v: 'cuentas', ahorros: 1243000, efectivo: 180000, aviso: ['Sacaste $100.000', 'El cajero cobró $7.000', 'Bancolombia'] }],
+    ['T-falta', 'Celular muy pequeño', 'Los dos botones se ven sin deslizar.', { v: 'cuentas', w: 320, h: 568 }]]],
+  ['avanzado', 'Lo que suma Avanzado', [
+    ['mis', 'Baja hasta el final', 'Dos líneas más. En Principiante e Intermedio no salen.', { v: 'cuentas', nivel: 'avanzado', avanzado: true, fondo: true }],
+    ['E-parte', 'Toca la primera', 'Cuánto hay en cada lugar y qué parte es.', { v: 'cuentas', nivel: 'avanzado', avanzado: true }],
+    ['E-cobros', 'Toca la segunda', 'Lo que se le fue en cobros, y cuál pesa más.', { v: 'cuentas', nivel: 'avanzado', avanzado: true }],
+    ['E-cobros', 'Celular muy pequeño', 'El total y el botón se ven sin deslizar.', { v: 'cuentas', nivel: 'avanzado', avanzado: true, w: 320, h: 568 }]]],
   ['reparte', 'Repartir lo que llegó', [
     ['mis', 'Confirma que le llegó el sueldo', 'El aviso ofrece repartirlo. Si no quiere, lo deja pasar.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000, aviso: ['Te llegó el sueldo', 'Ahora hay $3.950.000', 'Bancolombia', 'Repartirlo'] }],
     ['R-plan', 'Toca "Repartirlo"', 'Ya viene hecho con sus pagos. Acepta o cambia lo que guarda.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000 }],
@@ -207,7 +219,7 @@ const TABLEROS = [
     ['Finko nunca suma el sueldo solo.', 'Pregunta si llegó. Si lo sumara sin preguntar, el total podría ser mentira.'],
     ['Cuánto y a dónde se escriben en Registrar.', 'Ese dibujo lo lleva la cuenta de Carlos Mario. Aquí solo va lo que falta: cada cuánto y qué día.'],
     ['Repartir va en el cuadro que sigue.', 'Se ofrece en el aviso, al confirmar que el sueldo llegó.']] },
-  { archivo: 'Q-manejar.dc.html', orden: ['oscuro', 'claro'], titulo: 'Repartir, corregir y dejar de usar', filas: ['reparte', 'corrige', 'archiva'], encontre: [
+  { archivo: 'Q-manejar.dc.html', orden: ['oscuro', 'claro'], titulo: 'Mover, repartir, corregir y dejar de usar', filas: ['mueve', 'reparte', 'corrige', 'archiva', 'avanzado'], encontre: [
     ['Repartir ya viene hecho.', 'Hoy parece un formulario. Aquí Finko propone con sus pagos y la persona solo cambia lo que guarda.'],
     ['Finko no mueve el dinero del banco.', 'Repartir es un plan. Pagar y pasar el dinero lo hace la persona.'],
     ['"Archivar" pasa a "Ya no la uso".', 'Se entiende mejor. Eliminar para siempre queda adentro de esa lista, con su confirmación.']] },
@@ -225,7 +237,7 @@ const NOCHE = process.env.FK_NOCHE ? await readFile(process.env.FK_NOCHE, 'utf8'
 
 /* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
 const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregiro', 'manejo'];
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null, vacia = false, una = false, muchas = false, soloBanco = false } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null, vacia = false, una = false, muchas = false, soloBanco = false, avanzado = false, fondo = false } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const S = id[0] === 'S' && id !== 'S-entra', deudaS = ['S-inicio', 'S-deudas', 'S-detalle'].includes(id);
@@ -257,7 +269,8 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   else if (!cerrada) await p.evaluate((i) => document.querySelectorAll('.cuenta-card--tarjeta .list-item__detalle')[i].click(), abre);
   await p.waitForTimeout(600);
   if (!vence) await p.evaluate(() => { document.documentElement.dataset.sinVence = '1'; });
-  if (!ini && !S) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || id[0] === 'A' || id[0] === 'S' || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas, vacia }]);
+  if (!ini && !S) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || id[0] === 'A' || id[0] === 'S' || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas, vacia, avanzado }]);
+  if (fondo) await p.evaluate(() => { const u = [...document.querySelectorAll('.or-mas')].at(-1); u.style.scrollMarginBottom = '130px'; u.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (baja) await p.evaluate(() => { const b = [...document.querySelectorAll('.bols')].at(-1); b.style.scrollMarginBottom = '130px'; b.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (cara) await p.evaluate(() => document.querySelector('.tj-bot button:last-child').click());
   if (id === 'otro') await p.evaluate(() => document.querySelector('.tj .cuenta-card__pide').click());

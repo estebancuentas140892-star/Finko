@@ -47,10 +47,12 @@ Pedido por Esteban el 2026-12-31. **Falta su visto.** Dibujo: `pantallas.js`, ve
 
 - **Dos ingresos fijos:** la correa muestra el que llega primero y nombra el otro. Al tocarla salen los dos.
 
-## Repartir, corregir y dejar de usar
+## Mover, repartir, corregir y dejar de usar
 
-Dibujado el 2026-12-31, propone Claude. **Falta su visto.** Ventanas `R-*` y `K-*`.
+Dibujado el 2026-12-31, propone Claude. **Falta su visto.** Ventanas `T-*`, `R-*`, `K-*` y `E-*`.
 
+- **Transferir** pregunta qué hizo con el dinero: otra cuenta, un pago o un préstamo. **Retirar** pregunta si el cajero cobró. Cuánto y a dónde, en Registrar (PR 281). Si no alcanza, ofrece pasar lo que hay.
+- **Avanzado** suma dos líneas al final: cómo se reparte su dinero y lo que le cobraron en el año, solo con lo que anotó.
 - **Repartir** se ofrece en el aviso, al confirmar el sueldo. Viene hecho: pagos del mes, lo que guarda y lo que queda para gastar. Solo cambia lo que guarda y para qué. Si no alcanza, no sugiere guardar: lleva a ordenar los pagos. Reemplaza "Distribuir mi ingreso". Finko no mueve el dinero del banco.
 - **Corregir el saldo:** el lápiz junto al valor. Si sabe qué pasó, queda anotado; si no, se corrige y ya.
 - **"Ya no la uso"** reemplaza "Archivar", en "Mi cuenta". Si la cuenta tiene dinero, pregunta qué pasó con él. Al pie dice cuántas ya no usa, para volver a usarlas.
