@@ -45,3 +45,4 @@
 
 1. **Cada dibujo que llegue** se mide y va al lienzo; con el visto ahí, a la app ([cómo](dibujos-de-tino.md)).
 2. Cuando el usuario diga que Primera impresión quedó lista, sigue Inicio.
+3. **Ya en la app,** se borra la [copia temporal](https://claude.ai/artifact/FtMcQieN5Rfk9gdfCTfoPM) de las 237 imágenes que salieron del lienzo el 2026-12-31. Es de la cuenta de Esteban.
