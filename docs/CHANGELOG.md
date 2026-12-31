@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2026-12-30.
+> Revisado: 2026-12-31.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,21 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2026-12)
+
+### feat(aspecto): OSC.1, el tema oscuro "Azul y piedra" · 2026-12-31
+
+SW v1195. [ADR 405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `styles/oscuro.css` va después de `claro.css`: solo cambia valores, sin piezas nuevas. El computador y el niño no lo cargan en sus reglas.
+- Se aclararon los colores que sobre piedra quedaban en menos de 4,5 a 1.
+- La separación, la letra y el celular acostado de la primera vez quedan en el lienzo: entran con sus PR.
+
+### feat(analisis): el tope de ingresos para declarar renta, por año · 2026-12-30
+
+SW v1194. [ADR 404](DECISIONS/404-el-tope-de-renta-desde-2027.md). Ley 2646 de 2026, artículo 54.
+
+- 1.040 UVT desde el año 2027; lo de 2026 sigue en 1.400. Los otros topes no cambian.
+- La ley no dice el año: sale del artículo 338 de la Constitución.
 
 ### fix(mis-cuentas): entre cuentas propias no hay 4x1000 · 2026-12-30
 

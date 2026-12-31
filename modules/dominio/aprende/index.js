@@ -33,7 +33,7 @@ import {
   resultadoUbicacion, aplicarUbicacion,
 } from './logic.js';
 import { modeloAplica } from './aplica.js';
-import { UVT, TOPES_RENTA_UVT, ANIO_VIGENTE } from '../../core/constants.js';
+import { UVT, topesRentaUVT, ANIO_VIGENTE } from '../../core/constants.js';
 import { f } from '../../infra/utils.js';
 import { renderRuta, htmlLeccion, htmlResultadoControl, htmlSiguientePaso, htmlOfertaLeccion } from './view.js';
 import { montosOcultos } from '../../infra/privacidad.js';
@@ -108,7 +108,8 @@ const _sinMovimiento = () => window.matchMedia?.('(prefers-reduced-motion: reduc
 const _VALORES_LEGALES = {
   uvt: f(UVT),
   exento4x1000: f(350 * UVT),
-  topeRenta: f(TOPES_RENTA_UVT.ingresosBrutos * UVT),
+  topeRentaUVT: topesRentaUVT().ingresosBrutos.toLocaleString('es-CO'),
+  topeRenta: f(topesRentaUVT().ingresosBrutos * UVT),
   anio: String(ANIO_VIGENTE),
 };
 

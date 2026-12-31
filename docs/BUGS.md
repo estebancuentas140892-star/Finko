@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-28 (cinco abiertos: dos de anotar, uno del plan de deudas, uno del computador y uno de Mis cuentas).
+> Revisado: 2026-12-30 (seis abiertos: dos de anotar, uno del plan de deudas, uno del computador y dos de Mis cuentas).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-069`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-071`.
 
 ---
 
@@ -88,4 +88,14 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Archivo   : `styles/components/domain.css`, `index.html`
 - Función   : `.tesoreria-informativo:not(:has(...))`
 - Líneas    : 2497 y 1334
+- Secciones : Mis cuentas
+
+### BUG-071 - Una cuenta corriente de un banco fuera de la lista no se puede marcar como corriente
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : en Mis cuentas, al crear una cuenta con "Otro" banco solo se puede escoger "Ahorros" u "Otro". Una corriente queda como "Otro", y Finko pregunta si es exenta del 4x1000. Si la persona dice que sí, no se lo descuenta, y una corriente sí lo paga.
+- Causa     : `TIPOS_POR_CLASE.otro` no trae "Corriente". Arreglo: agregarlo. Va con el diseño nuevo de Mis cuentas.
+- Archivo   : `modules/core/constants.js`
+- Función   : `TIPOS_POR_CLASE`
+- Líneas    : 570
 - Secciones : Mis cuentas

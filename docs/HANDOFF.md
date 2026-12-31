@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-30. Última tarea cerrada: sin 4x1000 entre cuentas propias. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-31. Última tarea cerrada: el tema oscuro. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,23 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9292/9292 de unidad (2026-12-30, SW v1192) |
-| Tests E2E | 1.595/1.595 y 1 omitida (SW v1192). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9309/9309 de unidad (2026-12-31, SW v1195) |
+| Tests E2E | 1.593/1.593 y 3 omitidas (SW v1195). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **5** (BUG-052, 060, 065, 068 y 069). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **6** (BUG-052, 060, 065, 068, 069 y 071). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**El tema oscuro "Azul y piedra" - 2026-12-31**
+En todo el teléfono ([ADR 405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). SW v1195.
+
+**El tope de renta desde 2027 - 2026-12-30**
+Ingresos de 1.040 UVT ([ADR 404](DECISIONS/404-el-tope-de-renta-desde-2027.md)). SW v1194.
 
 **Sin 4x1000 entre cuentas propias - 2026-12-30**
 Desde 2027, por la Ley 2646 ([ADR 403](DECISIONS/403-entre-cuentas-propias-no-hay-4x1000.md)). SW v1193.
@@ -37,12 +43,6 @@ La cifra de arriba suma lo que quedó sin pagar de otros meses ([ADR 402](DECISI
 
 **"Entrar con tu familia" con el paisaje - 2026-12-30**
 Casillas hundidas, los tres pasos con dibujo y las teclas sobre verde ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1190.
-
-**Al abrir por primera vez, y el triángulo pequeño - 2026-12-30**
-Inicio ya no se asoma ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D15). SW v1190.
-
-**Finko abre como el celular - 2026-12-30**
-Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189 y v1191.
 
 ---
 

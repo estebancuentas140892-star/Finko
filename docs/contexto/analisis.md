@@ -88,6 +88,7 @@
 - **Casos no ejercitados:** el score en bandas excelente, buena y crítica (se revisó ajustada); un criterio de renta en estado "supera"; el aviso de vigencia de la UVT; el panel con 10+ categorías; `proyectarPatrimonio` existe en `logic.js` y no aparece en el panel, y nadie averiguó si está desconectada a propósito.
 
 **Cambios realizados**:
+- 2026-12-30 ([ADR 404](../DECISIONS/404-el-tope-de-renta-desde-2027.md)): el tope de ingresos de la renta sale por año (`topesRentaUVT()`): 1.040 UVT desde 2027.
 - 2026-12-27 COL.1 ([ADR 365](../DECISIONS/365-un-color-una-sola-idea.md)): "Gastos fijos" y "Deudas" llevan el sello y la barra de su parte.
 - 2026-12-24 (**BUG-044**, [ADR 303](../DECISIONS/303-la-salud-se-mide-con-meses-completos.md)): el primer gasto del mes ya no mueve la salud; sin deudas, Deuda es 100; Control dice lo que mide.
 - 2026-12-23 ([ADR 295](../DECISIONS/295-errores-pequenos-de-la-revision.md) D1 y D7): "Lo que tienes" cuenta metas y reservas completas sin usar (`metasSinUsar()`, `apartadosActivos()`); la renta suma las compras con tarjeta.

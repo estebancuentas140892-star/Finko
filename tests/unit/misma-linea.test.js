@@ -77,6 +77,7 @@ describe('el mismo diseño', () => {
     'styles/factura-viva.css': 2,
     'styles/identidad.css': 36,
     'styles/inicio.css': 1,
+    'styles/oscuro.css': 26,
     'styles/primer-uso.css': 4,
     'styles/tarjetas-de-banco.css': 6,
   };
