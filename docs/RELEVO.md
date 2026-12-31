@@ -114,7 +114,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los temas de toda la app (cuenta de Esteban)
-- **El fondo de día cambió para todos:** crema con durazno ([406](DECISIONS/406-el-fondo-de-dia.md)). Escogido, sin publicar: `styles/claro.css` de la rama `claude/project-thread-c3kyib`.
+- **El fondo de día cambió para todos:** crema con durazno ([406](DECISIONS/406-el-fondo-de-dia.md)). Escogido, sin publicar: `styles/claro.css` de la rama `claude/project-thread-c3kyib`. Falta `--fk-saludo-abajo` (themes.css), aún verde arriba.
 - Oscuro, en la app ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### Mis cuentas (cuenta de Esteban)

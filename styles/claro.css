@@ -56,4 +56,10 @@
   body.light-theme:not(.kid) .mini-hoja__panel,
   body.light-theme:not(.kid) .pu-hoja,
   body.light-theme:not(.kid) .pu-cuadro { background: var(--fondo); }
+
+  /* Acostado, el fondo va en su mitad curva: así se ve la franja entre las dos (ADR 405 D7). */
+  @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+    body.light-theme:not(.kid) .primer-uso .pu > .pu-cuadro { background: none; }
+    body.light-theme:not(.kid) .primer-uso .pu > .pu-cuadro.pu-cuadro::before { background: var(--fondo); }
+  }
 }
