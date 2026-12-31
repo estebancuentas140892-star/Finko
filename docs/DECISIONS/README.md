@@ -397,3 +397,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 399 | [Finko abre como el celular](399-finko-abre-como-el-celular.md) | Aceptado (reemplaza D6 del 392; cambia D4 del 370) |
 | 405 | [El tema oscuro, "Azul y piedra"](405-el-tema-oscuro-azul-y-piedra.md) | Aceptado, falta en la app D3 a D11 (cambia D22 del 381; completa el 360 y el 392) |
 | 406 | [El fondo de día, crema con durazno](406-el-fondo-de-dia.md) | Vigente (cambia D1 del 360) |
+| 407 | ["Decir tu nombre", como llegó a la app](407-decir-tu-nombre-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza D4 del 399) |

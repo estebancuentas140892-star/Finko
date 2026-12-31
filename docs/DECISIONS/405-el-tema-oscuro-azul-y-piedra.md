@@ -44,5 +44,5 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 
 ## Consecuencias
 
-- En la app: D1 y D2, desde el SW v1195. **D3 a D18 están en el lienzo:** entran con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
+- En la app: D1 y D2, desde el SW v1195. **En "¿Cómo te llamas?"**, D3, D8 a D11, D15, D16 y D18, desde el v1197 ([407](407-decir-tu-nombre-en-la-app.md)). **Lo demás de D3 a D18 está en el lienzo:** entra con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
 - Un color nuevo se prueba en `portadas.test.js` sobre el azul y sobre la piedra.
