@@ -122,7 +122,7 @@ const FILAS = [
     ['mis', 'Nombres largos y valores altos', 'El nombre baja de renglón y el valor sale completo.', { v: 'ingresos', ingresos: 'largo' }],
     ['mis', 'Celular muy pequeño', 'Los tres bolsillos caben sin cortarse.', { v: 'ingresos', w: 320, h: 640 }],
     ['mis', 'Letra al 130 %', 'Nada se corta.', { v: 'ingresos', letra: 130 }]]],
-  ['prueba', 'Tres maneras', ['calendario', 'personas', 'semanas'].map((ingresos) => ['mis', '', '', { v: 'ingresos', ingresos, h: 873 }])],
+  ['prueba', 'Tres maneras', ['monedas', 'pared', 'jean'].map((ingresos) => ['mis', '', '', { v: 'ingresos', ingresos, h: 873 }])],
   ['dos', 'Tiene dos ingresos fijos', [
     ['mis', 'Da clases y tiene un sueldo', 'La correa muestra el que llega primero. El otro, en una línea.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
     ['D', 'Toca la correa', 'Ve los dos y cuánto suman al mes. Toca uno para cambiarlo.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
