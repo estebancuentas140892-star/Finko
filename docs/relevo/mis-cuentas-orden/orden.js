@@ -172,7 +172,7 @@ const LLEGO = {
   largo: () => semana({ dias: ESTA, pagos: { 30: 3750000, 31: 125000000 }, ya: 31, lista: [['31 hoy', 'Diseño de la fachada y los planos de la casa de Santa Elena', 'De María del Pilar Rodríguez Santamaría', 125000000, 1], ['30 mié', 'Sin nombre', 'En efectivo', 3750000]] }),
 };
 
-/** Acomoda la sección. `vista`: 'cuentas', 'credito' o 'ingresos'. `ingresos`: el caso de LLEGO, o null si nunca le ha llegado nada. Sin efectivo se ve el forro de la billetera, vacío. */
+/** Acomoda la sección. `vista`: 'cuentas', 'credito' o 'ingresos'. `ingresos`: el caso de LLEGO, o null si nunca le ha llegado nada. Sin efectivo solo se ven las tarjetas. */
 export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, vacia = false, avanzado = false, ingresos = 'dia' } = {}) {
   const s = document.getElementById('sec-tesoreria'), hero = document.getElementById('tesoreria-hero');
   const caja = (k) => s.querySelector(`.tj.${k}`)?.closest('.zz-caja');
@@ -187,9 +187,10 @@ export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80
   s.style.setProperty('--grano', GRANO);
   const va = cualVa(efectivo), Y = -13;
   const BOLSA = `M3 3H157V62Q157 72 148 75L84 91Q80 92 76 91L12 75Q3 72 3 62Z`;
-  /* Lo que sale de la billetera: billetes en Cuentas, tarjetas en Crédito. */
+  /* Lo que sale de la billetera: billetes en Cuentas, o sus tarjetas si no hay efectivo; en Crédito, tarjetas. */
+  const asoman = (c) => (vacia || !c ? '' : [...c.querySelectorAll('.tj.cuenta')].slice(-2).map((t, k, l) => { const [x, y, g] = l.length < 2 ? [30, -11, 1] : [[24, -11, -3], [34, -9, 3]][k]; return `<g transform="translate(${x} ${Y + y}) rotate(${g} 50 40)"><rect width="100" height="50" rx="7" style="fill:${getComputedStyle(t).getPropertyValue('--tj-alto').trim() || '#6b7280'}"/><rect x=".5" y=".5" width="99" height="49" rx="6.500" fill="none" stroke="#fff" stroke-opacity=".35"/></g>`; }).join(''));
   const sale = {
-    cuentas: va < 0 ? '' : [[(va + 3) % 5, 24, -13, -5], [(va + 4) % 5, 28, -15, -1], [va, 32, -13, 3]].map(([k, x, y, g]) => mini(k, x, Y + y, g, 100, 50)).join(''),
+    cuentas: va < 0 ? asoman(cu) : [[(va + 3) % 5, 24, -13, -5], [(va + 4) % 5, 28, -15, -1], [va, 32, -13, 3]].map(([k, x, y, g]) => mini(k, x, Y + y, g, 100, 50)).join(''),
     credito: [['#123a7a', 24, -11, -3], ['#a3131f', 34, -9, 3]].map(([t, x, y, g]) => `<g transform="translate(${x} ${Y + y}) rotate(${g} 50 40)"><rect width="100" height="50" rx="7" fill="${t}"/><path d="M0 6.500H100" stroke="#000" stroke-opacity=".55" stroke-width="5"/><rect x=".5" y=".5" width="99" height="49" rx="6.500" fill="none" stroke="#fff" stroke-opacity=".3"/></g>`).join(''),
   };
   const cuero = `<g style="filter:drop-shadow(0 -1px 2px rgb(0 0 0/.45))"><path d="M14 60V${Y + 9}Q14 ${Y} 23 ${Y}H62C70 ${Y} 70 ${Y + 8} 80 ${Y + 8}S90 ${Y} 98 ${Y}H137Q146 ${Y} 146 ${Y + 9}V60Z" fill="url(#cu)" stroke="#28140a" stroke-width="1.500"/></g><path d="M18.500 60V${Y + 11}Q18.500 ${Y + 4.5} 25 ${Y + 4.5}H60C68 ${Y + 4.5} 69 ${Y + 12.5} 80 ${Y + 12.5}S92 ${Y + 4.5} 100 ${Y + 4.5}H135Q141.500 ${Y + 4.5} 141.500 ${Y + 11}V60" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.300"/>`;
@@ -209,10 +210,10 @@ export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80
     return;
   }
   ta?.remove();
-  cu.querySelector('.bols').before(nodo(`<article class="tj or-bil${afuera ? ' lleno' : ''}">${efectivo ? billete(efectivo, afuera) : '<div class="or-forro"><span><b>Efectivo</b>No llevas nada encima</span><b>$0</b></div>'}</article>`));
+  /* Sin efectivo no hay renglón: solo se ven las tarjetas (Esteban, 2026-12-31). El forro queda para la billetera sin nada. */
+  if (efectivo || vacia) cu.querySelector('.bols').before(nodo(`<article class="tj or-bil${afuera ? ' lleno' : ''}">${efectivo ? billete(efectivo, afuera) : '<div class="or-forro or-sola"><span><b>Tu billetera está vacía</b>Empieza por la cuenta que más usas</span></div>'}</article>`));
   if (vacia) {
     cu.querySelectorAll('.tj.cuenta').forEach((t) => t.remove());
-    cu.querySelector('.or-forro').outerHTML = '<div class="or-forro or-sola"><span><b>Tu billetera está vacía</b>Empieza por la cuenta que más usas</span></div>';
     cu.querySelector('.bols>div').outerHTML = `<button type="button" class="or-pon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Poner mi primera cuenta</button>`;
     cu.style.marginTop = '22px';
     return;

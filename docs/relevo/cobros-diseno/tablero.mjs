@@ -34,7 +34,7 @@ const FILAS = [
     ['mis', 'De $20.000 a $49.999', 'El sombrero vueltiao.', { v: 'cuentas', efectivo: 46000 }],
     ['mis', 'De $50.000 a $99.999', 'La orquídea.', { v: 'cuentas', efectivo: 80000 }],
     ['mis', '$100.000 o más', 'Las palmas del Cocora. Desde ahí ya no cambia.', { v: 'cuentas', efectivo: 350000 }],
-    ['mis', 'No lleva efectivo', 'Se ve la billetera por dentro, vacía.', { v: 'cuentas', efectivo: 0 }]]],
+    ['mis', 'No lleva efectivo', 'Solo se ven sus tarjetas. El renglón de efectivo no sale.', { v: 'cuentas', efectivo: 0 }]]],
   ['vacia', 'Sin cuentas, con una y con muchas', [
     ['mis', 'Todavía no tiene cuentas', 'La billetera vacía y un solo botón. Abre lo mismo que la primera vez: "¿Dónde tienes tu dinero?".', { v: 'cuentas', vacia: true, sinTarjetas: true, pago: null, ahorros: 0, nequi: 0, efectivo: 0 }],
     ['mis', 'Ya puso la primera', 'Sin sueldo fijo ni tarjetas, la pantalla queda limpia.', { v: 'cuentas', una: true, sinTarjetas: true, pago: null, efectivo: 0 }],
