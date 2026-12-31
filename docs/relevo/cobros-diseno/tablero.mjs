@@ -15,26 +15,26 @@ const ANCHO = 393, HUECO = 56, LADO = 6 * ANCHO + 5 * HUECO + 96;
 /* [pantalla, título, qué hace la persona y qué responde Finko, extras] */
 const FILAS = [
   ['orden', 'Abrir Mis cuentas', [
-    ['mis', 'Tiene cuentas de ahorros y corrientes', 'Arriba escoge Cuentas o Crédito. Las pestañas separan sus cuentas. Efectivo sale en las dos.', { v: 'cuentas', cerrada: true, corriente: {}, archivadas: 1 }],
-    ['mis', 'Toca "Corrientes"', 'Ve solo las corrientes, y su efectivo.', { v: 'cuentas', cerrada: true, corriente: {}, aCorriente: true, archivadas: 1 }],
-    ['mis', 'Toca "Crédito"', 'Sus tarjetas y cuánto debe. Es prestado: no suma a su dinero.', { bancos: true, cerrada: true }],
-    ['mis', 'Solo tiene cuentas de ahorros', 'Las pestañas no salen: no hay nada que separar.', { v: 'cuentas', cerrada: true }],
-    ['mis', 'Toca su efectivo', 'El billete sale completo de la billetera.', { v: 'cuentas', cerrada: true, afuera: true }],
-    ['mis', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', cerrada: true, corriente: {}, w: 320 }]]],
+    ['mis', 'Tiene cuentas de ahorros y corrientes', 'El bolsillo claro es el que está viendo. Las pestañas separan sus cuentas. Efectivo sale en las dos.', { v: 'cuentas', corriente: {}, archivadas: 1 }],
+    ['mis', 'Toca "Corrientes"', 'Ve solo las corrientes, y su efectivo.', { v: 'cuentas', corriente: {}, aCorriente: true, archivadas: 1 }],
+    ['mis', 'Toca "Crédito"', 'Sus tarjetas y cuánto debe. Es prestado: no suma a su dinero.', { v: 'credito', bancos: true }],
+    ['mis', 'Solo tiene cuentas de ahorros', 'Las pestañas y los bolsillos no salen: no hay nada que escoger.', { v: 'cuentas', sinTarjetas: true }],
+    ['mis', 'Toca su efectivo', 'El billete sale completo de la billetera.', { v: 'cuentas', afuera: true }],
+    ['mis', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', corriente: {}, w: 320, h: 900 }]]],
   ['sueldo', 'Saber cuándo le llega el sueldo', [
-    ['mis', 'Falta un mes', 'La fila empieza en hoy. Unos puntos resumen los días de en medio.', { v: 'cuentas', cerrada: true, pago: { faltan: 30 } }],
-    ['mis', 'Faltan 3 días', 'En la última semana, la hoja se corre un puesto cada día.', { v: 'cuentas', cerrada: true, pago: { faltan: 3 } }],
-    ['mis', 'Es mañana', 'Queda al lado de hoy.', { v: 'cuentas', cerrada: true, pago: { faltan: 1 } }],
-    ['mis', 'Es hoy', 'La hoja llega a hoy.', { v: 'cuentas', cerrada: true, pago: { faltan: 0 } }],
-    ['mis', 'Le pagan cada quincena', 'Muestra el pago más cercano.', { v: 'cuentas', cerrada: true, pago: { faltan: 15, fecha: [2027, 0, 15], valor: 1300000, cada: 'El 15 y el 30' } }],
-    ['mis', 'No tiene sueldo fijo', 'Ese espacio no sale.', { v: 'cuentas', cerrada: true, pago: null }]]],
+    ['mis', 'Falta un mes', 'La fila empieza en hoy. Unos puntos resumen los días de en medio.', { v: 'cuentas', pago: { faltan: 30 } }],
+    ['mis', 'Faltan 3 días', 'En la última semana, la hoja se corre un puesto cada día.', { v: 'cuentas', pago: { faltan: 3 } }],
+    ['mis', 'Es mañana', 'Queda al lado de hoy.', { v: 'cuentas', pago: { faltan: 1 } }],
+    ['mis', 'Es hoy', 'La hoja llega a hoy.', { v: 'cuentas', pago: { faltan: 0 } }],
+    ['mis', 'Le pagan cada quincena', 'Muestra el pago más cercano.', { v: 'cuentas', pago: { faltan: 15, fecha: [2027, 0, 15], valor: 1300000, cada: 'El 15 y el 30' } }],
+    ['mis', 'No tiene sueldo fijo', 'Ese espacio no sale.', { v: 'cuentas', pago: null }]]],
   ['billetes', 'El billete, según su efectivo', [
-    ['mis', 'Menos de $10.000', 'La ballena del Pacífico.', { v: 'cuentas', cerrada: true, efectivo: 7000 }],
-    ['mis', 'De $10.000 a $19.999', 'La rama de café.', { v: 'cuentas', cerrada: true, efectivo: 18000 }],
-    ['mis', 'De $20.000 a $49.999', 'El sombrero vueltiao.', { v: 'cuentas', cerrada: true, efectivo: 46000 }],
-    ['mis', 'De $50.000 a $99.999', 'La orquídea.', { v: 'cuentas', cerrada: true, efectivo: 80000 }],
-    ['mis', '$100.000 o más', 'Las palmas del Cocora. Desde ahí ya no cambia.', { v: 'cuentas', cerrada: true, efectivo: 350000 }],
-    ['mis', 'No lleva efectivo', 'Se ve la billetera por dentro, vacía.', { v: 'cuentas', cerrada: true, efectivo: 0 }]]],
+    ['mis', 'Menos de $10.000', 'La ballena del Pacífico.', { v: 'cuentas', efectivo: 7000 }],
+    ['mis', 'De $10.000 a $19.999', 'La rama de café.', { v: 'cuentas', efectivo: 18000 }],
+    ['mis', 'De $20.000 a $49.999', 'El sombrero vueltiao.', { v: 'cuentas', efectivo: 46000 }],
+    ['mis', 'De $50.000 a $99.999', 'La orquídea.', { v: 'cuentas', efectivo: 80000 }],
+    ['mis', '$100.000 o más', 'Las palmas del Cocora. Desde ahí ya no cambia.', { v: 'cuentas', efectivo: 350000 }],
+    ['mis', 'No lleva efectivo', 'Se ve la billetera por dentro, vacía.', { v: 'cuentas', efectivo: 0 }]]],
   ['fechas', 'Abrir la tarjeta', [
     ['mis', 'Abre su tarjeta', 'Lo que se mira seguido: cuánto pagar, hasta cuándo, cuánto debe y cuánto cupo le queda.'],
     ['mis', 'Toca "Mi tarjeta"', 'Todo lo demás de esa tarjeta y, al final, qué le cobran.', { cara: 1 }],
@@ -121,7 +121,7 @@ const TABLEROS = [
   { archivo: 'Q-orden.dc.html', orden: ['oscuro', 'claro'], titulo: 'Mis cuentas', filas: ['orden', 'sueldo', 'billetes'], encontre: [
     ['Agregar una cuenta sale de aquí.', 'Se crea desde el +, como lo demás. Falta que el + pida el cupo de una tarjeta y el sueldo.'],
     ['El color del billete no avisa nada.', 'Cambia según cuánto efectivo hay. No dice qué billetes lleva.'],
-    ['Falta escoger las monedas y las pestañas.', 'Aquí van las que recomiendo: las monedas de verdad y los nombres sin ícono.']] },
+    ['Falta escoger el almanaque y cómo se nota el bolsillo.', 'Aquí van los que recomiendo: la tira con el fajo y el jean más claro.']] },
   /* Oscuro primero: alguien lo dejó así a mano en el lienzo el 2026-12-30. */
   { archivo: 'Q-tarjeta.dc.html', orden: ['oscuro', 'claro'], titulo: 'La tarjeta de crédito', filas: ['fechas', 'billetera', 'aviso', 'signos'], encontre: [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
@@ -141,13 +141,13 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, 
 
 /* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
 const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregiro', 'manejo'];
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0 } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const conLlave = (i) => (i === cuenta && llaves ? { datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Correo', valor: 'laura@ejemplo.com' }, { tipo: 'Alfanumérica', valor: '@laura123' }].slice(0, llaves) } } : {});
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : nivel, tema },
     cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true, ...conLlave(0) }, ...(corriente ? [{ id: 'c3', nombre: 'Banco de Bogotá', banco: 'Banco de Bogotá', tipo: 'Corriente', saldo: 860000, activa: true, sinCuotaManejo: true, sobregiro: 500000, ...corriente, ...conLlave(1) }] : []), { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 1350000, activa: true, sinCuotaManejo: true, exenta4x1000: gmf, recibe, ...conLlave(corriente ? 2 : 1) }],
-    compromisos: [...(bancos ? [['t3', 'Davivienda', 3000000, 85000, 620000], ['t4', 'Banco de Bogotá', 5000000, 310000, 2150000]].map(([i, b, cupoTotal, v, saldoTotal]) => ({ id: i, tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: b, acreedor: b, cupoTotal, saldoTotal, valorCuota: v, cuotaMensual: v, monto: v, diaPago: 12, diaCorte: 22, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-12-20' })) : []), ...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : corte, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
+    compromisos: sinTarjetas ? [] : [...(bancos ? [['t3', 'Davivienda', 3000000, 85000, 620000], ['t4', 'Banco de Bogotá', 5000000, 310000, 2150000]].map(([i, b, cupoTotal, v, saldoTotal]) => ({ id: i, tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: b, acreedor: b, cupoTotal, saldoTotal, valorCuota: v, cuotaMensual: v, monto: v, diaPago: 12, diaCorte: 22, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-12-20' })) : []), ...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : corte, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
     gastos: vencida ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: id === 'ini' ? '2026-12-02' : '2026-12-10', cuentaId: 'c2' }] }));
   const ini = id === 'ini';
   await p.goto(`${servidor.url}/#${ini ? 'dashboard' : 'tesoreria'}`);
@@ -156,6 +156,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   await p.waitForTimeout(900);
   if (ini) await p.evaluate(async () => (await import('/docs/relevo/cobros-diseno/pantallas.js')).avisar());
   else if (cuenta >= 0) await p.evaluate((i) => { const a = document.querySelectorAll('.cuenta-card:not(.cuenta-card--tarjeta)')[i]; if (!a.classList.contains('cuenta-card--abierta')) a.querySelector('.list-item__detalle').click(); }, cuenta);
+  else if (v) await p.evaluate(() => document.querySelectorAll('.cuenta-card--abierta').forEach((x) => x.classList.remove('cuenta-card--abierta')));
   else if (!cerrada) await p.evaluate((i) => document.querySelectorAll('.cuenta-card--tarjeta .list-item__detalle')[i].click(), abre);
   await p.waitForTimeout(600);
   if (!vence) await p.evaluate(() => { document.documentElement.dataset.sinVence = '1'; });
