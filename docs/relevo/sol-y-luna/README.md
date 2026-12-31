@@ -8,7 +8,7 @@
 
 ## Qué escogió
 
-1. **Sol dorado en claro, luna plateada en oscuro,** en la esquina de arriba a la derecha de toda la Primera impresión. Muestra el tema en que está; al tocarla, cambia al otro y queda guardado.
+1. **Sol dorado en claro, luna plateada en oscuro,** en la esquina de arriba a la derecha de la Primera impresión, **menos en "¿Cómo te llamas?"**: Esteban lo quitó de ahí el 2026-12-31. Falta que diga si también de las demás. Muestra el tema en que está; al tocarla, cambia al otro y queda guardado.
 2. **La esquina es el mismo cielo, un poco más oscuro.** De noche ya era así. De día reemplaza al verde, que llamaba demasiado, y al azul, al azul profundo y al blanco, que tampoco le gustaron.
 3. **Volver y la X de "Otro lugar" y del código familiar van igual,** con la flecha y la X en verde oscuro de día.
 

@@ -91,3 +91,18 @@ body.light-theme:not(.kid) .primer-uso .pu.pu.pu.zbajo.zbajo{--pu-paisaje:var(--
 #onboarding#onboarding .zbajo .pu-llegada.zl.zl{background-position:50% calc(100% + 76px)!important}
 
 .z .ter i{width:44px;height:44px;border-radius:14px}.z .ter{gap:13px}
+
+/* acostado: dos piezas enteras, curvas en sus cuatro puntas del centro, y una separacion pareja de arriba abajo.
+   Nada cruza la separacion: las franjas terminan en el borde del panel. */
+#onboarding#onboarding .zac .pu-llegada.zl.zl.zl.zl{border-radius:0 28px 28px 0!important;overflow:hidden!important;clip-path:inset(0 round 0 28px 28px 0)!important}
+#onboarding#onboarding .zac .pu-cuadro.z.z.z.z{margin:0 0 0 9px!important;clip-path:inset(0 round 28px 0 0 28px)!important;background:var(--fk-saludo-abajo)!important}
+#onboarding#onboarding#onboarding .zac.zac .pu-cuadro.z.z.z.z::before{content:none!important;display:none!important}
+/* el sol o la luna, en la mitad de Tino, como en "¿Donde tienes tu dinero?" */
+.zac .sol{border-radius:0 28px 0 0}.zac .zg small{margin:0 58px;text-align:center;white-space:nowrap}
+.zac .z .va .tot{padding-right:6px!important}
+@media (max-width:640px) and (orientation:landscape){#onboarding#onboarding .zac .zg.zg{padding:0 8px!important}.zac .zg small{margin:56px 0 0;height:26px}.zac .zg strong{margin-top:2px}.zac .sol{width:55.6px;height:50px}}
+.zac .z .cu{justify-content:center;padding:0!important}.zac .z .cu.va{align-content:center;padding:0!important}
+#onboarding#onboarding#onboarding .zac.zac .pu__volver.pu__volver{left:0!important;top:0!important;margin:0!important;translate:none!important}
+.zg:not(.ab) small{margin:0 48px}
+.zac .zg:not(.ab) small{margin:0 46px}@media (max-width:640px) and (orientation:landscape){.zac .zg:not(.ab) small{margin:0 44px;height:52px}}
+.zac .zg:not(.ab):has(~ .sol) small{margin:0 58px}
