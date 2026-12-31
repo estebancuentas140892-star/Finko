@@ -1509,20 +1509,22 @@ ENTRÉGAME una sola imagen PNG, de 2000 px de alto o más, con fondo transparent
 ANTES DE ENTREGAR, ponla al lado de la imagen 1 y compara: ¿son la misma cabeza, el mismo hocico largo, los mismos ojos grandes, las dos orejas y el mismo cuerpo delgado? Si parece otro animal, vuelve a la imagen 1 y edítala otra vez.
 ```
 
-## 48. "¿Dónde tienes tu dinero?", la expresión
+## 48. "¿Dónde tienes tu dinero?", la cara de tragedia y la sacudida
 
 **El prompt 47 sí dio a Tino:** editar un dibujo bueno funciona mejor que pedir uno nuevo. Primero quedó con la cara pensativa del dibujo anterior; después, con una boquita redonda y la mirada caída ([así va](tino/donde/expresion-para-corregir.webp)), y a Esteban no le gustó. **Escogió cara de tragedia** (2026-12-31), como la de su imagen de la idea: ojos muy abiertos, pupila pequeña y mandíbula caída. Es de comedia, por la billetera en la cabeza: el chiste es de Tino, nunca de la persona.
+
+**También quiere que se note que sacude con fuerza** (Esteban, 2026-12-31), como en su imagen: brazos estirados, carriel ladeado y rayas de movimiento. Medido: el dibujo de hoy es 0,81 de ancho por alto y el espacio es 0,93, así que el carriel cabe más lejos del pecho sin achicar a Tino.
 
 **Se pega en un chat nuevo,** con el Tino de hoy y la cara de la idea (solo la tiene él).
 
 ```text
-Edita la imagen 1 y cambia SOLO la expresión de la cara. Todo lo demás queda idéntico: la forma de la cabeza, el hocico largo, las orejas, el cuerpo, los brazos, la billetera, el carriel, la correa, la pelusa, los colores y el contorno grueso.
+Edita la imagen 1 y cambia SOLO dos cosas: la expresión de la cara y la fuerza con que sacude el carriel. Todo lo demás queda idéntico: la forma de la cabeza, el hocico largo, las orejas, el cuello, el cuerpo delgado con su corte recto abajo, la billetera, el diseño del carriel, los colores y el contorno grueso.
 
 Te adjunto dos imágenes:
 1. TINO (1-tino): es el personaje y la base que vas a editar.
 2. LA EXPRESIÓN (2-expresion): copia de ahí solo la emoción: los ojos, las cejas y la boca. Es otro animal: no copies su cabeza corta, su hocico, sus colores, su estilo a lápiz ni lo que lleva en la oreja.
 
-LA EMOCIÓN: tragedia de comedia. Tino volteó el carriel, no cayó nada y piensa "¡nooo, mi platica!". Es exagerado y da risa, porque tiene la billetera en la cabeza. No está llorando ni sufriendo de verdad.
+PRIMER CAMBIO, LA EMOCIÓN: tragedia de comedia. Tino volteó el carriel, no cayó nada y piensa "¡nooo, mi platica!". Es exagerado y da risa, porque tiene la billetera en la cabeza. No está llorando ni sufriendo de verdad.
 
 - LOS OJOS: muy abiertos, con mucho blanco alrededor de la pupila. La pupila, pequeña: la mitad de la de ahora, con su brillo, completa y mirando al carriel. No toca el borde de abajo. El contorno del ojo queda del mismo tamaño y en el mismo lugar. Sin párpados caídos.
 - LAS CEJAS: las dos muy arriba, lejos de los ojos, con la punta de adentro levantada, como de "¡ay, no!". Ninguna baja hacia la nariz.
@@ -1532,5 +1534,14 @@ La emoción se tiene que entender en un segundo, aunque el dibujo se vea pequeñ
 
 NO CAMBIES el largo ni la punta del hocico para abrir la boca: solo baja la mandíbula. La mandíbula no toca el carriel.
 
-Entrégame una sola imagen PNG, de 2000 px de alto o más, con fondo transparente. Antes, ponla al lado de la imagen 1 y compara: ¿sigue siendo el mismo Tino y solo cambió la cara?
+SEGUNDO CAMBIO, LA SACUDIDA: ahora solo sostiene el carriel, quieto. Tiene que verse que lo sacude con todas sus fuerzas para que caiga algo.
+- LOS BRAZOS: estirados hacia adelante, a la derecha, con los codos apenas doblados. Igual de delgados. Los dos se ven: uno por delante y el otro por detrás. Las manos aprietan fuerte el carriel, una a cada lado.
+- EL CARRIEL: separado del pecho, en el aire y ladeado, como a mitad de una sacudida. Sigue boca abajo, con la tapa abierta. Es el mismo de la imagen 1, con su frente de vaca, su hebilla dorada y sus pliegues amarillos, y del mismo tamaño.
+- LO QUE CUELGA: la tapa y la correa se van hacia un lado, empujadas por el movimiento. La correa sigue siendo una sola.
+- LAS RAYAS DE MOVIMIENTO: dos o tres curvas a cada lado del carriel, café oscuro, que se noten aunque el dibujo se vea pequeño.
+- LO QUE CAE: una motita de pelusa y dos o tres puntitos, recién salidos del carriel. Nada más: ni monedas ni billetes.
+
+EL ESPACIO: el carriel no tapa la cara ni toca la nariz. A la derecha puede pasar un poco más allá de los bigotes, no más. Todo queda por encima del corte recto del cuerpo, también la correa y la pelusa. El dibujo completo es casi cuadrado: 9 de ancho por 10 de alto, con Tino del mismo tamaño que ahora.
+
+Entrégame una sola imagen PNG, de 2000 px de alto o más, con fondo transparente. Antes, ponla al lado de la imagen 1 y compara: ¿sigue siendo el mismo Tino, con la misma cabeza y el mismo cuerpo? ¿Se nota que sacude con fuerza? ¿El carriel sigue siendo el mismo, con una sola correa?
 ```
