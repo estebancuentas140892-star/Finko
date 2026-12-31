@@ -34,8 +34,8 @@ El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la
 **Falta escoger:**
 
 1. **Los íconos de Ahorros y Corrientes.** Nada de guardar: es la cuenta de todos los días. Descartó marranito, moneda, libreta, mata, mochila tejida, tienda, celular y tarjeta débito. Ahora: sin íconos, con el nombre grabado en el cuero (recomendada), el recibo del cajero o el sombrero vueltiao ([`iconos.mjs`](iconos.mjs)).
-2. **La separación entre la billetera y el sueldo.** Le gusta una correa de cuero (2026-12-31), pero la primera no lo convence del todo. Ahora: el título grabado en la correa (recomendada), con hebilla, o una que abraza la billetera. Descartó la curva con línea dorada y las lomas.
-3. **La parte de arriba.** "No se ve acorde al diseño": la portada y los dos cuadros deben combinar con la billetera, **sin la línea amarilla** en el escogido. Ahora: cuero azul (recomendada), todo de cuero o el paisaje de Finko.
+2. **La correa que separa el sueldo.** Le gusta de cuero y con el título grabado (2026-12-31), pero no lo convence del todo. Ahora: azul con remaches (recomendada), con punta y broche, o con caída. Descartó la curva con línea dorada, las lomas, la hebilla y la que abraza la billetera.
+3. **La parte de arriba.** Le gusta de cuero azul (2026-12-31), pero no lo convence del todo. **Sin línea amarilla** en el escogido. Ahora, con el azul menos fuerte y el hilo de la billetera: un solo bolsillo (recomendada), con borde café o con la trenza del vueltiao. Descartó todo de cuero café y el paisaje.
 
 **Falta su visto** de los cinco billetes.
 

@@ -15,16 +15,17 @@ const CSS = `
 .or-cu button:first-child{border-bottom-left-radius:26px}.or-cu button:last-child{border-bottom-right-radius:26px}
 .or-cu button b{display:block;margin-top:3px;font-size:1.0625rem;font-weight:700;white-space:nowrap}
 .or-cu button{position:relative;align-self:flex-end;height:60px;color:#d5def5}.or-cu .ya{height:66px;color:#fff}.or-cu{align-items:flex-end;height:66px;margin-top:-42px}
-.q1 button{color:#ecd9c1;background:linear-gradient(180deg,#5b3620,#40240f)}.q1 .ya{color:#fff;background:linear-gradient(180deg,#9b6039,#6b3f22)}
-.q2 button{background:linear-gradient(180deg,#22377a,#15244f)}.q2 .ya{background:linear-gradient(180deg,#4670d6,#234599)}
-:is(.q1,.q2) button::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgb(231 192 138/.5);border-radius:8px;pointer-events:none}.q2 button::after{border-color:rgb(190 208 250/.45)}.q1 .ya::after{border-color:#f0cd97}.q2 .ya::after{border-color:#d5e1ff}
-:is(.q1,.q2) button:first-child::after{border-bottom-left-radius:21px}:is(.q1,.q2) button:last-child::after{border-bottom-right-radius:21px}
+.or-cu button{color:#c3d0ee}.or-cu .ya{color:#fff}
+:is(.q2,.q3) button{background:linear-gradient(180deg,#22366b,#131f45)}.q2 .ya{background:linear-gradient(180deg,#9b6039,#6b3f22)}.q3 .ya{background:linear-gradient(180deg,#3f62b4,#24407f)}
+:is(.q2,.q3) button::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgb(231 192 138/.4);border-radius:8px;pointer-events:none}:is(.q2,.q3) .ya::after{border-color:#e7c08a}
+:is(.q2,.q3) button:first-child::after{border-bottom-left-radius:21px}:is(.q2,.q3) button:last-child::after{border-bottom-right-radius:21px}
+.or-cu.q1{gap:0;overflow:hidden;border-radius:18px 18px 30px 30px;background:#131f45;box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 7px 10px -3px rgb(0 0 0/.5);filter:none}.q1 button{height:66px!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(180deg,#22366b,#131f45)}.q1 .ya{background:linear-gradient(180deg,#4468b8,#25427f)}
+.q1::after{content:"";position:absolute;inset:6px;border:1.5px dashed #e7c08a;border-radius:13px 13px 25px 25px;pointer-events:none;opacity:.85}.q1::before{content:"";position:absolute;z-index:1;top:7px;bottom:7px;left:50%;border-left:1.5px dashed #e7c08a;opacity:.85}
 .pt{position:relative;overflow:visible!important;isolation:isolate}.pt>.pf{position:absolute;inset:-60px -16px -7px;z-index:-1;border-radius:0 0 42px 42px;overflow:hidden}.pt.pt{background:none!important}
-.pf svg{position:absolute;left:0;bottom:0;width:100%;height:100%}.pf u{position:absolute;inset:-20px 7px 7px;border:1.5px dashed #d5e1ff;border-radius:0 0 34px 34px;opacity:.6}
-.pt1 .pf{background:linear-gradient(170deg,#3a63c4,#223f95 55%,#192c68);box-shadow:inset 0 -2px 0 rgb(255 255 255/.22)}
-.pt2 .pf{background:linear-gradient(170deg,#9b6039,#6b3f22 55%,#46270f);box-shadow:inset 0 -2px 0 rgb(255 255 255/.2)}.pt2 .pf u{border-color:#e7c08a;opacity:.85}
-.pt3 .pf{background:linear-gradient(180deg,#1c3f94,#3f6cc0 55%,#8fb4de)}.pt3:not(.light-theme *) .pf{background:linear-gradient(180deg,#0e1c40,#1a3266 60%,#34528a)}
-.pt3{--a:#3f7f74;--b:#23604f;--c:#174538}.pt3:not(.light-theme *){--a:#1b4a4a;--b:#12352f;--c:#0b2620}
+.pf{--p1:#34549f;--p2:#1e3474;--p3:#142350}.pf:not(.light-theme *){--p1:#263f7d;--p2:#182a5b;--p3:#0f1b3e}.pf .cz{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:linear-gradient(170deg,var(--p1),var(--p2) 55%,var(--p3));box-shadow:inset 0 -1.5px 0 rgb(255 255 255/.22)}
+.pf svg{position:absolute;left:0;bottom:0;width:100%;height:100%}.pf u{position:absolute;inset:-20px 7px 7px;border:1.5px dashed #e7c08a;border-radius:0 0 34px 34px;opacity:.75}
+.pt2 .pf{background:linear-gradient(#7d4a2a,#54301b)}.pt2 .pf .cz{inset:0 0 13px;border-radius:0 0 34px 34px;box-shadow:0 2px 4px rgb(0 0 0/.5)}.pt2 .pf u{inset:-20px 5px 5px;border-radius:0 0 37px 37px;opacity:1}
+.pf svg.te{top:auto;bottom:42px;height:11px;filter:drop-shadow(0 1.5px 1.5px rgb(0 0 0/.5))}
 .or-l{margin:14px 6px 12px;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}
 .or-l b{font-weight:700}
 .zz .tj.or-bil{height:136px;margin:-46px -5px 0;padding:0!important;overflow:hidden;border-radius:0;background:none;box-shadow:none}.zz .tj.ab+.tj.or-bil{margin-top:-14px}.or-bil svg{display:block;width:100%}.zz .tj.or-bil.lleno{height:auto}.zz .or-bil.lleno+.bols{margin-top:-26px}
@@ -51,8 +52,10 @@ const CSS = `
 .or-ing{margin-top:14px}
 .or-caja{position:relative;z-index:0;padding-top:1px}.sep{position:absolute;z-index:-1;left:-16px;right:-16px;pointer-events:none}
 .co{top:9px;filter:drop-shadow(0 4px 4px rgb(0 0 0/.35));--k1:#8f5733;--k2:#4c2a16}.co:not(.light-theme *){--k1:#6d4229;--k2:#371e11}.co svg{display:block;width:100%;overflow:visible}
-.con1 .or-ing{margin-top:11px}.con1 .su .ren:first-child{height:44px;padding:0 8px}.con1 .su .ren:first-child :is(.t,b.v){color:#ffe3b3;text-shadow:0 -1px 0 rgb(0 0 0/.7)}.con1 .su .ren:first-child .icon{color:#ffe3b3}.con1 .f1{margin-top:1px}
-.con2 .or-ing{margin-top:44px}.con3 .or-ing{margin-top:40px}.co3{top:-26px}
+.or-caja .or-ing{margin-top:11px}.su .ren:first-child{height:44px;padding:0 8px}.su .ren:first-child :is(.t,b.v){color:#ffe9c4;text-shadow:0 -1px 0 rgb(0 0 0/.75),0 1px 0 rgb(255 255 255/.12)}.su .ren:first-child .icon{color:#ffe9c4}.f1.f1{margin-top:1px}
+.con1 .co{--k1:#34549f;--k2:#142350}.con1 .co:not(.light-theme *){--k1:#263f7d;--k2:#0f1b3e}.con1 .su .ren:first-child{padding:0 14px}
+.con2 .su .ren:first-child{padding:0 42px 0 4px}.con2 .ren:first-child .icon{display:none}
+.con3 .or-ing{margin-top:14px}.con3 .co{top:4px}.con3 .su .ren:first-child :is(.t,b.v,.icon){visibility:hidden}.con3 .co text{font-family:Onest,sans-serif;font-weight:700;fill:#ffe9c4}.con3 .f1.f1{margin-top:3px}
 .or-arch{display:flex;align-items:center;justify-content:space-between;margin:6px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}.or-arch .icon{width:18px;height:18px;--fk-icon-size:18px}`;
 /* Sin efectivo se ve el forro de la billetera, vacío. */
 const FORRO = '<div class="or-forro"><span><b>Efectivo</b>No llevas nada encima</span><b>$0</b></div>';
@@ -88,11 +91,12 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta, fa
     const defs = (k) => `<defs><linearGradient id="ck${k}" x2="0" y2="1"><stop style="stop-color:var(--k1)"/><stop offset="1" style="stop-color:var(--k2)"/></linearGradient><linearGradient id="cm${k}" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#aeb8c4"/><stop offset=".7" stop-color="#eef2f6"/><stop offset="1" stop-color="#7d8896"/></linearGradient><filter id="cf${k}" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>`;
     const HILO = 'fill="none" stroke="#e7c08a" stroke-width="1.5" stroke-dasharray="6 4" opacity=".85"';
     const cinta = (k, y, h) => `<rect y="${y}" width="393" height="${h}" fill="url(#ck${k})"/><rect y="${y}" width="393" height="${h}" filter="url(#cf${k})" opacity=".5"/><path d="M0 ${y + 0.6}H393" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/>`;
-    const curva = 'M-6 6C22 34 60 44 110 44H283C333 44 371 34 399 6';
+    const remache = (x, k) => `<circle cx="${x}" cy="23" r="6.500" fill="url(#cm${k})" stroke="#000" stroke-opacity=".45"/><circle cx="${x}" cy="23" r="3" fill="none" stroke="#5b6673" stroke-opacity=".6"/>`;
+    const punta = (d) => `M-4 ${d}H346C368 ${d} ${381 - d} ${12 + d / 2} ${381 - d} 23S368 ${46 - d} 346 ${46 - d}H-4`;
     const SEPARA = {
-      1: `<span class="sep co"><svg viewBox="0 0 393 46" aria-hidden="true">${defs(1)}${cinta(1, 0, 46)}<path d="M0 5H393M0 41H393" ${HILO}/></svg></span>`,
-      2: `<span class="sep co"><svg viewBox="0 0 393 26" aria-hidden="true">${defs(2)}${cinta(2, 2, 22)}<path d="M0 6.500H393M0 19.500H393" ${HILO}/>${[232, 250, 268].map((x) => `<ellipse cx="${x}" cy="13" rx="2.600" ry="3" fill="#23120a"/>`).join('')}<rect x="298" y="-3" width="34" height="32" rx="7" fill="none" stroke="url(#cm2)" stroke-width="5"/><path d="M286 13H318" stroke="url(#cm2)" stroke-width="4" stroke-linecap="round"/><rect x="346" y="0" width="11" height="26" rx="3" fill="url(#ck2)" stroke="#e7c08a" stroke-opacity=".6"/></svg></span>`,
-      3: `<span class="sep co co3"><svg viewBox="0 0 393 58" aria-hidden="true">${defs(3)}<path d="${curva}" fill="none" stroke="#54301b" stroke-width="18"/><path d="${curva}" fill="none" stroke="#7d4a2a" stroke-width="15"/><path d="${curva}" ${HILO}/></svg></span>`,
+      1: `<span class="sep co"><svg viewBox="0 0 393 46" aria-hidden="true">${defs(1)}${cinta(1, 0, 46)}<path d="M0 5H393M0 41H393" ${HILO}/>${remache(12, 1)}${remache(381, 1)}</svg></span>`,
+      2: `<span class="sep co"><svg viewBox="0 0 393 46" aria-hidden="true">${defs(2)}<path d="${punta(0)}Z" fill="url(#ck2)"/><path d="${punta(0)}Z" filter="url(#cf2)" opacity=".5"/><path d="${punta(1)}" fill="none" stroke="#fff" stroke-opacity=".25"/><path d="${punta(5)}" ${HILO}/>${remache(359, 2)}</svg></span>`,
+      3: `<span class="sep co"><svg viewBox="0 0 393 60" aria-hidden="true">${defs(3)}<path id="cv" d="M0 25Q196.500 45 393 25" fill="none"/><path d="M0 0Q196.500 20 393 0V46Q196.500 66 0 46Z" fill="url(#ck3)"/><path d="M0 0Q196.500 20 393 0V46Q196.500 66 0 46Z" filter="url(#cf3)" opacity=".5"/><path d="M0 5Q196.500 25 393 5M0 41Q196.500 61 393 41" ${HILO}/><text font-size="19" dy="5.500"><textPath href="#cv" startOffset="24">Tu sueldo fijo</textPath></text><text font-size="23.500" dy="6.500" text-anchor="end" style="font-weight:800" letter-spacing="-.5"><textPath href="#cv" startOffset="370">$2.600.000</textPath></text></svg></span>`,
     };
     const FIJO = {
       1: `<span class="fila f1">${lejos ? `${[0, 1, 2].map((k) => suelto(k - faltan)).join('')}<span class="pts"></span>${suelto(-1)}` : rango(-faltan, -1).map((n) => suelto(n)).join('')}${paga}${lejos ? '' : rango(1, 5 - faltan).map((n) => suelto(n, 'tr')).join('')}</span>`,
@@ -104,9 +108,11 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta, fa
     const caja = $('<div class="or-caja"></div>');
     s.querySelectorAll(':scope *').forEach((e) => { if (!guarda.some((g) => g && (g === e || g.contains(e) || e.contains(g))) && e.offsetParent) e.classList.add('oc'); });
     ta.after(caja);
-    const cuero = '<svg aria-hidden="true"><filter id="ptf" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/></filter><rect width="100%" height="100%" filter="url(#ptf)" opacity=".5"/></svg><u></u>';
-    const FONDO = { 1: cuero, 2: cuero, 3: `<svg viewBox="0 0 393 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="346" cy="75" r="12" fill="#ffe9a8" opacity=".9"/><path d="M0 158Q90 128 190 150T393 136V190H0Z" fill="var(--a)"/>${palma(14, 158, 0.9)}${palma(377, 142, 1)}<path d="M0 174Q120 152 240 166T393 158V190H0Z" fill="var(--b)"/></svg>` };
-    const cuadros = (l, n) => { const portada = hero.offsetHeight > 60 ? hero.firstElementChild : s.querySelector('.portada'); portada.classList.add('pt', `pt${cual}`); portada.insertAdjacentHTML('afterbegin', `<span class="pf">${FONDO[cual]}</span>`); portada.style.setProperty('padding-bottom', `${parseFloat(getComputedStyle(portada).paddingBottom) + 26}px`, 'important'); const d = $(`<div class="or-cu q${cual === 2 ? 1 : 2}">${l.map(([a, b], k) => `<button class="${k === n ? 'ya' : ''}">${a}<b>${b}</b></button>`).join('')}</div>`); cu.before(d); return d; };
+    const cuero = '<span class="cz"><svg aria-hidden="true"><filter id="ptf" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/></filter><rect width="100%" height="100%" filter="url(#ptf)" opacity=".5"/></svg></span><u></u>';
+    /* La trenza del sombrero vueltiao. */
+    const tejido = '<svg class="te" viewBox="0 0 393 13" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="tej" width="18" height="13" patternUnits="userSpaceOnUse"><path fill="#f1e2c0" d="M0 0h18v13H0z"/><path fill="#33190c" d="M0 11 9 2l9 9V7L9-2 0 7zM5.500 13 9 9.500l3.500 3.500zM0 0h18v1H0zM0 12h18v1H0z"/></pattern></defs><path fill="url(#tej)" d="M0 0h393v13H0z"/></svg>';
+    const FONDO = { 1: cuero, 2: cuero, 3: cuero + tejido };
+    const cuadros = (l, n) => { const portada = hero.offsetHeight > 60 ? hero.firstElementChild : s.querySelector('.portada'); portada.classList.add('pt', `pt${cual}`); portada.insertAdjacentHTML('afterbegin', `<span class="pf">${FONDO[cual]}</span>`); portada.style.setProperty('padding-bottom', `${parseFloat(getComputedStyle(portada).paddingBottom) + 26}px`, 'important'); const d = $(`<div class="or-cu q${cual}">${l.map(([a, b], k) => `<button class="${k === n ? 'ya' : ''}">${a}<b>${b}</b></button>`).join('')}</div>`); cu.before(d); return d; };
     const linea = (d, t) => d.after($(`<p class="or-l">${t}</p>`));
     const P = 'Debes <b>$2.964.000</b><br>Es dinero prestado: no suma arriba';
     const par = [['Cuentas', '3 y efectivo'], ['Crédito', '2 tarjetas']];
@@ -125,13 +131,13 @@ const cuando = (r, tema, n) => [r, tema, 'mio', '', 80000, false, n];
 const SUELDO = [cuando('Falta un mes', 'light', 30), cuando('Faltan 3 días', 'light', 3), cuando('El mismo día', 'light', 0), cuando('De noche', 'dark', 30)];
 const DOS = [['Cuentas', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['Cuentas, de noche', 'dark', 'mio'], ['Crédito, de noche', 'dark', 'prestado', 't1']];
 const OPC = {
-  'arriba-1': ['1. Cuero azul', 'La portada y los cuadros, del mismo material de la billetera y con el azul de esta sección', DOS, false, true],
-  'arriba-2': ['2. Todo de cuero', 'La portada es la tapa de la billetera', DOS],
-  'arriba-3': ['3. El paisaje de Finko', 'El cielo y las lomas de la primera pantalla', DOS],
+  'arriba-1': ['1. Un solo bolsillo', 'Cuentas y Crédito en una sola pieza cosida, como Transferir y Retirar', DOS, false, true],
+  'arriba-2': ['2. Azul con borde café', 'El borde y el cuadro escogido, del cuero de la billetera', DOS],
+  'arriba-3': ['3. Con la trenza del vueltiao', 'Una cinta tejida cruza el cuero azul', DOS],
   billete: ['El billete de la orquídea', 'El mismo, guardado y afuera', [['Guardado', 'light', 'mio'], ['Afuera', 'light', 'mio', 'efectivo'], ['Afuera, de noche', 'dark', 'mio', 'efectivo']], true],
-  'sueldo-1': ['1. El título, grabado en la correa', 'La correa separa y a la vez dice qué es y cuánto', SUELDO, false, true],
-  'sueldo-2': ['2. Correa con hebilla', 'De metal, con sus huecos y dos costuras', SUELDO],
-  'sueldo-3': ['3. Correa que abraza la billetera', 'Sube a los lados, como la de un carriel', SUELDO],
+  'sueldo-1': ['1. Correa azul con remaches', 'Del mismo cuero de arriba: así no se confunde con la billetera', SUELDO, false, true],
+  'sueldo-2': ['2. Correa con punta y broche', 'Entra por la izquierda y se cierra con su broche', SUELDO],
+  'sueldo-3': ['3. Correa con caída', 'Se curva como una correa de verdad, y las letras con ella', SUELDO],
   credito: ['Cuentas y Crédito', 'Con el ícono de la derecha en el borde', [['Cuentas', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['De noche', 'dark', 'prestado', 't1']]],
 };
 const solo = (process.env.FK_SOLO ?? '').split(',').filter(Boolean);
