@@ -1464,3 +1464,64 @@ ANTES DE ENTREGAR, revisa:
 6. ¿El fondo es transparente y sin puntos sueltos?
 Si algo falla, corrígelo antes de entregar.
 ```
+
+## 47. "¿Dónde tienes tu dinero?", con la billetera en la cabeza
+
+La otra versión del 46, idea de Esteban, 2026-12-31, **por probar:** la misma escena del carriel vacío, con la billetera en la cabeza en lugar del billete en la oreja. Se escoge una, nunca las dos.
+
+**Medido en el original:** entre las dos orejas no cabe (el espacio es cerca del 6 % del largo de la cabeza). Cabe delante de la oreja café, sin subir más que las orejas, y Tino no pierde tamaño. En un celular mide cerca de 65 px de largo. Va más clara que el pelo para que no se pierda.
+
+Se adjuntan cuatro archivos: el [original](../../assets/tino/tino-saluda.svg), la imagen de la idea (solo la tiene él), la [billetera](tino/donde/billetera.webp), que es la de "Efectivo" en esa misma pantalla, y [la pantalla con su espacio](tino/donde/espacio.webp).
+
+```text
+Dibuja a Tino, un guatín, para una pantalla de una app de finanzas de Colombia. Un solo dibujo.
+
+Te adjunto cuatro archivos:
+1. TINO ORIGINAL (1-tino-original): es el personaje y es el que manda. Copia su cara, sus proporciones, sus colores y su estilo.
+2. LA IDEA (2-la-idea): úsala solo para la acción, sacudir el carriel boca abajo. No copies su animal, su cara asustada, su estilo a lápiz, su bolso ni los rollos verdes de la cabeza.
+3. LA BILLETERA (3-billetera): el modelo de la billetera de cuero. Es un ícono de la app: copia su forma, no su brillo.
+4. LA PANTALLA (4-ventana-con-el-espacio): el recuadro rojo punteado es el espacio de Tino. Es solo para que calcules el tamaño: no la dibujes.
+
+LA ESCENA: la app pregunta "¿Dónde tienes tu dinero?". Tino no recuerda dónde lo dejó. Voltea su carriel, lo sacude y no cae nada, solo una motita de pelusa. La billetera la tiene encima de la cabeza y no se ha dado cuenta. Se tiene que entender en un segundo, sin texto.
+
+LA CARA: despistado y tierno, como quien piensa "qué raro, yo lo había guardado". Una ceja arriba y la otra normal, los ojos mirando el carriel y la boca pequeña, un poco de lado. No está asustado, triste, bravo ni preocupado, y no abre la boca.
+
+LA POSE:
+- De la cintura para arriba, sin piernas ni pies, mirando hacia la derecha como el original. El cuerpo termina abajo en un corte recto.
+- La cabeza, un poco inclinada hacia el carriel.
+- Los dos brazos doblados sostienen el carriel frente al pecho, a la derecha, cerca del cuerpo y no con los brazos estirados. Una mano agarra cada lado.
+- El carriel no tapa la cara ni el hocico, y deja ver el pecho. La nariz no lo toca.
+
+EL CARRIEL: es el bolso antioqueño que lleva Tino en el original, no un morral.
+- Una sola bolsa con frente de piel de vaca, tapa oscura con franjas amarilla, azul y roja, y pliegues amarillos a los lados.
+- Está completamente boca abajo: la boca abierta mira al piso y la tapa cuelga suelta hacia abajo. Se ve que está vacío.
+- Del mismo tamaño que en el original, comparado con la cabeza. No más grande.
+- Una sola correa, suelta, que cuelga en una curva. No dos tirantes.
+- Debajo, una sola motita de pelusa. A los lados, dos rayitas cortas de movimiento. Nada más cae.
+- El carriel, la correa y la pelusa quedan completos por encima del corte recto del cuerpo. Nada pasa más abajo.
+
+LA BILLETERA: una sola, cerrada y acostada sobre la cabeza, como quien la dejó ahí un momento y se le olvidó.
+- Va en la coronilla, justo delante de la oreja café. Tapa solo la base de esa oreja: las dos orejas se siguen viendo. No tapa las cejas ni los ojos.
+- Descansa de verdad: sigue la inclinación de la cabeza y la toca en toda su base. No flota ni se está cayendo.
+- Es pequeña: de largo, cerca de la cuarta parte de la cabeza, contando el hocico. Es plana y no sube más que las orejas.
+- Es de cuero color miel, más claro que el pelo de Tino, para que se distinga, con costura crema, broche y el mismo contorno oscuro del personaje.
+- Por un lado asoma la punta de un billete verde. Así se entiende que ahí está el dinero. Es un solo billete y se ve poco.
+- En las orejas no lleva nada: ni lápiz ni billetes.
+
+NO CAMBIES AL PERSONAJE: la misma cabeza y el mismo largo de hocico, los dos ojos del mismo tamaño que en el original, el cuello, el cuerpo y los brazos delgados. Dos orejas, dos brazos y dos manos. La línea de la espalda va completa, de la nuca al corte, sin interrupciones.
+
+ESTILO: caricatura plana, como el original. Contorno café muy oscuro, nunca negro, del mismo grueso que el original, y colores lisos. Sin textura de pelo, brillos, degradados ni sombra en el piso.
+
+TAMAÑO: todo el dibujo, con el carriel y los bigotes, cabe en un recuadro casi cuadrado: 9 de ancho por 10 de alto. Tino es lo más grande y lo llena.
+
+ENTRÉGAME una sola imagen PNG grande, de 2000 px de alto o más, con el fondo transparente de verdad. Sin textos, monedas, palmeras, paisaje ni marcos.
+
+ANTES DE ENTREGAR, revisa:
+1. ¿Es el Tino del archivo 1, y no el animal del archivo 2?
+2. ¿Hay una sola billetera en la cabeza, nada en las orejas y un solo carriel con una sola correa?
+3. ¿La billetera se distingue del pelo y no sube más que las orejas? ¿El carriel está boca abajo, vacío y no más grande que en el original?
+4. ¿La cara es de despistado y no de susto?
+5. ¿La línea de la espalda está completa?
+6. ¿El fondo es transparente y sin puntos sueltos?
+Si algo falla, corrígelo antes de entregar.
+```
