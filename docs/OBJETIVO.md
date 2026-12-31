@@ -85,7 +85,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | "Ver opciones", el dinero y los grupos de Inicio como figuras aparte | Una sola figura, y el color dice qué es cada cosa ([361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md)) |
 | Las cuentas en filas iguales | Cada una con los colores de su banco ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)) |
 | Papel en toda la app, y contornos en botones y ventanas | El papel, solo en la factura; lo demás flota, con relieve y sombra ([360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)) |
-| Llenar sobre la factura de papel | Tres preguntas; la factura sale al aprobar, con sello ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)) |
+| Llenar sobre la factura de papel, o con tres casillas arriba | Una conversación con Tino; al final, la factura con sello ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)) |
 | "Carro o moto" juntas | Separadas: muchos andan en moto ([319](DECISIONS/319-los-iconos-propios-y-moto-aparte-de-carro.md)) |
 | Límite pasado en rojo | En ámbar. Rojo solo para lo vencido |
 | Deudas separadas por tipo | Una lista en el orden en que conviene pagarlas ([283](DECISIONS/283-deudas-dice-por-cual-empezar.md)) |
