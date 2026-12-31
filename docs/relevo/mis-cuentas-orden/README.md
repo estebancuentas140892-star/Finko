@@ -18,7 +18,11 @@
 | De $20.000 a $49.999 | El sombrero vueltiao | naranja |
 | De $50.000 a $99.999 | La orquídea | morado |
 | $100.000 o más | Las palmas del Cocora | verde |
-| Nada | Ninguno: se ve el forro vacío | cuero |
+| $0 | Ninguno: el renglón de Efectivo no sale | |
+
+**El billete es solo el efectivo** (Esteban, 2026-12-31). Con $0 y alguna cuenta, desaparece el renglón y solo se ven las tarjetas, sin "No llevas nada encima"; del bolsillo "Cuentas" asoman esas tarjetas. Sin cuentas ni efectivo sale "Tu billetera está vacía", con "Poner mi primera cuenta".
+
+**Cómo se anota el efectivo si no está el renglón:** con "Retirar", con el + y "Me llegó dinero", o con el + y "Una cuenta o tarjeta". Al tener más de $0, el billete vuelve solo. **Propuesta de Claude, sin respuesta:** que esa última opción diga "Banco, efectivo o tarjeta", porque hoy dice "Banco, billetera o crédito" y no se sabe que sirve para el efectivo; si ya lo tenía en $0, pregunta "¿Cuánto llevas?" y no crea otro.
 
 **Cuántos billetes salen** en el sueldo y en cada día de "Me llegó" (Esteban, 2026-12-31): entre más dinero, más billetes. Adelante, el que corresponde al valor según la tabla; detrás, los de menor valor, cada uno de otro color. Uno; dos desde $50.000; tres desde $100.000; cuatro desde $500.000; cinco desde $1.000.000. Los cortes los propuso Claude. Está en `billetico()`.
 
@@ -27,6 +31,8 @@
 **Falta escoger:** los íconos de Ahorros y Corrientes. Hoy van sin íconos ([`iconos.mjs`](iconos.mjs)).
 
 **Falta su visto** de los cinco billetes.
+
+**Descartado el billete único** (Esteban, 2026-12-31): el verde con sombrero, medallón y cinta tricolor, igual para cualquier valor. Lo reemplazan los cinco de la tabla. El sombrero sigue solo en el naranja.
 
 **Descartado:** arriba, el cuero azul o café, el paisaje, el estuche de monedas y el cajero. Para señalar el bolsillo, el parche, la marquilla y la placa. En el sueldo, el gancho dorado, los billetes en abanico, la fecha sobre los billetes, la billetera pequeña, el bolsillo, el carriel, el sobre, el almanaque, las monedas, el camino del mes y la línea amarilla. En los íconos, marranito, libreta, mata, mochila, tienda y celular. Los nombres "Lo tuyo", "Débito" y "Prestado".
 

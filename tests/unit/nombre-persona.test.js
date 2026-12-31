@@ -14,6 +14,10 @@ describe('noEsNombre()', () => {
   it('deja pasar los nombres raros y lo vacío', () => {
     for (const n of ['', '  ', 'Li', 'X', 'María 2', 'Ñusta', 'O’Connor', '李']) expect(noEsNombre(n), n).toBeNull();
   });
+  it('reconoce un mensaje del banco pegado, sin confundirlo con un nombre', () => {
+    for (const m of ['Bancolombia: Transferiste $50.000', 'Compra por $ 35.000 en EXITO', 'Mira https://ejemplo.com', 'Nequi te informa 123456 es tu código']) expect(noEsNombre(m), m).toBe('mensaje');
+    for (const n of ['Laura :D', 'Juan 1990', 'Ana: la mamá'.slice(0, 3), 'A$AP', '<b>Ana</b>', 'José A. 2']) expect(noEsNombre(n), n).toBeNull();
+  });
 });
 
 describe('conMayuscula()', () => {

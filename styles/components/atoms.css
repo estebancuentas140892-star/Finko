@@ -144,8 +144,7 @@
   font-size: 1.25rem;
 }
 /* body: bloque central que crece y permite truncado de texto */
-.list-item__body,
-.list-item__content { flex: 1; min-width: 0; }
+.list-item__body { flex: 1; min-width: 0; }
 
 /* meta: columna de monto de la fila, y la guarda del layout móvil de dos
    filas (`@media (max-width: 539px)` en responsive.css, regla R56).
@@ -191,11 +190,6 @@
    con "N% · Faltan $X"; hasta el rediseño v2 no tenía estilo propio. */
 .list-item__body .progress {
   margin-top: var(--fk-space-2);
-}
-.list-item__progress-label {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-  margin-top: var(--fk-space-1);
 }
 /* amount: monto en columna __meta (compromisos, gastos, personales).
    Ancla visual de la card: un paso más grande que el título para que el
@@ -430,12 +424,6 @@
   filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--fk-accent) 20%, transparent));
 }
 
-.empty-state__icon .icon--lg {
-  color: var(--fk-accent);
-  width: 3.5rem;
-  height: 3.5rem;
-}
-
 /* Ilustración geométrica de empty state (F7): la genera
    infra/icons.js → emptyArt(). Colores solo aquí, cero inline. */
 .empty-art {
@@ -485,26 +473,9 @@
   line-height: var(--fk-leading-relaxed);
 }
 
-/* Desambiguación cruzada ("¿buscabas la otra sección?"): secundaria, sin el
-   borde de acento del tip educativo, para que no compita con el CTA. */
-.empty-state__tip--muted {
-  background: transparent;
-  border-left-color: var(--fk-border-subtle);
-}
-
 /* ════════════════════════════════════════════════════════════
    DIVISOR
    ════════════════════════════════════════════════════════════ */
-
-.divider {
-  height: 1px;
-  background: var(--fk-border-subtle);
-  border: none;
-  margin-block: var(--fk-space-4);
-}
-.divider--accent {
-  background: var(--fk-accent-border);
-}
 
 /* ════════════════════════════════════════════════════════════
    PROGRESS BAR + PROGRESS RING (v2, rediseño 2026)
@@ -540,16 +511,9 @@
 @keyframes progress-fill {
   from { transform: scaleX(0); }
 }
-.progress-bar--near     { background: var(--fk-accent-hover); }
 .progress-bar--complete { background: var(--fk-success); }
 .progress-bar--warn     { background: var(--fk-warning); }
 .progress-bar--danger   { background: var(--fk-danger); }
-/* Neutro explícito (regla R34): para lo que se monitorea y no se califica.
-   Sin modificador la barra cae al acento, que en este sistema significa
-   dinero disponible y logro, así que "sin alarma" terminaba pintado como
-   un logro (Necesidades al 90%, ADR 019 decisión 1). No es capa semántica:
-   no compite con warn/danger/complete, los complementa por ausencia. */
-.progress-bar--neutro   { background: var(--fk-text-muted); }
 
 .progress-ring {
   display: block;
@@ -641,16 +605,6 @@
 .progress-ring-wrap--buena         { color: var(--fk-success); }
 .progress-ring-wrap--ajustada      { color: var(--fk-warning); }
 .progress-ring-wrap--critica       { color: var(--fk-danger); }
-
-/* Anillo como icono de list-item (reemplaza la casilla cuadrada con fondo) */
-.list-item__icon--ring {
-  width: 56px;
-  height: 56px;
-  background: transparent;
-  border-radius: 0;
-  padding: 0;
-  align-self: center;
-}
 
 /* ════════════════════════════════════════════════════════════
    TOGGLE (switch) - único switch de la app (TX.11, 2026-07-15).

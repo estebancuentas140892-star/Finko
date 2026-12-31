@@ -53,18 +53,18 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | el tema oscuro "Azul y piedra" y el fondo de día crema con durazno (SW v1196) |
+| **Publicado** | "Decir tu nombre" (SW v1197, [407](DECISIONS/407-decir-tu-nombre-en-la-app.md)), el tema oscuro y el fondo de día |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
 - **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md), Esteban).
-- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
+- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
-- **"Decir tu nombre", nueva, aprobada:** falta en la app. Cambian el valor y la lista: [franjas](relevo/franjas/README.md) y [con teclas](relevo/dime-cuanto-hay/README.md).
+- **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
+- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. Cambian el valor y la lista: [franjas](relevo/franjas/README.md) y [con teclas](relevo/dime-cuanto-hay/README.md).
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 - **Tino** (PR 335): el de "¿Dónde tienes tu dinero?", [ponerlo](relevo/dibujos-de-tino.md). **Todos iguales, [terminados](relevo/tino/finales/);** falta PR 281.
@@ -87,7 +87,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Adjuntar la foto o el documento** (PR 122, ADR 296, [pedido](relevo/adjuntos.md)): solo está el aviso. **Siguiente paso:** dibujarla, después de Mis cuentas.
 
 ### Poner al día lo viejo (cuenta de Astrid)
-- Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. **Se espera de Astrid:** su visto a privacidad y términos.
+- Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. Seis hojas ya salieron. **Se espera:** su visto a privacidad y términos.
 
 ### Cómo se distribuye el texto (Astrid)
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.

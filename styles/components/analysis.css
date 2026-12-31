@@ -19,13 +19,6 @@
   color: var(--fk-text-primary);
   margin-bottom: var(--fk-space-4);
 }
-.analisis__subsection-title {
-  font-size: var(--fk-text-base);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-secondary);
-  margin-bottom: var(--fk-space-3);
-  margin-top: var(--fk-space-5);
-}
 .analisis__desc {
   font-size: var(--fk-text-sm);
   color: var(--fk-text-muted);
@@ -241,43 +234,6 @@
   line-height: 1.5;
   max-width: 36ch;
 }
-
-/* ── Salud financiera ────────────────────────────────────── */
-.salud-card {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  padding: var(--fk-space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-3);
-}
-.salud-card--excelente { border-color: var(--fk-accent-border); }
-.salud-card--buena     { border-color: var(--fk-success); }
-.salud-card--ajustada  { border-color: var(--fk-warning); }
-.salud-card--critica   { border-color: var(--fk-danger); }
-
-.salud-card__nivel {
-  font-size: var(--fk-text-xl);
-  font-weight: var(--fk-font-bold);
-  color: var(--fk-text-primary);
-}
-.salud-card__desc {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-secondary);
-}
-.salud-card__tasa {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-muted);
-}
-
-/* La base .progress / .progress-bar y los modificadores genéricos
-   (--warn, --danger, --near, --complete) viven en atoms.css (v2).
-   Aquí solo los modificadores propios del panel de Análisis. */
-.progress-bar--salud-excelente { background: var(--fk-accent); }
-.progress-bar--salud-buena     { background: var(--fk-success); }
-.progress-bar--salud-ajustada  { background: var(--fk-warning); }
-.progress-bar--salud-critica   { background: var(--fk-danger); }
 
 /* ── F.3 · ANL.2a: Score de Salud como héroe (ADR 038 D1) ──
    El wash, el borde, el anillo y las mini-barras toman el COLOR DE LA BANDA
@@ -1045,26 +1001,6 @@
   min-width: 0;
   color: var(--fk-text-muted);
 }
-
-.fondo-card__nivel-estado {
-  flex: none;
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.fondo-card__nivel-fila--logrado .fondo-card__punto {
-  background: var(--fk-dom-ahorro);
-  border-color: var(--fk-dom-ahorro);
-}
-.fondo-card__nivel-fila--logrado .fondo-card__nivel-tx { color: var(--fk-text-secondary); }
-
-.fondo-card__nivel-fila--actual .fondo-card__punto { border-color: var(--fk-dom-ahorro); }
-.fondo-card__nivel-fila--actual .fondo-card__nivel-tx {
-  color: var(--fk-text-primary);
-  font-weight: var(--fk-font-semibold);
-}
-.fondo-card__nivel-fila--actual .fondo-card__nivel-estado { color: var(--fk-text-secondary); }
 
 /* ADR 107 D4: explica la cifra de arriba, no avisa. Texto corrido, sin filete. */
 .fondo-card__veredicto {
@@ -2169,32 +2105,6 @@
   grid-template-columns: repeat(3, 1fr);
   gap: var(--fk-space-3);
 }
-.proyeccion-card {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  padding: var(--fk-space-4);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--fk-space-2);
-  text-align: center;
-}
-.proyeccion-card__periodo {
-  font-size: var(--fk-text-xs);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.proyeccion-card__valor {
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-text-lg);
-  font-weight: var(--fk-font-bold);
-  color: var(--fk-text-primary);
-}
-.proyeccion-card__valor--positivo { color: var(--fk-text-accent); }
-.proyeccion-card__valor--negativo { color: var(--fk-danger); }
 
 /* ── K.3 · Estado de tu renta ─────────────────────────────────── */
 

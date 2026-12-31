@@ -1,6 +1,7 @@
 # El tema oscuro de "¿Cómo te llamas?"
 
-> **Astrid escogió la 2** (2026-12-29). Aprobada en el lienzo y en la app: ADR 392 D13, tokens `--fk-noche-*` ([cómo queda](../../aprobado/como-te-llamas-paisaje.jpg)).
+> **Cambió el 2026-12-31:** hoy manda el [ADR 407](../../DECISIONS/407-decir-tu-nombre-en-la-app.md).
+> **Astrid escogió la 2** (2026-12-29). Aprobada en el lienzo y en la app: ADR 392 D13.
 
 ![Las tres combinaciones](noche.jpg)
 

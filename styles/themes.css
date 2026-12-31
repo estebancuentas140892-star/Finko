@@ -99,7 +99,35 @@ body.light-theme {
   --fk-pieza-suave: #ffffff;
   --fk-volver-cielo: #2f6b59;
   --fk-aceptar-hueco: #3f6757;
-  --fk-paisaje-suelo: #a4d998;
+  /* "¿Cómo te llamas?", en el teléfono (ADR 405 y 407). */
+  --fk-nom-suelo: #a5d998;
+  --fk-nom-saludo: #0f6b4c;
+  --fk-nom-tinta: #0f3d2b;
+  --fk-nom-rayitas: #cb591b;
+  --fk-nom-esquina: rgba(16, 78, 102, 0.115);
+  --fk-nom-esquina-honda: inset 0 2px 5px rgba(20, 70, 92, 0.17), 0 1px 0 rgba(255, 255, 255, 0.35);
+  --fk-nom-sombra: 0 -7px 16px -2px rgba(38, 62, 20, 0.42), 0 -2px 4px rgba(38, 62, 20, 0.28);
+  --fk-nom-separa: #8cc08f;
+  --fk-nom-letra: #0f3d2b;
+  --fk-nom-ejemplo: #54401f;
+  --fk-nom-raya: #2f7d5b;
+  --fk-nom-casilla: linear-gradient(#cda775, #dabb8e);
+  --fk-nom-casilla-honda: inset 0 5px 9px -2px rgba(80, 44, 12, 0.6), 0 1.5px 0 rgba(255, 251, 242, 0.9);
+  --fk-nom-corregir: linear-gradient(#f0c26b, #f6d38c);
+  --fk-nom-corregir-honda: inset 0 5px 9px -2px rgba(110, 62, 0, 0.55), 0 1.5px 0 rgba(255, 251, 242, 0.7);
+  --fk-nom-corregir-letra: #3d2300;
+  --fk-nom-marca: var(--fk-nom-casilla);
+  --fk-nom-marca-honda: var(--fk-nom-casilla-honda);
+  --fk-nom-falta-filo: 0 2px 0 rgba(255, 251, 242, 0.95);
+  --fk-nom-documento: #1c5b41;
+  --fk-nom-linea: rgba(92, 54, 18, 0.24);
+  --fk-nom-seguir: linear-gradient(100deg, #83c58a, #a9db98);
+  --fk-nom-seguir-luz: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 -5px 12px -4px rgba(60, 36, 10, 0.35);
+  --fk-nom-seguir-honda: inset 0 6px 12px -2px rgba(12, 58, 41, 0.55);
+  --fk-nom-seguir-letra: #0c3a29;
+  --fk-nom-franja: linear-gradient(#e2c8a1, #e7cfac);
+  --fk-nom-franja-honda: inset 0 6px 9px -4px rgba(92, 54, 18, 0.42);
+  --fk-nom-apretada: inset 0 6px 12px -2px rgba(92, 54, 18, 0.6), inset 0 0 0 40px rgba(92, 54, 18, 0.12);
   --fk-selva: radial-gradient(70% 120% at 80% 0, #2b6657, transparent), linear-gradient(180deg, #17473b, #0c2c25);
   /* Las teclas van sobre el verde de los botones, con su luz (ADR 394 D24). */
   --fk-teclas-hueco: radial-gradient(75% 55% at 85% 0, #4a9c83, transparent), linear-gradient(180deg, #2f7663, #1f5a4b 55%, #194b3e);
@@ -115,8 +143,6 @@ body.light-theme {
   --fk-ruta-telefono-1: #8fbfd6; --fk-ruta-telefono-2: #3f83a4; --fk-ruta-telefono-3: #1d5872; --fk-ruta-telefono-4: #6aa5c0; --fk-ruta-telefono-5: #0a3346;
   /* El triángulo con sombrero (ADR 394 D8). */
   --fk-aviso-1: #ffab4a; --fk-aviso-2: #e57300; --fk-aviso-3: #b04f00; --fk-aviso-4: #f58a1f; --fk-aviso-5: #5c2600;
-  --fk-saludo-flota: 0 5px 14px rgba(13, 60, 44, 0.38);
-  --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
   --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
   --fk-saludo-hueco: #7fa793;
   --fk-saludo-abajo: linear-gradient(180deg, #d2e5d8, #d9e9de 90px, var(--fk-bg-base) 260px);

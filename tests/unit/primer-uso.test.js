@@ -38,7 +38,7 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
 
   it('de cerca saluda solo a la persona adulta: la pantalla del niño no cambia (ADR 388)', () => {
     const [adulto, nino] = [div(htmlPasoNombre()), div(htmlPasoNombre({ nino: true }))];
-    expect(adulto.querySelector('.pu--saludo .pu-globo').textContent).toBe('¡Hola! Soy TinoEl guatín que te ayuda con tu dineroFinko te ayuda con tu dinero');
+    expect(adulto.querySelector('.pu--saludo .pu-globo').textContent).toBe('¡Hola! Soy TinoTe ayudo con tu dinero');
     expect(adulto.querySelector('label[for="onboarding-nombre"]').textContent).toBe('¿Cómo te llamas?');
     expect(nino.querySelector('.pu--saludo')).toBeNull();
     expect(nino.querySelector('label[for="onboarding-nombre"]').textContent).toBe('Escribe solo su nombre');
@@ -46,7 +46,7 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
 
   it('dice qué falta, junto a cada campo', () => {
     const d = div(htmlPasoNombre({ falta: ['nombre', 'casilla'] }));
-    expect([...d.querySelectorAll('.pu-falta')].map(p => p.textContent)).toEqual(['Escribe tu nombre para seguir.']);
+    expect([...d.querySelectorAll('.pu-falta')].map(p => p.textContent)).toEqual(['Escribe tu nombre para seguir']);
     expect(d.querySelector('#onboarding-falta-casilla').textContent).toBe('Toca aquí para aceptar los términos');
     expect(d.querySelector('[name="nombre"]').getAttribute('aria-describedby')).toBe('onboarding-falta-nombre');
     expect(d.querySelector('[name="acepto"]').getAttribute('aria-describedby')).toBe('onboarding-falta-casilla');
