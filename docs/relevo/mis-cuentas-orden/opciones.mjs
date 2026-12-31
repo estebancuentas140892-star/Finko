@@ -20,15 +20,13 @@ async function foto([rotulo, tema, vista, pago], k) {
     document.querySelectorAll('.cuenta-card--abierta').forEach((x) => { x.classList.remove('cuenta-card--abierta'); });
     await (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar('mis', { vista: v === 'credito' ? v : 'cuentas', ...orden });
     scrollTo(0, 0);
-  }, [vista, { pago, ...(PAGO ? { pago: { ...pago, dias: k } } : { [SENAL ? 'senal' : 'forma']: k }) }]);
+  }, [vista, { pago, ...(PAGO ? { pago } : { [SENAL ? 'senal' : 'forma']: k }) }]);
   await p.waitForTimeout(400);
   const src = `data:image/png;base64,${(await p.screenshot({ clip: TIPO ? { x: 0, y: 0, width: 393, height: 660 } : SENAL ? { x: 0, y: 0, width: 393, height: 330 } : PAGO ? await p.evaluate(() => ({ x: 0, y: document.querySelector('.or-caja').getBoundingClientRect().top - 100, width: 393, height: 340 })) : await p.evaluate(() => ({ x: 0, y: document.querySelector('.or-cu').getBoundingClientRect().bottom + 10, width: 393, height: 480 })) })).toString('base64')}`; await c.close(); return { rotulo, src };
 }
 const CASOS = TIPO ? [['Solo de ahorros', 'light', 'ahorro', {}], ['Solo corriente', 'light', 'corriente', {}], ['Solo de ahorros, de noche', 'dark', 'ahorro', {}], ['Solo corriente, de noche', 'dark', 'corriente', {}]] : PAGO ? [['Falta un mes', 'light', 'cuentas', { faltan: 30 }], ['Faltan 3 días', 'light', 'cuentas', { faltan: 3 }], ['Es hoy', 'light', 'cuentas', { faltan: 0 }], ['De noche', 'dark', 'cuentas', { faltan: 30 }]] : [['Cuentas', 'light', 'cuentas', {}], ['Crédito', 'light', 'credito', {}], ['Cuentas, de noche', 'dark', 'cuentas', {}], ['Crédito, de noche', 'dark', 'credito', {}]];
 const OPC = TIPO ? [['Con un solo tipo de cuenta', 'Las pestañas no salen. Cada tarjeta dice si es de ahorros o corriente']] : PAGO ? [
-  ['1. El sobre de la nómina', 'De papel, abierto, con más billetes asomados y la fecha en una etiqueta', true],
-  ['2. El sobre de correo', 'Blanco, con el borde amarillo, azul y rojo'],
-  ['3. El sobre de cuero', 'Del mismo cuero de la billetera, con la fecha grabada'],
+  ['Tu sueldo, en una billetera como la tuya', 'La misma forma y el mismo cuero, llena de billetes. El día de pago, la fecha se pone dorada'],
 ] : SENAL ? [
   ['1. El parche de los jeans', 'Más grande y de cuero claro, con el nombre quemado, como el de atrás de un jean', true],
   ['2. La solapa de cuero', 'El bolsillo escogido tiene su solapa, con broche'],

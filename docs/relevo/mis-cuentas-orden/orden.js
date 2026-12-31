@@ -90,30 +90,25 @@ const COSTURA = [5, 41].map((y) => `<line x1="0" x2="100%" y1="${y}" y2="${y}" s
 /* Un billete pequeño, del color de los del efectivo. */
 const mini = (k, x, y, g = 0, w = 88, h = 46) => { const b = BILLETES[k]; return `<g transform="translate(${x} ${y}) rotate(${g} ${w / 2} ${h})"><rect width="${w}" height="${h}" rx="3" fill="${b.p}"/><rect x="2.500" y="2.500" width="${w - 5}" height="${h - 5}" rx="1.500" fill="${b.f[0]}"/><rect x="5" y="5" width="${w - 10}" height="${h - 10}" fill="none" stroke="${b.m}" stroke-width="1"/><path d="M9 10h${w - 18}M9 ${h - 10}h${w - 18}" stroke="${b.v}" stroke-width="2.500" stroke-dasharray="2 1.500"/><circle cx="${w / 2}" cy="${h / 2}" r="${h * 0.3}" fill="${b.o}" stroke="${b.m}"/><text x="${w / 2}" y="${h / 2 + 6}" text-anchor="middle" font-family="Onest,sans-serif" font-weight="800" font-size="17" fill="${b.m}">$</text></g>`; };
 const letras = (x, y, t, px, tinta = '#0b3323') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Onest,sans-serif" font-weight="800" font-size="${px}" fill="${tinta}">${t}</text>`;
-/* El día de pago: un sobre con los billetes asomados. 1: el de la nómina, con su solapa abierta. 2: el de correo, con el borde de colores. 3: el de cuero, como la billetera. */
-const pagoEn = (forma, dia, num) => {
-  const hoy = dia === 'HOY', billetes = `${mini(2, 12, 13, -9, 84, 46)}${mini(3, 14, 11, -2, 84, 46)}${mini(4, 16, 13, 6, 84, 46)}`;
-  const recto = 'M4 45Q30 54 56 54T108 45V94Q108 100 102 100H10Q4 100 4 94Z';
-  const fecha = (tinta, y = 91) => `${letras(33, y - 1, dia, 15, tinta)}${letras(74, y, num, 31, tinta)}`;
-  return `<span class="ho bi"><svg viewBox="0 0 112 102" aria-hidden="true">${[
-    `<path d="M4 40H108V80H4Z" fill="#b98a4c"/>${billetes}<path d="M4 40V94Q4 100 10 100H102Q108 100 108 94V40L70 66Q56 75 42 66Z" fill="#ecce9b"/><path d="M6 98L44 66M106 98L68 66" stroke="#b98d49" stroke-opacity=".55" fill="none"/><path d="M4 40L42 66Q56 75 70 66L108 40" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.500"/><rect x="13" y="63" width="86" height="33" rx="4" fill="${hoy ? '#ffd96b' : '#fffaf0'}"/>${fecha('#4a2c0c')}`,
-    `${billetes}<path d="${recto}" fill="#fffaf0"/><g fill="none" stroke-width="6"><path d="M5 97H107" stroke="#fffaf0"/><path d="M8 97H107" stroke="#f3c22b" stroke-dasharray="8 16"/><path d="M16 97H107" stroke="#1f4fa8" stroke-dasharray="8 16"/><path d="M24 97H104" stroke="#cf2434" stroke-dasharray="8 16"/></g><path d="M4 45Q30 54 56 54T108 45" fill="none" stroke="#c9b98f" stroke-width="1.500"/>${hoy ? '<rect x="12" y="59" width="88" height="32" rx="5" fill="#ffd96b"/>' : ''}${fecha('#17233f', 87)}`,
-    `${billetes}<defs><linearGradient id="sc" x2="0" y2="1"><stop stop-color="#97592f"/><stop offset="1" stop-color="#532d16"/></linearGradient></defs><path d="${recto}" fill="url(#sc)" stroke="#28140a" stroke-width="1.500"/><path d="M8 51Q32 59 56 59T104 51V92Q104 96 100 96H12Q8 96 8 92Z" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1.500"/><path d="M5 46.500Q30 55.500 56 55.500T107 46.500" fill="none" stroke="#fff" stroke-opacity=".3"/>${fecha(hoy ? '#ffd96b' : '#ffe9c4', 90)}`,
-  ][forma - 1]}</svg></span>`;
+/* El día de pago: la misma billetera, pequeña, con su marco, su muesca y su surco, llena de billetes. */
+const pagoEn = (dia, num) => {
+  const tinta = dia === 'HOY' ? '#ffd96b' : '#ffe9c4';
+  const borde = 'M2 53H36C43 53 43 63 56 63S69 53 76 53H110V89Q110 101 98 101H14Q2 101 2 89Z', surco = 'M6 57H34.500C41 57 42 67 56 67S71 57 77.500 57H106V88.500Q106 97 97.500 97H14.500Q6 97 6 88.500Z';
+  return `<span class="ho bi"><svg viewBox="0 0 112 102" aria-hidden="true"><defs><linearGradient id="mb" x2="0" y2="1"><stop stop-color="#8a5231"/><stop offset="1" stop-color="#4a2917"/></linearGradient></defs><rect x="3" y="33" width="106" height="50" rx="9" fill="url(#mb)" stroke="#28140a" stroke-width="1.500"/><path d="M6.500 60V44Q6.500 36.500 14 36.500H98Q105.500 36.500 105.500 44V60" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1.200"/>${mini(1, 13, 13, -13, 80, 50)}${mini(2, 14, 10, -6, 80, 50)}${mini(3, 16, 9, 1, 80, 50)}${mini(4, 18, 12, 8, 80, 50)}<path d="${borde}" fill="#000" opacity=".35" transform="translate(0 -1.500)"/><path d="${borde}" fill="url(#mb)" stroke="#28140a" stroke-width="1.500"/><path d="${surco}" transform="translate(0 1)" fill="none" stroke="#fff" stroke-opacity=".2"/><path d="${surco}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.300"/>${letras(33, 90, dia, 15, tinta)}${letras(74, 91, num, 28, tinta)}</svg></span>`;
 };
 
 /* La fila empieza en hoy. Si falta poco, la hoja del sueldo se corre un puesto cada día; si falta mucho, unos puntos resumen los del medio. */
-function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'Cada mes, el día 30', dias = 1 } = {}) {
+function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'Cada mes, el día 30' } = {}) {
   const dia = (n) => new Date(fecha[0], fecha[1], fecha[2] + n);
   const suelto = (n, k = '') => { const d = dia(n), hoy = n === -faltan; return `<span class="dsu ${hoy ? 'hoy' : ''} ${k}">${hoy ? 'hoy' : DIAS[d.getDay()]}<b>${d.getDate()}</b></span>`; };
-  const hoja = pagoEn(dias, faltan ? DIAS[dia(0).getDay()].toUpperCase() : 'HOY', fecha[2]);
+  const hoja = pagoEn(faltan ? DIAS[dia(0).getDay()].toUpperCase() : 'HOY', fecha[2]);
   const punto = '<span class="pts"></span>';
   const partes = faltan > 5
     ? [...[0, 1, 2].map((k) => suelto(k - faltan)), punto, suelto(-1), hoja]
     : [...rango(-faltan, -1).map((n) => suelto(n)), hoja, ...rango(1, 5 - faltan).map((n) => suelto(n, 'tr'))];
   const fila = partes.join('');
   const cuanto = faltan > 1 ? `Te llega en ${faltan} días` : faltan ? 'Te llega mañana' : 'Te llega hoy';
-  return `<button type="button" class="su d${dias}"><span class="ren correa"><svg aria-hidden="true">${grano('grc')}${COSTURA}</svg><span class="t">Tu sueldo fijo</span><b class="v">${pesos(valor)}</b>${FLECHA}</span><span class="dias">${fila}</span><span class="ren"><span class="cu">${cuanto}</span><span>${cada}</span></span></button>`;
+  return `<button type="button" class="su"><span class="ren correa"><svg aria-hidden="true">${grano('grc')}${COSTURA}</svg><span class="t">Tu sueldo fijo</span><b class="v">${pesos(valor)}</b>${FLECHA}</span><span class="dias">${fila}</span><span class="ren"><span class="cu">${cuanto}</span><span>${cada}</span></span></button>`;
 }
 
 /** Acomoda la sección. `vista`: 'cuentas' o 'credito'. Sin efectivo se ve el forro de la billetera, vacío. */
