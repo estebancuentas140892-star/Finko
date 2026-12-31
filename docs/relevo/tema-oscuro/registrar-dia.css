@@ -1,0 +1,8 @@
+/* Registrar con el oscuro "Azul y piedra", sobre factura-al-final/muestra.html. */
+:root{--bg:#17273c;--ink:#f3f7f5;--soft:#cbd5dc;--card:#323b44;--line:#4f5963;
+--plata:linear-gradient(165deg,#64707c,#47525c);
+--lift:inset 0 1.5px 0 rgb(255 255 255/.13),inset 0 -2px 0 rgb(0 0 0/.24),0 2px 4px rgb(0 0 0/.3),0 6px 12px -3px rgb(0 0 0/.35);
+--fondo-n:radial-gradient(110% 60% at 50% 0,#34506f,transparent 75%),linear-gradient(180deg,#22374f,#17273c 55%,#0e1927)}
+#app{background:var(--fondo-n)}
+#extra:not(.cuadros) button,.boton.espera,#b-tipo,.cerrar,.cu.pl{color:#f3f7f5!important}
+.par button{background:var(--plata);color:#f3f7f5}

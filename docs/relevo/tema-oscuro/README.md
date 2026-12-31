@@ -1,28 +1,28 @@
-# El tema oscuro de toda la app
+# El tema oscuro, la separación y la letra
 
-> **Para qué sirve este archivo:** que cualquier cuenta siga el tema oscuro que pidió Esteban el 2026-12-31. Es una muestra: la app no cambia.
+> **Para qué sirve este archivo:** que las cuentas de Astrid (PR 309) y Carlos Mario (PR 308 y 281) lleven a la app lo que Esteban aprobó el 2026-12-31. Qué se decidió y por qué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
+> Revisado: 2026-12-31.
 
-**El pedido:** con el tema claro quedó totalmente satisfecho ([ADR 360](../../DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)). Quiere uno oscuro igual, en todos los apartados, y ver "ese azul": el fondo de la calculadora de noche (`--fk-teclas-hueco`, PR 309).
+**Ya en la app:** "Azul y piedra", en `styles/oscuro.css`. **Al traer `main` a tu rama** llega solo; lo de abajo es lo que falta.
 
-## Qué escogió
+## Qué toma cada PR
 
-**"Azul y piedra"** (Esteban, 2026-12-31; [imagen](../../aprobado/tema-oscuro.jpg)): fondo y ventanas con el azul de la calculadora; tarjetas, teclas y botones de plata en gris piedra. No cambian la portada de cada apartado, la barra ni el +. **Escoger no es aprobar:** está en el lienzo, "Otras ventanas", "Toda la app: el tema oscuro", y falta su visto.
+| PR | Qué | De dónde |
+|---|---|---|
+| 309, primera vez | letra, "Lo hago después", separación, los lugares en Inicio y acostado | [`primera-impresion.css`](primera-impresion.css). La frase es "¿Dónde tienes tu dinero?" (`_PREGUNTA`, en `lugares.js`) |
+| 308, teclado | la separación, y sin línea dorada | la tabla de abajo |
+| 281, Registrar | la separación en vez de la línea dorada, y piedra de noche | [`registrar-dia.css`](registrar-dia.css) y [`registrar-noche.css`](registrar-noche.css), sobre `factura-al-final/muestra.html` |
 
-**No escogió:** todo azul, verde de noche ni todo gris.
+Son hojas de muestra, con `!important`: se pasan los valores a las reglas de cada archivo, no se copian enteras.
 
-## Cómo sacar las muestras
+| | De día | De noche |
+|---|---|---|
+| Separación (`--fk-saludo-hueco`, `--fk-teclas-separa`) | `#a9d3a0` | `#1f6b6e` |
+| Luz del borde (`--fk-teclas-luz`) | `inset 0 2px 0 #fff, 0 -3px 11px rgb(13 60 44 / .24)` | `inset 0 1.5px 0 rgb(255 255 255 / .16), 0 -2px 6px rgb(0 0 0 / .22)` |
+| "Lo hago después" | `#d3ebcb` a `#b4d9aa`, letra `#0f3d2b` | el azul de hoy, letra `#eaf2ee` |
 
-`FK_OTRA=<copia de claude/project-thread-qj7g1a> node docs/relevo/tema-oscuro/muestra.mjs <carpeta> [opciones] [pantallas]`. Con `ANCHO`, `ALTO`, `LETRA` y `NIVEL`, los demás casos.
+## El lienzo
 
-## Medido
+Al día en Primera impresión, Inicio, Registrar, "El dato para pagar", los colores y los textos legales. Lo que se reemplazó tiene copia fuera del repositorio.
 
-- Texto blanco sobre tarjeta, 10 a 1; texto de apoyo, 7,6. Sobre los botones grises, 4,7.
-- Se aclararon Metas, Mis cuentas, Movimientos, lo vencido y los avisos azules, que quedaban en menos de 4,5.
-- Visto en 320, 393 y 430 px, letra al 130 % y en los tres niveles: nada se sale por los lados.
-- **Sin probar:** alto contraste, celular acostado, celular limitado y las ventanas que no están en el lienzo.
-
-## Siguiente paso
-
-Con su visto: ADR, `styles/oscuro.css` (espejo de `styles/claro.css`, sale de `comun.css` y `1-azul-y-piedra.css`) y las pruebas completas. El niño y el computador conservan los suyos. Primera impresión y Registrar ya tienen su noche: se une con los PR 309 y 281 sin pisarlos.
-
-**El lienzo está casi lleno:** 494 de 512 archivos. Por eso las capturas van en cinco tiras, una por grupo.
+**Sin probar:** en un celular de verdad, y el contraste de lo que falta en la app.
