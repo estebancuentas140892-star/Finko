@@ -115,7 +115,7 @@ const FILAS = [
   ['mueve', 'Transferir y retirar', [
     ['T-que', 'Toca "Transferir"', 'Cada respuesta va a su lugar: otra cuenta, un gasto o Me deben. Cuánto y a dónde se escribe en Registrar.', { v: 'cuentas' }],
     ['T-falta', 'No le alcanza', 'Dice cuánto falta y ofrece pasar lo que sí tiene.', { v: 'cuentas' }],
-    ['mis', 'Pasó $200.000 a otra cuenta', 'Baja una y sube la otra. El total no cambia.', { v: 'cuentas', nequi: 220000, ahorros: 1550000, aviso: ['Pasaste $200.000', 'De Nequi a Bancolombia', 'Bancolombia'] }],
+    ['mis', 'Pasó $200.000 a otra cuenta', 'Baja una y sube la otra. El total no cambia.', { v: 'cuentas', nequi: 220000, ahorros: 1550000, aviso: ['Pasaste $200.000', 'De Nequi a Bancolombia'] }],
     ['T-cajero', 'Toca "Retirar"', 'Ya escribió cuánto. Lo único que falta es si le cobraron.', { v: 'cuentas' }],
     ['mis', 'El cajero le cobró $7.000', 'El efectivo sube $100.000 y la cuenta baja $107.000.', { v: 'cuentas', ahorros: 1243000, efectivo: 180000, aviso: ['Sacaste $100.000', 'El cajero cobró $7.000', 'Bancolombia'] }],
     ['T-falta', 'Celular muy pequeño', 'Los dos botones se ven sin deslizar.', { v: 'cuentas', w: 320, h: 568 }]]],
@@ -228,6 +228,7 @@ const TABLEROS = [
     ['Los demás valores son inventados.', 'Solo es real la cuota de Bancolombia Clásica. Los de otros bancos esperan tu visto.']] },
 ];
 
+/* Se corre desde una copia con el PR 309 encima, mientras no esté en la app: de ahí sale el aviso nuevo (ADR 391, D6 a D9). */
 const servidor = await levantarServidor();
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -274,7 +275,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   if (baja) await p.evaluate(() => { const b = [...document.querySelectorAll('.bols')].at(-1); b.style.scrollMarginBottom = '130px'; b.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (cara) await p.evaluate(() => document.querySelector('.tj-bot button:last-child').click());
   if (id === 'otro') await p.evaluate(() => document.querySelector('.tj .cuenta-card__pide').click());
-  if (aviso) await p.evaluate(async ([titulo, detalle, banco, enlace]) => (await import('/modules/ui/toast.js')).mostrarToast({ titulo, detalle, lugar: { banco }, accion: { texto: 'Deshacer', alTocar() {} }, enlace: enlace ? { texto: enlace, alTocar() {} } : null }), aviso);
+  if (aviso) await p.evaluate(async ([titulo, detalle, banco, enlace]) => (await import('/modules/ui/toast.js')).mostrarToast({ titulo, detalle, lugar: banco ? { banco } : null, accion: { texto: 'Deshacer', alTocar() {} }, enlace: enlace ? { texto: enlace, alTocar() {} } : null }), aviso);
   if (toca) await p.evaluate((s) => document.querySelector(s).click(), toca);
   await p.waitForTimeout(id === 'otro' || toca || aviso ? 1300 : 350);
   const src = `data:image/png;base64,${(await p.screenshot()).toString('base64')}`;

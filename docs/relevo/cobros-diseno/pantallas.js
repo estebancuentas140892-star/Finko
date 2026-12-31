@@ -64,11 +64,13 @@ export const COBROS_CUENTA = [
 const CSS = `
 #zz .modal{background:none!important;border:0!important;box-shadow:none!important}#zz .modal::before,#zz .modal::after{content:none!important}#zz .mini-hoja__velo{background:none}
 #zz .mini-hoja__cab{align-items:center}
+/* La X y el volver son las esquinas de la ventana, hundidas y sin línea dorada (ADR 394 D21). */
+#zz .mini-hoja__panel{box-shadow:var(--fk-hoja-luz)}#zz .mini-hoja__cab{min-height:54px;padding-right:calc(var(--fk-esquina-ancho) + 6px)}
 :is(.zz-rej,.zz-dos) button,#zz .zz-solo,#zz .zz-que{text-align:center;justify-content:center}
 #zz .mini-hoja__panel{max-height:94%}
 #zz .mini-hoja__cuerpo{padding-top:4px}
-#zz.con-atras .mini-hoja__cab{padding-left:18px;gap:12px}
-#zz .zz-volver{order:-1}
+#zz.con-atras .mini-hoja__cab{padding-left:calc(var(--fk-esquina-ancho) + 6px);text-align:center}
+#zz .con-mini .zz-volver.zz-volver{right:auto;left:0;border-radius:var(--fk-esquina-punta,0) 0 var(--fk-esquina-curva) 0}
 #zz .zz-volver::after{background-image:var(--fk-glifo-volver)!important}
 .zz-lista{display:flex;flex-direction:column;gap:6px}
 .zz-fila{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:9px 16px;border:0;border-radius:14px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary);font:inherit;text-align:left}

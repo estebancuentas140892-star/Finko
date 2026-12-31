@@ -47,6 +47,12 @@ Pedido por Esteban el 2026-12-31. **Falta su visto.** Dibujo: `pantallas.js`, ve
 
 - **Dos ingresos fijos:** la correa muestra el que llega primero y nombra el otro. Al tocarla salen los dos.
 
+## Los avisos y las esquinas, los últimos
+
+Esteban vio el 2026-12-31 un aviso anterior. Ahora salen de la rama del PR 309, que no está en la app: el aviso del [ADR 391](../../DECISIONS/391-el-aviso-del-color-del-lugar.md) (D6 a D9) y la X en la esquina (394 D21). Volver es la esquina de enfrente. Un traslado entre dos cuentas va en verde.
+
+**Para tomar las fotos,** correr `tablero.mjs` desde una copia con esa rama unida, hasta que se publique.
+
 ## Mover, repartir, corregir y dejar de usar
 
 Dibujado el 2026-12-31, propone Claude. **Falta su visto.** Ventanas `T-*`, `R-*`, `K-*` y `E-*`.
