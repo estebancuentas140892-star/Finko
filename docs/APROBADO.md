@@ -57,7 +57,7 @@
   - 2026-12-29. La segunda ronda ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: "Otro lugar" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
   - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir ([imagen](aprobado/primera-impresion-casillas.jpg)).
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
-  - Volver es la punta, y enfrente, [el sol o la luna](relevo/sol-y-luna/README.md), no en el nombre ([imagen](aprobado/sol-y-luna.jpg)).
+  - Volver es la punta. [El sol o la luna](relevo/sol-y-luna/README.md), solo en el nombre ([imagen](aprobado/sol-y-luna.jpg)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-29. "Decir tu nombre", en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
   - 2026-12-30. El triángulo de los avisos, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
@@ -66,7 +66,7 @@
   - Espera su visto: esa ventana, [ejemplo para toda la app](aprobado/la-referencia.jpg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).
-- **Falta su visto:** lo que está en el lienzo, el sol, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
+- **Falta su visto:** lo que está en el lienzo, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).
 
 ## 2. Inicio

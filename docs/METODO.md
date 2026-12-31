@@ -2,7 +2,7 @@
 
 > **Cómo se lleva un pedido desde el chat hasta la app.**
 > NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 12 KB.
-> Revisado: 2026-12-30.
+> Revisado: 2026-12-31.
 
 ---
 
@@ -50,7 +50,7 @@ Un arreglo pequeño salta el paso 3; los documentos, también el 7.
 
 1. **Una sola ventana por sección en el lienzo,** con su número y sin 1.1 ni 1.2. Adentro, cada función con su paso a paso y todos sus casos. Se llena usando la app de verdad: eso no son "las pruebas".
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
-3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y la anterior desaparece. Sin versiones ni "antes". Desde ahí, toda muestra parte del lienzo.
+3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y se borra la de la app de hoy (2026-12-31). Sin versiones ni "antes". Desde ahí, toda muestra parte del lienzo.
 4. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que el usuario pida publicar ya.
 5. **Revisa con calma en el lienzo y dice cuándo aprueba,** por el número de la sección. **No se le pide el visto, ni con tarjeta** (2026-12-30). Se programa, se prueba todo, se publica y sale del lienzo. Si dice "publica", se aclara si habla del lienzo o de la app.
 

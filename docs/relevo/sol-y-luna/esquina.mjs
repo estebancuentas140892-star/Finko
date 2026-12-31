@@ -1,6 +1,6 @@
 /**
  * El sol y la luna en la esquina de la primera vez, como los escogió Carlos Mario
- * (2026-12-30). Es una muestra: no está aprobada ni en la app.
+ * (2026-12-30). Va solo en "¿Cómo te llamas?" (Esteban, 2026-12-31). No está en la app.
  *
  * Para una captura del lienzo, después de los toques de la persona:
  *   import { ponerEsquina } from '../../docs/relevo/sol-y-luna/esquina.mjs';
@@ -41,25 +41,22 @@ export const LUNA = `<svg viewBox="0 0 24 24">${metal('m-luna', ['#ffffff', '#cf
 export async function ponerEsquina(page) {
   await page.addStyleTag({ content: CSS });
   await page.evaluate(({ sol, luna }) => {
-    const paisaje = document.querySelector('#onboarding :is(.pu--saludo, .pu--lugares) .pu-llegada');
+    const paisaje = document.querySelector('#onboarding .pu--saludo .pu-llegada');
     if (!paisaje) return;
     const claro = document.body.classList.contains('light-theme');
-    const { right, width } = paisaje.getBoundingClientRect();
-    // Acostado con el teclado, el paisaje queda de 62 px: solo cabe Volver.
-    if (width < 200) return;
+    const { right } = paisaje.getBoundingClientRect();
     const e = document.createElement('div');
     e.className = 'muestra-tema';
     e.innerHTML = claro ? sol : luna;
     e.style.right = `${Math.max(0, innerWidth - right)}px`;
     paisaje.closest('.pu').append(e);
-    // Un saludo que llega hasta la esquina se acomoda: "Soy Tino" se centra entre el logo y ella; "Mucho gusto" baja a dos renglones.
+    // Un saludo que llega hasta la esquina se acomoda: "Soy Tino" se centra entre el logo y ella.
     const globo = paisaje.querySelector('.pu-globo');
     if (!globo) return;
     const letras = document.createRange();
     letras.selectNodeContents(globo.querySelector('b'));
     const [t, c] = [letras.getBoundingClientRect(), e.getBoundingClientRect()];
     if (t.right <= c.left || t.top >= c.bottom - 8) return;
-    if (!paisaje.closest('.pu--saludo')) { globo.style.setProperty('padding-inline', '56px', 'important'); return; }
     globo.style.transform = 'translateX(-18px)';
     if (innerWidth < 380) globo.querySelector('b').style.setProperty('font-size', '27px', 'important');
   }, { sol: SOL, luna: LUNA });
