@@ -66,7 +66,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
 - **Se espera** su visto: las otras cuatro funciones de la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
-- **Tino** (PR 335): llegó el de "¿Dónde tienes tu dinero?"; [ponerlo](relevo/dibujos-de-tino.md).
+- **Tino** (PR 335): el de "¿Dónde tienes tu dinero?", [ponerlo](relevo/dibujos-de-tino.md). **Todos, con [luz suave](relevo/tino/luz-suave.py),** también en el PR 281.
 
 ### Lo publicado (cuenta de Carlos Mario)
 - Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado.
