@@ -4,11 +4,11 @@
 
 **Escogido** (se ve en [`orden.js`](orden.js), que usa [`cobros-diseno`](../cobros-diseno/)):
 
-- **La parte de arriba es un jean** con dos bolsillos, "Cuentas" y "Crédito". El que se ve está abierto, con la billetera adentro; el otro, cerrado con solapa y botón de cobre. Sin tarjetas de crédito, el jean va liso.
+- **La parte de arriba es un jean** con tres bolsillos, "Cuentas", "Crédito" y "Me llegó". El que se ve está abierto; los otros, cerrados con solapa y botón de cobre. "Crédito" sale si tiene tarjetas, y "Me llegó", con su primer ingreso. Con uno solo, el jean va liso.
 - **La billetera:** el cuero café rodea las tarjetas, sin puntadas, porque parecía jean. Lleva un surco y el borde oscuro.
 - **Pestañas de cuero "Ahorros" y "Corrientes",** solo si tiene de las dos. Con un solo tipo no salen. Las billeteras digitales van con las de ahorros, y Efectivo se ve en las dos.
 - **Los botones en espejo:** Transferir y Retirar, Pagar deuda y Ver compras. El ícono, a la misma distancia de su borde; el texto, centrado en su lado.
-- **El sueldo:** correa azul con taches, título y valor grabados. Debajo, los días sueltos empiezan en hoy y el pago se acerca. **Antes, el día de pago es una pila pequeña de nuestros billetes, uno sobre otro, sin fecha. Ese día, la correa se abre y el billete sale de ella, como de un cajero** (2026-12-31).
+- **El sueldo:** correa azul con taches, título y valor grabados. Debajo, los días sueltos empiezan en hoy y el pago se acerca. **Antes, el día de pago es una pila pequeña de nuestros billetes, sin fecha, con la regla de abajo. Ese día, la correa se abre y el billete sale de ella, como de un cajero** (2026-12-31).
 - **El billete con aspecto de verdad,** detrás del cuero, y uno para cada valor. No dice qué billetes lleva la persona, solo cuánto:
 
 | Efectivo | Billete | Color |
@@ -19,6 +19,10 @@
 | De $50.000 a $99.999 | La orquídea | morado |
 | $100.000 o más | Las palmas del Cocora | verde |
 | Nada | Ninguno: se ve el forro vacío | cuero |
+
+**Cuántos billetes salen** en el sueldo y en cada día de "Me llegó" (Esteban, 2026-12-31): entre más dinero, más billetes. Adelante, el que corresponde al valor según la tabla; detrás, los de menor valor, cada uno de otro color. Uno; dos desde $50.000; tres desde $100.000; cuatro desde $500.000; cinco desde $1.000.000. Los cortes los propuso Claude. Está en `billetico()`.
+
+**La correa va separada de la billetera** (Esteban, 2026-12-31).
 
 **Falta escoger:** los íconos de Ahorros y Corrientes. Hoy van sin íconos ([`iconos.mjs`](iconos.mjs)).
 
@@ -49,9 +53,11 @@ Pedido por Esteban el 2026-12-31. **Falta su visto.** Dibujo: `pantallas.js`, ve
 
 ## El historial de lo que llega
 
-Pedido por Esteban el 2026-12-31: consultar qué día le pagaron y guardar la foto de la consignación. **Falta que escoja** cómo se ve en la sección (`llegado()` en `orden.js`: día por día, los últimos o barras) y su visto al historial (ventanas `H-*`).
+Pedido por Esteban el 2026-12-31: consultar qué día le pagaron y guardar la foto de la consignación. Dibujo: `LLEGO` en `orden.js` y ventanas `H-*`; en el lienzo, `Q-llego`. **Falta su visto.**
 
-- **Descartado, 2026-12-31:** la lista blanca debajo del sueldo. Parecía parte del ingreso fijo y no iba con el jean ni el cuero. Falta que escoja entre un tercer bolsillo, "Me llegó", una carpeta de cuero y un bolsillo abajo (`est` en `llegado()`).
+- **Escogido:** un bolsillo más, "Me llegó". Adentro, **semana por semana**, como la fila del sueldo: cada día de pago lleva sus billetes y el día sin pagos, ninguno. Debajo, los pagos **por renglones, sin cuadro**, con el día a la izquierda.
+- Al tocar "Esta semana" se abre el mes; las flechas cambian de semana o de mes. Al tocar un día queda solo lo de ese día.
+- **Descartado:** la lista blanca debajo del sueldo (parecía del ingreso fijo), el recibo largo (parecía una sola factura y obligaba a deslizar), el calendario en caja blanca, de cuero, de pared o cosido, las fichas blancas, un día a la vez, los recibos cortos, el billete con el signo y el día dentro del billete.
 - Para quien se rebusca, y para quien tiene sueldo y un extra. Se llena solo con el + y el sueldo confirmado; no se anota dos veces. Movimientos lee lo mismo.
 - Busca por quién pagó o por qué, en todos los meses, y suma lo encontrado. Una cámara señala los que tienen foto.
 - Cada ingreso abre su factura, con "Agregar la foto". Usa el almacén de documentos del teléfono (ADR 232) y lo planeado en el PR 122 (ADR 296): la foto no va a la nube ni a la copia de seguridad.
@@ -67,7 +73,7 @@ Esteban vio el 2026-12-31 un aviso anterior. Ahora salen de la rama del PR 309, 
 Escogido por Esteban el 2026-12-31, 9:22 a. m., sin la luz nocturna del computador y viéndolo junto a los otros: `#eed8ba`, la mitad entre la crema `#e2dac6` y el durazno `#fbdaaf`. Reemplaza el verde de la app (`#e2e9df`). **Falta su visto.**
 
 - Las casillas pasan a marfil (`#fffaf3`). Bancos, billetes, jean y cuero no cambian. La franja verde `#a9d3a0` entre las dos partes se queda.
-- Está en `orden.js` y en los siete cuadros de Mis cuentas del lienzo.
+- Está en `orden.js` y en los ocho cuadros de Mis cuentas del lienzo.
 - **La calculadora** lleva el mismo fondo, sin dorado ([valores](../teclado-fondo-de-dia/README.md)). Las demás ventanas siguen en verde.
 - **Descartado:** verde, guayaba, crema sola, durazno solo y cremas más oscuras.
 

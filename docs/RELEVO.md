@@ -118,7 +118,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Oscuro, en la app ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### Mis cuentas (cuenta de Esteban)
-- **PR 322,** rama `claude/project-thread-c3kyib`. Sin programar. En el lienzo, "Otras ventanas", siete cuadros. **Siguiente paso:** el historial de lo que llega. **Se espera** su visto. Las tarjetas, PR 328. **Error de hoy:** BUG-071.
+- **PR 322,** rama `claude/project-thread-c3kyib`. Sin programar. En el lienzo, "Otras ventanas", ocho cuadros, con "Me llegó". **Siguiente paso:** lo que corrija al revisarla. Las tarjetas, PR 328. **Error de hoy:** BUG-071.
 - **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube.
 - **La renta:** pasar dinero entre cuentas propias no suma como consignación (ADR 404, D4). **Se espera** si está de acuerdo.
 
