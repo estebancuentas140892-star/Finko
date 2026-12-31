@@ -9,7 +9,7 @@
 
 | Estado | Qué significa | Qué se hace |
 |---|---|---|
-| `sin dibujo` | Funciona, pero con un diseño anterior | No se copia su forma. Espera su turno |
+| `sin dibujo` | Tiene un diseño anterior | No se copia su forma. Espera su turno |
 | `en diseño` | Hay muestra y falta que escoja algo | Seguir desde "Falta escoger" |
 | `aprobado` | Ya escogió, y no está en la app | Lienzo, su visto, pruebas y app ([METODO](METODO.md), 3) |
 | `en la app` | Publicado | Falta que diga que quedó satisfecho |
@@ -42,10 +42,10 @@
   - Grande o no sale: cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va.
   - Se apoya en algo real: el borde de la ventana o el del celular. La línea dorada pasa por delante del cuerpo, completa; solo la mano y el carriel completo pasan por delante de ella. En "¿Qué quieres anotar?" el carriel va hacia atrás (2026-12-29). La mano puede apoyarse en una casilla sin tapar ícono ni texto. Ninguna casilla se mueve por él.
   - Claude nunca lo dibuja: entrega boceto y prompt. El usuario lo dibuja, uno a la vez.
-  - 2026-12-29. Primero, entrañable. Actúa según el lugar, también con la cara; lo gracioso, solo cuando haga falta, sin burlarse de nadie. : Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada la escena de Me llegó: ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
+  - 2026-12-29. Primero, entrañable. Actúa según el lugar, también con la cara; lo gracioso, solo cuando haga falta, sin burlarse de nadie. **En la app**: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada la escena de Me llegó: ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice qué cambió, con el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, la palma estirada en Me llegó, y otra pose en "¿Qué quieres anotar?": es la de hoy, corregida.
-- **Sigue:** lo último de cada ventana (2026-12-30): primero la información; después se ve si cabe y dónde. De a uno: Me llegó, Presté y Transferí (falta su visto de esas). El de "¡Mucho gusto, Laura!" no la convence: al final. **Se empieza por** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md).
+- **Sigue:** lo último de cada ventana (2026-12-30): primero la información; después se ve si cabe y dónde. De a uno: Me llegó, Presté y Transferí (falta su visto de esas). El de "¡Mucho gusto, Laura!" no la convence: al final.
 
 ---
 
@@ -128,7 +128,7 @@
 ## 8 a 11. Ahorro: Fondo, Reservas, Metas y Guardado
 
 - **Estado:** sin dibujo
-- **Aprobado:** guardar para una emergencia, con el valor en grande y su línea ([374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)); la meta de un viaje, con su avión ([369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). .
+- **Aprobado:** guardar para una emergencia, con el valor en grande y su línea ([374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)); la meta de un viaje, con su avión ([369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). **En la app.**
   - 2026-12-28. La cuarta parte, hoy Inversión, se llama **Guardado:** lo que se ahorra sin un plan. Intermedio ve además CDT y fondos ([propuesta](relevo/ahorro-sin-meta.md)).
 - **Sigue:** su turno. El pedido: [`ahorro.md`](relevo/ahorro.md).
 
@@ -151,7 +151,7 @@
 ## 14. Movimientos
 
 - **Estado:** sin dibujo
-- **Aprobado:** 2026-12-28. Al tocar un registro se abre su factura, ya sellada. , los gastos del día a día.
+- **Aprobado:** 2026-12-28. Al tocar un registro se abre su factura, ya sellada. **En la app**, los gastos del día a día.
 - **Sigue:** su turno. El pedido: [`movimientos.md`](relevo/movimientos.md).
 
 ## 15. Me deben
