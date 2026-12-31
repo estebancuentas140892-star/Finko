@@ -63,8 +63,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Decir tu nombre"** y **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
-- **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
-- **Se espera** su visto: las otras cuatro funciones de la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
+- **Lienzo:** [una ventana por sección, sin 1.1](relevo/lienzo-al-dia.md).
+- **Cambian** el nombre, el valor y la lista: [franjas](relevo/franjas/README.md).
+- **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 - **Tino** (PR 335): el de "¿Dónde tienes tu dinero?", [ponerlo](relevo/dibujos-de-tino.md). **Todos, con [luz suave](relevo/tino/luz-suave.py),** también en el PR 281.
 
