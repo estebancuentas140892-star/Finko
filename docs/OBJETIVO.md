@@ -81,7 +81,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | Cajas de voz y foto, o "Agregar", en las secciones | Todo desde el + ([289](DECISIONS/289-la-seccion-no-repite-el-mas.md)) |
 | El mismo + en todas partes, o que ofrezca pagar | El + pregunta lo de cada sección ([293](DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)) y solo registra ([298](DECISIONS/298-el-mas-solo-registra.md)) |
 | Colores repetidos y planos | Un color por parte ([272](DECISIONS/272-un-color-para-cada-parte.md)), portada con degradado y hoja curva ([285](DECISIONS/285-el-aspecto-del-telefono.md)) |
-| Tema claro con blanco liso, blanco con luces azuladas o gris oscuro, y ventanas verdes oscuras en claro | Verde muy claro y parejo ([360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)) |
+| Tema claro verde, con blanco liso, blanco con luces azuladas o gris oscuro, y ventanas verdes oscuras en claro | Crema con durazno ([406](DECISIONS/406-el-fondo-de-dia.md)) |
 | "Ver opciones", el dinero y los grupos de Inicio como figuras aparte | Una sola figura, y el color dice qué es cada cosa ([361](DECISIONS/361-la-parte-de-arriba-de-inicio-una-sola-figura.md)) |
 | Las cuentas en filas iguales | Cada una con los colores de su banco ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)) |
 | Papel en toda la app, y contornos en botones y ventanas | El papel, solo en la factura; lo demás flota, con relieve y sombra ([360](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)) |

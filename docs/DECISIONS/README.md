@@ -396,3 +396,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 403 | [Entre cuentas propias no hay 4x1000](403-entre-cuentas-propias-no-hay-4x1000.md) | Aceptada (cambia D3 del 165) |
 | 399 | [Finko abre como el celular](399-finko-abre-como-el-celular.md) | Aceptado (reemplaza D6 del 392; cambia D4 del 370) |
 | 405 | [El tema oscuro, "Azul y piedra"](405-el-tema-oscuro-azul-y-piedra.md) | Aceptado, falta en la app D3 a D7 (cambia D22 del 381; completa el 360 y el 392) |
+| 406 | [El fondo de día, crema con durazno](406-el-fondo-de-dia.md) | Escogido, falta en la app (cambia D1 del 360) |
