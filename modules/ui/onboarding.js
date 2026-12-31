@@ -271,7 +271,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
         aceptar: 'Toca aquí para aceptar los términos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
   const otro = noEsNombre(nombre);
-  const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${nino ? 'su nombre.' : 'solo tu nombre'}` : t.falta;
+  const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${otro === 'mensaje' ? 'solo ' : ''}${nino ? 'su nombre.' : 'tu nombre'}` : t.falta;
   const faltaCasilla = falta.includes('casilla');
   const titulo = `<h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>`;
   return `
