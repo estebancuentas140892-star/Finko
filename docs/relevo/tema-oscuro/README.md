@@ -19,7 +19,7 @@ Son hojas de muestra, con `!important`: se pasan los valores a las reglas de cad
 |---|---|---|
 | Separación (`--fk-saludo-hueco`, `--fk-teclas-separa`) | `#a9d3a0` | `#1f6b6e` |
 | Luz del borde (`--fk-teclas-luz`) | `inset 0 1.5px 0 rgb(255 255 255 / .7), 0 -3px 11px rgb(60 52 26 / .24)` | `inset 0 1.5px 0 rgb(255 255 255 / .16), 0 -2px 6px rgb(0 0 0 / .22)` |
-| "Lo hago después" | `#d3ebcb` a `#b4d9aa`, letra `#0f3d2b` | el azul de hoy, letra `#eaf2ee` |
+| "Lo hago después", en franja ([cómo](../lugares-que-se-acomodan/README.md)) | `#e2c8a1` a `#e7cfac`, letra `#0f3d2b` | `#0d1828` a `#121f33`, letra `#eaf2ee` |
 
 ## El fondo de día, crema con durazno
 

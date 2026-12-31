@@ -1,23 +1,18 @@
-/* Primera impresion: letra, "Lo hago despues", separacion, los lugares en Inicio y el celular acostado (Esteban, 2026-12-31).
+/* Primera impresion: letra, separacion, los lugares en Inicio y el celular acostado (Esteban, 2026-12-31).
    De noche va antes el bloque "noche". Se pone sobre la rama del PR 309. */
 body.light-theme{--fk-teclas-hueco:var(--fondo);--fk-saludo-hueco:#a9d3a0;--fk-teclas-separa:#a9d3a0;--fk-saludo-flota:0 4px 12px rgba(13,60,44,.32);--fk-saludo-abajo-luz:inset 0 16px 20px -14px rgba(255,212,100,.6),0 -3px 11px rgba(13,60,44,.24);
 --fk-teclas-luz:inset 0 2px 0 #fff,0 -3px 11px rgb(13 60 44/.24);--fk-tecla-serena:#fff;--fk-tecla-loma:linear-gradient(165deg,#dcebdf,#cbe2d2 50%,#b5d2bf);--fk-tecla-borde:inset 0 1.5px 0 #fff,inset 0 -2.5px 0 rgb(13 74 56/.13),0 1px 2px rgb(13 60 44/.2),0 5px 10px -2px rgb(13 60 44/.32)}
 body #onboarding .pu-boton.pu-boton:not(.pu-boton--otro), body .pu-hoja--codigo .pu-boton.pu-boton{font-size:min(1.25rem,6vw)!important;font-weight:600!important}
 body.light-theme #onboarding .pu-boton.pu-boton{color:#eaf2ee!important}
 
-/* La pregunta manda; el saludo acompana; "Lo hago despues" es la salida (2026-12-31). */
+/* La pregunta manda; el saludo acompana; "Lo hago despues": ../lugares-que-se-acomodan/lo-hago-despues.css. */
 body:not(.kid) #onboarding .pu--lugares:not(.pu--abierto,.pu--lista,.pu--pide) .pu-globo.pu-globo.pu-globo > b[data-largo]{font-size:min(1.375rem,5.6vw)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;white-space:normal;text-wrap:balance}
 body:not(.kid) #onboarding .pu--lugares:not(.pu--abierto,.pu--lista,.pu--pide) .pu-globo.pu-globo.pu-globo > span{font-size:min(1.75rem,7vw)!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.015em!important;display:block!important;margin-top:16px!important;margin-inline:-40px!important;text-wrap:balance}
 body:not(.kid) #onboarding .pu--lugares .pu-lugares > .pu-lugar.pu-lugar:nth-child(n){font-size:min(1rem,4vw)!important;font-weight:600!important}
-body:not(.kid) #onboarding .pu--lugares .pu__salidas > .pu-despues.pu-despues{font-size:min(1.125rem,4.8vw)!important;font-weight:500!important;color:#eaf2ee!important}
-body:not(.kid) #onboarding .pu--lugares .pu-despues.pu-despues > .icon{--fk-icon-size:28px!important}
 @media (orientation:landscape){
 body:not(.kid) #onboarding .pu--lugares:not(.pu--abierto,.pu--lista,.pu--pide) .pu-globo.pu-globo.pu-globo > b[data-largo]{font-size:min(1.25rem,2.4vw)!important}
 body:not(.kid) #onboarding .pu--lugares:not(.pu--abierto,.pu--lista,.pu--pide) .pu-globo.pu-globo.pu-globo > span{font-size:min(1.5rem,3vw)!important;margin-inline:0!important;margin-top:4px!important}
 body:not(.kid) #onboarding .pu--lugares .pu-lugares > .pu-lugar.pu-lugar:nth-child(n){font-size:.9375rem!important}}
-body.light-theme:not(.kid) #onboarding .pu--lugares .pu__salidas > .pu-despues.pu-despues{background:linear-gradient(180deg,#d3ebcb,#b4d9aa)!important;color:#0f3d2b!important;font-weight:600!important;box-shadow:inset 0 2px 0 #f6fdf3,inset 0 -3px 0 rgb(13 74 56/.24),0 0 7px rgb(13 60 44/.42),0 2px 4px rgb(13 60 44/.4),0 9px 16px -2px rgb(13 60 44/.5)!important}
-body:not(.kid) #onboarding .pu--lugares:not(.pu--lista) .pu__salidas > .pu-despues.pu-despues{translate:0 7px}
-body.light-theme:not(.kid) #onboarding .pu--lugares .pu__salidas > .pu-despues.pu-despues{box-shadow:inset 0 2px 0 #f6fdf3,inset 0 -3px 0 rgb(13 74 56/.24),0 1px 5px rgb(13 60 44/.36),0 3px 5px rgb(13 60 44/.36),0 9px 16px -2px rgb(13 60 44/.5)!important}
 
 /* La misma regla en los lugares que se ven en Inicio. */
 body:not(.kid) #sec-dash .ini-lugares .pu-llegada .pu-globo.pu-globo.pu-globo > b{font-size:min(1.375rem,5.6vw)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;white-space:normal;text-wrap:balance}
