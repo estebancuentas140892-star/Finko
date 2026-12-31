@@ -35,7 +35,7 @@ En la de Carlos Mario son `--fk-kp-fondo`, `--fk-kp-luz`, `--fk-kp-tecla`, `--fk
 
 ## Qué sigue
 
-1. Cambiarlo en el lienzo, ventana 1, en las pantallas de día con teclas. Todavía muestra las lomas.
+1. Que lo revise en el lienzo, ventana 1: ya está en las 19 pantallas de día con teclas (2026-12-31, 12:45 a. m.). Registrar, cuando salga de la pausa.
 2. Con su visto: corregir el ADR 401 D2 y el 394 D29, y publicarlo con lo de esos PR.
 
-**Sin probar:** solo se vio "Dime cuánto hay" a 393 px. Faltan los demás tamaños, el código familiar, Registrar y las ventanas de la app.
+**Sin probar:** en el lienzo se vio "Dime cuánto hay" a 320, 360, 393 y 430 px, y acostado. Faltan el código familiar, Registrar, las demás ventanas de la app y el contraste con `teclado-colores.test.js`.
