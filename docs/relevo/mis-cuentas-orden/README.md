@@ -53,9 +53,13 @@ Esteban vio el 2026-12-31 un aviso anterior. Ahora salen de la rama del PR 309, 
 
 **Para tomar las fotos,** correr `tablero.mjs` desde una copia con esa rama unida, hasta que se publique.
 
-## El fondo de día, por confirmar
+## El fondo de día, crema cálida
 
-Esteban escogió el 2026-12-31 un guayaba claro (`#ded1b4`) en vez del verde de la app, y después recordó que su computador tenía el modo lectura, que amarillea la pantalla. **Está en `orden.js`, pero no en el lienzo:** se espera que lo mire sin ese modo. Si vuelve al verde, se quita ese bloque.
+Escogido por Esteban el 2026-12-31: `#e2dac6` en vez del verde de la app (`#e2e9df`), "mucho menos" que lo que veía con la luz nocturna de su computador. **Falta su visto.**
+
+- Las casillas pasan a marfil (`#fffaf3`). Bancos, billetes, jean y cuero no cambian. La franja verde `#a9d3a0` entre las dos partes se queda.
+- Está en `orden.js` y en los siete cuadros de Mis cuentas del lienzo.
+- **La calculadora** iría con ese mismo fondo: falta que escoja si su borde lleva dorado. Hasta entonces no se cambia en las otras ventanas ([teclado](../teclado-fondo-de-dia/README.md)).
 
 ## Mover, repartir, corregir y dejar de usar
 

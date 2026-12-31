@@ -63,9 +63,9 @@ export const CSS = `
 .ho.bi{width:84px;height:60px;margin:-4px 0 0 6px}.ho.saq{position:relative;z-index:1;align-self:flex-start;width:122px;height:52px;margin:0 6px 0 0}.ho.saq svg{position:absolute;inset:-28px 0 auto;height:70px!important}.su .correa.abre{height:62px;padding-bottom:15px}.ho svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0/.35))}
 /* En 320 px, los días se juntan y la hoja baja un poco. */
 @media (max-width:359px){.zz.w .chip{display:none}.dsu{flex-basis:36px}.dsu b{font-size:1.25rem}.ho.bi{width:74px;height:53px}.ho.saq{width:108px}.ho.saq svg{height:62px!important}.su .correa{padding:0 24px}.correa .t{font-size:1.0625rem}.correa .v{font-size:1.3125rem}.su .ren{font-size:.9375rem}.su .cu{font-size:1rem}.su .ren:not(.correa){flex-wrap:wrap;gap:0 8px}.su .ren:not(.correa)>*{white-space:nowrap}.or-bil .lle{font-size:15px}.pts{flex-basis:26px}.or-tipos button{font-size:1.0625rem}}
-/* De día, guayaba claro (Esteban, 2026-12-31). De noche sigue el azul. */
-body.light-theme.light-theme:not(.kid){--fk-ini-papel:#ded1b4;--fk-ini-hoja:#ded1b4;--fk-bg-base:#ded1b4;--fk-pz-sombra:inset 0 2px 0 #fff,0 1px 2px rgb(74 46 13/.18),0 14px 26px -8px rgb(74 46 13/.42);--fondo:var(--grano),radial-gradient(130% 55% at 50% 0,rgb(255 255 255/.28),transparent),#ded1b4}
-body.light-theme:not(.kid) #zz .con-mini .mini-hoja__panel{--fk-pz-suave:#eae1cd}
+/* De día, crema cálida (Esteban, 2026-12-31). Lo blanco va en marfil; bancos, billetes y jean no cambian. De noche sigue el azul. */
+body.light-theme.light-theme:not(.kid){--fk-ini-papel:#e2dac6;--fk-ini-hoja:#e2dac6;--fk-ini-hoja-ficha:#fffaf3;--fk-bg-base:#e2dac6;--fk-pz-sombra:inset 0 2px 0 #fff,0 1px 2px rgb(74 46 13/.16),0 14px 26px -8px rgb(74 46 13/.36);--fondo:var(--grano),radial-gradient(130% 55% at 50% 0,rgb(255 252 245/.5),transparent),#e2dac6}
+body.light-theme:not(.kid) #zz .con-mini .mini-hoja__panel{--fk-pz-neutra:#fffaf3;--fk-pz-suave:#ece4d2}
 .or-arch.or-mas{min-height:44px;margin-top:4px;font-size:1rem}.or-mas b{font-weight:600}.su+.or-mas{margin-top:12px}
 .su .su-otro{margin-top:8px;font-size:.9375rem}.su-otro span{text-decoration:underline;text-underline-offset:3px}
 /* Sin cuentas: la billetera abierta y su único botón. */
