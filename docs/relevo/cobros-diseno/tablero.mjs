@@ -18,7 +18,7 @@ const FILAS = [
     ['mis', 'Tiene cuentas de ahorros y corrientes', 'El bolsillo abierto es el que está viendo. Las pestañas separan sus cuentas. Efectivo sale en las dos.', { v: 'cuentas', corriente: {}, archivadas: 1 }],
     ['mis', 'Toca "Corrientes"', 'Ve solo las corrientes, y su efectivo.', { v: 'cuentas', corriente: {}, aCorriente: true, archivadas: 1 }],
     ['mis', 'Toca "Crédito"', 'Sus tarjetas y cuánto debe. Es prestado: no suma a su dinero.', { v: 'credito', bancos: true }],
-    ['mis', 'Solo tiene cuentas de ahorros', 'Las pestañas y los bolsillos no salen: no hay nada que escoger.', { v: 'cuentas', sinTarjetas: true }],
+    ['mis', 'Solo tiene cuentas de ahorros', 'El bolsillo de Crédito y las pestañas no salen: no hay nada que escoger.', { v: 'cuentas', sinTarjetas: true }],
     ['mis', 'Toca su efectivo', 'El billete sale completo de la billetera.', { v: 'cuentas', afuera: true }],
     ['mis', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', corriente: {}, w: 320, h: 900 }]]],
   ['sueldo', 'Saber cuándo le llega el sueldo', [
@@ -108,17 +108,21 @@ const FILAS = [
     ['I-dia', 'Responde "Cada mes"', 'Pregunta el día. El que se usó va de primero.', { v: 'cuentas', pago: null }],
     ['mis', 'Queda su sueldo fijo', 'Aparece la correa con el próximo.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000 }],
     ['I-cada', 'Celular muy pequeño', 'Las cinco respuestas caben.', { v: 'cuentas', pago: null, w: 320, h: 568 }]]],
-  ['prueba', 'Lo que llega sin fecha', [1, 2, 3].flatMap((op) => [false, true].map((fijo) => ['mis', `${op}`, '', { v: 'cuentas', llega: { op, fijo } }]))],
   ['historial', 'Consultar lo que le ha llegado', [
-    ['H-todo', 'Toca la correa', 'Todo lo que le llegó, por mes. La cámara dice cuáles tienen foto.', { v: 'cuentas', llega: { op: 1 } }],
-    ['H-busca', 'Busca "Marta"', 'Todas las veces que le pagó, y cuánto suman.', { v: 'cuentas', llega: { op: 1 } }],
-    ['H-sin', 'Toca un ingreso', 'Su factura. Puede agregar la foto de la consignación, ese día o después.', { v: 'cuentas', llega: { op: 1 } }],
-    ['H-recibo', 'Ya tiene la foto', 'Queda pegada a su factura.', { v: 'cuentas', llega: { op: 1 } }],
-    ['H-foto', 'Toca la foto', 'Se ve completa. Se puede descargar o quitar.', { v: 'cuentas', llega: { op: 1 } }],
-    ['H-todo', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', llega: { op: 1 }, w: 320, h: 640 }]]],
-  ['prueba3', 'Con el historial', [false, true].flatMap((fijo) => [852, 1110].map((h) => ['mis', '', '', { v: 'cuentas', h, llega: { op: 1, fijo, hist: true } }]))],
-  ['prueba5', 'El historial, aparte', [['cuentas', 1, 852], ['ingresos', 1, 852], ['cuentas', 2, 1090], ['cuentas', 3, 1090]].map(([v, est, h]) => ['mis', '', '', { v, h, llega: { est } }])],
-  ['prueba2', 'El historial', [['L-mes', '', '', { v: 'cuentas', llega: { op: 1 } }], ['L-fijo', '', '', { v: 'cuentas', llega: { op: 1, fijo: true } }]]],
+    ['mis', 'Toca "Me llegó"', 'El bolsillo se abre con su recibo largo: todo lo que le llegó, por mes y por día. La cámara dice cuáles tienen foto.', { v: 'ingresos' }],
+    ['mis', 'Busca "Marta"', 'Todas las veces que le pagó, y cuánto suman.', { v: 'ingresos', ingresos: 'busca' }],
+    ['H-sin', 'Toca un ingreso', 'Su factura. Puede agregar la foto de la consignación, ese día o después.', { v: 'ingresos', ingresos: 'dia' }],
+    ['H-recibo', 'Ya tiene la foto', 'Queda pegada a su factura.', { v: 'ingresos', ingresos: 'dia' }],
+    ['H-foto', 'Toca la foto', 'Se ve completa. Se puede descargar o quitar.', { v: 'ingresos', ingresos: 'dia' }],
+    ['mis', 'Busca algo que no está', 'Lo dice y propone otra palabra.', { v: 'ingresos', ingresos: 'nada' }]]],
+  ['historial2', 'Lo que le ha llegado, a cada persona', [
+    ['mis', 'Vive de lo que hace cada día', 'No tiene sueldo fijo ni tarjetas: quedan dos bolsillos.', { v: 'ingresos', ingresos: 'dia', sinTarjetas: true }],
+    ['mis', 'Vuelve a sus cuentas', 'Sin sueldo fijo no sale la correa. Lo que le llega está en su bolsillo.', { v: 'cuentas', ingresos: 'dia', sinTarjetas: true, pago: null }],
+    ['mis', 'Su primer ingreso', 'Ahí aparece el bolsillo. Con uno solo, el buscador no sale.', { v: 'ingresos', ingresos: 'primero', sinTarjetas: true }],
+    ['mis', 'Nombres largos y valores altos', 'El nombre baja de renglón y el valor sale completo.', { v: 'ingresos', ingresos: 'largo' }],
+    ['mis', 'Celular muy pequeño', 'Los tres bolsillos caben sin cortarse.', { v: 'ingresos', w: 320, h: 640 }],
+    ['mis', 'Letra al 130 %', 'Nada se corta.', { v: 'ingresos', letra: 130 }]]],
+  ['prueba', 'Tres maneras', ['calendario', 'personas', 'semanas'].map((ingresos) => ['mis', '', '', { v: 'ingresos', ingresos, h: 873 }])],
   ['dos', 'Tiene dos ingresos fijos', [
     ['mis', 'Da clases y tiene un sueldo', 'La correa muestra el que llega primero. El otro, en una línea.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
     ['D', 'Toca la correa', 'Ve los dos y cuánto suman al mes. Toca uno para cambiarlo.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
@@ -226,7 +230,9 @@ const TABLEROS = [
     ['Hoy Finko no deja gastar más de lo que hay.', 'Esto solo cambia en una cuenta corriente con sobregiro. Las demás siguen igual.'],
     ['El botón verde es la otra cuenta.', 'Usar el sobregiro endeuda, así que va de segundo.'],
     ['Finko no dice cuánto cobra.', 'Cada banco pone sus intereses. La persona los anota si se los cobran.']] },
-  { archivo: 'Q-ingreso.dc.html', orden: ['oscuro', 'claro'], titulo: 'Cuando te llega dinero', filas: ['llega', 'nuevo', 'dos'], encontre: [
+  { archivo: 'Q-ingreso.dc.html', orden: ['oscuro', 'claro'], titulo: 'Cuando te llega dinero', filas: ['historial', 'historial2', 'llega', 'nuevo', 'dos'], encontre: [
+    ['"Me llegó" solo guarda lo que entra.', 'Lo que entra y lo que sale, junto, sigue en Movimientos. Los dos leen lo mismo: nada se anota dos veces.'],
+    ['La foto queda solo en ese celular.', 'No va a la nube ni a la copia de seguridad. Si cambia de celular, no la tendrá.'],
     ['Finko nunca suma el sueldo solo.', 'Pregunta si llegó. Si lo sumara sin preguntar, el total podría ser mentira.'],
     ['Cuánto y a dónde se escriben en Registrar.', 'Ese dibujo lo lleva la cuenta de Carlos Mario. Aquí solo va lo que falta: cada cuánto y qué día.'],
     ['Repartir va en el cuadro que sigue.', 'Se ofrece en el aviso, al confirmar que el sueldo llegó.']] },
@@ -249,7 +255,7 @@ const NOCHE = process.env.FK_NOCHE ? await readFile(process.env.FK_NOCHE, 'utf8'
 
 /* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
 const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregiro', 'manejo'];
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null, vacia = false, una = false, muchas = false, soloBanco = false, avanzado = false, fondo = false, llega = null } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null, vacia = false, una = false, muchas = false, soloBanco = false, avanzado = false, fondo = false, ingresos = vacia || una ? null : 'sueldo' } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const S = id[0] === 'S' && id !== 'S-entra', deudaS = ['S-inicio', 'S-deudas', 'S-detalle'].includes(id);
@@ -281,7 +287,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   else if (!cerrada) await p.evaluate((i) => document.querySelectorAll('.cuenta-card--tarjeta .list-item__detalle')[i].click(), abre);
   await p.waitForTimeout(600);
   if (!vence) await p.evaluate(() => { document.documentElement.dataset.sinVence = '1'; });
-  if (!ini && !S) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || id[0] === 'A' || id[0] === 'S' || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas, vacia, avanzado, llega }]);
+  if (!ini && !S) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || id[0] === 'A' || id[0] === 'S' || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas, vacia, avanzado, ingresos }]);
   if (fondo) await p.evaluate(() => { const u = [...document.querySelectorAll('.or-mas')].at(-1); u.style.scrollMarginBottom = '130px'; u.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (baja) await p.evaluate(() => { const b = [...document.querySelectorAll('.bols')].at(-1); b.style.scrollMarginBottom = '130px'; b.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (cara) await p.evaluate(() => document.querySelector('.tj-bot button:last-child').click());

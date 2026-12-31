@@ -72,10 +72,6 @@ const CSS = `
 #zz.con-atras .mini-hoja__cab{padding-left:calc(var(--fk-esquina-ancho) + 6px);text-align:center}
 #zz .con-mini .zz-volver.zz-volver{right:auto;left:0;border-radius:var(--fk-esquina-punta,0) 0 var(--fk-esquina-curva) 0}
 #zz .zz-volver::after{background-image:var(--fk-glifo-volver)!important}
-.ha-busca{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:26px;background:var(--fk-pz-suave);box-shadow:inset 0 2px 5px rgb(0 0 0/.2);color:var(--fk-text-secondary)}.ha-busca .icon{--fk-icon-size:22px;width:22px;height:22px;flex:none}.ha-busca .ya{color:var(--fk-text-primary);font-weight:600}
-.ha-mes{display:flex;justify-content:space-between;align-items:baseline;margin:16px 6px 8px;font-size:1.125rem}.ha-mes b,.ha-mes span{font-weight:700}
-.ha-caja{padding:2px 16px;border-radius:26px;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra)}.ha-caja+.ha-caja{margin-top:14px}
-.ha-f{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 0;border:0;background:none;color:var(--fk-text-primary);font:inherit;text-align:left}.ha-f+.ha-f{border-top:1px solid color-mix(in srgb,var(--fk-text-primary) 14%,transparent)}.ha-f span{flex:1;min-width:0}.ha-f b{display:block;font-weight:600;line-height:1.25}.ha-f small{display:block;font-size:.875rem;color:var(--fk-text-secondary)}.ha-f strong{font-weight:700;white-space:nowrap}.ha-f .icon{flex:none;--fk-icon-size:20px;width:20px;height:20px}.ha-f .ha-foto{--fk-icon-size:24px;width:24px;height:24px;color:#1f7a4d}body:not(.light-theme) .ha-f .ha-foto{color:#7fd6a6}
 #zz .fsel__papel{position:relative;margin:2px 4px 14px}#zz .fsel__papel .fsel__sello{width:92px;height:92px}#zz .ha-mini{position:absolute;left:26px;bottom:14px;width:70px;height:94px;padding:4px;border:0;background:#fff;box-shadow:0 3px 8px rgb(0 0 0/.4);transform:rotate(-4deg)}.ha-mini svg,.ha-gran svg{display:block;width:100%;height:100%}
 .ha-gran{width:min(100%,280px);margin:0 auto 6px;padding:8px;background:#fff;box-shadow:0 6px 16px rgb(0 0 0/.35)}
 .zz-lista{display:flex;flex-direction:column;gap:6px}
@@ -216,26 +212,15 @@ export function pantalla(id) {
     cero: { t: '¿Ya no usas Nequi?', s: 'No tiene dinero', c: '<p class="zz-t" style="margin:0 6px 6px">Deja de salir en tu billetera. Sus movimientos se conservan, y puedes volver a usarla cuando quieras.</p>', p: `<button class="btn btn-primary" ${ir('mis')}>Dejar de usarla</button><button class="zz-solo" ${ir('mis')}>Seguir usándola</button>` },
     archivadas: { t: 'Cuentas que ya no usas', s: 'No suman a tu dinero', c: `<div class="zz-lista">${[['Nequi', 'Billetera digital'], ['Davivienda', 'Cuenta de ahorros']].map(([a, b]) => `<button type="button" class="zz-fila" ${ir('mis')}><span><b>${a}</b><small>${b}</small></span><span class="zz-va zz-pide">Volver a usar</span></button>`).join('')}</div>` },
   }[cual];
-  /* El historial completo: buscar quién pagó, cada mes, y cada ingreso con la foto de la consignación. */
+  /* Un ingreso del bolsillo "Me llegó": su factura y la foto de la consignación. */
   if (op === 'H') {
-    const nueva = (n, sub, v, foto, a = 'H-sin') => `<button class="ha-f" ${ir(a)}><span><b>${n}</b><small>${sub}</small></span>${foto ? ico('i-camara', 'ha-foto') : ''}<strong>${v}</strong></button>`;
-    const busca = (t) => `<div class="ha-busca">${ico('i-search')}<span class="${t ? 'ya' : ''}">${t || 'Quién te pagó o por qué'}</span></div>`;
     const papel = (foto) => `<article class="fac fsel__papel"><div class="fac__hoja"><div class="fac__cab"><span>Finko</span><b>Me llegó</b></div><p class="fsel__que">Arreglé una nevera</p><p class="fac__cuanto fsel__total"><span class="fac__total">Total</span><b style="--n:8">$120.000</b></p>${[['Te pagó', 'Marta'], ['Llegó a', 'Nequi'], ['Fecha', '30 de diciembre'], ['Foto', foto ? 'Guardada' : 'Sin foto']].map(([a, b]) => `<p class="fac__fila"><span>${a}</span> <b>${b}</b></p>`).join('')}<div class="fsel__pie"><span></span>${sello('2026-12-30')}</div></div>${foto ? `<button class="ha-mini" ${ir('H-foto')} aria-label="Ver la foto">${CONSIGNA}</button>` : ''}</article>`;
     const dos = `<div class="zz-dos"><button ${ir('mis')}>Corregir</button><button ${ir('mis')}>Borrar</button></div>`;
     return {
-      todo: { t: 'Lo que te ha llegado', c: `${busca()}<p class="ha-mes"><b>Diciembre</b><span>$1.240.000</span></p><div class="ha-caja">${nueva('Domicilios', 'Hoy, a Nequi', '$35.000')}${nueva('Arreglé una nevera', 'Ayer, de Marta', '$120.000', 1, 'H-recibo')}${nueva('Domicilios', 'Martes 29, a Nequi', '$45.000')}${nueva('Vendí una bicicleta', 'Lunes 28, de Julián', '$60.000', 1)}</div><div class="ha-caja">${[['Noviembre', '$1.085.000'], ['Octubre', '$970.000']].map(([m, v]) => `<button class="ha-f" ${ir('mis')}><span><b>${m}</b></span><strong>${v}</strong>${ico('i-chevron-down')}</button>`).join('')}</div>` },
-      busca: { t: 'Lo que te ha llegado', c: `${busca('Marta')}<p class="ha-mes"><b>Te pagó 3 veces</b><span>$290.000</span></p><div class="ha-caja">${nueva('Arreglé una nevera', '30 de diciembre', '$120.000', 1, 'H-recibo')}${nueva('Arreglé una lavadora', '14 de noviembre', '$90.000', 1)}${nueva('Arreglé una estufa', '3 de octubre', '$80.000')}</div>` },
-      sin: { t: 'Arreglé una nevera', atras: 'H-todo', c: papel(false), p: `<button class="btn btn-primary" ${ir('H-recibo')}>${ico('i-camara')} Agregar la foto</button>${dos}` },
-      recibo: { t: 'Arreglé una nevera', atras: 'H-todo', c: papel(true), p: `<button class="btn btn-primary" ${ir('H-foto')}>Ver la foto</button>${dos}` },
+      sin: { t: 'Arreglé una nevera', c: papel(false), p: `<button class="btn btn-primary" ${ir('H-recibo')}>${ico('i-camara')} Agregar la foto</button>${dos}` },
+      recibo: { t: 'Arreglé una nevera', c: papel(true), p: `<button class="btn btn-primary" ${ir('H-foto')}>Ver la foto</button>${dos}` },
       foto: { t: 'La foto de este pago', s: 'Guardada solo en este celular', atras: 'H-recibo', c: `<div class="ha-gran">${CONSIGNA}</div>`, p: `<div class="zz-dos"><button ${ir('mis')}>Descargar</button><button ${ir('H-sin')}>Quitar</button></div>` },
     }[cual];
-  }
-  /* El historial de lo que llega, por día. Cada uno abre su factura; los otros meses están en Movimientos. */
-  if (op === 'L') {
-    const fijo = cual === 'fijo', dias = fijo
-      ? [['Ayer', [['Tu sueldo', 'A Bancolombia', '$2.600.000'], ['Clases de inglés', 'A Nequi', '$200.000']]], ['Martes 15', [['Vendí la bicicleta', 'En efectivo', '$150.000']]]]
-      : [['Hoy', [['Domicilios', 'A Nequi', '$35.000']]], ['Ayer', [['Arreglé una nevera', 'En efectivo', '$120.000']]], ['Martes 29', [['Domicilios', 'A Nequi', '$45.000']]]];
-    return { t: 'Te llegó en diciembre', s: fijo ? '$2.950.000. De eso, $350.000 fue extra' : '$1.240.000. Unos $40.000 al día', c: dias.map(([d, l]) => `<p class="zz-rot">${d}</p>${lista(l.map(([a, b, v]) => `<button class="zz-fila" ${ir('mis')}><span><b>${a}</b><small>${b}</small></span><span class="zz-va">${v}</span></button>`).join(''))}`).join(''), p: `<button class="zz-solo" ${ir('mis')}>Ver otros meses</button>` };
   }
   if (op === 'D') return { t: 'Tus ingresos fijos', s: 'Al mes suman $3.300.000', c: lista([['Tus clases de inglés', '$700.000. El 5, a Nequi'], ['Tu sueldo', '$2.600.000. El 30, a Bancolombia']].map(([t, x]) => fila({ ico: 'i-me-llego' }, t, x, 'I-ficha')).join('')) };
   if (op === 'S') return {
