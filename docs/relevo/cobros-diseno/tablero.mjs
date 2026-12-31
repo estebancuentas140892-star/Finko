@@ -1,7 +1,7 @@
 /* Arma el cuadro "Los cobros de la tarjeta" del lienzo con la opción que escogió Esteban.
    node docs/relevo/cobros-diseno/tablero.mjs ~/lienzo/project
    Deja Q-tarjeta.dc.html, Q-cobros.dc.html y cobros/<fila>-<tema>.jpg. FK_SOLO=fila,fila repite solo esas fotos. Se sube como dice docs/relevo/lienzo-al-dia.md. */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 import { levantarServidor } from '../../../scripts/capturas.mjs';
@@ -9,7 +9,7 @@ import { sembrar, estadoBase } from '../../../tests/e2e/helpers/estado.js';
 
 const sale = path.resolve(process.argv[2]);
 const LETRA = '/_blob/0e66619a8cdf59660c3deef7cc9a995a';
-const TEMAS = { claro: ['light', '#E9ECE6', '#17201D', '#4A554F'], oscuro: ['dark', '#16211D', '#EEF3F0', '#B4C0BA'] };
+const TEMAS = { claro: ['light', '#E9ECE6', '#17201D', '#4A554F'], oscuro: ['dark', '#0E1927', '#F3F7F5', '#CBD5DC'] };
 const ANCHO = 393, HUECO = 56, LADO = 6 * ANCHO + 5 * HUECO + 96;
 
 /* [pantalla, título, qué hace la persona y qué responde Finko, extras] */
@@ -139,6 +139,9 @@ const servidor = await levantarServidor();
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
+/* El tema de noche escogido, "Azul y piedra", mientras no esté en la app: FK_NOCHE es su hoja (docs/relevo/tema-oscuro, comun.css y 1-azul-y-piedra.css, PR 333). */
+const NOCHE = process.env.FK_NOCHE ? await readFile(process.env.FK_NOCHE, 'utf8') : '';
+
 /* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
 const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregiro', 'manejo'];
 async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false } = {}]) {
@@ -152,6 +155,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   const ini = id === 'ini';
   await p.goto(`${servidor.url}/#${ini ? 'dashboard' : 'tesoreria'}`);
   await p.waitForSelector(ini ? '.gru-cosa' : '#sec-tesoreria.active');
+  if (NOCHE && tema === 'dark') await p.addStyleTag({ content: NOCHE });
   if (letra > 100) await p.addStyleTag({ content: `html{font-size:${letra}%!important}` });
   await p.waitForTimeout(900);
   if (ini) await p.evaluate(async () => (await import('/docs/relevo/cobros-diseno/pantallas.js')).avisar());
