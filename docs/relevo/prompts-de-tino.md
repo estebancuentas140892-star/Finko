@@ -1488,3 +1488,41 @@ ANTES DE ENTREGAR, REVISA:
 7. ¿Hay dos orejas, dos brazos, un billete, un carriel y ningún lápiz?
 Si algo falla, corrígelo antes de entregar.
 ```
+
+## 47. El billete en la oreja, solo lo que falta
+
+**Llegó el segundo dibujo** ([cómo venía](tino/donde/billete-segundo.webp), 2026-12-31), medido: la cabeza ya va 11 grados inclinada, y el hocico (1,2) y el ancho del carriel (1,2) son los del original. **Falla el billete,** que copió el modelo enrollado que hizo Claude, y la correa, el pecho y la espalda, que copiaron las uniones del boceto. Por eso **ya no se adjunta el boceto:** solo el [billete](tino/donde/billete.webp) y la [correa](tino/donde/correa.webp) de un Tino anterior.
+
+```text
+Ya casi está. La cabeza inclinada, la cara, el tamaño del carriel y la oreja donde va el billete quedaron bien: no los toques. Corrige este mismo dibujo, sin hacer uno nuevo.
+
+Te adjunto dos archivos:
+1. EL BILLETE PLANO (1-billete-plano): es el único modelo del billete.
+2. LA CORREA BIEN HECHA (2-correa-bien-hecha): es un recorte de un Tino anterior. Fíjate solo en la correa, la hebilla, la mano y el pecho.
+Olvida los bocetos que te pasé antes: eran montajes, y de ahí salieron los errores del pecho.
+
+CAMBIA SOLO ESTAS TRES COSAS:
+
+1. EL BILLETE. El que dibujaste parece un tubo liso, con una espiral en la punta y un sombrero. Bórralo completo y haz uno nuevo a partir del billete plano que te adjunto:
+- Dóblalo tú a lo largo, como alguien que dobla un billete con los dedos y se lo pone detrás de la oreja: queda una tira de papel angosta, medio enrollada y un poco aplastada, no un cilindro.
+- En la punta se ven dos o tres capas de papel, una sobre otra, un poco desparejas. Sin espiral. Un borde se levanta un poquito, y la tira se curva apenas, porque es papel.
+- Se tiene que reconocer el billete adjunto: el verde con amarillo claro, la franja verde oscura del borde a lo largo y, en la punta de abajo, una parte del sello redondo verde oscuro con el signo pesos. El dibujo se corta donde el papel se dobla: no lo encojas para que quepa.
+- Va en el mismo lugar y con la misma inclinación: detrás de la oreja rosada, que le tapa el centro. La punta larga sale abajo, a la izquierda; la corta, arriba, entre las dos orejas. Es un poco más ancho que el tubo de ahora.
+- En el estilo de Tino: el mismo contorno café oscuro y colores lisos. Simplifica las líneas más finas.
+
+2. LA CORREA Y EL PECHO. Hay restos que no van: dos hebillas montadas, un pedazo gris sobre la correa, otra tira oscura suelta al lado derecho del pecho y un trozo de correa de más junto a la esquina del carriel. Déjalo como en el recorte: una sola correa café oscura, con una sola hebilla dorada, que baja del cuello, cruza el pecho y llega al carriel. Alrededor, solo la barriga clara y el cuerpo, limpios.
+
+3. LAS LÍNEAS CORTADAS. El contorno de la espalda se corta y da un salto donde el cuello se une con el brazo: haz una sola línea continua, de la nuca hacia abajo. Completa también el contorno de los dedos que tocan la barbilla.
+
+DEJA IGUAL TODO LO DEMÁS: la cabeza, su inclinación, las orejas, los ojos, las cejas, la boca, el hocico, los bigotes, las manos, el carriel, los colores, y el tamaño y el lugar de Tino. No pongas lápiz ni granos de café.
+
+ENTRÉGAME UNA SOLA IMAGEN: solo Tino, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad. En la anterior quedaron puntitos sueltos en el fondo, sobre todo abajo a la izquierda: no dejes ninguno.
+
+ANTES DE ENTREGAR, REVISA:
+1. Pon el billete al lado del que te adjunté: ¿se nota que es el mismo, doblado?
+2. ¿Parece papel, y no un tubo, un lápiz ni un cigarrillo?
+3. ¿Hay una sola correa y una sola hebilla en el pecho?
+4. ¿La línea de la espalda va seguida, sin cortes?
+5. ¿El fondo no tiene puntos?
+Si algo falla, corrígelo antes de entregar.
+```
