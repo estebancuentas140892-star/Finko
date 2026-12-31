@@ -20,13 +20,16 @@ async function foto([rotulo, tema, vista, pago], k) {
     document.querySelectorAll('.cuenta-card--abierta').forEach((x) => { x.classList.remove('cuenta-card--abierta'); });
     await (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar('mis', { vista: v === 'credito' ? v : 'cuentas', ...orden });
     scrollTo(0, 0);
-  }, [vista, { pago, ...(PAGO ? { pago } : { [SENAL ? 'senal' : 'forma']: k }) }]);
+  }, [vista, { pago, ...(PAGO ? { pago: { ...pago, idea: k } } : { [SENAL ? 'senal' : 'forma']: k }) }]);
   await p.waitForTimeout(400);
   const src = `data:image/png;base64,${(await p.screenshot({ clip: TIPO ? { x: 0, y: 0, width: 393, height: 660 } : SENAL ? { x: 0, y: 0, width: 393, height: 330 } : PAGO ? await p.evaluate(() => ({ x: 0, y: document.querySelector('.or-caja').getBoundingClientRect().top - 100, width: 393, height: 340 })) : await p.evaluate(() => ({ x: 0, y: document.querySelector('.or-cu').getBoundingClientRect().bottom + 10, width: 393, height: 480 })) })).toString('base64')}`; await c.close(); return { rotulo, src };
 }
 const CASOS = TIPO ? [['Solo de ahorros', 'light', 'ahorro', {}], ['Solo corriente', 'light', 'corriente', {}], ['Solo de ahorros, de noche', 'dark', 'ahorro', {}], ['Solo corriente, de noche', 'dark', 'corriente', {}]] : PAGO ? [['Falta un mes', 'light', 'cuentas', { faltan: 30 }], ['Faltan 3 días', 'light', 'cuentas', { faltan: 3 }], ['Es hoy', 'light', 'cuentas', { faltan: 0 }], ['De noche', 'dark', 'cuentas', { faltan: 30 }]] : [['Cuentas', 'light', 'cuentas', {}], ['Crédito', 'light', 'credito', {}], ['Cuentas, de noche', 'dark', 'cuentas', {}], ['Crédito, de noche', 'dark', 'credito', {}]];
 const OPC = TIPO ? [['Con un solo tipo de cuenta', 'Las pestañas no salen. Cada tarjeta dice si es de ahorros o corriente']] : PAGO ? [
-  ['Tu sueldo, en una billetera como la tuya', 'La misma forma y el mismo cuero, llena de billetes. El día de pago, la fecha se pone dorada'],
+  ['1. El bolsillo del jean', 'El sueldo te llega al bolsillo: el mismo jean de arriba', true],
+  ['2. El gancho dorado', 'Los billetes van sujetos con un gancho, y la fecha, grabada en él'],
+  ['3. El carriel', 'El bolso paisa, lleno de billetes'],
+  ['4. El cajero', 'Los billetes salen del cajero. El día de pago se enciende la luz verde'],
 ] : SENAL ? [
   ['1. La billetera asomada', 'En el bolsillo que ves está la billetera, con billetes o con tarjetas. El otro queda vacío'],
   ['2. El nombre en el cuero', 'La billetera sale más y el nombre va grabado en ella'],

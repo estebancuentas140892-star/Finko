@@ -15,7 +15,7 @@ const ANCHO = 393, HUECO = 56, LADO = 6 * ANCHO + 5 * HUECO + 96;
 /* [pantalla, título, qué hace la persona y qué responde Finko, extras] */
 const FILAS = [
   ['orden', 'Abrir Mis cuentas', [
-    ['mis', 'Tiene cuentas de ahorros y corrientes', 'El bolsillo claro es el que está viendo. Las pestañas separan sus cuentas. Efectivo sale en las dos.', { v: 'cuentas', corriente: {}, archivadas: 1 }],
+    ['mis', 'Tiene cuentas de ahorros y corrientes', 'El bolsillo abierto es el que está viendo. Las pestañas separan sus cuentas. Efectivo sale en las dos.', { v: 'cuentas', corriente: {}, archivadas: 1 }],
     ['mis', 'Toca "Corrientes"', 'Ve solo las corrientes, y su efectivo.', { v: 'cuentas', corriente: {}, aCorriente: true, archivadas: 1 }],
     ['mis', 'Toca "Crédito"', 'Sus tarjetas y cuánto debe. Es prestado: no suma a su dinero.', { v: 'credito', bancos: true }],
     ['mis', 'Solo tiene cuentas de ahorros', 'Las pestañas y los bolsillos no salen: no hay nada que escoger.', { v: 'cuentas', sinTarjetas: true }],
@@ -23,9 +23,9 @@ const FILAS = [
     ['mis', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', corriente: {}, w: 320, h: 900 }]]],
   ['sueldo', 'Saber cuándo le llega el sueldo', [
     ['mis', 'Falta un mes', 'La fila empieza en hoy. Unos puntos resumen los días de en medio.', { v: 'cuentas', pago: { faltan: 30 } }],
-    ['mis', 'Faltan 3 días', 'En la última semana, los billetes se corren un puesto cada día.', { v: 'cuentas', pago: { faltan: 3 } }],
+    ['mis', 'Faltan 3 días', 'En la última semana, la billetera se corre un puesto cada día.', { v: 'cuentas', pago: { faltan: 3 } }],
     ['mis', 'Es mañana', 'Queda al lado de hoy.', { v: 'cuentas', pago: { faltan: 1 } }],
-    ['mis', 'Es hoy', 'Los billetes llegan a hoy, con la cinta dorada.', { v: 'cuentas', pago: { faltan: 0 } }],
+    ['mis', 'Es hoy', 'La billetera llega a hoy y la fecha se pone dorada.', { v: 'cuentas', pago: { faltan: 0 } }],
     ['mis', 'Le pagan cada quincena', 'Muestra el pago más cercano.', { v: 'cuentas', pago: { faltan: 15, fecha: [2027, 0, 15], valor: 1300000, cada: 'El 15 y el 30' } }],
     ['mis', 'No tiene sueldo fijo', 'Ese espacio no sale.', { v: 'cuentas', pago: null }]]],
   ['billetes', 'El billete, según su efectivo', [
@@ -121,7 +121,7 @@ const TABLEROS = [
   { archivo: 'Q-orden.dc.html', orden: ['oscuro', 'claro'], titulo: 'Mis cuentas', filas: ['orden', 'sueldo', 'billetes'], encontre: [
     ['Agregar una cuenta sale de aquí.', 'Se crea desde el +, como lo demás. Falta que el + pida el cupo de una tarjeta y el sueldo.'],
     ['El color del billete no avisa nada.', 'Cambia según cuánto efectivo hay. No dice qué billetes lleva.'],
-    ['Falta escoger los billetes del sueldo y cómo se nota el bolsillo.', 'Aquí van los que recomiendo: el fajo y el jean más claro.']] },
+    ['Con cinco cuentas o más, el sueldo queda abajo.', 'Hay que deslizar un poco para verlo. Inicio también lo recuerda.']] },
   /* Oscuro primero: alguien lo dejó así a mano en el lienzo el 2026-12-30. */
   { archivo: 'Q-tarjeta.dc.html', orden: ['oscuro', 'claro'], titulo: 'La tarjeta de crédito', filas: ['fechas', 'billetera', 'aviso', 'signos'], encontre: [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
