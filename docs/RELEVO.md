@@ -106,9 +106,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
-- **En la app**: cómo empieza el +, con Tino en Gasté y Retiré, y Gasté completo, con su factura.
+- **En la app**: cómo empieza el +, con Tino en Gasté y Retiré, y el Gasté viejo, que reemplaza la conversación del PR 281 (Esteban, 2026-12-31).
 - **La cuenta de Carlos Mario** sigue los otros cuatro (PR 281, rama `claude/registrar-me-llego`). La barra hundida ([cómo](relevo/factura-al-final/barra-sin-linea.md)) está en el lienzo. **Falta** su visto por número.
-- **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** que pruebe Gasté, el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí, ya sin chiste, y de la frase "Cuéntame tu gasto".
+- **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí.
 
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
