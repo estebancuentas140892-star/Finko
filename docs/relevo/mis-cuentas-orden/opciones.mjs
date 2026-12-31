@@ -29,15 +29,16 @@ const CSS = `
 .ho{position:relative;flex:none;display:block;width:66px;height:72px;overflow:visible;border-radius:13px;text-align:center;color:#17233f;background:linear-gradient(180deg,#fff,#e6ebf5);box-shadow:inset 0 0 0 1px rgb(20 40 90/.14),0 4px 7px -2px rgb(0 0 0/.42),3px 4px 0 -1px #b9c5dd}
 .ho i{display:block;height:25px;border-radius:13px 13px 0 0;color:#fff;font:700 .8125rem/27px Onest,sans-serif;letter-spacing:.06em;background:linear-gradient(180deg,#3f6ad0,#1f418f)}.ho strong{display:block;font-size:1.875rem;line-height:45px;font-weight:800;letter-spacing:-.03em}.ho::before,.ho::after{content:"";position:absolute;z-index:1;top:-5px;width:6px;height:13px;border-radius:4px;background:linear-gradient(90deg,#8f9aac,#f4f7fb 50%,#7e899c);box-shadow:0 1px 2px rgb(0 0 0/.45)}.ho::before{left:15px}.ho::after{right:15px}
 .su.su{padding:0;border-radius:0;background:none;box-shadow:none}
-.su1{padding:6px 6px 0!important}.su1 .su-f{gap:20px}
-.gr .ho{width:88px;height:96px;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(20 40 90/.12),2px 3px 0 -1px #cfd8ea,4px 6px 0 -2px #aebbd6,5px 14px 14px -5px rgb(0 0 0/.5)}.gr .ho i{height:33px;border-radius:16px 16px 0 0;font-size:1rem;line-height:36px}.gr .ho strong{font-size:2.625rem;line-height:61px}.gr .ho::before{left:21px}.gr .ho::after{right:21px}.gr .ho::before,.gr .ho::after{width:7px;height:16px;top:-7px}
-.gr b.v{font-size:1.875rem}.gr .k{font-size:1rem}
-.su2{text-align:center}.tira{display:flex;align-items:center;justify-content:center;gap:9px;margin:-6px -5px 0;-webkit-mask:linear-gradient(90deg,#0000,#000 27%,#000 73%,#0000);mask:linear-gradient(90deg,#0000,#000 27%,#000 73%,#0000)}.tira .d{flex:none;width:50px;height:54px;border-radius:12px;font:700 1.375rem/54px Onest,sans-serif;text-align:center;color:var(--fk-text-primary);background:color-mix(in srgb,var(--fk-text-primary),transparent 88%)}.tira .ho{margin:10px 4px 12px}.su2 .su-f{padding:0 6px;text-align:left}
-.su3{padding:0 6px!important}.su3 .su-f{align-items:flex-end;gap:20px}.su3 .ho{margin-top:36px}.su3 .icon{margin-bottom:39px}.cor{position:absolute;top:-52px;width:13px;height:60px;border-radius:0 0 7px 7px;background:linear-gradient(90deg,#4a2a17,#8a5533 45%,#5b3620);outline:1px dashed #e7c08a;outline-offset:-4px;box-shadow:1px 3px 4px rgb(0 0 0/.35)}.cor:nth-of-type(1){left:17px}.cor:nth-of-type(2){right:17px}.su3 .t{display:block;font-size:1.1875rem;font-weight:700}
+.su .ren{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px}.su .ren .t{flex:1;font-size:1.1875rem;font-weight:700}.su .ren b.v{font-size:1.5rem}.su .ren .k{margin:0;font-size:1rem}
+.ho{width:76px;height:84px;border-radius:15px;box-shadow:inset 0 0 0 1px rgb(20 40 90/.12),2px 3px 0 -1px #cfd8ea,4px 6px 0 -2px #aebbd6,3px 12px 12px -5px rgb(0 0 0/.5)}.ho i{height:29px;border-radius:15px 15px 0 0;font-size:.9375rem;line-height:32px}.ho strong{font-size:2.25rem;line-height:53px}.ho::before{left:18px}.ho::after{right:18px}
+.fila{display:flex;align-items:center;justify-content:center;margin:12px -11px 13px}
+.f1{-webkit-mask:linear-gradient(90deg,#0000 2%,#000 30%,#000 70%,#0000 98%);mask:linear-gradient(90deg,#0000 2%,#000 30%,#000 70%,#0000 98%);padding:8px 0 16px;margin:4px -11px -3px}.f1 .ho{z-index:4}.f1 .l1,.f1 .l2,.f1 .l3{box-shadow:inset 0 0 0 1px rgb(20 40 90/.16),0 5px 8px -3px rgb(0 0 0/.45)}.f1 .l1{z-index:3;zoom:.82}.f1 .l2{z-index:2;zoom:.68}.f1 .l3{z-index:1;zoom:.56}.f1 .iz{margin-right:-13px}.f1 .de{margin-left:-13px}.f1 .l1.iz{margin-right:-9px}.f1 .l1.de{margin-left:-9px}.f1 .l1 i,.f1 .l2 i,.f1 .l3 i{background:linear-gradient(180deg,#8394bb,#62739c)}.f1 .l1 strong,.f1 .l2 strong,.f1 .l3 strong{color:#46557a}
+.f2{height:98px;position:relative;align-items:flex-start;margin:8px -11px 4px;overflow:hidden}.f2 svg{position:absolute;inset:0;width:100%;height:100%}.f2 .ho{margin-top:7px}.f2 .n{position:absolute;left:50%;top:50%;width:44px;margin:-14px -22px;font-weight:700;text-align:center;line-height:28px;color:var(--fk-text-primary)}
+.f3{gap:0;-webkit-mask:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000);mask:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000);margin:4px -11px 0;padding:8px 0 13px}.f3 .dd{flex:none;display:grid;justify-items:center;gap:5px;width:54px;font-size:.875rem;color:var(--fk-text-primary)}.f3 .dd b{font-size:1.5rem;line-height:1;font-weight:700}.f3 .ho{margin:0 6px}
 .t2.sin button{font-size:1.1875rem;font-weight:700;color:#d9b98c;text-shadow:0 -1px 0 rgb(0 0 0/.7)}.t2.sin .ya{color:#ffe3b3}
 .or-tipos .ic{filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .or-ing{margin-top:14px}
-.or-arch{display:flex;align-items:center;justify-content:space-between;margin:16px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}.or-arch .icon{width:18px;height:18px;--fk-icon-size:18px}`;
+.or-arch{display:flex;align-items:center;justify-content:space-between;margin:8px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}.or-arch .icon{width:18px;height:18px;--fk-icon-size:18px}`;
 /* Sin efectivo se ve el forro de la billetera, vacío. */
 const FORRO = '<div class="or-forro"><span><b>Efectivo</b>No llevas nada encima</span><b>$0</b></div>';
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--no-proxy-server'] });
@@ -60,11 +61,13 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
     s.querySelector('.hero-tesoreria__valor').textContent = total;
     cu.querySelector('.bols').before($(`<article class="tj or-bil${a === 'efectivo' ? ' lleno' : ''}">${bil}</article>`));
     const hoja = (m, d) => `<span class="ho"><i>${m}</i><strong>${d}</strong></span>`, ir = i('i-chevron-right', 'ch');
-    const valor = '<b class="v">$2.600.000</b>', cuando = '<span class="k">Cada mes, el día 30<br>Faltan 30 días</span>';
+    const arriba = `<span class="ren"><span class="t">Tu sueldo fijo</span><b class="v">$2.600.000</b>${ir}</span>`, abajo = '<span class="ren"><span class="k">Cada mes, el día 30</span><span class="k">Faltan 30 días</span></span>';
+    const lado = (m, d, l, k) => hoja(m, d).replace('"ho"', `"ho l${l} ${k}"`);
+    const num = (d, x, y, g, e, o) => `<span class="n" style="transform:translate(${x}px,${y}px) rotate(${g}deg);font-size:${e}rem;opacity:${o}">${d}</span>`;
     const FIJO = {
-      1: `<button class="su su1 gr"><span class="su-f">${hoja('ENE', 30)}<span>${valor}${cuando}</span>${ir}</span></button>`,
-      2: `<button class="su su2"><span class="tira"><span class="d">27</span><span class="d">28</span><span class="d">29</span>${hoja('ENE', 30)}<span class="d">31</span><span class="d">1</span><span class="d">2</span></span><span class="su-f"><span>${valor}</span>${cuando}${ir}</span></button>`,
-      3: `<button class="su su3 gr"><span class="su-f">${hoja('ENE', 30).replace('<i>', '<s class="cor"></s><s class="cor"></s><i>')}<span><span class="t">Tu sueldo fijo</span>${valor}${cuando}</span>${ir}</span></button>`,
+      1: `<span class="fila f1">${lado('ENE', 27, 3, 'iz')}${lado('ENE', 28, 2, 'iz')}${lado('ENE', 29, 1, 'iz')}${hoja('ENE', 30)}${lado('ENE', 31, 1, 'de')}${lado('FEB', 1, 2, 'de')}${lado('FEB', 2, 3, 'de')}</span>`,
+      2: `<span class="fila f2"><svg viewBox="0 0 370 98" preserveAspectRatio="none"><path d="M0 92Q185 20 370 92" fill="none" stroke="var(--fk-text-primary)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/></svg>${num(27, -156, 12, -17, 1.0625, 0.55)}${num(28, -113, -3, -12, 1.25, 0.8)}${num(29, -66, -14, -7, 1.5, 1)}${hoja('ENE', 30)}${num(31, 66, -14, 7, 1.5, 1)}${num(1, 113, -3, 12, 1.25, 0.8)}${num(2, 156, 12, 17, 1.0625, 0.55)}</span>`,
+      3: `<span class="fila f3">${[['mié', 27], ['jue', 28], ['vie', 29]].map(([a, d]) => `<span class="dd">${a}<b>${d}</b></span>`).join('')}${hoja('SÁB', 30)}${[['dom', 31], ['lun', 1], ['mar', 2]].map(([a, d]) => `<span class="dd">${a}<b>${d}</b></span>`).join('')}</span>`,
     };
     const arch = `<div class="or-arch"><span>1 cuenta archivada</span>${i('i-chevron-right', 'ch')}</div>`;
     const hero = document.getElementById('tesoreria-hero');
@@ -81,7 +84,7 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
       const cor = v === 'corriente', d = cuadros(par, 0);
       d.after($(`<div class="or-tipos t2${IC[0] ? '' : ' sin'}"><button class="${cor ? '' : 'ya'}">${IC[0]}Ahorros</button><button class="${cor ? 'ya' : ''}">${IC[1]}Corrientes</button></div>`));
       cu.querySelectorAll('.tj.cuenta').forEach((t) => { if (/corriente/.test(t.querySelector('.tj-cab p').textContent) !== cor) t.remove(); });
-      ta.remove(); cu.after(caja); caja.innerHTML = `${forma === 3 ? '' : '<h2 class="or-tit">Tu sueldo fijo</h2>'}<div class="or-ing">${FIJO[forma]}</div>${arch}`; }
+      ta.remove(); cu.after(caja); caja.innerHTML = `<div class="or-ing"><button class="su">${arriba}${FIJO[forma]}${abajo}</button></div>${arch}`; }
     if (v === 'prestado') { linea(cuadros(par, 1), P); cu.remove(); }
     scrollTo(0, 0);
   }, [CSS, efectivo ? billete(efectivo, abre === 'efectivo') : FORRO, vista, abre, `$${(2370000 + efectivo).toLocaleString('es-CO')}`, forma, [icono(PAREJAS[0].ahorros), icono(PAREJAS[0].corrientes)]]);
@@ -91,9 +94,9 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
 const SUELDO = [['De día', 'light', 'mio'], ['Corrientes', 'light', 'corriente'], ['De noche', 'dark', 'mio']];
 const OPC = {
   billete: ['El billete de la orquídea', 'El mismo, guardado y afuera', [['Guardado', 'light', 'mio'], ['Afuera', 'light', 'mio', 'efectivo'], ['Afuera, de noche', 'dark', 'mio', 'efectivo']], true],
-  'sueldo-1': ['2. El almanaque suelto', 'Sin cuadro: reposa sobre el fondo, como la billetera', SUELDO],
-  'sueldo-2': ['3. El día entre los días', 'Los demás días se pierden en el fondo', SUELDO],
-  'sueldo-3': ['1. Colgado de la billetera', 'Dos correas de cuero lo unen con lo de arriba', SUELDO, false, true],
+  'sueldo-1': ['1. Las hojas del almanaque', 'Los demás días son hojas de papel, detrás de la del sueldo', SUELDO, false, true],
+  'sueldo-2': ['2. La rueda de los días', 'Los días giran, sin cuadros, y el del sueldo queda arriba', SUELDO],
+  'sueldo-3': ['3. La semana en que llega', 'Dice qué día cae: esta vez, un sábado', SUELDO],
   credito: ['Lo tuyo y Crédito', 'Con el ícono de la derecha en el borde', [['Lo tuyo', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['De noche', 'dark', 'prestado', 't1']]],
 };
 const solo = (process.env.FK_SOLO ?? '').split(',').filter(Boolean);

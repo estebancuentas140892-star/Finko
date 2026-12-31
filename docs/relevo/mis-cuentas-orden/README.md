@@ -31,7 +31,7 @@ El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la
 **Falta escoger:**
 
 1. **Los íconos de Ahorros y Corrientes.** Nada de guardar: es la cuenta de todos los días. Descartó marranito, moneda, libreta, mata, mochila tejida, tienda, celular y tarjeta débito. Ahora: sin íconos, con el nombre grabado en el cuero (recomendada), el recibo del cajero o el sombrero vueltiao ([`iconos.mjs`](iconos.mjs)).
-2. **Dónde reposa el sueldo.** Escogió la hoja del almanaque, con "Cada mes, el día 30" (2026-12-31), pero **sin cuadro blanco:** nada debe parecer un cuadro pegado, sino parte del diseño, como la billetera, que no tiene fondo. Ahora: colgado de la billetera (recomendada), suelto sobre el fondo o el día entre los días. Descartó el sobre verde, el bolsillo, el monedero, el azul, el camino del mes y los próximos tres.
+2. **El sueldo.** Escogió el 30 entre los demás días (2026-12-31): "novedosa, diferente y se separa bien del resto", pero no lo convence del todo. Va **sin cuadro:** nada debe parecer un cuadro pegado. Ahora, sin los cuadritos grises y con el valor junto al título: las hojas del almanaque (recomendada), la rueda de los días o la semana en que llega. Descartó el sobre verde, el bolsillo, el monedero, el azul, el camino del mes, los próximos tres, y el cuadro blanco.
 
 **Falta su visto** de los cinco billetes.
 
