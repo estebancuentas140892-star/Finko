@@ -12,6 +12,13 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### style(aspecto): ASP.21, el fondo de día crema con durazno · 2026-12-31
+
+SW v1196. [ADR 406](DECISIONS/406-el-fondo-de-dia.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `styles/claro.css`: un solo fondo de día (`#eed8ba`), con tarjetas, casillas y teclas de marfil y sombra café. El oscuro, el computador y el niño no cambian.
+- Los textos se oscurecen un poco para seguir en 7 a 1 (`portadas.test.js` mide contra el fondo nuevo).
+
 ### feat(aspecto): OSC.1, el tema oscuro "Azul y piedra" · 2026-12-31
 
 SW v1195. [ADR 405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
@@ -919,60 +926,3 @@ SW v1091. Ficha [consejos](contexto/consejos.md). Solo el teléfono.
 - "Ya sin lo que falta pagar" dice ahora "Al descontar tus pagos hasta el 31", con el último día del mes.
 - "Finko los aparta en tu fondo" dice "En Finko cuentan como tu fondo": el dinero no se mueve de la cuenta.
 - El usuario aprobó solo estas dos; el resto de la lista de frases sigue como propuesta.
-
-### feat(inicio): ASP.9, en grande lo que puedes gastar · 2026-12-25
-
-SW v1090. [ADR 314](DECISIONS/314-puedes-gastar-en-grande.md), ficha [inicio](contexto/inicio.md). Solo el teléfono.
-
-- En grande va "Puedes gastar" o "Te faltan", en los tres niveles; debajo, "En total tienes" y dónde está.
-- Cada frase dice de dónde sale el número y qué hacer. Ninguna da a entender que Finko pagó o descontó algo.
-- Si no alcanza y hay un fondo que se puede usar, lo aconseja y dice cuánto cubre. "Ver opciones" da el mismo consejo.
-- Sin pagos anotados, o sin su fecha, va el total y un toque para anotarlos.
-
-### style(aspecto): ASP.8, los logos parejos y con brillo · 2026-12-25
-
-SW v1089. [ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md), ficha [sistema-visual](contexto/sistema-visual.md). Solo el teléfono.
-
-- Los 53 logos de empresas y bancos ocupan lo mismo y ninguno toca las esquinas.
-- Su cuadro tiene luz y sombra del color de la marca, con borde brillante, y lo blanco del dibujo es plateado. McAfee, DirecTV y Duolingo cambian de dibujo.
-- El archivo de un logo ya no trae fondo: el color lo pone el cuadro.
-
-### feat(gastos): DIA.2, Día a día con el estilo nuevo · 2026-12-25
-
-SW v1089. [ADR 310](DECISIONS/310-dia-a-dia-con-el-estilo-nuevo.md), ficha [dia-a-dia](contexto/dia-a-dia.md).
-
-- Las categorías forman una sola figura: la que más lleva, a lo ancho y con cuánto queda de su límite. La que se pasó dice cuánto, en una franja ámbar.
-- La semana es una tarjeta por días. Cada gasto muestra en qué fue y, en su esquina, con qué se pagó.
-- Corregir un gasto también se puede deshacer, y se ve cómo queda la cuenta.
-- Los recibos llevan el sello y los botones con el color de su apartado. En las cuatro ventanas de Gastos, el aviso sale arriba.
-- "Gastos fantasma" sale del teléfono: ese consejo ya lo da Inicio. El computador no cambia.
-- Un aviso ya leído da paso al de lo que se hizo después, sin esperar sus 8 segundos.
-
-### perf(estilos): PERF.20, un toque ya no recalcula la página entera · 2026-12-25
-
-SW v1088. [ADR 313](DECISIONS/313-completo-y-sencillo.md), ficha [aspecto-telefono](contexto/aspecto-telefono.md), cifras en [BASELINE](../scripts/perf/BASELINE.md).
-
-- No era el diseño: una regla con `body:has(...)` recalculaba todo tres veces por toque.
-- "Quitar animaciones" la frenaba más.
-- Diseño sencillo, solo con 3 GB o menos.
-
-### feat(inicio): INI.14, tres grupos y una cosa a la vez · 2026-12-25
-
-SW v1087. [ADR 309](DECISIONS/309-inicio-por-grupos.md), fichas [por-resolver](contexto/por-resolver.md), [consejos](contexto/consejos.md) e [inicio](contexto/inicio.md).
-
-- Debajo del dinero salía todo junto. Ahora hay tres cuadros, Urgente, Pendientes y Consejos, con cuántas cosas trae cada uno, y una sola a la vista.
-- Cada cuadro lleva su color y su ícono plateado; el abierto, la marca dorada de la barra.
-- "Ahora no" pasa a la siguiente sin perder nada: lo pendiente vuelve al otro día y un consejo, en una semana. En Avanzado se ve la lista.
-- Lo que tiene fecha lleva una franja arriba: roja si ya venció, ámbar si viene pronto. El valor va en grande, con el logo del banco o de la empresa.
-- Los botones toman el color de su apartado, y "Ahora no" ya se lee también en claro.
-- Cada apartado tiene su sello: ícono plateado sobre su color. El computador no cambia.
-
-### feat(inicio): ASP.7, el total en grande y cuánto puedes gastar · 2026-12-25
-
-SW v1087. [ADR 308](DECISIONS/308-el-total-y-lo-que-puedes-gastar.md), fichas [inicio](contexto/inicio.md), [aspecto-telefono](contexto/aspecto-telefono.md), [niveles](contexto/niveles.md) y [por-resolver](contexto/por-resolver.md).
-
-- "Tu dinero disponible" contaba dinero que ya tenía dueño. Arriba va lo que tienes en total y, en una casilla dorada, lo que puedes gastar o lo que te falta.
-- Bancos, efectivo y fondo forman una sola figura con la casilla. Un solo banco ya no repite el total: "Todo está en Nequi".
-- El fondo que no está a la mano ahora cuenta en el total, con su nota. En lo que puedes gastar, nunca.
-- El fondo de arriba lleva el verde de la barra y su misma curva en las puntas de abajo.
-- Principiante lee también cuánto es para cada día. Salen los cuadros de los días.

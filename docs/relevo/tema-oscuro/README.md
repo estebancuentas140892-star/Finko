@@ -23,7 +23,7 @@ Son hojas de muestra, con `!important`: se pasan los valores a las reglas de cad
 
 ## El fondo de día, crema con durazno
 
-[ADR 406](../../DECISIONS/406-el-fondo-de-dia.md), escogido y **sin publicar: falta su visto.** Manda sobre el verde de `registrar-dia.css` y `primera-impresion.css`. Los valores: [`fondo-de-dia.css`](fondo-de-dia.css) y [la calculadora](../teclado-fondo-de-dia/README.md).
+[ADR 406](../../DECISIONS/406-el-fondo-de-dia.md), **en la app desde el SW v1196.** Manda sobre el verde de `registrar-dia.css` y `primera-impresion.css`. Los valores: `styles/claro.css` en `main`. En estas ramas se quitan los verdes de día propios y se toma esa hoja completa. La muestra: [`fondo-de-dia.css`](fondo-de-dia.css) y [la calculadora](../teclado-fondo-de-dia/README.md).
 
 En el lienzo desde el 2026-12-31, en todas las pantallas de día. **Registrar** tiene solo el color cambiado sobre sus imágenes: la próxima captura sale de la muestra, y su calculadora todavía lleva la distribución anterior.
 
