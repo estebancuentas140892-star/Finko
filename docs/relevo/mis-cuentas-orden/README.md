@@ -61,14 +61,14 @@ Esteban vio el 2026-12-31 un aviso anterior. Ahora salen de la rama del PR 309, 
 
 **Para tomar las fotos,** correr `tablero.mjs` desde una copia con esa rama unida, hasta que se publique.
 
-## El fondo de día, durazno claro
+## El fondo de día, crema con durazno
 
-Escogido por Esteban el 2026-12-31, por la mañana y sin la luz nocturna del computador, a partir de dos muestras suyas: `#fbdaaf`, que con el grano se ve `#f7d7ad`. Reemplaza el verde de la app (`#e2e9df`). **Después pidió compararlo otra vez** con la crema `#e2dac6` y la mezcla `#eed8ba`: falta que escoja, y si la calculadora lleva el mismo. El lienzo sigue en crema.
+Escogido por Esteban el 2026-12-31, 9:22 a. m., sin la luz nocturna del computador y viéndolo junto a los otros: `#eed8ba`, la mitad entre la crema `#e2dac6` y el durazno `#fbdaaf`. Reemplaza el verde de la app (`#e2e9df`). **Falta su visto.**
 
 - Las casillas pasan a marfil (`#fffaf3`). Bancos, billetes, jean y cuero no cambian. La franja verde `#a9d3a0` entre las dos partes se queda.
-- Está en `orden.js`.
-- **La calculadora** llevaría el mismo fondo, sin dorado ([valores](../teclado-fondo-de-dia/README.md)). Las demás ventanas siguen en verde.
-- **Descartado:** verde, guayaba, y cremas más oscuras.
+- Está en `orden.js` y en los siete cuadros de Mis cuentas del lienzo.
+- **La calculadora** lleva el mismo fondo, sin dorado ([valores](../teclado-fondo-de-dia/README.md)). Las demás ventanas siguen en verde.
+- **Descartado:** verde, guayaba, crema sola, durazno solo y cremas más oscuras.
 
 ## Mover, repartir, corregir y dejar de usar
 
