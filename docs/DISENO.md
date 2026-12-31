@@ -90,8 +90,8 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 ## 6. Cómo se escribe y cómo se lee
 
-- De tú, corto, amable. "Dinero", no "plata".
-- Pesos y dólares: $1.350.000.
+- De tú, corto y amable. "Dinero", no "plata".
+- Pesos, dólares: $1.350.000.
 - Letra de 16 px; apoyos, 13 a 15. Lo que se toca, 44 px o más, separado 8.
 - **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Dos por ficha; más, al tocar.
 - **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual. **Nunca una palabra suelta en un renglón,** en ningún celular.
@@ -115,7 +115,7 @@ Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, solo si el usuario lo qu
 2. Qué quiere y para qué.
 3. Reglas nuevas, para "Contexto".
 4. Casos extremos, error, vencido y deshacer.
-5. Cómo revisar (6).
+5. Cómo revisar.
 6. "Borra lo que reemplaces. Actualiza Contexto. Dime qué cambia en las demás ventanas y qué se repite. Detente ahí."
 
 **El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana", **una sola página**:
