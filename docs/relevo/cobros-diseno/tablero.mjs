@@ -139,7 +139,7 @@ const servidor = await levantarServidor();
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-/* El tema de noche escogido, "Azul y piedra", mientras no esté en la app: FK_NOCHE es su hoja (docs/relevo/tema-oscuro, comun.css y 1-azul-y-piedra.css, PR 333). */
+/* El tema de noche escogido, "Azul y piedra", mientras no esté en la app: FK_NOCHE es su hoja (styles/oscuro.css, del PR 333, dentro de @layer aspecto). */
 const NOCHE = process.env.FK_NOCHE ? await readFile(process.env.FK_NOCHE, 'utf8') : '';
 
 /* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
