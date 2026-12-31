@@ -62,6 +62,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md), Esteban).
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
+### "Decir tu nombre", a la app (cuenta de Esteban, 2026-12-31)
+- Rama `claude/project-thread-eqla8e`. Solo esa ventana ([franjas](relevo/franjas/README.md)); las otras tres siguen en el lienzo.
+- **Siguiente paso:** programarla, probarla completa y publicarla.
+
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
 - **"Decir tu nombre", nueva, aprobada:** falta en la app. Cambian el valor y la lista: [franjas](relevo/franjas/README.md) y [con teclas](relevo/dime-cuanto-hay/README.md).
