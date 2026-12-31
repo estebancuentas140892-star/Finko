@@ -23,7 +23,7 @@
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **6** (BUG-052, 060, 065, 068, 069 y 071). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **7** (BUG-052, 060, 065, 068, 069, 071 y 072). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 

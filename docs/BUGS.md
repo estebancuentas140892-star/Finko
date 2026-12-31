@@ -99,3 +99,13 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `TIPOS_POR_CLASE`
 - Líneas    : 570
 - Secciones : Mis cuentas
+
+### BUG-072 - En Gasté, lo que se debe en la tarjeta se sale de su cuadro
+- Estado    : pendiente, se va con el formulario nuevo
+- Prioridad : baja
+- Problema  : en "¿Con qué pagaste?", a 320 px, "Debes $1.450.000" no cabe en el cuadro de la tarjeta y se lee "Debes $1.450.0". A 393 px se ve completo.
+- Causa     : `small` con `nowrap` en un cuadro de media pantalla. No se corrige: la conversación del PR 281 reemplaza esta ventana, con cada cuenta a lo ancho. Al programarla, mirar una tarjeta con deuda a 320 px.
+- Archivo   : `styles/tres-preguntas.css`
+- Función   : `.preg-rejilla--cuentas small`
+- Líneas    : 84
+- Secciones : Registrar

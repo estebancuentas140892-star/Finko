@@ -1,16 +1,16 @@
 # Primera impresión: en qué va, para quien siga
 
 > Una sola pregunta: **qué falta en cada pantalla y cuál es el paso siguiente.** Lo aprobado: [APROBADO](../APROBADO.md), ventana 1.
-> Revisado: 2026-12-30.
+> Revisado: 2026-12-31.
 
 ## Qué falta, por pantalla
 
 | Pantalla | Hoy | Falta |
 |---|---|---|
-| ¿Cómo te llamas? | completa en la app (ADR 392 y 394), aprobada en claro y oscuro | sus seis hallazgos, abajo |
+| ¿Cómo te llamas? | completa en la app (ADR 392 y 394), aprobada en claro y oscuro. **Cambia a [franjas](franjas/README.md)** (Esteban, 2026-12-31), en el lienzo | programar las franjas y sus seis hallazgos, abajo |
 | ¿Dónde tienes tu dinero? | por publicar: es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app (394 D14) | nada. En Inicio sin cuentas sigue la de antes, hasta su turno |
-| Dime cuánto hay | en la app como antes (ADR 390); el estilo nuevo, por publicar | su visto |
-| ¿Dónde más tienes? | en la app como antes; el estilo nuevo, por publicar | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
+| ¿Cuánto tienes? | en la app como antes (ADR 390). Cambia [con teclas](dime-cuanto-hay/README.md) y [sin ellas](franjas/README.md) (Esteban, 2026-12-31), en el lienzo | programar las dos |
+| ¿Dónde más tienes? | en la app como antes; el estilo nuevo, por publicar, en [franjas](franjas/README.md) | **Se propuso quitarlo** de esta, porque ya sale en las otras tres. Astrid no ha respondido: no se toca |
 | Entra con tu familia | completa en la app (ADR 390 y 394), aprobada en claro y oscuro el 2026-12-30 | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 
@@ -18,7 +18,7 @@
 
 ## Qué espera su visto
 
-- **La ventana 1,** función por función, con sus palabras ([cómo](lienzo-al-dia.md)). Faltan cuatro, y cada cosa de "Qué encontré".
+- **La ventana 1,** función por función, con sus palabras ([cómo](lienzo-al-dia.md)). Faltan cinco, y cada cosa de "Qué encontré".
 - **Lo que se encontró en "Decir tu nombre",** sin aplicar porque cambia lo que Astrid vio. Se recomiendan todas:
   1. La letra crece con la letra grande del celular, y Tino le da espacio. Hoy casi no crece.
   2. Si pega un mensaje del banco como nombre, se nota y se pide solo el nombre.
@@ -36,7 +36,6 @@
 
 **Otros textos que se repiten,** por decidir (Astrid, 2026-12-29: cada pregunta, una vez):
 
-- En "Dime cuánto hay", Tino dice "Dime cuánto hay y yo lo anoto" y la casilla pregunta "¿Cuánto tienes ahí?". Propuesta: Tino dice "Yo lo anoto".
 - "Agregar otro lugar" y "Otro lugar" son el mismo botón. Propuesta: "Otro lugar" en los dos.
 - En Inicio sin cuentas, "Toca un lugar y dime cuánto hay" y "¿Dónde tienes tu dinero?". En el turno de Inicio.
 

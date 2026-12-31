@@ -2,6 +2,8 @@
 
 > Revisado: 2026-12-29. **Estado: aprobado llenar fácil y la factura al final. El + va por pasos: qué, cómo y formulario. Los cuadros, en color profundo. Todo aprobado. En la app ya están cómo empieza el + y Gasté completo; siguen los otros cuatro.** Qué se decidió y por qué: [ADR 381](../../DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
 
+> **Ojo, 2026-12-31:** Gasté cambió. Las tres preguntas con casillas arriba, que siguen en la app, las reemplaza una conversación con Tino: [lo escogido, paso a paso](https://github.com/estebancuentas140892-star/Finko/blob/claude/registrar-me-llego/docs/relevo/factura-al-final/para-seguir/README.md), PR 281. De esta página siguen valiendo la factura, el sello y las demás puertas.
+
 ## Para qué sirve este archivo
 
 - Quien programe esto empieza por acá, desde cualquier cuenta.

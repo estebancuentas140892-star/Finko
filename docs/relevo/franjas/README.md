@@ -1,0 +1,44 @@
+# La primera vez, sin botones ovalados
+
+> Tres ventanas: "¿Cómo te llamas?", el valor cuando bajan las teclas y "¿Dónde más tienes?". Las escogió Esteban el 2026-12-31. **En el lienzo; faltan en la app.** Las programa quien lleva la ventana 1.
+> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D8 a D10. Imagen: [las tres, de día y de noche](../../aprobado/primera-impresion-franjas.jpg). Estilos: [`ventanas.css`](ventanas.css).
+> Se borra cuando esté en la app.
+
+## Cómo es cada parte
+
+| Parte | De día | De noche |
+|---|---|---|
+| Lo principal ("Continuar", "Ver mi dinero", "Intentar otra vez") | franja recta de borde a borde, `#83c58a` a `#a9db98`, letra `#0c3a29` | `#62bd90` a `#8bdcb0`, letra `#08281d` |
+| Lo secundario, debajo | franja hundida, la misma de "Lo hago después" | igual |
+| Casilla para escribir | tostado, `#cda775` a `#dabb8e`; ejemplo `#43351a`, letra `#0f3d2b` | `#0c1829` a `#16263c` |
+| Casilla por corregir | ámbar, `#f0c26b` a `#f6d38c` | `#4a3615` a `#5d4620` |
+
+- **Dos opciones** ("Es para un niño" y "Tengo un código familiar"; "Son $50.000" y "Son $50"): sueltas, con una línea fina entre ellas.
+- **Arriba:** el saludo, pequeño; la pregunta, en grande. "¿Dónde más tienes?" es el título de la lista.
+- **"En total tienes"** va sin barra: el primer renglón, con una línea verde debajo.
+- **Los lugares que faltan** van en la misma fila, solo con el logo. "Otro lugar" va debajo de "Ver mi dinero".
+- **Acostado,** cada mitad es una pieza entera: la de Tino, curva a la derecha; el panel, curvo a la izquierda (28 px), y 9 px parejos entre las dos. Las franjas se recortan con el panel: **nada cruza la separación.** Tino llega hasta el borde de abajo.
+- **El sol o la luna,** en la mitad de Tino. En "¿Cómo te llamas?" no va.
+- **Tino** es el de siempre en cada ventana, con la luz suave.
+
+## La mano de Tino
+
+Cambia el tamaño y el lugar del ADR 392, D12; lo demás sigue igual.
+
+- Sale solo si toca "Continuar" sin aceptar, con "Toca aquí para aceptar los términos".
+- Va **dentro de la casilla**, que mide 44 px y no se sale de ella. La casilla sigue tostada o azul: no pasa a ámbar.
+- Aprieta dos veces y se queda quieta. Con menos movimiento, no se mueve.
+- **Solo señala: nunca marca la casilla.** Acepta la persona.
+
+## Qué se miró
+
+Solo dibujado, de día y de noche: 320x568, 360x640, 360x780, 393x873, 430x932, 780x360 y 568x320, con letra al 130 %, nombre largo, un mensaje pegado como nombre, un valor muy alto, uno muy bajo, cinco lugares y sin espacio en el celular. Todo cabe sin deslizar. El ejemplo sobre el tostado da 5,4 a 1.
+
+**Falta:** las pruebas, un celular de verdad, que las franjas se hundan al tocarlas y que el foco del teclado se vea.
+
+## Qué no cambia
+
+- **La ventana del valor con las teclas** va aparte: [cómo](../dime-cuanto-hay/README.md).
+- "Agregar otro lugar" y "Otro lugar" siguen con sus dos nombres, por decidir.
+
+**Descartado** (Esteban): botones ovalados, la franja en verde oscuro, casillas de día claras (se perdían con el fondo) y la mano grande por fuera de la casilla o la casilla sin mano.
