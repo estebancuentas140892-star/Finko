@@ -56,7 +56,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 | **Publicado** | el tema oscuro "Azul y piedra" (SW v1195, [405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)) |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros (PR 322 y 328). El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
-| **Sigue** | terminar Primera impresión; después, Inicio |
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:15 a. m.)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
@@ -98,7 +97,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Fijos, los bancos y el dato para pagar (cuenta de Esteban)
 - **El dato para pagar,** PR 323: llave, referencia o contrato en Fijos y Deudas. **En pausa,** en el lienzo.
 - **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago.
-- **Siguiente paso, en su turno:** ajustarlo a lo del 27, probarlo todo y publicarlo.
+- **Siguiente paso, en su turno:** ajustarlo a lo del 27 y publicarlo.
 
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
@@ -117,7 +116,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** separación, letra y acostado. [Qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### La letra y el color de la app (Esteban)
-- PR 336, ADR 406, [muestra](relevo/letra-y-color/README.md). **Se espera** que escoja.
+- Rama `claude/project-thread-9w3bpc`, ADR 406, [muestra](relevo/letra-y-color/README.md). **Se espera** que escoja.
 
 ### Mis cuentas: tarjetas, cuentas y cobros (cuenta de Esteban)
 **En pausa.** Sin programar. En el lienzo, "Otras ventanas", tres cuadros.
