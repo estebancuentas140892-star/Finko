@@ -12,7 +12,10 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 
 - **D1. Fondo y ventanas, azul; tarjetas, teclas y botones de plata, gris piedra.** Vive en `styles/oscuro.css`, espejo de `claro.css`. La portada de cada apartado, la barra de abajo y el + no cambian.
 - **D2. Se aclaran los colores que no se leían sobre piedra:** Metas, Mis cuentas, Movimientos, lo vencido y los avisos azules. Todo texto queda en 4,5 a 1 o más.
-- **D3. Entre la parte de arriba y la de abajo va una separación hecha solo con el espacio, de 9 px, y las dos curvas:** verde `#8cc08f` de día y petróleo `#1f6b6e` de noche, lisos. **Sin ninguna línea dibujada:** ni dorada, ni filo claro, ni sombra, ni resplandor (Esteban, 2026-12-31). También en la pregunta de Inicio. **"¿Cómo te llamas?", parado, va sin ese espacio** (Esteban, 2026-12-31): el paisaje sigue detrás y lo de abajo empieza curvo encima, sin línea ni sombra. Si las demás quedan igual, lo está escogiendo. Vale para la primera vez, Registrar y el teclado. En las demás secciones, la portada conserva su línea.
+- **D3. Donde empieza lo de abajo no va ninguna línea.** Dos casos (Esteban, 2026-12-31):
+  - **Parado,** sin espacio: el paisaje sigue por detrás y lo de abajo empieza curvo encima, 28 px, con una **sombra suave** que marca su borde. Las esquinas, de un solo color. Escogió "Suave" entre tres.
+  - **Acostado,** 9 px entre las dos mitades: verde `#8cc08f` de día y petróleo `#1f6b6e` de noche, lisos, sin sombra.
+  - Nunca línea dorada, filo claro ni resplandor. Vale para la primera vez, Inicio, Registrar y el teclado. En las demás secciones, la portada conserva su línea. Reemplaza la separación de 9 px que también iba parado: "casi no se nota" y dejaba dos colores en las esquinas.
 - **D4. La pregunta manda y el saludo acompaña.** "¡Mucho gusto, Laura!" va pequeño y "¿Dónde tienes tu dinero?", grande. La misma pregunta va en Inicio.
 - **D5. Ningún título deja una palabra suelta en un renglón,** en ningún celular ni con un nombre largo.
 - **D6. Lo que se puede dejar para después pesa menos que lo principal.** "Lo hago después" no es un botón: es una franja recta hundida al pie, de borde a borde, en el tono del fondo ([cómo](../relevo/lugares-que-se-acomodan/README.md), Esteban, 2026-12-31; reemplaza al verde suave de ese mismo día). El verde oscuro es para avanzar.

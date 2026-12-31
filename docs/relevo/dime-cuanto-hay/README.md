@@ -9,7 +9,7 @@
 | Cuenta | Qué |
 |---|---|
 | Carlos Mario, PR 308 | **las teclas y la franja de abajo, en toda la app.** Reemplazan las teclas con caja |
-| Astrid, PR 309 | la pregunta, Tino, la casilla y cuándo sale "Continuar" |
+| Astrid, PR 309 | la pregunta, Tino, la casilla y cuándo sale "Ver mi dinero" |
 
 ## Cómo es cada parte
 
@@ -24,21 +24,20 @@
 | Casilla con aviso | `#f0c26b` a `#f6d38c`, letra `#3d2300` | `#4a3615` a `#5d4620`, letra `#ffe9bd` |
 
 - **Arriba:** el saludo, pequeño, junto a volver, sin el sol ni la luna (Esteban, 2026-12-31: van solo en "¿Cómo te llamas?"); la pregunta, en grande, con el nombre del lugar.
-- **Parado, el paisaje sigue por detrás de las teclas,** sin separación ni línea (Esteban, 2026-12-31). Una sombra suave marca dónde empiezan: de día `0 -7px 16px -2px rgb(38 62 20/.42), 0 -2px 4px rgb(38 62 20/.28)`; de noche `0 -8px 20px -2px rgb(0 4 8/.85), 0 -2px 5px rgb(0 4 8/.6)`.
-- **Acostado,** siguen 9 px lisos entre las mitades: `#8cc08f` de día y `#1f6b6e` de noche, sin sombra.
-- **Tino escribe detrás de la casilla.** Solo la mano y la libreta pasan por delante. Con un aviso o el total arriba, todo él va detrás y no tapa el texto.
-- **"Continuar"** (antes, "Ver mi dinero") **y "Agregar otro lugar"** salen al tocar "Listo".
+- **Entre el paisaje y las teclas va un espacio liso de 9 px** (Esteban, 2026-12-31): `#8cc08f` de día y `#1f6b6e` de noche, con las dos curvas de 28 px, igual en acostado. Sin línea, filo, sombra ni resplandor.
+- **Tino escribe detrás de la casilla.** Solo la libreta pasa por delante. Con un aviso o el total arriba, se apoya en el borde y no tapa el texto.
+- **"Ver mi dinero" y "Agregar otro lugar"** salen al tocar "Listo".
 - **Si la cuenta no da** (dividir entre cero), "Listo" se apaga: queda en el tono de la franja.
 - **Celular bajito** (menos de 700 px): sin Tino. El logo va grande y suelto.
 - **Acostado:** la casilla a la izquierda, con la pregunta adentro; las teclas a la derecha, en cuatro columnas.
 - **Al bajar las teclas** la casilla cambia a tostado de día y azul de noche, como dice la ventana sin teclas.
 
-Estilos: [`con-teclas.css`](con-teclas.css). Cómo se armó sobre la app: [`montaje.js`](montaje.js). Los dibujos de día y de noche salen de `tino-escribe` y `tino-escribe-f`, con [`luz-suave.py`](../tino/luz-suave.py) y después [`mismo-color.py`](../tino/mismo-color.py).
+Estilos: [`con-teclas.css`](con-teclas.css). Cómo se armó sobre la app: [`montaje.js`](montaje.js). Los dibujos de día y de noche salen de `tino-escribe` y `tino-escribe-f`, con [`luz-suave.py`](../tino/luz-suave.py).
 
 ## Qué se miró
 
 Solo dibujado, de día y de noche: 320x568 con letra al 130 %, 360x640, 393x873, 430x932, 780x360 y 568x320. Con una cuenta, dividir entre cero, sin valor, cero, un valor muy alto y el total arriba. Todo cabe sin deslizar.
 
-**Falta:** la caneca nueva, que Esteban está escogiendo; las pruebas, un celular de verdad, medir el contraste, y que cada número suelto muestre que se tocó y dónde está el foco, sin achicar el espacio para tocarlo (44 px o más).
+**Falta:** las pruebas, un celular de verdad, medir el contraste, y que cada número suelto muestre que se tocó y dónde está el foco, sin achicar el espacio para tocarlo (44 px o más).
 
-**Descartado** (Esteban): teclas con caja, con curvas y puntas, "Listo" en verde oscuro, "Listo" como botón aparte, la casilla tostada con las teclas arriba, y los 9 px de separación con el celular parado.
+**Descartado** (Esteban): teclas con caja, con curvas y puntas, "Listo" en verde oscuro, "Listo" como botón aparte, la casilla tostada con las teclas arriba, y el paisaje pegado a las teclas, sin separación.

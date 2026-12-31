@@ -21,7 +21,7 @@ Imágenes: [los cuatro tamaños](lugares-cuatro-tamanos.webp), [Inicio en los de
 
 Escogido entre tres. Reemplaza las casillas claras. **En el lienzo; falta en la app.** Imagen: [la referencia](../../aprobado/la-referencia.jpg).
 
-**Acostado, de día** (Esteban, 2026-12-31): entre el paisaje y el fondo crema va la separación de siempre (405 D3), nunca una línea suelta. El fondo de día (`claro.css`, PR 322) pinta el `.pu-cuadro` completo y la tapa: acostado, el cuadro va sin fondo y `var(--fondo)` pasa a su `::before`, que es la mitad curva.
+**Acostado, de día** (Esteban, 2026-12-31): entre el paisaje y el fondo crema van los 9 px de separación (405 D3), nunca una línea suelta. Parado va sin separación, con sombra suave ([cómo](../franjas/README.md)). El fondo de día (`claro.css`, PR 322) pinta el `.pu-cuadro` completo y la tapa: acostado, el cuadro va sin fondo y `var(--fondo)` pasa a su `::before`, que es la mitad curva.
 
 - **Dónde:** los seis lugares, la lista de "Otro lugar", los que faltan por poner e Inicio sin cuentas.
 - **Cómo:** sin fondo, borde ni sombra. Solo el logo y, debajo, su nombre.
