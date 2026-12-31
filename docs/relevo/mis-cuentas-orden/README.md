@@ -22,6 +22,8 @@
 
 **El billete es solo el efectivo** (Esteban, 2026-12-31). Con $0 en efectivo no sale billete, y las tarjetas y cuentas se siguen viendo en la billetera, con su valor.
 
+**Por corregir en el dibujo, al retomar:** con $0 en efectivo, la billetera pequeña del bolsillo "Cuentas" sale vacía aunque haya tarjetas: deben asomarse. Y la fila del sueldo marca el viernes 29, pero dice "Te llega en 30 días": son 29.
+
 **Cuántos billetes salen** en el sueldo y en cada día de "Me llegó" (Esteban, 2026-12-31): entre más dinero, más billetes. Adelante, el que corresponde al valor según la tabla; detrás, los de menor valor, cada uno de otro color. Uno; dos desde $50.000; tres desde $100.000; cuatro desde $500.000; cinco desde $1.000.000. Los cortes los propuso Claude. Está en `billetico()`.
 
 **La correa va separada de la billetera** (Esteban, 2026-12-31).
