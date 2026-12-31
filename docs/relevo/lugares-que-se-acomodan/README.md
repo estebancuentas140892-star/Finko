@@ -21,7 +21,7 @@ Imágenes: [los cuatro tamaños](lugares-cuatro-tamanos.webp), [Inicio en los de
 
 Escogido entre tres. Reemplaza las casillas claras. **En el lienzo; falta en la app.** Imagen: [la referencia](../../aprobado/la-referencia.jpg).
 
-**Acostado, de día** (Esteban, 2026-12-31): entre el paisaje y el fondo crema va la franja verde, nunca una línea suelta. El fondo de día (`claro.css`, PR 322) pinta el `.pu-cuadro` completo y la tapa: acostado, el cuadro va sin fondo y `var(--fondo)` pasa a su `::before`, que es la mitad curva.
+**Acostado, de día** (Esteban, 2026-12-31): entre el paisaje y el fondo crema va la separación de siempre (405 D3), nunca una línea suelta. El fondo de día (`claro.css`, PR 322) pinta el `.pu-cuadro` completo y la tapa: acostado, el cuadro va sin fondo y `var(--fondo)` pasa a su `::before`, que es la mitad curva.
 
 - **Dónde:** los seis lugares, la lista de "Otro lugar", los que faltan por poner e Inicio sin cuentas.
 - **Cómo:** sin fondo, borde ni sombra. Solo el logo y, debajo, su nombre.
@@ -36,6 +36,7 @@ Escogido entre tres. Reemplaza las casillas claras. **En el lienzo; falta en la 
 Escogió "Más suave" entre tres franjas rectas. Reemplaza al botón verde. **En el lienzo; falta en la app.** Estilos: [`lo-hago-despues.css`](lo-hago-despues.css).
 
 - **Cómo es:** recta, hundida apenas, de borde a borde y hasta abajo. En el centro, el pocillo, la frase y una flechita. Un tono más hondo que el fondo, de día y de noche.
+- **El texto, en la mitad de la franja,** parado y acostado (Esteban, 2026-12-31): el botón llega hasta el borde de abajo, sin relleno, y centra lo suyo.
 - **Acostado,** solo en la mitad derecha, con la curva de su esquina.
 - **Con contraste alto,** una línea la separa, porque el tono desaparece.
 - **Se toca completa:** 62 px de alto en 393 y 51 en 320x568. Falta programar que se hunda al tocarla y que el foco del teclado se vea.

@@ -13,7 +13,7 @@ Al diseñar Mis cuentas, el verde muy claro no combinaba con el jean ni con el c
 - **D1. Un solo fondo de día en toda la app: `#eed8ba`,** parejo, con luz arriba y un grano apenas visible, en la página y en las ventanas.
 - **D2. Lo que era blanco sobre ese fondo va en marfil, `#fffaf3`:** tarjetas, casillas y listas. La sombra pasa de verde a café.
 - **D3. No cambian** la parte de arriba de cada apartado, la barra de abajo, el +, los botones, los colores de cada sección, los paisajes ni la factura.
-- **D4. La calculadora lleva el mismo fondo,** sin dorado y con la separación verde `#a9d3a0` ([valores](../relevo/teclado-fondo-de-dia/README.md)).
+- **D4. La calculadora lleva el mismo fondo,** sin dorado y con la separación verde del 405 D3 ([valores](../relevo/teclado-fondo-de-dia/README.md)).
 - **D5. Los textos se oscurecen un poco** para seguir en 7 a 1.
 
 ## Alternativas rechazadas

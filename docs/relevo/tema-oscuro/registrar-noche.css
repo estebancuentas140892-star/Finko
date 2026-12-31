@@ -7,7 +7,7 @@
 #extra:not(.cuadros) button,.boton.espera,#b-tipo,.cerrar,.cu.pl{color:#f3f7f5!important}
 .par button{background:var(--plata);color:#f3f7f5}
 /* La separacion entre la parte de arriba y la de abajo, en vez de la linea dorada. */
-:root{--separa:#a9d3a0;--hoja:#e2e9df}
+:root{--separa:#8cc08f;--hoja:#e2e9df}
 #llenar,#abre,#voz{background:var(--separa)}
 #llenar .cab,#abre .cab,#voz .cab,#llenar.inicio .cab{box-shadow:none!important;--bg:var(--separa)}
 #llenar.inicio .cab:has(.capas)::before{display:none}

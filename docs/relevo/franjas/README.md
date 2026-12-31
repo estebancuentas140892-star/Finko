@@ -1,16 +1,16 @@
 # La primera vez, sin botones ovalados
 
 > Tres ventanas: "¿Cómo te llamas?", el valor cuando bajan las teclas y "¿Dónde más tienes?". Las escogió Esteban el 2026-12-31. **En el lienzo; faltan en la app.** Las programa quien lleva la ventana 1.
-> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D8 a D10. Imagen: [las tres, de día y de noche](../../aprobado/primera-impresion-franjas.jpg). Estilos: [`ventanas.css`](ventanas.css).
+> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D3, D8 a D10, D15 y D16. Imagen: [las tres, de día y de noche](../../aprobado/primera-impresion-franjas.jpg). Estilos: [`ventanas.css`](ventanas.css).
 > Se borra cuando esté en la app.
 
 ## Cómo es cada parte
 
 | Parte | De día | De noche |
 |---|---|---|
-| Lo principal ("Continuar", "Ver mi dinero", "Intentar otra vez") | franja recta de borde a borde, `#83c58a` a `#a9db98`, letra `#0c3a29` | `#62bd90` a `#8bdcb0`, letra `#08281d` |
+| Lo principal ("Continuar", "Ver mi dinero", "Intentar otra vez") | franja recta de borde a borde, `#83c58a` a `#a9db98`, letra `#0c3a29` | `#48a07a` a `#66bb92`, letra `#08281d` |
 | Lo secundario, debajo | franja hundida, la misma de "Lo hago después" | igual |
-| Casilla para escribir | tostado, `#cda775` a `#dabb8e`; ejemplo `#43351a`, letra `#0f3d2b` | `#0c1829` a `#16263c` |
+| Casilla para escribir | tostado, `#cda775` a `#dabb8e`; ejemplo `#54401f`, letra `#0f3d2b` | `#0c1829` a `#16263c`; ejemplo `#8fa2b5` |
 | Casilla por corregir | ámbar, `#f0c26b` a `#f6d38c` | `#4a3615` a `#5d4620` |
 
 - **Dos opciones** ("Es para un niño" y "Tengo un código familiar"; "Son $50.000" y "Son $50"): sueltas, con una línea fina entre ellas.
@@ -21,18 +21,26 @@
 - **El sol o la luna,** solo en "¿Cómo te llamas?". Acostado, en la mitad de Tino.
 - **Tino** es el de siempre en cada ventana, con la luz suave.
 
+## La separación, "Tu nombre" y las rayitas (Esteban, 2026-12-31)
+
+- **Separación:** 9 px lisos, `#8cc08f` de día y `#1f6b6e` de noche. El paisaje termina curvo abajo y el panel empieza curvo arriba, 28 px. **Sin línea, filo, sombra ni resplandor.** Tino llega justo al borde del paisaje. Va igual en "¿Dónde tienes tu dinero?" y en Inicio.
+- **"Tu nombre":** más delgado, con la rayita de escribir (`#2f7d5b` de día, `#8bdcb0` de noche). Lo que escribe la persona va grueso.
+- **Las rayitas del habla:** de día en cobre, `#cb591b`, y más gruesas. El paisaje se corre para que la palmera no quede detrás. **En Inicio falta correrlo.**
+- **Casilla de los términos, de noche:** `#081220` a `#101d30`, con filo.
+- **Franjas de abajo:** el mismo aire arriba y abajo del texto. En iPhone, por encima de la barra del celular.
+
 ## La mano de Tino
 
 Cambia el tamaño y el lugar del ADR 392, D12; lo demás sigue igual.
 
 - Sale solo si toca "Continuar" sin aceptar, con "Toca aquí para aceptar los términos".
-- Va **dentro de la casilla**, que mide 44 px y no se sale de ella. La casilla pasa a ámbar claro, `#f3c25f` a `#fadb95`, igual de día y de noche; al aceptar, a verde con el chulo.
+- Va **dentro de la casilla**, que mide 44 px y no se sale de ella. La casilla pasa a ámbar claro, `#f3c25f` a `#fadb95`, igual de día y de noche, y se ve hundida; al aceptar, a verde con el chulo.
 - Aprieta dos veces y se queda quieta. Con menos movimiento, no se mueve.
 - **Solo señala: nunca marca la casilla.** Acepta la persona.
 
 ## Qué se miró
 
-Solo dibujado, de día y de noche: 320x568, 360x640, 360x780, 393x873, 430x932, 780x360 y 568x320, con letra al 130 %, nombre largo, un mensaje pegado como nombre, un valor muy alto, uno muy bajo, cinco lugares y sin espacio en el celular. Todo cabe sin deslizar. El ejemplo sobre el tostado da 5,4 a 1.
+Solo dibujado, de día y de noche: 320x568, 360x640, 360x780, 393x873, 430x932, 780x360 y 568x320, con letra al 130 %, nombre largo, un mensaje pegado como nombre, un valor muy alto, uno muy bajo, cinco lugares y sin espacio en el celular. Todo cabe sin deslizar. El ejemplo sobre el tostado da cerca de 5 a 1, y "Continuar" de noche, 4,95 o más.
 
 **Falta:** las pruebas, un celular de verdad, que las franjas se hundan al tocarlas y que el foco del teclado se vea.
 
@@ -41,4 +49,4 @@ Solo dibujado, de día y de noche: 320x568, 360x640, 360x780, 393x873, 430x932, 
 - **La ventana del valor con las teclas** va aparte: [cómo](../dime-cuanto-hay/README.md).
 - "Agregar otro lugar" y "Otro lugar" siguen con sus dos nombres, por decidir.
 
-**Descartado** (Esteban): botones ovalados, la franja en verde oscuro, casillas de día claras (se perdían con el fondo) y la mano grande por fuera de la casilla o la casilla sin mano.
+**Descartado** (Esteban): el paisaje pegado al panel, botones ovalados, la franja en verde oscuro, casillas de día claras (se perdían con el fondo) y la mano grande por fuera de la casilla o la casilla sin mano.

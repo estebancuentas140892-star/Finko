@@ -12,18 +12,20 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 
 - **D1. Fondo y ventanas, azul; tarjetas, teclas y botones de plata, gris piedra.** Vive en `styles/oscuro.css`, espejo de `claro.css`. La portada de cada apartado, la barra de abajo y el + no cambian.
 - **D2. Se aclaran los colores que no se leían sobre piedra:** Metas, Mis cuentas, Movimientos, lo vencido y los avisos azules. Todo texto queda en 4,5 a 1 o más.
-- **D3. Entre la parte de arriba y la de abajo va una separación, sin línea dorada:** verde `#a9d3a0` de día y petróleo `#1f6b6e` de noche. Vale para la primera vez, Registrar y el teclado. En las demás secciones, la portada conserva su línea.
+- **D3. Entre la parte de arriba y la de abajo va una separación hecha solo con el espacio, de 9 px, y las dos curvas:** verde `#8cc08f` de día y petróleo `#1f6b6e` de noche, lisos. **Sin ninguna línea dibujada:** ni dorada, ni filo claro, ni sombra, ni resplandor (Esteban, 2026-12-31). También en la pregunta de Inicio. Vale para la primera vez, Registrar y el teclado. En las demás secciones, la portada conserva su línea.
 - **D4. La pregunta manda y el saludo acompaña.** "¡Mucho gusto, Laura!" va pequeño y "¿Dónde tienes tu dinero?", grande. La misma pregunta va en Inicio.
 - **D5. Ningún título deja una palabra suelta en un renglón,** en ningún celular ni con un nombre largo.
 - **D6. Lo que se puede dejar para después pesa menos que lo principal.** "Lo hago después" no es un botón: es una franja recta hundida al pie, de borde a borde, en el tono del fondo ([cómo](../relevo/lugares-que-se-acomodan/README.md), Esteban, 2026-12-31; reemplaza al verde suave de ese mismo día). El verde oscuro es para avanzar.
 - **D7. Acostado, las dos mitades terminan curvas arriba y abajo,** con la misma separación. Lo de la derecha lleva igual margen por los cuatro lados. Nada cruza la separación ni hay un corte recto: las franjas y los botones se recortan con la curva de su mitad (Esteban, 2026-12-31).
 - **D8. En la primera vez, lo principal es una franja recta de borde a borde,** en el verde del paisaje, y debajo va hundido lo secundario. Vale para "¿Cómo te llamas?", el valor sin teclas y "¿Dónde más tienes?", donde "Otro lugar" queda debajo de "Ver mi dinero" y ya no encima (383 D2) ([cómo](../relevo/franjas/README.md), Esteban, 2026-12-31).
 - **D9. De día, la casilla donde se escribe va en tostado,** para que no se pierda con el fondo crema.
-- **D10. La mano de Tino señala dentro de la casilla de los términos, que pasa a ámbar claro,** igual de día y de noche: el ámbar oscuro de las otras casillas se confunde con la mano. Sale solo al continuar sin aceptar. Cambia el tamaño del 392 D12. Nunca la marca por la persona (Esteban, 2026-12-31).
+- **D10. La mano de Tino señala dentro de la casilla de los términos, que pasa a ámbar claro,** igual de día y de noche: el ámbar oscuro de las otras casillas se confunde con la mano. Sale solo al continuar sin aceptar. Cambia el tamaño del 392 D12. Nunca la marca por la persona (Esteban, 2026-12-31). Se ve hundida, con sombra por dentro.
 - **D11. El sol y la luna van solo en "¿Cómo te llamas?"** (Esteban, 2026-12-31). Las demás ventanas de la primera vez no los llevan. Desde Inicio, el tema se cambia en la inicial del perfil. Finko abre como el celular ([399](399-finko-abre-como-el-celular.md)).
 - **D12. Las teclas de los valores van sueltas, sin caja,** en toda la app, de día y de noche. Abajo, una sola franja recta de borde a borde: Borrar y %, hundidas, y "Listo" en el verde del paisaje ([cómo](../relevo/dime-cuanto-hay/README.md), Esteban, 2026-12-31). Cambia de D1 la piedra en las teclas, y las teclas de marfil del [406](406-el-fondo-de-dia.md).
 - **D13. Con las teclas arriba, Tino también anota,** detrás de la casilla y con la libreta por delante. En un celular bajito va el logo. Reemplaza el [390](390-tino-escribe-y-el-codigo-con-numeros.md) D2. "Ver mi dinero" sale al tocar "Listo".
 - **D14. Con las teclas arriba, la casilla del valor es un hueco verde claro,** con la caneca en su esquina hundida. Sin teclas rige D9.
+- **D15. "¿Cómo te llamas?", más clara** ([cómo](../relevo/franjas/README.md), Esteban, 2026-12-31). "Tu nombre" va suave y con la rayita de escribir. De día, las rayitas del habla de Tino van en cobre, y nunca encima de una palmera; de noche siguen amarillas. De noche, el verde de lo principal baja en toda la primera vez y en "Listo", y la casilla de los términos lleva un filo.
+- **D16. El texto de una franja de abajo va en la mitad de su franja,** parado y acostado (Esteban, 2026-12-31).
 
 ## Alternativas rechazadas
 
@@ -31,10 +33,11 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **Verde de noche o todo gris:** no eran el azul que pidió.
 - **Botones ovalados en la primera vez:** no le gusta esa forma.
 - **Teclas con caja, con curvas y puntas o con "Listo" en verde oscuro:** no combinaban con el resto.
+- **Paisaje pegado a lo de abajo, sin separación, o con una línea pareja:** la primera se vio sin división; la segunda era una línea.
 - **Separación clara, verde monte o casi negra, de noche:** la clara brillaba demasiado y las otras no se notaban.
 - **"Lo hago después" en verde oscuro o más vivo:** el oscuro competía con lo principal; el vivo no le gustó. El verde suave se vio primero y parecía un botón.
 
 ## Consecuencias
 
-- En la app: D1 y D2, desde el SW v1195. **D3 a D14 están en el lienzo:** entran con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
+- En la app: D1 y D2, desde el SW v1195. **D3 a D16 están en el lienzo:** entran con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
 - Un color nuevo se prueba en `portadas.test.js` sobre el azul y sobre la piedra.
