@@ -12,7 +12,7 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 
 - **D1. Fondo y ventanas, azul; tarjetas, teclas y botones de plata, gris piedra.** Vive en `styles/oscuro.css`, espejo de `claro.css`. La portada de cada apartado, la barra de abajo y el + no cambian.
 - **D2. Se aclaran los colores que no se leían sobre piedra:** Metas, Mis cuentas, Movimientos, lo vencido y los avisos azules. Todo texto queda en 4,5 a 1 o más.
-- **D3. Entre la parte de arriba y la de abajo va una separación hecha solo con el espacio, de 9 px, y las dos curvas:** verde `#8cc08f` de día y petróleo `#1f6b6e` de noche, lisos. **Sin ninguna línea dibujada:** ni dorada, ni filo claro, ni sombra, ni resplandor (Esteban, 2026-12-31). También en la pregunta de Inicio. Vale para la primera vez, Registrar y el teclado. En las demás secciones, la portada conserva su línea.
+- **D3. Entre la parte de arriba y la de abajo va una separación hecha solo con el espacio, de 9 px, y las dos curvas:** verde `#8cc08f` de día y petróleo `#1f6b6e` de noche, lisos. **Sin ninguna línea dibujada:** ni dorada, ni filo claro, ni sombra, ni resplandor (Esteban, 2026-12-31). También en la pregunta de Inicio. **"¿Cómo te llamas?", parado, va sin ese espacio** (Esteban, 2026-12-31): el paisaje sigue detrás y lo de abajo empieza curvo encima, sin línea ni sombra. Si las demás quedan igual, lo está escogiendo. Vale para la primera vez, Registrar y el teclado. En las demás secciones, la portada conserva su línea.
 - **D4. La pregunta manda y el saludo acompaña.** "¡Mucho gusto, Laura!" va pequeño y "¿Dónde tienes tu dinero?", grande. La misma pregunta va en Inicio.
 - **D5. Ningún título deja una palabra suelta en un renglón,** en ningún celular ni con un nombre largo.
 - **D6. Lo que se puede dejar para después pesa menos que lo principal.** "Lo hago después" no es un botón: es una franja recta hundida al pie, de borde a borde, en el tono del fondo ([cómo](../relevo/lugares-que-se-acomodan/README.md), Esteban, 2026-12-31; reemplaza al verde suave de ese mismo día). El verde oscuro es para avanzar.
@@ -33,7 +33,7 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **Verde de noche o todo gris:** no eran el azul que pidió.
 - **Botones ovalados en la primera vez:** no le gusta esa forma.
 - **Teclas con caja, con curvas y puntas o con "Listo" en verde oscuro:** no combinaban con el resto.
-- **Paisaje pegado a lo de abajo, sin separación, o con una línea pareja:** la primera se vio sin división; la segunda era una línea.
+- **Una línea pareja entre el paisaje y lo de abajo:** se veía como una raya.
 - **Separación clara, verde monte o casi negra, de noche:** la clara brillaba demasiado y las otras no se notaban.
 - **"Lo hago después" en verde oscuro o más vivo:** el oscuro competía con lo principal; el vivo no le gustó. El verde suave se vio primero y parecía un botón.
 

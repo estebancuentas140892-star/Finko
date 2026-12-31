@@ -139,3 +139,7 @@ html body:not(.light-theme):not(.kid){--fk-saludo-hueco:#1f6b6e!important}
 html body:not(.kid) #onboarding#onboarding#onboarding .pu.zac.zac .pu-llegada.zl.zl.zl.zl,html body:not(.kid) #onboarding#onboarding#onboarding .pu.zac.zac .pu-llegada.zl.zl.zl.zl::after{box-shadow:none!important}
 /* Tino llega justo al borde del paisaje: que no se asome una raya de pasto debajo */
 html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-llegada .pu__tino.pu__tino{transform:translateY(1.5px)!important}
+/* "¿Como te llamas?", parado: sin separacion. El paisaje sigue detras de las curvas de la casilla (Esteban, 2026-12-31) */
+html body:not(.kid) #onboarding#onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-llegada.zl.zl.zl.zl{border-radius:0!important}
+html body:not(.kid) #onboarding#onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-cuadro.z.z.z.z::before{top:-2.5px!important;box-shadow:0 0 0 40px #a5d998!important}
+html body:not(.light-theme):not(.kid) #onboarding#onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-cuadro.z.z.z.z::before{box-shadow:0 0 0 40px #142f21!important}

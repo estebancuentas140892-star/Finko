@@ -62,7 +62,7 @@
   - 2026-12-29. "Decir tu nombre", en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
   - 2026-12-30. El triángulo de los avisos, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
   - 2026-12-31. "¿Dónde tienes tu dinero?" manda; "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo, sin casilla.
-  - 2026-12-31. El nombre, el valor y la lista, [en franjas](aprobado/primera-impresion-franjas.jpg) ([cómo](relevo/franjas/README.md)), y la separación sin líneas; con teclas, [Tino anota](aprobado/dime-cuanto-hay.jpg) ([cómo](relevo/dime-cuanto-hay/README.md)). Falta en la app.
+  - 2026-12-31. El nombre, el valor y la lista, [en franjas](aprobado/primera-impresion-franjas.jpg) ([cómo](relevo/franjas/README.md)), y el nombre, sin separación; con teclas, [Tino anota](aprobado/dime-cuanto-hay.jpg) ([cómo](relevo/dime-cuanto-hay/README.md)). Falta en la app.
   - Espera su visto: esa ventana, [ejemplo para toda la app](aprobado/la-referencia.jpg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).

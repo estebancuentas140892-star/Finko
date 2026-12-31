@@ -23,7 +23,8 @@
 
 ## La separación, "Tu nombre" y las rayitas (Esteban, 2026-12-31)
 
-- **Separación:** 9 px lisos, `#8cc08f` de día y `#1f6b6e` de noche. El paisaje termina curvo abajo y el panel empieza curvo arriba, 28 px. **Sin línea, filo, sombra ni resplandor.** Tino llega justo al borde del paisaje. Va igual en "¿Dónde tienes tu dinero?" y en Inicio.
+- **"¿Cómo te llamas?", parado, sin separación:** lo de abajo empieza curvo, 28 px, encima del paisaje, que sigue detrás de las esquinas. Sin línea ni sombra. Al programar, el paisaje baja 28 px por detrás; en la muestra es un relleno del color del pasto.
+- **Separación en las demás, y acostado** (falta que Esteban escoja si también se quita): 9 px lisos, `#8cc08f` de día y `#1f6b6e` de noche. El paisaje termina curvo abajo y el panel empieza curvo arriba, 28 px. **Sin línea, filo, sombra ni resplandor.** Tino llega justo al borde del paisaje. Va igual en "¿Dónde tienes tu dinero?" y en Inicio.
 - **"Tu nombre":** más delgado, con la rayita de escribir (`#2f7d5b` de día, `#8bdcb0` de noche). Lo que escribe la persona va grueso.
 - **Las rayitas del habla:** de día en cobre, `#cb591b`, y más gruesas. El paisaje se corre para que la palmera no quede detrás. **En Inicio falta correrlo.**
 - **Casilla de los términos, de noche:** `#081220` a `#101d30`, con filo.
@@ -49,4 +50,4 @@ Solo dibujado, de día y de noche: 320x568, 360x640, 360x780, 393x873, 430x932, 
 - **La ventana del valor con las teclas** va aparte: [cómo](../dime-cuanto-hay/README.md).
 - "Agregar otro lugar" y "Otro lugar" siguen con sus dos nombres, por decidir.
 
-**Descartado** (Esteban): el paisaje pegado al panel, botones ovalados, la franja en verde oscuro, casillas de día claras (se perdían con el fondo) y la mano grande por fuera de la casilla o la casilla sin mano.
+**Descartado** (Esteban): botones ovalados, la franja en verde oscuro, casillas de día claras (se perdían con el fondo) y la mano grande por fuera de la casilla o la casilla sin mano.
