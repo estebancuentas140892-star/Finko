@@ -205,17 +205,20 @@ html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--ma
 html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--mal .kp__accion.kp__accion.kp__accion.kp__accion,html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--mal .kp__accion.kp__accion.kp__accion.kp__accion *{color:var(--apg)!important}body{--apg:#6a5636}body:not(.light-theme){--apg:#93a5bd}
 /* sin el sol ni la luna */
 .muestra-tema.muestra-tema{display:none!important}
-
-/* De noche, el verde baja un punto. Entre el paisaje y las teclas, un espacio liso de 9 px con las dos curvas: sin linea, filo, sombra ni resplandor (Esteban, 2026-12-31). */
-body{--hueco:#8cc08f}
-body:not(.light-theme){--va:linear-gradient(100deg,#48a07a,#66bb92);--hueco:#1f6b6e}
+/* De noche, el verde baja un punto. Parado, el paisaje sigue por detras de las teclas y una sombra suave marca donde empiezan: sin separacion, linea ni resplandor. Acostado, 9 px lisos entre las mitades (Esteban, 2026-12-31). */
+body{--hueco:#8cc08f;--sombra-union:0 -7px 16px -2px rgb(38 62 20/.42),0 -2px 4px rgb(38 62 20/.28)}
+body:not(.light-theme){--va:linear-gradient(100deg,#48a07a,#66bb92);--hueco:#1f6b6e;--sombra-union:0 -8px 20px -2px rgb(0 4 8/.85),0 -2px 5px rgb(0 4 8/.6)}
 html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp.kp :is([data-tecla="borrar"],[data-tecla="%"],.kp__accion).kp__k.kp__k.kp__k.kp__k,html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp.kp .kp__accion.kp__accion.kp__accion.kp__accion{margin-bottom:-1rem!important}
 html[data-teclado] body:not(.kid) .modal-overlay.primer-uso.primer-uso.primer-uso.primer-uso,html[data-teclado] body:not(.kid) .modal-overlay.primer-uso.primer-uso.primer-uso.primer-uso::before,html[data-teclado] body:not(.kid) .modal-overlay.primer-uso.primer-uso.primer-uso.primer-uso .modal--onboarding{background:var(--hueco)!important}
 html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2,html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2>.pu-llegada.pu-llegada,html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2>.pu-llegada.pu-llegada::before{box-shadow:none!important;filter:none!important}
 html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2::after,html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2>.pu-llegada.pu-llegada::after{content:none!important}
 html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2>.pu-cuadro.pu-cuadro.pu-cuadro::before{box-shadow:none!important}
 @media (orientation:portrait){
-html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2{margin-bottom:calc(9px - 1rem)!important}
-html[data-teclado] body:not(.kid) #onboarding[data-open]:has(.op2)~.bandeja--flotante.bandeja--flotante.bandeja--flotante{box-shadow:0 0 0 1px var(--hueco)!important}
+html[data-teclado] body:not(.kid) .modal-overlay.primer-uso.primer-uso.primer-uso.primer-uso:has(.op2){overflow:visible!important}
+html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2{border-radius:0!important;margin-bottom:calc(-26px - 1rem)!important;padding-bottom:34px!important}
+html[data-teclado] body:not(.kid) #onboarding[data-open]:has(.op2)~.bandeja--flotante.bandeja--flotante.bandeja--flotante{box-shadow:var(--sombra-union)!important}
 }
 @media (orientation:landscape){html[data-teclado] body:not(.kid) #onboarding[data-open]:has(.op2)~.bandeja--flotante.bandeja--flotante.bandeja--flotante{box-shadow:none!important}}
+/* Con aviso o con el total, Tino se asoma por detras de la casilla: la libreta no tapa el texto y no queda en el aire. */
+html[data-teclado] body:not(.kid) .op2.op2:has(.pu-falta,.pu-total:not([hidden]),#lugar-nombre) .pu__tino.pu__tino.pu__tino{--posa:-2px!important}
+html[data-teclado] body:not(.kid) .op2.op2:has(.pu-falta,.pu-total:not([hidden]),#lugar-nombre) .pu__tino.pu__tino>img:last-child{display:none!important}
