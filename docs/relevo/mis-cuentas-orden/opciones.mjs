@@ -1,4 +1,4 @@
-/* Mis cuentas en dos cuadros, "Lo tuyo" y "Crédito", y tres formas de distinguir la cuenta
+/* Mis cuentas en dos cuadros, "Cuentas" y "Crédito", y tres formas de distinguir la cuenta
    corriente de la de ahorros.
    Con la app servida en FK_URL: node docs/relevo/mis-cuentas-orden/opciones.mjs <carpeta> */
 import { createRequire } from 'node:module';
@@ -14,14 +14,23 @@ const CSS = `
 .or-cu button{flex:1;min-width:0;height:64px;padding:4px 6px;border:0;text-align:center!important;border-radius:12px;color:#fff;font:600 .9375rem/1.2 Onest,sans-serif;background:linear-gradient(170deg,#3c4a6e,#1b2442);box-shadow:inset 0 1px 0 rgb(255 255 255/.25),0 6px 10px -4px rgb(0 0 0/.55)}
 .or-cu button:first-child{border-bottom-left-radius:26px}.or-cu button:last-child{border-bottom-right-radius:26px}
 .or-cu button b{display:block;margin-top:3px;font-size:1.0625rem;font-weight:700;white-space:nowrap}
-.or-cu .ya{position:relative;background:linear-gradient(170deg,#3f6ad0,#1b3a8c);box-shadow:inset 0 0 0 1.5px #e8bd4e,0 6px 10px -4px rgb(0 0 0/.55)}
-.or-cu .ya::before{content:"";position:absolute;top:0;left:50%;width:36px;height:5px;transform:translateX(-50%);border-radius:0 0 6px 6px;background:#f7cc4d}
+.or-cu button{position:relative;align-self:flex-end;height:60px;color:#d5def5}.or-cu .ya{height:66px;color:#fff}.or-cu{align-items:flex-end;height:66px;margin-top:-42px}
+.q1 button{color:#ecd9c1;background:linear-gradient(180deg,#5b3620,#40240f)}.q1 .ya{color:#fff;background:linear-gradient(180deg,#9b6039,#6b3f22)}
+.q2 button{background:linear-gradient(180deg,#22377a,#15244f)}.q2 .ya{background:linear-gradient(180deg,#4670d6,#234599)}
+:is(.q1,.q2) button::after{content:"";position:absolute;inset:5px;border:1.5px dashed rgb(231 192 138/.5);border-radius:8px;pointer-events:none}.q2 button::after{border-color:rgb(190 208 250/.45)}.q1 .ya::after{border-color:#f0cd97}.q2 .ya::after{border-color:#d5e1ff}
+:is(.q1,.q2) button:first-child::after{border-bottom-left-radius:21px}:is(.q1,.q2) button:last-child::after{border-bottom-right-radius:21px}
+.pt{position:relative;overflow:visible!important;isolation:isolate}.pt>.pf{position:absolute;inset:-60px -16px -7px;z-index:-1;border-radius:0 0 42px 42px;overflow:hidden}.pt.pt{background:none!important}
+.pf svg{position:absolute;left:0;bottom:0;width:100%;height:100%}.pf u{position:absolute;inset:-20px 7px 7px;border:1.5px dashed #d5e1ff;border-radius:0 0 34px 34px;opacity:.6}
+.pt1 .pf{background:linear-gradient(170deg,#3a63c4,#223f95 55%,#192c68);box-shadow:inset 0 -2px 0 rgb(255 255 255/.22)}
+.pt2 .pf{background:linear-gradient(170deg,#9b6039,#6b3f22 55%,#46270f);box-shadow:inset 0 -2px 0 rgb(255 255 255/.2)}.pt2 .pf u{border-color:#e7c08a;opacity:.85}
+.pt3 .pf{background:linear-gradient(180deg,#1c3f94,#3f6cc0 55%,#8fb4de)}.pt3:not(.light-theme *) .pf{background:linear-gradient(180deg,#0e1c40,#1a3266 60%,#34528a)}
+.pt3{--a:#3f7f74;--b:#23604f;--c:#174538}.pt3:not(.light-theme *){--a:#1b4a4a;--b:#12352f;--c:#0b2620}
 .or-l{margin:14px 6px 12px;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}
 .or-l b{font-weight:700}
 .zz .tj.or-bil{height:136px;margin:-46px -5px 0;padding:0!important;overflow:hidden;border-radius:0;background:none;box-shadow:none}.zz .tj.ab+.tj.or-bil{margin-top:-14px}.or-bil svg{display:block;width:100%}.zz .tj.or-bil.lleno{height:auto}.zz .or-bil.lleno+.bols{margin-top:-26px}
 .or-forro{display:flex;justify-content:space-between;height:100%;margin:26px 12px 0;padding:14px 16px;border-radius:10px 10px 0 0;background:linear-gradient(#2c1a10,#3d2517);box-shadow:inset 0 5px 9px rgb(0 0 0/.6);color:#f3e3cd;font-size:.9375rem;line-height:1.35}.or-forro b{display:block;font-size:1.0625rem}
 .or-tipos{display:flex;margin:14px 0}.or-tipos button{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;min-height:50px;padding:0 4px;border:0;text-align:center!important;font:600 1rem Onest,sans-serif;white-space:nowrap}.or-tipos .icon{width:24px;height:24px;--fk-icon-size:24px;vertical-align:-6px;margin-right:7px}
-.t2{gap:4px;margin:14px 5px -14px!important;align-items:flex-end}.t2 button{min-height:56px;padding-bottom:12px;border-radius:18px 18px 0 0;color:#ecd9c1;background:linear-gradient(180deg,#5b3620,#40240f);box-shadow:inset 0 1px 0 rgb(255 255 255/.18);outline:1.5px dashed rgb(231 192 138/.45);outline-offset:-6px}.t2 .ya{min-height:62px;padding-bottom:14px;color:#fff;font-weight:700;background:linear-gradient(180deg,#9b6039,#6b3f22);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.35),0 -3px 8px rgb(0 0 0/.28);outline-color:#f0cd97}.t2+*{position:relative;z-index:1}
+.t2{gap:4px;margin:8px 5px -14px!important;align-items:flex-end}.t2 button{min-height:56px;padding-bottom:12px;border-radius:18px 18px 0 0;color:#ecd9c1;background:linear-gradient(180deg,#5b3620,#40240f);box-shadow:inset 0 1px 0 rgb(255 255 255/.18);outline:1.5px dashed rgb(231 192 138/.45);outline-offset:-6px}.t2 .ya{min-height:62px;padding-bottom:14px;color:#fff;font-weight:700;background:linear-gradient(180deg,#9b6039,#6b3f22);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.35),0 -3px 8px rgb(0 0 0/.28);outline-color:#f0cd97}.t2+*{position:relative;z-index:1}
 .or-tipos .ic{width:29px;height:29px;margin:-4px 7px -4px 0;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .or-tit{margin:20px 6px 8px;font-size:1.1875rem;font-weight:700;color:var(--fk-text-primary)}.or-tit+.or-ing{margin-top:0}
 .su{box-sizing:border-box;display:block;width:100%;padding:12px 16px 12px 12px;border:0;border-radius:26px;font:inherit;text-align:left;color:var(--fk-text-primary);background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra)}
@@ -35,18 +44,20 @@ const CSS = `
 .su .ren .cu{font-size:1.125rem;font-weight:700}.dsu{position:relative;flex:none;display:grid;justify-items:center;gap:5px;width:47px;font-size:.875rem;color:var(--fk-text-primary)}.dsu b{font-size:1.5rem;line-height:1;font-weight:700}
 .dsu.hoy{font-weight:700}.dsu.hoy::after{content:"";position:absolute;bottom:-11px;width:26px;height:5px;border-radius:3px;background:linear-gradient(#ffdf7a,#e0a21c);box-shadow:0 1px 2px rgb(0 0 0/.35)}
 .pts{flex:1;max-width:66px;height:22px;align-self:flex-end;margin-bottom:28px;background:radial-gradient(circle,var(--fk-text-primary) 2px,#0000 2.500px) center/13px 100%;opacity:.6}
-.f1{justify-content:flex-start;margin:2px 0 -2px;padding:8px 2px 14px}.f1 .ho{margin:0 8px}.f1 .dsu{flex:1 0 44px}.f1 .pts{flex:1 1 60px}.f1 .tr{opacity:.55}.f1 .tr~.tr{opacity:.35}.f1 .tr~.tr~.tr{opacity:.2}
-.f2{position:relative;justify-content:flex-start;height:84px;margin:12px 6px 12px}.f2 .ho{position:absolute;left:0}.f2 .ho:not(.fin){box-shadow:inset 0 0 0 1px rgb(20 40 90/.22),2px 2px 4px -1px rgb(0 0 0/.35)}.f2 .ho:not(.fin):not(.hy) i{background:linear-gradient(180deg,#8394bb,#62739c)}.f2 .m::before,.f2 .m::after{display:none}.f2 .m strong{visibility:hidden}.f2 .hy i{color:#3f2b03;background:linear-gradient(#ffdf7a,#e0a21c)}
-.f3{-webkit-mask:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000);mask:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000);margin:4px -11px 0;padding:8px 0 14px}.f3 .dsu{width:54px}.f3 .ho{margin:0 6px}
+.f1{justify-content:flex-start;margin:-1px 0 -5px;padding:8px 2px 14px}.f1 .ho{margin:0 8px}.f1 .dsu{flex:1 0 44px}.f1 .pts{flex:1 1 60px}.f1 .tr{opacity:.55}.f1 .tr~.tr{opacity:.35}.f1 .tr~.tr~.tr{opacity:.2}
 .ho.esh i{color:#3f2b03;background:linear-gradient(#ffdf7a,#e0a21c)}
 .t2.sin button{font-size:1.1875rem;font-weight:700;color:#d9b98c;text-shadow:0 -1px 0 rgb(0 0 0/.7)}.t2.sin .ya{color:#ffe3b3}
 .or-tipos .ic{filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .or-ing{margin-top:14px}
-.or-arch{display:flex;align-items:center;justify-content:space-between;margin:8px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}.or-arch .icon{width:18px;height:18px;--fk-icon-size:18px}`;
+.or-caja{position:relative;z-index:0;padding-top:1px}.sep{position:absolute;z-index:-1;left:-16px;right:-16px;pointer-events:none}
+.co{top:9px;filter:drop-shadow(0 4px 4px rgb(0 0 0/.35));--k1:#8f5733;--k2:#4c2a16}.co:not(.light-theme *){--k1:#6d4229;--k2:#371e11}.co svg{display:block;width:100%;overflow:visible}
+.con1 .or-ing{margin-top:11px}.con1 .su .ren:first-child{height:44px;padding:0 8px}.con1 .su .ren:first-child :is(.t,b.v){color:#ffe3b3;text-shadow:0 -1px 0 rgb(0 0 0/.7)}.con1 .su .ren:first-child .icon{color:#ffe3b3}.con1 .f1{margin-top:1px}
+.con2 .or-ing{margin-top:44px}.con3 .or-ing{margin-top:40px}.co3{top:-26px}
+.or-arch{display:flex;align-items:center;justify-content:space-between;margin:6px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}.or-arch .icon{width:18px;height:18px;--fk-icon-size:18px}`;
 /* Sin efectivo se ve el forro de la billetera, vacío. */
 const FORRO = '<div class="or-forro"><span><b>Efectivo</b>No llevas nada encima</span><b>$0</b></div>';
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--no-proxy-server'] });
-async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta, faltan = 30], forma = 1) {
+async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta, faltan = 30], forma = 1, cual = 1) {
   const c = await nav.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
   const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERROR', rotulo, e.message));
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: 'intermedio', tema },
@@ -56,7 +67,7 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta, fa
   /* Se abre la que se pide y se cierra lo demás. */
   await p.evaluate((a) => document.querySelectorAll('#sec-tesoreria .cuenta-card').forEach((x) => { if (x.dataset.id === a && !x.classList.contains('cuenta-card--abierta')) x.querySelector('.list-item__detalle').click(); }), abre);
   await p.waitForTimeout(500);
-  await p.evaluate(async ([css, bil, v, a, total, forma, IC, faltan]) => {
+  await p.evaluate(async ([css, bil, v, a, total, forma, IC, faltan, cual]) => {
     document.querySelectorAll('.cuenta-card--abierta').forEach((x) => { if (x.dataset.id !== a) x.classList.remove('cuenta-card--abierta'); });
     await (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar('mis');
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
@@ -72,11 +83,19 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta, fa
     const suelto = (n, k = '') => { const [a, d] = dia(n), h = n === -faltan; return `<span class="dsu ${h ? 'hoy' : ''} ${k}">${h ? 'hoy' : a}<b>${d}</b></span>`; };
     const paga = faltan ? hoja('SÁB', 30) : hoja('HOY', 30).replace('"ho"', '"ho esh"');
     const rango = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, k) => a + k);
-    const lejos = faltan > 5, paso = faltan ? Math.min(62, 258 / faltan) : 0;
+    const lejos = faltan > 5;
+    const palma = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})" fill="none" stroke="var(--c)" stroke-linecap="round"><path d="M0 0V-30" stroke-width="2"/><path d="M0-30Q-8-38-14-28M0-30Q-10-32-12-21M0-30Q-5-42-12-39M0-30Q8-38 14-28M0-30Q10-32 12-21M0-30Q5-42 12-39" stroke-width="2.200"/></g>`;
+    const defs = (k) => `<defs><linearGradient id="ck${k}" x2="0" y2="1"><stop style="stop-color:var(--k1)"/><stop offset="1" style="stop-color:var(--k2)"/></linearGradient><linearGradient id="cm${k}" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#aeb8c4"/><stop offset=".7" stop-color="#eef2f6"/><stop offset="1" stop-color="#7d8896"/></linearGradient><filter id="cf${k}" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>`;
+    const HILO = 'fill="none" stroke="#e7c08a" stroke-width="1.5" stroke-dasharray="6 4" opacity=".85"';
+    const cinta = (k, y, h) => `<rect y="${y}" width="393" height="${h}" fill="url(#ck${k})"/><rect y="${y}" width="393" height="${h}" filter="url(#cf${k})" opacity=".5"/><path d="M0 ${y + 0.6}H393" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/>`;
+    const curva = 'M-6 6C22 34 60 44 110 44H283C333 44 371 34 399 6';
+    const SEPARA = {
+      1: `<span class="sep co"><svg viewBox="0 0 393 46" aria-hidden="true">${defs(1)}${cinta(1, 0, 46)}<path d="M0 5H393M0 41H393" ${HILO}/></svg></span>`,
+      2: `<span class="sep co"><svg viewBox="0 0 393 26" aria-hidden="true">${defs(2)}${cinta(2, 2, 22)}<path d="M0 6.500H393M0 19.500H393" ${HILO}/>${[232, 250, 268].map((x) => `<ellipse cx="${x}" cy="13" rx="2.600" ry="3" fill="#23120a"/>`).join('')}<rect x="298" y="-3" width="34" height="32" rx="7" fill="none" stroke="url(#cm2)" stroke-width="5"/><path d="M286 13H318" stroke="url(#cm2)" stroke-width="4" stroke-linecap="round"/><rect x="346" y="0" width="11" height="26" rx="3" fill="url(#ck2)" stroke="#e7c08a" stroke-opacity=".6"/></svg></span>`,
+      3: `<span class="sep co co3"><svg viewBox="0 0 393 58" aria-hidden="true">${defs(3)}<path d="${curva}" fill="none" stroke="#54301b" stroke-width="18"/><path d="${curva}" fill="none" stroke="#7d4a2a" stroke-width="15"/><path d="${curva}" ${HILO}/></svg></span>`,
+    };
     const FIJO = {
       1: `<span class="fila f1">${lejos ? `${[0, 1, 2].map((k) => suelto(k - faltan)).join('')}<span class="pts"></span>${suelto(-1)}` : rango(-faltan, -1).map((n) => suelto(n)).join('')}${paga}${lejos ? '' : rango(1, 5 - faltan).map((n) => suelto(n, 'tr')).join('')}</span>`,
-      2: `<span class="fila f2">${rango(0, faltan).map((k) => { const fin = k === faltan, h = !k && !fin, [a, d] = dia(k - faltan); return (fin ? paga : hoja(h ? 'HOY' : a.toUpperCase(), d)).replace('class="ho', `style="z-index:${fin ? 99 : 60 - k};transform:translateX(${k * paso}px)${fin || h ? '' : ' scale(.94)'}" class="${fin ? 'fin' : h ? 'hy' : paso < 40 ? 'm' : ''} ho`); }).join('')}</span>`,
-      3: `<span class="fila f3">${rango(-3, -1).map((n) => suelto(n)).join('')}${paga}${rango(1, 3).map((n) => suelto(n)).join('')}</span>`,
     };
     const arch = `<div class="or-arch"><span>1 cuenta archivada</span>${i('i-chevron-right', 'ch')}</div>`;
     const hero = document.getElementById('tesoreria-hero');
@@ -85,33 +104,39 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta, fa
     const caja = $('<div class="or-caja"></div>');
     s.querySelectorAll(':scope *').forEach((e) => { if (!guarda.some((g) => g && (g === e || g.contains(e) || e.contains(g))) && e.offsetParent) e.classList.add('oc'); });
     ta.after(caja);
-    const cuadros = (l, n) => { const portada = hero.offsetHeight > 60 ? hero.firstElementChild : s.querySelector('.portada'); portada.style.setProperty('padding-bottom', `${parseFloat(getComputedStyle(portada).paddingBottom) + 26}px`, 'important'); const d = $(`<div class="or-cu">${l.map(([a, b], k) => `<button class="${k === n ? 'ya' : ''}">${a}<b>${b}</b></button>`).join('')}</div>`); cu.before(d); return d; };
+    const cuero = '<svg aria-hidden="true"><filter id="ptf" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/></filter><rect width="100%" height="100%" filter="url(#ptf)" opacity=".5"/></svg><u></u>';
+    const FONDO = { 1: cuero, 2: cuero, 3: `<svg viewBox="0 0 393 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="346" cy="75" r="12" fill="#ffe9a8" opacity=".9"/><path d="M0 158Q90 128 190 150T393 136V190H0Z" fill="var(--a)"/>${palma(14, 158, 0.9)}${palma(377, 142, 1)}<path d="M0 174Q120 152 240 166T393 158V190H0Z" fill="var(--b)"/></svg>` };
+    const cuadros = (l, n) => { const portada = hero.offsetHeight > 60 ? hero.firstElementChild : s.querySelector('.portada'); portada.classList.add('pt', `pt${cual}`); portada.insertAdjacentHTML('afterbegin', `<span class="pf">${FONDO[cual]}</span>`); portada.style.setProperty('padding-bottom', `${parseFloat(getComputedStyle(portada).paddingBottom) + 26}px`, 'important'); const d = $(`<div class="or-cu q${cual === 2 ? 1 : 2}">${l.map(([a, b], k) => `<button class="${k === n ? 'ya' : ''}">${a}<b>${b}</b></button>`).join('')}</div>`); cu.before(d); return d; };
     const linea = (d, t) => d.after($(`<p class="or-l">${t}</p>`));
     const P = 'Debes <b>$2.964.000</b><br>Es dinero prestado: no suma arriba';
-    const par = [['Lo tuyo', '4 cuentas'], ['Crédito', '2 tarjetas']];
+    const par = [['Cuentas', '3 y efectivo'], ['Crédito', '2 tarjetas']];
     if (v === 'mio' || v === 'corriente') {
       const cor = v === 'corriente', d = cuadros(par, 0);
       d.after($(`<div class="or-tipos t2${IC[0] ? '' : ' sin'}"><button class="${cor ? '' : 'ya'}">${IC[0]}Ahorros</button><button class="${cor ? 'ya' : ''}">${IC[1]}Corrientes</button></div>`));
       cu.querySelectorAll('.tj.cuenta').forEach((t) => { if (/corriente/.test(t.querySelector('.tj-cab p').textContent) !== cor) t.remove(); });
-      ta.remove(); cu.after(caja); caja.innerHTML = `<div class="or-ing"><button class="su">${arriba}${FIJO[forma]}${abajo}</button></div>${arch}`; }
+      ta.remove(); cu.after(caja); caja.className = `or-caja con${forma}`; caja.innerHTML = `${SEPARA[forma]}<div class="or-ing"><button class="su">${arriba}${FIJO[1]}${abajo}</button></div>${arch}`; }
     if (v === 'prestado') { linea(cuadros(par, 1), P); cu.remove(); }
     scrollTo(0, 0);
-  }, [CSS, efectivo ? billete(efectivo, abre === 'efectivo') : FORRO, vista, abre, `$${(2370000 + efectivo).toLocaleString('es-CO')}`, forma, [icono(PAREJAS[0].ahorros), icono(PAREJAS[0].corrientes)], faltan]);
+  }, [CSS, efectivo ? billete(efectivo, abre === 'efectivo') : FORRO, vista, abre, `$${(2370000 + efectivo).toLocaleString('es-CO')}`, forma, [icono(PAREJAS[0].ahorros), icono(PAREJAS[0].corrientes)], faltan, cual]);
   await p.waitForTimeout(400);
   const src = `data:image/png;base64,${(await p.screenshot(corta ? { clip: await p.evaluate(() => { const a = document.querySelector('.or-bil').getBoundingClientRect(), b = document.querySelector('.bols').getBoundingClientRect(); return { x: 0, y: a.top - 62, width: 393, height: b.bottom - a.top + 74 }; }) } : undefined)).toString('base64')}`; await c.close(); return { rotulo, src };
 }
 const cuando = (r, tema, n) => [r, tema, 'mio', '', 80000, false, n];
 const SUELDO = [cuando('Falta un mes', 'light', 30), cuando('Faltan 3 días', 'light', 3), cuando('El mismo día', 'light', 0), cuando('De noche', 'dark', 30)];
+const DOS = [['Cuentas', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['Cuentas, de noche', 'dark', 'mio'], ['Crédito, de noche', 'dark', 'prestado', 't1']];
 const OPC = {
+  'arriba-1': ['1. Cuero azul', 'La portada y los cuadros, del mismo material de la billetera y con el azul de esta sección', DOS, false, true],
+  'arriba-2': ['2. Todo de cuero', 'La portada es la tapa de la billetera', DOS],
+  'arriba-3': ['3. El paisaje de Finko', 'El cielo y las lomas de la primera pantalla', DOS],
   billete: ['El billete de la orquídea', 'El mismo, guardado y afuera', [['Guardado', 'light', 'mio'], ['Afuera', 'light', 'mio', 'efectivo'], ['Afuera, de noche', 'dark', 'mio', 'efectivo']], true],
-  'sueldo-1': ['1. El sueldo se acerca a hoy', 'La fila empieza en hoy. En la última semana, la hoja se corre un puesto cada día', SUELDO, false, true],
-  'sueldo-2': ['2. Las hojas que faltan', 'Una hoja por cada día entre hoy y tu sueldo. Cada día queda una menos', SUELDO],
-  'sueldo-3': ['3. Como la escogiste', 'El 30 siempre en el centro. Solo cambia la frase, y hoy aparece al final', SUELDO],
-  credito: ['Lo tuyo y Crédito', 'Con el ícono de la derecha en el borde', [['Lo tuyo', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['De noche', 'dark', 'prestado', 't1']]],
+  'sueldo-1': ['1. El título, grabado en la correa', 'La correa separa y a la vez dice qué es y cuánto', SUELDO, false, true],
+  'sueldo-2': ['2. Correa con hebilla', 'De metal, con sus huecos y dos costuras', SUELDO],
+  'sueldo-3': ['3. Correa que abraza la billetera', 'Sube a los lados, como la de un carriel', SUELDO],
+  credito: ['Cuentas y Crédito', 'Con el ícono de la derecha en el borde', [['Cuentas', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['De noche', 'dark', 'prestado', 't1']]],
 };
 const solo = (process.env.FK_SOLO ?? '').split(',').filter(Boolean);
 for (const [n, [t, s, casos, grande, la]] of Object.entries(OPC).filter(([k]) => !solo.length || solo.some((x) => k.startsWith(x)))) {
-  const f = await Promise.all(casos.map((x) => foto(x, n.startsWith('sueldo') ? Number(n.slice(-1)) : undefined)));
+  const f = await Promise.all(casos.map((x) => foto(x, n.startsWith('sueldo') ? Number(n.slice(-1)) : undefined, n.startsWith('arriba') ? Number(n.slice(-1)) : undefined)));
   const p = await nav.newPage({ viewport: { width: 1780, height: 1080 }, deviceScaleFactor: 1.4 });
   await p.goto(`${URL_}/docs/relevo/mis-cuentas-orden/`);
   const cerca = grande ? `<div style="width:640px"><p style="margin:0 0 8px;font-size:22px;font-weight:600">De cerca</p><div style="line-height:0">${billete(80000, true)}</div></div>` : '';

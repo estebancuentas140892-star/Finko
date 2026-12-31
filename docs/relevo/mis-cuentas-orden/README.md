@@ -4,7 +4,7 @@
 
 **Escogido:**
 
-- Dos cuadros en el borde de la portada: **"Lo tuyo"** (cuentas, efectivo e ingreso) y **"Crédito"** (las tarjetas). "Prestado" se cambió por "Crédito", que es la palabra escrita en la tarjeta. Adentro sigue diciendo "Es dinero prestado: no suma arriba".
+- Dos cuadros en el borde de la portada: **"Cuentas"** (con el efectivo y el ingreso) y **"Crédito"** (las tarjetas). "Prestado" se cambió por "Crédito", que es la palabra escrita en la tarjeta. Adentro sigue diciendo "Es dinero prestado: no suma arriba".
 - En la billetera, el ícono de la derecha va en su borde derecho: "Ver compras" y "Retirar".
 - El billete va completo y entra detrás del cuero, sin corte ni franja vacía.
 - El fondo claro de la app le gusta: es suave y no molesta a la vista. Es el de hoy (ADR 360).
@@ -28,10 +28,14 @@ El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la
 
 - **Corrientes** lleva el cheque firmado (2026-12-31). Pidió que los íconos se relacionen con Colombia: el borde lleva el tejido del vueltiao.
 
+- **El primer cuadro se llama "Cuentas"** y dice "3 y efectivo" (2026-12-31). "Lo tuyo" le sonó raro. "Débito" no va: el efectivo y Nequi no son débito.
+- **El sueldo se acerca a hoy** (2026-12-31): la fila empieza en hoy, cada día con su nombre y sin cuadros. Si falta mucho, unos puntos resumen los días de en medio. En la última semana, la hoja del almanaque se corre un puesto cada día. Dice "Te llega en 30 días". Descartó el sobre verde, el bolsillo, el monedero, el azul, el camino del mes, los próximos tres y el cuadro blanco: nada debe parecer un cuadro pegado.
+
 **Falta escoger:**
 
 1. **Los íconos de Ahorros y Corrientes.** Nada de guardar: es la cuenta de todos los días. Descartó marranito, moneda, libreta, mata, mochila tejida, tienda, celular y tarjeta débito. Ahora: sin íconos, con el nombre grabado en el cuero (recomendada), el recibo del cajero o el sombrero vueltiao ([`iconos.mjs`](iconos.mjs)).
-2. **El sueldo.** "Hasta el momento, este" (2026-12-31): cada día con su nombre, sin cuadros, el del sueldo en una hoja de almanaque y el valor junto a "Tu sueldo fijo". Pidió que **se entienda que el sueldo se acerca.** Ahora, con "Te llega en 30 días": la fila empieza en hoy y la hoja se acerca (recomendada), una hoja por cada día que falta, o el 30 siempre en el centro. Descartó el sobre verde, el bolsillo, el monedero, el azul, el camino del mes, los próximos tres, y el cuadro blanco.
+2. **La separación entre la billetera y el sueldo.** Le gusta una correa de cuero (2026-12-31), pero la primera no lo convence del todo. Ahora: el título grabado en la correa (recomendada), con hebilla, o una que abraza la billetera. Descartó la curva con línea dorada y las lomas.
+3. **La parte de arriba.** "No se ve acorde al diseño": la portada y los dos cuadros deben combinar con la billetera, **sin la línea amarilla** en el escogido. Ahora: cuero azul (recomendada), todo de cuero o el paisaje de Finko.
 
 **Falta su visto** de los cinco billetes.
 
@@ -43,4 +47,4 @@ El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la
 - "Solo informativo", que hoy sale vacío (BUG-069), se quita.
 - "Repartir mi ingreso" queda adentro, al tocar el sueldo.
 
-Se rehace con [`opciones.mjs`](opciones.mjs) (`FK_SOLO=valores`, `sueldo`, `billete` o `credito`) y [`billetes.mjs`](../billete/billetes.mjs).
+Se rehace con [`opciones.mjs`](opciones.mjs) (`FK_SOLO=valores`, `sueldo`, `arriba`, `billete` o `credito`) y [`billetes.mjs`](../billete/billetes.mjs).
