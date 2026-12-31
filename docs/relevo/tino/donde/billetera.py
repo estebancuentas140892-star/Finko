@@ -1,5 +1,5 @@
-# Pone el color de la billetera al Tino de "¿Dónde tienes tu dinero?": suela de día, suela apagada de noche
-# (Esteban, 2026-12-31). No toca nada más. Desde la raíz:
+# Colores por tema del Tino de "¿Dónde tienes tu dinero?" (Esteban, 2026-12-31): billetera suela de día y
+# suela apagada de noche; de noche, además, bigotes y rayas del carriel claros. No toca nada más. Desde la raíz:
 # python3 docs/relevo/tino/donde/billetera.py carpeta-de-salida
 # Entra ../tino-donde.webp, que trae la billetera café del original. La zona es billetera-zona.png.
 import sys
@@ -24,6 +24,37 @@ def pinta(color, fuerza, piso, techo):
 
 dia, noche = pinta((156, 98, 64), .6, .6, 1.18), pinta((124, 78, 52), .42, .68, 1.06)
 Image.fromarray(dia).save(salida + 'tino-donde.webp', quality=90, method=6)
-# De noche va encima solo la billetera, en una capa del mismo tamaño.
-noche[..., 3] = np.where(nd.binary_dilation(zona[..., 0] > 0, iterations=2), noche[..., 3], 0)
-Image.fromarray(noche).save(salida + 'tino-donde-noche.webp', quality=90, method=6)
+
+# De noche, los bigotes y las rayas en crema: son los trazos finos que se salen del cuerpo, en estas cajas.
+CREMA = np.array((236, 212, 178.))
+CAJAS = [(425, 450, 478, 508), (618, 452, 698, 516), (688, 495, 762, 582), (470, 760, 575, 830)]
+
+
+def trazos(g):
+    yy, xx = np.mgrid[-7:8, -7:8]
+    a = g[..., 3] > 60
+    cuerpo = nd.binary_erosion(a, nd.generate_binary_structure(2, 1), iterations=7)
+    cuerpo = nd.binary_dilation(cuerpo, xx ** 2 + yy ** 2 <= 49) & a
+    finos = a & ~cuerpo
+    partes, _ = nd.label(nd.binary_dilation(finos))
+    m = np.zeros_like(a)
+    for i, (y, x) in enumerate(nd.find_objects(partes), 1):
+        dentro = any(x.start >= p - 4 and y.start >= q - 4 and x.stop <= r + 4 and y.stop <= t + 4 for p, q, r, t in CAJAS)
+        if dentro and finos[partes == i].sum() > 12:
+            m |= partes == i
+    m = nd.binary_dilation(m, iterations=2) & (g[..., 3] > 0) & ~cuerpo
+    # Cerca del cuerpo se funde con el contorno.
+    return (m * np.clip(nd.distance_transform_edt(~cuerpo) / 9, 0, 1))[..., None]
+
+
+w = trazos(g)
+noche = (noche * (1 - w) + np.append(CREMA, 0) * w).round()
+noche[..., 3] = g[..., 3]
+# De noche va encima una capa del mismo tamaño, solo con la billetera, los bigotes y las rayas.
+noche[..., 3] = np.where(nd.binary_dilation(zona[..., 0] > 0, iterations=2) | (w[..., 0] > 0), noche[..., 3], 0)
+Image.fromarray(noche.astype('uint8')).save(salida + 'tino-donde-noche.webp', quality=90, method=6)
+# La capa de adelante se cambia completa: las rayas de abajo, claras; la tapa del carriel (desde x 543), igual.
+f = np.array(Image.open('docs/relevo/tino/tino-donde-f.webp').convert('RGBA'))
+rayas = (f[..., 3] > 0) & (np.indices(f.shape[:2])[1] < 543) & (f[..., :3].mean(-1) < 90)
+f[rayas, :3] = CREMA
+Image.fromarray(f).save(salida + 'tino-donde-f-noche.webp', quality=92, method=6)
