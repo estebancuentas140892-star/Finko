@@ -9,15 +9,15 @@
 
 | PR | Qué | De dónde |
 |---|---|---|
-| 309, primera vez | letra, "Lo hago después", separación, los lugares en Inicio y acostado | [`primera-impresion.css`](primera-impresion.css). La frase es "¿Dónde tienes tu dinero?" (`_PREGUNTA`, en `lugares.js`) |
-| 308, teclado | la separación, y sin línea dorada | la tabla de abajo |
-| 281, Registrar | la separación en vez de la línea dorada, y piedra de noche | [`registrar-dia.css`](registrar-dia.css) y [`registrar-noche.css`](registrar-noche.css), sobre `factura-al-final/muestra.html` |
+| 309, primera vez | letra, "Lo hago después", los lugares en Inicio y acostado | [`primera-impresion.css`](primera-impresion.css). La frase es "¿Dónde tienes tu dinero?" (`_PREGUNTA`, en `lugares.js`) |
+| 308, teclado | sin separación ni línea dorada: [borde con sombra](../franjas/README.md) | la tabla de abajo |
+| 281, Registrar | [borde con sombra](../franjas/README.md) en vez de la línea dorada, y piedra de noche | [`registrar-dia.css`](registrar-dia.css) y [`registrar-noche.css`](registrar-noche.css), sobre `factura-al-final/muestra.html` |
 
 Son hojas de muestra, con `!important`: se pasan los valores a las reglas de cada archivo, no se copian enteras.
 
 | | De día | De noche |
 |---|---|---|
-| Separación (`--fk-saludo-hueco`, `--fk-teclas-separa`) | `#8cc08f` | `#1f6b6e` |
+| Separación, solo acostado (`--fk-saludo-hueco`, `--fk-teclas-separa`) | `#8cc08f` | `#1f6b6e` |
 | Luz del borde (`--fk-teclas-luz`) | `inset 0 1.5px 0 rgb(255 255 255 / .7), 0 -3px 11px rgb(60 52 26 / .24)` | `inset 0 1.5px 0 rgb(255 255 255 / .16), 0 -2px 6px rgb(0 0 0 / .22)` |
 | "Lo hago después", en franja ([cómo](../lugares-que-se-acomodan/README.md)) | `#e2c8a1` a `#e7cfac`, letra `#0f3d2b` | `#0d1828` a `#121f33`, letra `#eaf2ee` |
 
