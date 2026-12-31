@@ -1,6 +1,6 @@
 /* Arma el cuadro "Los cobros de la tarjeta" del lienzo con la opción que escogió Esteban.
    node docs/relevo/cobros-diseno/tablero.mjs ~/lienzo/project
-   Deja Q-tarjeta.dc.html, Q-cobros.dc.html y cobros/<fila>-<tema>.jpg. FK_SOLO=fila,fila repite solo esas fotos. Se sube como dice docs/relevo/lienzo-al-dia.md. */
+   Deja Q-tarjeta.dc.html, Q-cobros.dc.html y cobros/<fila>.jpg. FK_SOLO=fila,fila repite solo esas fotos. Se sube como dice docs/relevo/lienzo-al-dia.md. */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
@@ -235,21 +235,21 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   return { src, w, h };
 }
 
-/* Una tira por fila: así el lienzo gasta un archivo y no seis. */
-async function tira(tema, [clave, , pasos]) {
-  const [t, fondo] = TEMAS[tema];
-  const fotos = await Promise.all(pasos.map((x) => foto(t, x)));
-  const alto = Math.max(...fotos.map((f) => f.h)) + 32, ancho = pasos.length * ANCHO + (pasos.length - 1) * HUECO + 32;
-  const p = await nav.newPage({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 1.5 });
-  await p.setContent(`<body style="margin:0;padding:12px 16px;background:${fondo};display:flex;align-items:flex-start;gap:${HUECO}px">${fotos.map((f) => `<div style="flex:none;width:${ANCHO}px"><img src="${f.src}" style="display:block;width:${f.w}px;height:${f.h}px;border-radius:32px;box-shadow:0 4px 12px rgb(0 0 0/.3)"></div>`).join('')}</body>`);
-  await p.screenshot({ path: path.join(sale, 'cobros', `${clave}-${tema}.jpg`), type: 'jpeg', quality: 80 });
+/* Una tira por fila, de día arriba y de noche abajo: el lienzo admite 512 archivos entre todas las cuentas. */
+async function tira([clave, , pasos]) {
+  const [dia, noche] = await Promise.all(Object.values(TEMAS).map(([t]) => Promise.all(pasos.map((x) => foto(t, x)))));
+  const alto = Math.max(...dia.map((f) => f.h)) + 32, ancho = pasos.length * ANCHO + (pasos.length - 1) * HUECO + 32;
+  const p = await nav.newPage({ viewport: { width: ancho, height: alto * 2 }, deviceScaleFactor: 1.5 });
+  const banda = (fotos, fondo) => `<div style="box-sizing:border-box;height:${alto}px;padding:12px 16px;background:${fondo};display:flex;align-items:flex-start;gap:${HUECO}px">${fotos.map((f) => `<div style="flex:none;width:${ANCHO}px"><img src="${f.src}" style="display:block;width:${f.w}px;height:${f.h}px;border-radius:32px;box-shadow:0 4px 12px rgb(0 0 0/.3)"></div>`).join('')}</div>`;
+  await p.setContent(`<body style="margin:0">${banda(dia, TEMAS.claro[1])}${banda(noche, TEMAS.oscuro[1])}</body>`);
+  await p.screenshot({ path: path.join(sale, 'cobros', `${clave}.jpg`), type: 'jpeg', quality: 80 });
   await p.close();
 }
 
 await mkdir(path.join(sale, 'cobros'), { recursive: true });
 const medidas = (pasos) => ({ ancho: pasos.length * ANCHO + (pasos.length - 1) * HUECO + 32, alto: Math.max(...pasos.map((x) => x[3]?.h ?? 852)) + 32 });
 const SOLO = process.env.FK_SOLO?.split(',');
-for (const f of FILAS) if (!SOLO || SOLO.includes(f[0])) await Promise.all(Object.keys(TEMAS).map((t) => tira(t, f)));
+for (const f of FILAS) if (!SOLO || SOLO.includes(f[0])) await tira(f);
 
 const lado = (tema, { titulo: rotulo, filas: claves, encontre }) => {
   const [, fondo, tinta, apoyo] = TEMAS[tema];
@@ -258,7 +258,7 @@ const lado = (tema, { titulo: rotulo, filas: claves, encontre }) => {
     const m = medidas(pasos);
     return `<div style="margin-top: 56px; padding-top: 32px; border-top: 3px solid ${apoyo}; font-size: 48px; line-height: 60px; font-weight: 800">${esc(titulo)}</div>
 ${col(pasos.map((x) => `<div style="width: ${ANCHO}px; min-height: 92px; margin-bottom: 8px; display: flex; align-items: flex-end; font-size: 28px; line-height: 36px; font-weight: 700">${esc(x[1])}</div>`))}
-<img src="cobros/${clave}-${tema}.jpg" width="${m.ancho}" height="${m.alto}" alt="${esc(`${titulo}: ${pasos.map((x) => x[1]).join('; ')}`)}" style="display: block; width: ${m.ancho}px; height: ${m.alto}px; margin-left: -16px">
+<img src="cobros/${clave}.jpg" width="${m.ancho}" height="${m.alto}" alt="${esc(`${titulo}: ${pasos.map((x) => x[1]).join('; ')}`)}" style="display: block; width: ${m.ancho}px; height: ${m.alto}px; margin-left: -16px; object-fit: cover; object-position: ${tema === 'claro' ? 'top' : 'bottom'}">
 ${col(pasos.map((x) => `<div style="width: ${ANCHO}px; margin-top: 4px; font-size: 24px; line-height: 33px; color: ${apoyo}">${esc(x[2])}</div>`))}`;
   }).join('\n');
   return `<div style="box-sizing: border-box; width: ${LADO}px; padding: 48px; background: ${fondo}; color: ${tinta}; font-family: Onest, 'Helvetica Neue', Arial, sans-serif">
