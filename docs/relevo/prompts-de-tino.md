@@ -1508,3 +1508,23 @@ ENTRÉGAME una sola imagen PNG, de 2000 px de alto o más, con fondo transparent
 
 ANTES DE ENTREGAR, ponla al lado de la imagen 1 y compara: ¿son la misma cabeza, el mismo hocico largo, los mismos ojos grandes, las dos orejas y el mismo cuerpo delgado? Si parece otro animal, vuelve a la imagen 1 y edítala otra vez.
 ```
+
+## 48. "¿Dónde tienes tu dinero?", la expresión
+
+**El prompt 47 sí dio a Tino** ([así llegó](tino/donde/expresion-para-corregir.webp)): editar un dibujo bueno funciona mejor que pedir uno nuevo. A Esteban le gustó mucho más, pero quedó con la cara pensativa del dibujo anterior (2026-12-31). De paso se corrigen la correa, que parece doble, y la pelusa, que pasa del corte. **Se pega en el mismo chat.**
+
+```text
+Este sí es Tino. Edita esta misma imagen y cambia solo tres cosas. Todo lo demás queda idéntico: la cabeza, el hocico, las orejas, el cuerpo, los brazos, la billetera, los colores y el contorno.
+
+1. LA EXPRESIÓN. Ahora se ve serio y molesto, y tiene que verse extrañado y tierno: acaba de voltear el carriel, no cayó nada y piensa "¿ah? ¡pero si yo lo guardé aquí!".
+- Las cejas: las dos levantadas y curvas, separadas de los ojos, una un poco más alta que la otra. La del ojo del fondo hoy baja hacia la nariz y lo hace ver bravo: esa es la que más cambia.
+- Los ojos: del mismo tamaño y en el mismo lugar, bien abiertos, con la pupila grande y el brillo, mirando el carriel. El párpado no los corta por abajo ni por arriba.
+- La boca: quita la línea larga que baja por el hocico. Pon una boca pequeña, entreabierta y redondeada, como cuando uno dice "¿ah?". Sin dientes y sin lengua.
+- No está triste, asustado, bravo ni sonriendo.
+
+2. LA CORREA. Hoy parecen dos, una a cada lado, como las de un morral. Es una sola: sale de un lado del carriel, cuelga en una curva y termina en el otro lado.
+
+3. LA PELUSA Y LA CORREA quedan un poco más arriba del corte recto del cuerpo. Nada pasa más abajo de ese corte.
+
+Entrégame una sola imagen PNG, de 2000 px de alto o más, con fondo transparente. Antes, ponla al lado de esta y compara: solo deben cambiar la expresión, la correa y la pelusa.
+```
