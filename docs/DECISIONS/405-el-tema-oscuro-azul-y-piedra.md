@@ -15,7 +15,7 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **D3. Entre la parte de arriba y la de abajo va una separación, sin línea dorada:** verde `#a9d3a0` de día y petróleo `#1f6b6e` de noche. Vale para la primera vez, Registrar y el teclado. En las demás secciones, la portada conserva su línea.
 - **D4. La pregunta manda y el saludo acompaña.** "¡Mucho gusto, Laura!" va pequeño y "¿Dónde tienes tu dinero?", grande. La misma pregunta va en Inicio.
 - **D5. Ningún título deja una palabra suelta en un renglón,** en ningún celular ni con un nombre largo.
-- **D6. Lo que se puede dejar para después pesa menos que lo principal.** "Lo hago después" va en verde suave de día y azul de noche, con sombra marcada y a 12 px de los cuadros. El verde oscuro es para avanzar.
+- **D6. Lo que se puede dejar para después pesa menos que lo principal.** "Lo hago después" no es un botón: es una franja recta hundida al pie, de borde a borde, en el tono del fondo ([cómo](../relevo/lugares-que-se-acomodan/README.md), Esteban, 2026-12-31; reemplaza al verde suave de ese mismo día). El verde oscuro es para avanzar.
 - **D7. Acostado, las dos mitades terminan curvas arriba y abajo,** con la misma separación. Lo de la derecha lleva igual margen por los cuatro lados.
 
 ## Alternativas rechazadas
@@ -23,7 +23,7 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **Todo azul:** las tarjetas se perdían con el fondo.
 - **Verde de noche o todo gris:** no eran el azul que pidió.
 - **Separación clara, verde monte o casi negra, de noche:** la clara brillaba demasiado y las otras no se notaban.
-- **"Lo hago después" en verde oscuro o más vivo:** el oscuro competía con lo principal; el vivo no le gustó.
+- **"Lo hago después" en verde oscuro o más vivo:** el oscuro competía con lo principal; el vivo no le gustó. El verde suave se vio primero y parecía un botón.
 
 ## Consecuencias
 

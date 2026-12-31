@@ -28,8 +28,19 @@ Escogido entre tres. Reemplaza las casillas claras. **En el lienzo; falta en la 
 - **Tamaño del logo:** el alto de la casilla menos 38 px, 74 px como máximo. Da 74 en 393 y 430; 70 en 360x780; 55 en 360x640 y 49 en 320x568. En la fila corta de los que faltan, el de hoy.
 - **Se toca igual:** el área mide lo mismo que la casilla. Falta programar que el logo se hunda al tocarlo y que el foco del teclado se vea.
 - El lugar ya puesto y las casillas donde se escribe siguen con su fondo.
-- **Descartado** (Esteban, 2026-12-31): una frase de ayuda bajo la pregunta, el banco con + en "Otro lugar", que sigue con las tarjetas, un solo cuero de fondo y bolsillos de billetera. "Lo hago después" sigue en verde suave.
+- **Descartado** (Esteban, 2026-12-31): una frase de ayuda bajo la pregunta, el banco con + en "Otro lugar", que sigue con las tarjetas, un solo cuero de fondo y bolsillos de billetera.
 - **De paso:** las reglas de puntas de casillas (397) dejan de aplicar en estos lugares.
+
+## "Lo hago después", una franja al pie (Esteban, 2026-12-31)
+
+Escogió "Más suave" entre tres franjas rectas. Reemplaza al botón verde. **En el lienzo; falta en la app.** Estilos: [`lo-hago-despues.css`](lo-hago-despues.css).
+
+- **Cómo es:** recta, hundida apenas, de borde a borde y hasta abajo. En el centro, el pocillo, la frase y una flechita. Un tono más hondo que el fondo, de día y de noche.
+- **Acostado,** solo en la mitad derecha, con la curva de su esquina.
+- **Con contraste alto,** una línea la separa, porque el tono desaparece.
+- **Se toca completa:** 62 px de alto en 393 y 51 en 320x568. Falta programar que se hunda al tocarla y que el foco del teclado se vea.
+- **"Cerrar",** en la lista de "Otro lugar", sigue como botón.
+- **Descartado:** botón verde o azul, la frase sola, pestaña, etiqueta de cuero, pocillo de metal o como un lugar más, paisajes, y la franja curva, cosida, tejida o verde. Le gusta limpio, sin adornos.
 
 ## Cómo se pone en la app
 
