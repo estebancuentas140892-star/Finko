@@ -1403,3 +1403,35 @@ ANTES DE ENTREGAR, REVISA:
 6. ¿El fondo es transparente y no tiene puntos?
 Si algo falla, corrígelo antes de entregar.
 ```
+
+## 45. "¿Dónde tienes tu dinero?", con el billete en la oreja
+
+Idea de Esteban, 2026-12-31: sin café, un billete en una oreja y la cabeza más inclinada. **Falta que escoja** entre [tres](tino/donde/billete-opciones.webp); este prompt es el de la 2, la recomendada. Se adjuntan cuatro: el [dibujo de hoy](tino/tino-donde.svg), la [guía](tino/donde/billete-guia.webp) (un montaje con piezas de Tino ya aprobadas), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y el [billete](tino/donde/billete.webp).
+
+```text
+Te adjunto cuatro archivos:
+1. EL DIBUJO DE HOY (tino-donde): es el que vas a corregir. Manda en todo lo que no te pida cambiar.
+2. LA GUÍA (billete-guia): un montaje hecho con recortes. Copia de ahí cuánto se inclina la cabeza y dónde va el billete. No copies sus uniones ni sus cortes.
+3. EL SVG DE TINO (tino-saluda): de ahí sale la oreja del fondo, que hoy tapan los granos.
+4. EL BILLETE (billete): es el de la app. Úsalo como modelo. No dibujes un dólar ni un billete real.
+
+QUÉ PASA: la app dice "Dime dónde está tu dinero". Tino lo busca en su carriel y no lo encuentra, porque lo tiene en la oreja y no se ha dado cuenta. Está pensativo y curioso, no triste ni preocupado.
+
+CAMBIA SOLO ESTAS CUATRO COSAS:
+1. EL CAFÉ. Quita todos los granos. Completa la frente y la oreja del fondo como en el SVG de Tino.
+2. LA CABEZA. Inclínala 11 grados hacia el carriel, girando desde el cuello: la nariz baja y la nuca sube. Gira completa, con las orejas, el lápiz, los ojos y la boca. No cambies su tamaño ni su forma, no alargues el hocico y no engordes el cuello. La espalda y la nuca siguen siendo una sola línea.
+3. EL BILLETE. Uno solo, doblado por la mitad, metido detrás de la oreja del fondo. Asoma hacia la derecha, sobre la frente, y nunca sube más que esa oreja. Verde claro, con su marco verde oscuro y el sombrero vueltiao en el óvalo. Lleva el mismo contorno café del dibujo. Simplifica las líneas finas: tiene que entenderse a 300 px de ancho.
+4. LA TAPA DEL CARRIEL. Bájala un poco, con la mano que la sostiene, para que la nariz y la barbilla no la toquen: deja un espacio limpio entre las dos.
+
+NO TOQUES LO DEMÁS: la expresión, la mano en la barbilla, el lápiz en la oreja rosada, el resto del carriel, el cuerpo, los colores y el grosor de las líneas.
+
+ENTRÉGAME UNA SOLA IMAGEN: Tino solo, completo, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad, o en SVG, sin puntos sueltos. El cuerpo termina abajo en un corte recto, sin línea oscura; el carriel va completo y baja un poco más que el cuerpo.
+
+ANTES DE ENTREGAR, REVISA:
+1. ¿Se entiende en un segundo que busca el dinero y lo tiene en la oreja?
+2. ¿La cabeza es la misma, solo inclinada?
+3. ¿Se ve que es un billete, y no una hoja ni un papel?
+4. ¿Quedan dos orejas, dos brazos, un lápiz, un billete, un carriel y ningún grano de café?
+5. ¿La nariz no toca la tapa?
+Si algo falla, corrígelo antes de entregar.
+```
