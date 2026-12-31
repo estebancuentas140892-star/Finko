@@ -23,22 +23,17 @@ const CSS = `
 .or-tipos{display:flex;margin:14px 0}.or-tipos button{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;min-height:50px;padding:0 4px;border:0;text-align:center!important;font:600 1rem Onest,sans-serif;white-space:nowrap}.or-tipos .icon{width:24px;height:24px;--fk-icon-size:24px;vertical-align:-6px;margin-right:7px}
 .t2{gap:4px;margin:14px 5px -14px!important;align-items:flex-end}.t2 button{min-height:56px;padding-bottom:12px;border-radius:18px 18px 0 0;color:#ecd9c1;background:linear-gradient(180deg,#5b3620,#40240f);box-shadow:inset 0 1px 0 rgb(255 255 255/.18);outline:1.5px dashed rgb(231 192 138/.45);outline-offset:-6px}.t2 .ya{min-height:62px;padding-bottom:14px;color:#fff;font-weight:700;background:linear-gradient(180deg,#9b6039,#6b3f22);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.35),0 -3px 8px rgb(0 0 0/.28);outline-color:#f0cd97}.t2+*{position:relative;z-index:1}
 .or-tipos .ic{width:29px;height:29px;margin:-4px 7px -4px 0;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
-.or-ing .s1,.or-ing .s2,.or-ing .s3{color:#fff}.or-ing .or-fila[class*=" s"] small{color:#f0dcc2}.or-ing .or-fila>.ic{flex:none;width:34px;height:34px;filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}.or-ing .or-fila em{font-size:1.125rem}
-.or-ing .s1,.or-ing .s2{--k1:#8f5733;--k2:#54301b;position:relative;border-radius:22px;outline:1.5px dashed rgb(231 192 138/.8);outline-offset:-7px;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.28),0 7px 9px -3px rgb(0 0 0/.5);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23a)' opacity='.5'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--k1),var(--k2))}
-.or-ing .s1:not(.light-theme *),.or-ing .s2:not(.light-theme *){--k1:#6d4229;--k2:#371e11}
-.or-ing:has(.s1){margin-top:-24px}.or-ing .s1{--k1:#6e4124;--k2:#432512;z-index:0;padding:38px 18px 16px;border-radius:0 0 26px 26px!important}.or-ing .s1:not(.light-theme *){--k1:#52301c;--k2:#2b170c}
-.or-ing .s2{min-height:78px;padding:14px 18px;border-radius:26px 26px 32px 32px!important}.s2::before{content:"";position:absolute;left:50%;top:-1px;width:92px;height:23px;transform:translateX(-50%);border-radius:0 0 46px 46px;background:linear-gradient(180deg,#a5683f,#7a4829);box-shadow:0 3px 4px rgb(0 0 0/.45)}.s2::after{content:"";position:absolute;left:50%;top:3px;width:15px;height:15px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,#e2a91f 60%,#8f610c);box-shadow:0 1px 2px rgb(0 0 0/.6)}.or-ing .s2{padding-top:26px;min-height:88px}
-.or-ing .s3{border-radius:14px 14px 28px 28px!important;background:linear-gradient(170deg,#3c4a6e,#1b2442);box-shadow:inset 0 1px 0 rgb(255 255 255/.25),0 6px 10px -4px rgb(0 0 0/.55)}.or-ing .s3 small{color:#d3daea!important}
+.or-tit{margin:20px 6px 8px;font-size:1.1875rem;font-weight:700;color:var(--fk-text-primary)}.or-tit+.or-ing{margin-top:0}
+.su{box-sizing:border-box;display:block;width:100%;padding:12px 16px 12px 12px;border:0;border-radius:26px;font:inherit;text-align:left;color:var(--fk-text-primary);background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra)}
+.su-f{display:flex;align-items:center;gap:14px}.su-f>span:not(.ho){flex:1;min-width:0}.su b.v{display:block;font-size:1.625rem;line-height:1.15;font-weight:800;letter-spacing:-.03em}.su .k{display:block;margin-top:2px;font-size:.9375rem;line-height:1.35}.su .icon{flex:none;width:18px;height:18px;--fk-icon-size:18px}
+.ho{position:relative;flex:none;display:block;width:66px;height:72px;overflow:visible;border-radius:13px;text-align:center;color:#17233f;background:linear-gradient(180deg,#fff,#e6ebf5);box-shadow:inset 0 0 0 1px rgb(20 40 90/.14),0 4px 7px -2px rgb(0 0 0/.42),3px 4px 0 -1px #b9c5dd}
+.ho i{display:block;height:25px;border-radius:13px 13px 0 0;color:#fff;font:700 .8125rem/27px Onest,sans-serif;letter-spacing:.06em;background:linear-gradient(180deg,#3f6ad0,#1f418f)}.ho strong{display:block;font-size:1.875rem;line-height:45px;font-weight:800;letter-spacing:-.03em}.ho::before,.ho::after{content:"";position:absolute;z-index:1;top:-5px;width:6px;height:13px;border-radius:4px;background:linear-gradient(90deg,#8f9aac,#f4f7fb 50%,#7e899c);box-shadow:0 1px 2px rgb(0 0 0/.45)}.ho::before{left:15px}.ho::after{right:15px}
+.su2{padding:12px 18px 13px;color:#fff;background:linear-gradient(180deg,#2f7a5f,#14503a 50%,#0b3225);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.35),0 7px 12px -5px rgb(0 0 0/.55)}.su2 .k{color:#dcebe3}
+.via{position:relative;height:14px;margin:14px 6px 10px;border-radius:7px;background:rgb(0 0 0/.36);box-shadow:inset 0 1.5px 3px rgb(0 0 0/.5)}.via::before{content:"";position:absolute;inset:3px 95% 3px 3px;border-radius:5px;background:#8fe0b4}.via u{position:absolute;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;text-align:center;font:800 15px/26px Georgia,'Liberation Serif',serif;text-decoration:none;color:#5b3c05;background:radial-gradient(circle at 35% 28%,#fff0b8,#e6b02a 65%,#a8740f);box-shadow:0 2px 4px rgb(0 0 0/.5)}.via u:first-child{left:7px}.via u:last-child{left:calc(100% - 7px)}.pie{display:flex;justify-content:space-between;gap:10px;font-size:.9375rem;line-height:1.3}.pie b{font-weight:700}.pie span:last-child{text-align:right}
+.su3{padding:10px 16px 12px}.su3 .meses{display:flex;gap:8px;margin:14px 0 0}.su3 .ho{width:54px;height:56px}.su3 .ho i{height:20px;line-height:22px}.su3 .ho strong{font-size:1.5rem;line-height:35px}.su3 .m{display:grid;justify-items:center;gap:3px;flex:1;font-size:.875rem}.su3 .m:not(:first-child) .ho i{background:linear-gradient(180deg,#7d8aa6,#56617c)}.su3 .m:first-child{font-weight:700}
+.or-tipos .ic{filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .or-ing{margin-top:14px}
-.or-fila{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:9px 16px;border:0;background:var(--fk-pz-neutra);box-shadow:var(--fk-pz-sombra);color:var(--fk-text-primary);font:inherit;text-align:left}
-.or-fila b{display:block;font-size:1rem;font-weight:600}.or-fila small{display:block;font-size:.875rem;color:var(--fk-text-secondary)}.or-fila span{flex:1}
-.or-fila>.icon{flex:none;width:28px;height:28px;--fk-icon-size:28px;color:#1c8a57}.or-fila>.icon.ch{width:18px;height:18px;--fk-icon-size:18px;color:inherit}
-.or-fila em{font-style:normal;font-weight:700}
-.or-lista{display:grid;gap:6px}.or-lista>*{border-radius:14px}.or-lista>:first-child{border-radius:28px 28px 14px 14px}.or-lista>:last-child{border-radius:14px 14px 28px 28px}.or-lista>:only-child{border-radius:28px}
-.or-arch{display:flex;align-items:center;justify-content:space-between;margin:16px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}.or-arch .icon{width:18px;height:18px;--fk-icon-size:18px}
-.or-boton{width:100%;text-align:center!important;min-height:54px;margin-top:12px;border:0;border-radius:27px;color:#fff;font:700 1.0625rem Onest,sans-serif;background:linear-gradient(180deg,#1f7a55,#0d4a31);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.3),0 6px 12px -5px rgb(0 0 0/.6)}`;
-/* El sueldo que llega: la flecha entra a la bandeja. */
-const LLEGA = '<path d="M32 6v26M20 22l12 12 12-12" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 38h13l5 8h20l5-8h13v15a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7z" fill="#fff"/>';
+.or-arch{display:flex;align-items:center;justify-content:space-between;margin:16px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}.or-arch .icon{width:18px;height:18px;--fk-icon-size:18px}`;
 /* Sin efectivo se ve el forro de la billetera, vacío. */
 const FORRO = '<div class="or-forro"><span><b>Efectivo</b>No llevas nada encima</span><b>$0</b></div>';
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--no-proxy-server'] });
@@ -60,42 +55,40 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
     const i = (n, k = '') => `<svg class="icon ${k}" aria-hidden="true"><use href="#${n}"/></svg>`;
     s.querySelector('.hero-tesoreria__valor').textContent = total;
     cu.querySelector('.bols').before($(`<article class="tj or-bil${a === 'efectivo' ? ' lleno' : ''}">${bil}</article>`));
-    const sueldo = (chev) => `<button class="or-fila s${forma}">${IC[2]}<span><b>Sueldo</b><small>Llega el 30 de enero</small></span><em>$2.600.000</em>${chev ? i('i-chevron-right', 'ch') : ''}</button>`;
+    const hoja = (m, d) => `<span class="ho"><i>${m}</i><strong>${d}</strong></span>`, ir = i('i-chevron-right', 'ch');
+    const FIJO = {
+      1: `<button class="su"><span class="su-f">${hoja('ENE', 30)}<span><b class="v">$2.600.000</b><span class="k">Cada mes, el día 30<br>Faltan 30 días</span></span>${ir}</span></button>`,
+      2: `<button class="su su2"><span class="su-f"><span><b class="v">$2.600.000</b><span class="k">Cada mes, el día 30</span></span>${ir}</span><span class="via" style="display:block"><u>$</u><u>$</u></span><span class="pie"><span>30 dic, <b>ya llegó</b></span><span>30 ene, <b>faltan 30 días</b></span></span></button>`,
+      3: `<button class="su su3"><span class="su-f"><span><b class="v">$2.600.000</b><span class="k">Cada mes, el día 30</span></span>${ir}</span><span class="meses">${[['ENE', 30, 'Sigue'], ['FEB', 28, 'Después'], ['MAR', 30, 'Después']].map(([m, d, t]) => `<span class="m">${hoja(m, d)}${t}</span>`).join('')}</span></button>`,
+    };
     const arch = `<div class="or-arch"><span>1 cuenta archivada</span>${i('i-chevron-right', 'ch')}</div>`;
     const hero = document.getElementById('tesoreria-hero');
-    const rotCu = [...s.querySelectorAll('h2')].find((h) => /Tus cuentas/.test(h.textContent)).parentElement, rotTa = [...s.querySelectorAll('h2,h3')].find((h) => /Tus tarjetas/.test(h.textContent))?.parentElement;
     /* Todo lo demás de la sección sale de la vista. */
-    const guarda = [cu, ta, hero, s.querySelector('.section__header')]; if (v === 'todo') guarda.push(rotCu, rotTa);
+    const guarda = [cu, ta, hero, s.querySelector('.section__header')];
     const caja = $('<div class="or-caja"></div>');
     s.querySelectorAll(':scope *').forEach((e) => { if (!guarda.some((g) => g && (g === e || g.contains(e) || e.contains(g))) && e.offsetParent) e.classList.add('oc'); });
     ta.after(caja);
     const cuadros = (l, n) => { const portada = hero.offsetHeight > 60 ? hero.firstElementChild : s.querySelector('.portada'); portada.style.setProperty('padding-bottom', `${parseFloat(getComputedStyle(portada).paddingBottom) + 26}px`, 'important'); const d = $(`<div class="or-cu">${l.map(([a, b], k) => `<button class="${k === n ? 'ya' : ''}">${a}<b>${b}</b></button>`).join('')}</div>`); cu.before(d); return d; };
     const linea = (d, t) => d.after($(`<p class="or-l">${t}</p>`));
-    const tres = [['Cuentas', '3'], ['Tarjetas', '2'], ['Ingresos', '1']];
-    const T = 'Aquí está tu dinero', P = 'Debes <b>$2.964.000</b><br>Es dinero prestado: no suma arriba';
-    const mes = `<div class="or-ing or-lista">${sueldo()}<button class="or-fila">${i('i-check-circle')}<span><b>El de diciembre ya llegó</b><small>30 de diciembre</small></span>${i('i-chevron-right', 'ch')}</button></div><button class="or-boton">Repartir mis $2.600.000</button>`;
-    if (v === 'todo') { caja.innerHTML = `<div class="or-ing or-lista">${sueldo(1)}</div>${arch}`; }
-    if (v === 'cuentas') { linea(cuadros(tres, 0), T); ta.remove(); s.append(caja); cu.after(caja); caja.innerHTML = arch; }
-    if (v === 'tarjetas') { const d = cuadros(tres, 1); linea(d, P); cu.remove(); }
-    if (v === 'ingresos') { const d = cuadros(tres, 2); linea(d, 'Lo que te llega, y cuándo'); cu.remove(); ta.remove(); d.nextElementSibling.after(caja); caja.innerHTML = mes; }
+    const P = 'Debes <b>$2.964.000</b><br>Es dinero prestado: no suma arriba';
     const par = [['Lo tuyo', '4 cuentas'], ['Crédito', '2 tarjetas']];
     if (v === 'mio' || v === 'corriente') {
       const cor = v === 'corriente', d = cuadros(par, 0);
       d.after($(`<div class="or-tipos t2"><button class="${cor ? '' : 'ya'}">${IC[0]}Ahorros</button><button class="${cor ? 'ya' : ''}">${IC[1]}Corrientes</button></div>`));
       cu.querySelectorAll('.tj.cuenta').forEach((t) => { if (/corriente/.test(t.querySelector('.tj-cab p').textContent) !== cor) t.remove(); });
-      ta.remove(); cu.after(caja); caja.innerHTML = `<div class="or-ing or-lista">${sueldo(1)}</div>${arch}`; }
+      ta.remove(); cu.after(caja); caja.innerHTML = `<h2 class="or-tit">Tu sueldo fijo</h2><div class="or-ing">${FIJO[forma]}</div>${arch}`; }
     if (v === 'prestado') { linea(cuadros(par, 1), P); cu.remove(); }
     scrollTo(0, 0);
-  }, [CSS, efectivo ? billete(efectivo, abre === 'efectivo') : FORRO, vista, abre, `$${(2370000 + efectivo).toLocaleString('es-CO')}`, forma, [icono(PAREJAS[0].ahorros), icono(PAREJAS[0].corrientes), icono(LLEGA)]]);
+  }, [CSS, efectivo ? billete(efectivo, abre === 'efectivo') : FORRO, vista, abre, `$${(2370000 + efectivo).toLocaleString('es-CO')}`, forma, [icono(PAREJAS[0].ahorros), icono(PAREJAS[0].corrientes)]]);
   await p.waitForTimeout(400);
   const src = `data:image/png;base64,${(await p.screenshot(corta ? { clip: await p.evaluate(() => { const a = document.querySelector('.or-bil').getBoundingClientRect(), b = document.querySelector('.bols').getBoundingClientRect(); return { x: 0, y: a.top - 62, width: 393, height: b.bottom - a.top + 74 }; }) } : undefined)).toString('base64')}`; await c.close(); return { rotulo, src };
 }
 const SUELDO = [['De día', 'light', 'mio'], ['Corrientes', 'light', 'corriente'], ['De noche', 'dark', 'mio']];
 const OPC = {
   billete: ['El billete de la orquídea', 'El mismo, guardado y afuera', [['Guardado', 'light', 'mio'], ['Afuera', 'light', 'mio', 'efectivo'], ['Afuera, de noche', 'dark', 'mio', 'efectivo']], true],
-  'sueldo-1': ['1. Otro bolsillo de la billetera', 'El mismo cuero, una sola pieza de arriba a abajo', SUELDO, false, true],
-  'sueldo-2': ['2. Un monedero', 'Cuero con su solapa y su broche dorado, aparte', SUELDO],
-  'sueldo-3': ['3. Azul, como los cuadros de arriba', 'La misma pieza de "Lo tuyo" y "Crédito"', SUELDO],
+  'sueldo-1': ['1. La hoja del almanaque', 'El día en que llega, en grande, y cuánto falta', SUELDO, false, true],
+  'sueldo-2': ['2. El camino del mes', 'De un sueldo al siguiente. La luz avanza cada día', SUELDO],
+  'sueldo-3': ['3. Los próximos tres', 'Se ve que llega todos los meses', SUELDO],
   credito: ['Lo tuyo y Crédito', 'Con el ícono de la derecha en el borde', [['Lo tuyo', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['De noche', 'dark', 'prestado', 't1']]],
 };
 const solo = (process.env.FK_SOLO ?? '').split(',').filter(Boolean);

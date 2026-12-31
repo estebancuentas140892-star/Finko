@@ -26,10 +26,12 @@ El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la
 
 - **El renglón:** pestañas de cuero que salen de la billetera (2026-12-31).
 
+- **Corrientes** lleva el cheque firmado (2026-12-31). Pidió que los íconos se relacionen con Colombia: el borde lleva el tejido del vueltiao.
+
 **Falta escoger:**
 
-1. **Los íconos de las pestañas.** Esteban pidió cambiarlos. Cuatro parejas en el metal de la billetera ([`iconos.mjs`](iconos.mjs)): marranito y chequera (recomendada), moneda y cheque firmado, libreta y talonario, o moneda que crece y maletín.
-2. **El sueldo.** El sobre verde no combinó con lo de arriba. Otro bolsillo de la billetera (recomendada), un monedero o azul como los cuadros.
+1. **El ícono de Ahorros.** Nada de guardar: descartó marranito, moneda, libreta y mata, porque parecería un sitio para ahorrar, y es la cuenta de todos los días. Ahora: mochila tejida (recomendada), tienda del barrio, celular con el peso o tarjeta débito ([`iconos.mjs`](iconos.mjs)).
+2. **El sueldo.** Debe verse aparte de la billetera y como un salario fijo. Descartó el sobre verde, el bolsillo, el monedero y el azul. Ahora, con su título "Tu sueldo fijo": la hoja del almanaque (recomendada), el camino del mes o los próximos tres.
 
 **Falta su visto** de los cinco billetes.
 
