@@ -1455,21 +1455,21 @@ NO PONGAS: textos, letras, números, signos de pregunta, el signo pesos, nubes d
 
 ## 46. El billete en la oreja, la corrección
 
-**Llegó el primer dibujo del prompt 45** ([cómo venía](tino/donde/billete-primero.webp)). Esteban, 2026-12-31: sin lápiz, el billete doblado y el carriel más pequeño, como el del original. Medido por Claude: el carriel tenía 1,4 alturas de cabeza de ancho (el original, 1,2) y la cabeza no se había inclinado. **Se pega en el mismo chat,** con el [boceto corregido](tino/donde/billete-boceto.webp), que reemplaza al del 45, y el billete doblado (`node docs/relevo/tino/billete-doblado.cjs`).
+**Llegó el primer dibujo del prompt 45** ([cómo venía](tino/donde/billete-primero.webp)). Esteban, 2026-12-31: sin lápiz, el carriel más pequeño, como el del original, y el billete enrollado en la oreja rosada, donde iba el lápiz. Medido por Claude: el carriel tenía 1,4 alturas de cabeza de ancho (el original, 1,2) y la cabeza no se había inclinado. **Se pega en el mismo chat,** con el [boceto corregido](tino/donde/billete-boceto.webp), que reemplaza al del 45, y el billete enrollado (`node docs/relevo/tino/billete-enrollado.cjs`).
 
 ```text
-Vas muy bien: la expresión, la mano en la barbilla y el estilo quedaron como quiero. Corrige este mismo dibujo, sin hacer uno nuevo.
+Vas muy bien: la expresión, la mano en la barbilla y el estilo quedaron como quiero. Corrige este mismo dibujo, sin hacer uno nuevo. Este pedido reemplaza cualquier corrección anterior del billete.
 
 Te adjunto dos archivos:
-1. EL BOCETO CORREGIDO (1-boceto-corregido): reemplaza al boceto anterior. Copia de ahí la inclinación de la cabeza, el tamaño y el lugar del carriel, y cómo asoma el billete. Es un montaje de recortes: no copies sus uniones, sus cortes, los números, los textos ni el fondo.
-2. EL BILLETE DOBLADO (2-billete-doblado): es el modelo del billete.
+1. EL BOCETO CORREGIDO (1-boceto-enrollado): reemplaza a los bocetos anteriores. Copia de ahí la inclinación de la cabeza, el tamaño y el lugar del carriel, y dónde va el billete. Es un montaje de recortes: no copies sus uniones, sus cortes, los números, los textos ni el fondo.
+2. EL BILLETE ENROLLADO (2-billete-enrollado): es el modelo del billete.
 El Tino original que te di al principio sigue mandando en la cabeza, el cuello y el cuerpo.
 
 CAMBIA SOLO ESTAS CUATRO COSAS:
-1. EL BILLETE, DOBLADO. Ahora parece una tarjeta plana y tiesa. Dibuja un solo billete doblado en dos: el doblez, curvo, queda arriba, y por el lado derecho asoma la hoja de atrás, en un verde un poco más oscuro. Los bordes son suaves, un poco ondulados, como de papel usado. Va metido detrás de la oreja café, que le tapa la parte de abajo, y no sube más que esa oreja. Conserva el marco verde y el sombrero vueltiao, simple y grande, sin letras ni líneas finas.
+1. EL BILLETE, ENROLLADO Y EN LA OTRA OREJA. Quita el billete de la oreja café: esa oreja queda libre. Dibuja un solo billete enrollado como un tubito, atravesado detrás de la oreja rosada, en el mismo lugar y con la misma inclinación que tenía el lápiz del Tino original. La oreja rosada pasa por delante y tapa el centro del tubito. Por abajo, a la izquierda, asoma la punta larga: ahí se ve la espiral del papel enrollado, el marco verde y el óvalo con el sombrero vueltiao. Por arriba, entre las dos orejas, asoma la otra punta, más corta y sin subir más que las orejas. Es un poco más grueso que el lápiz. Verde muy claro, con la parte de abajo en un verde un poco más oscuro y el borde del papel a lo largo. Sin letras ni líneas finas.
 2. EL CARRIEL, MÁS PEQUEÑO. Está muy grande y le quita protagonismo a Tino. Redúcelo completo a cerca del 85 % de su tamaño, con su tapa, sus pliegues amarillos y su hebilla, para que quede como el del Tino original. De lado a lado mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. La base se queda a la misma altura: se achica hacia abajo, y así la tapa queda más lejos de la nariz. La mano que sostiene la tapa NO se achica: es igual de grande que la otra. Donde ahora hay carriel y ya no habrá, completa la barriga clara, el cuerpo y la correa. No engordes el cuerpo para llenar el espacio.
 3. LA CABEZA, INCLINADA. Quedó recta. Gírala completa unos 11 grados hacia el carriel, desde el cuello, como en el boceto: la nariz baja y la nuca sube. Es la misma cabeza, del mismo tamaño y con la misma cara. El hocico no se alarga y el cuello no engorda.
-4. SIN LÁPIZ. Ya lo quitaste y así se queda, aunque el Tino original lo tenga. No lo vuelvas a poner. Tampoco pongas granos de café.
+4. SIN LÁPIZ. Ya lo quitaste y así se queda, aunque el Tino original lo tenga: en su lugar va el billete. Tampoco pongas granos de café.
 
 DEJA IGUAL TODO LO DEMÁS: los ojos que miran adentro del carriel, las cejas, la boca cerrada y torcida, los bigotes, la mano en la barbilla, los colores, el grosor de las líneas, y el tamaño y el lugar de Tino. El cuerpo termina abajo en un corte recto, sin línea oscura. Solo el carriel cuelga un poco por delante de ese borde, completo y sin tocar los cuadros.
 
@@ -1478,11 +1478,12 @@ ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
 - IMAGEN 2, CÓMO SE VE EN LA APP: ese mismo dibujo, sin volver a dibujarlo, sobre la ventana vacía que te di al principio. No cambies nada de la ventana.
 
 ANTES DE ENTREGAR, REVISA:
-1. Achica el dibujo a 300 px de ancho: ¿se ve de una vez que es un billete doblado, y no una tarjeta ni una hoja?
+1. Achica el dibujo a 300 px de ancho: ¿se ve de una vez que es un billete enrollado, y no un lápiz, un cigarrillo ni una hoja?
 2. ¿Lo primero que se mira es la cara de Tino, y no el carriel?
 3. ¿La cabeza se ve inclinada hacia el carriel, y la nariz no toca la tapa?
 4. Pon tu dibujo al lado del Tino original, con la cabeza del mismo tamaño: ¿el hocico, el cuello, el cuerpo, los brazos y el ancho del carriel son parecidos?
 5. ¿Las dos manos son del mismo tamaño?
-6. ¿Hay dos orejas, dos brazos, un billete, un carriel y ningún lápiz?
+6. ¿El billete está en la oreja rosada, y la café quedó libre?
+7. ¿Hay dos orejas, dos brazos, un billete, un carriel y ningún lápiz?
 Si algo falla, corrígelo antes de entregar.
 ```
