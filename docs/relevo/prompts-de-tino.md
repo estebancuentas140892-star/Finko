@@ -1452,3 +1452,37 @@ Si algo falla, corrígelo antes de entregar.
 
 NO PONGAS: textos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, monedas, otros billetes, hojas, flores, otros personajes ni un segundo Tino.
 ```
+
+## 46. El billete en la oreja, la corrección
+
+**Llegó el primer dibujo del prompt 45** ([cómo venía](tino/donde/billete-primero.webp)). Esteban, 2026-12-31: sin lápiz, el billete doblado y el carriel más pequeño, como el del original. Medido por Claude: el carriel tenía 1,4 alturas de cabeza de ancho (el original, 1,2) y la cabeza no se había inclinado. **Se pega en el mismo chat,** con el [boceto corregido](tino/donde/billete-boceto.webp), que reemplaza al del 45, y el billete doblado (`node docs/relevo/tino/billete-doblado.cjs`).
+
+```text
+Vas muy bien: la expresión, la mano en la barbilla y el estilo quedaron como quiero. Corrige este mismo dibujo, sin hacer uno nuevo.
+
+Te adjunto dos archivos:
+1. EL BOCETO CORREGIDO (1-boceto-corregido): reemplaza al boceto anterior. Copia de ahí la inclinación de la cabeza, el tamaño y el lugar del carriel, y cómo asoma el billete. Es un montaje de recortes: no copies sus uniones, sus cortes, los números, los textos ni el fondo.
+2. EL BILLETE DOBLADO (2-billete-doblado): es el modelo del billete.
+El Tino original que te di al principio sigue mandando en la cabeza, el cuello y el cuerpo.
+
+CAMBIA SOLO ESTAS CUATRO COSAS:
+1. EL BILLETE, DOBLADO. Ahora parece una tarjeta plana y tiesa. Dibuja un solo billete doblado en dos: el doblez, curvo, queda arriba, y por el lado derecho asoma la hoja de atrás, en un verde un poco más oscuro. Los bordes son suaves, un poco ondulados, como de papel usado. Va metido detrás de la oreja café, que le tapa la parte de abajo, y no sube más que esa oreja. Conserva el marco verde y el sombrero vueltiao, simple y grande, sin letras ni líneas finas.
+2. EL CARRIEL, MÁS PEQUEÑO. Está muy grande y le quita protagonismo a Tino. Redúcelo completo a cerca del 85 % de su tamaño, con su tapa, sus pliegues amarillos y su hebilla, para que quede como el del Tino original. De lado a lado mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. La base se queda a la misma altura: se achica hacia abajo, y así la tapa queda más lejos de la nariz. La mano que sostiene la tapa NO se achica: es igual de grande que la otra. Donde ahora hay carriel y ya no habrá, completa la barriga clara, el cuerpo y la correa. No engordes el cuerpo para llenar el espacio.
+3. LA CABEZA, INCLINADA. Quedó recta. Gírala completa unos 11 grados hacia el carriel, desde el cuello, como en el boceto: la nariz baja y la nuca sube. Es la misma cabeza, del mismo tamaño y con la misma cara. El hocico no se alarga y el cuello no engorda.
+4. SIN LÁPIZ. Ya lo quitaste y así se queda, aunque el Tino original lo tenga. No lo vuelvas a poner. Tampoco pongas granos de café.
+
+DEJA IGUAL TODO LO DEMÁS: los ojos que miran adentro del carriel, las cejas, la boca cerrada y torcida, los bigotes, la mano en la barbilla, los colores, el grosor de las líneas, y el tamaño y el lugar de Tino. El cuerpo termina abajo en un corte recto, sin línea oscura. Solo el carriel cuelga un poco por delante de ese borde, completo y sin tocar los cuadros.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: ese mismo dibujo, sin volver a dibujarlo, sobre la ventana vacía que te di al principio. No cambies nada de la ventana.
+
+ANTES DE ENTREGAR, REVISA:
+1. Achica el dibujo a 300 px de ancho: ¿se ve de una vez que es un billete doblado, y no una tarjeta ni una hoja?
+2. ¿Lo primero que se mira es la cara de Tino, y no el carriel?
+3. ¿La cabeza se ve inclinada hacia el carriel, y la nariz no toca la tapa?
+4. Pon tu dibujo al lado del Tino original, con la cabeza del mismo tamaño: ¿el hocico, el cuello, el cuerpo, los brazos y el ancho del carriel son parecidos?
+5. ¿Las dos manos son del mismo tamaño?
+6. ¿Hay dos orejas, dos brazos, un billete, un carriel y ningún lápiz?
+Si algo falla, corrígelo antes de entregar.
+```
