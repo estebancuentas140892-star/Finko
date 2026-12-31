@@ -8,7 +8,7 @@
 - **La billetera:** el cuero café rodea las tarjetas, sin puntadas, porque parecía jean. Lleva un surco y el borde oscuro.
 - **Pestañas de cuero "Ahorros" y "Corrientes",** solo si tiene de las dos. Con un solo tipo no salen. Las billeteras digitales van con las de ahorros, y Efectivo se ve en las dos.
 - **Los botones en espejo:** Transferir y Retirar, Pagar deuda y Ver compras. El ícono, a la misma distancia de su borde; el texto, centrado en su lado.
-- **El sueldo:** correa azul con taches, título y valor grabados. Debajo, los días sueltos empiezan en hoy y el pago se acerca. **Antes, el día de pago es una pila de nuestros billetes con gancho dorado, sin fecha. Ese día, la correa se abre y el billete sale de ella, como de un cajero** (2026-12-31).
+- **El sueldo:** correa azul con taches, título y valor grabados. Debajo, los días sueltos empiezan en hoy y el pago se acerca. **Antes, el día de pago es una pila pequeña de nuestros billetes, uno sobre otro, sin fecha. Ese día, la correa se abre y el billete sale de ella, como de un cajero** (2026-12-31).
 - **El billete con aspecto de verdad,** detrás del cuero, y uno para cada valor. No dice qué billetes lleva la persona, solo cuánto:
 
 | Efectivo | Billete | Color |
@@ -24,7 +24,7 @@
 
 **Falta su visto** de los cinco billetes.
 
-**Descartado:** arriba, el cuero azul o café, el paisaje, el estuche de monedas y el cajero. Para señalar el bolsillo, el parche, la marquilla y la placa. En el sueldo, la fecha sobre los billetes, la billetera pequeña, el bolsillo, el carriel, el sobre, el almanaque, las monedas, el camino del mes y la línea amarilla. En los íconos, marranito, libreta, mata, mochila, tienda y celular. Los nombres "Lo tuyo", "Débito" y "Prestado".
+**Descartado:** arriba, el cuero azul o café, el paisaje, el estuche de monedas y el cajero. Para señalar el bolsillo, el parche, la marquilla y la placa. En el sueldo, el gancho dorado, los billetes en abanico, la fecha sobre los billetes, la billetera pequeña, el bolsillo, el carriel, el sobre, el almanaque, las monedas, el camino del mes y la línea amarilla. En los íconos, marranito, libreta, mata, mochila, tienda y celular. Los nombres "Lo tuyo", "Débito" y "Prestado".
 
 **Siguiente paso:** esperar que lo revise en el lienzo (tablero `Q-orden`) y diga "aprobado".
 
