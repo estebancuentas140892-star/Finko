@@ -63,6 +63,20 @@ const FILAS = [
     ['mis', 'Una cuenta corriente', 'Suma el sobregiro: lo que el banco le presta si se acaba el dinero.', { corriente: {}, cuenta: 1, cara: 1 }],
     ['mis', 'Está usando el sobregiro', 'Tiene $0 y dice cuánto debe. Es prestado: no suma a su dinero.', { corriente: { saldo: 0, usado: 80000 }, cuenta: 1, llaves: 1 }],
     ['mis', 'Celular muy pequeño', 'Los datos caben sin cortarse.', { corriente: {}, cuenta: 1, cara: 1, w: 320 }]]],
+  ['cobra', '¿Qué me cobra esta cuenta?', [
+    ['A', 'Toca la línea en "Mi cuenta"', 'Escoge lo que hace. La cuenta corriente suma "Gasto más de lo que tengo".', {}],
+    ['A-tener', 'Solo la tiene abierta', 'Lo que cuesta al año, si se la cobran.', {}],
+    ['A-cajero', 'Usa el cajero de otro banco', 'Cuánto sale de verdad de su cuenta.', {}],
+    ['A-enviar', 'Envía a otro banco', 'Le dice cómo hacerlo gratis.', {}],
+    ['A-gmf', 'Sale dinero de su cuenta', 'El 4x1000 y cuándo no se paga.', {}],
+    ['A-sobre', 'Gasta más de lo que tiene', 'Solo en la cuenta corriente.', { corriente: {} }]]],
+  ['cobra2', '¿Qué me cobra esta cuenta? Saber más y casos extremos', [
+    ['A--corriente', 'La lista de una cuenta corriente', 'Las cinco, sin deslizar.', { corriente: {} }],
+    ['A-cajero-mas', 'Saber más del cajero', 'Cuándo no le pueden cobrar.', {}],
+    ['A-enviar-mas', 'Saber más del envío', 'Cómo no pagarlo.', {}],
+    ['A--corriente', 'Celular muy pequeño', 'La lista completa cabe.', { corriente: {}, w: 320, h: 568 }],
+    ['A-cajero-mas', 'Celular muy pequeño, saber más', 'El texto más largo.', { w: 320, h: 568 }],
+    ['A-enviar', 'Letra al 130 %', 'Nada se corta.', { letra: 130 }]]],
   ['crear', 'Lo que se pregunta al crear una cuenta', [
     ['recibe', '¿Aquí le pagan?', 'Si dice que sí, al guardar Finko le ofrece anotar ese ingreso.', { cerrada: true }],
     ['exenta', 'Si es de ahorros', 'Tres respuestas y ninguna viene puesta. La ayuda sale si dijo que ahí le pagan.', { cerrada: true }],
@@ -126,9 +140,9 @@ const TABLEROS = [
   { archivo: 'Q-tarjeta.dc.html', orden: ['oscuro', 'claro'], titulo: 'La tarjeta de crédito', filas: ['fechas', 'billetera', 'aviso', 'signos'], encontre: [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
     ['El aviso solo se ve en Inicio.', 'Con la app cerrada, Finko no puede avisar.'], ['Los íconos de Pagar deuda y Ver compras son propuesta.', 'También, que una tarjeta vencida lo diga en rojo sobre blanco.']] },
-  { archivo: 'Q-cuentas.dc.html', orden: ['oscuro', 'claro'], titulo: 'Tus cuentas y tu llave', filas: ['cuentas', 'crear', 'llave'], encontre: [
+  { archivo: 'Q-cuentas.dc.html', orden: ['oscuro', 'claro'], titulo: 'Tus cuentas y tu llave', filas: ['cuentas', 'cobra', 'cobra2', 'crear', 'llave'], encontre: [
     ['El sobregiro toca otras partes.', 'Lo que deba sale solo en Deudas, Inicio lo recuerda y, antes de gastar, Finko pide confirmar. Es propuesta y se dibuja aparte.'],
-    ['Falta lo que cobra una cuenta.', '"¿Qué me cobra esta cuenta?" todavía no tiene su lista. La armo con fuentes oficiales, como la de la tarjeta.']] },
+    ['Los cobros de la cuenta son ejemplos.', 'Las cifras son inventadas. Cada banco cobra distinto y según el plan, así que Finko explica y no pone un valor.']] },
   { archivo: 'Q-cobros.dc.html', titulo: 'Los cobros de la tarjeta', filas: ['palabras', 'cuota', 'cobros', 'mas', 'otros'], encontre: [
     ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
     ['Se sugiere lo que cambia rara vez.', 'La cuota de manejo, con su fecha, y la persona confirma. En los bancos sin valor comprobado, ella la escribe.'],
@@ -164,7 +178,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   else if (!cerrada) await p.evaluate((i) => document.querySelectorAll('.cuenta-card--tarjeta .list-item__detalle')[i].click(), abre);
   await p.waitForTimeout(600);
   if (!vence) await p.evaluate(() => { document.documentElement.dataset.sinVence = '1'; });
-  if (!ini) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas }]);
+  if (!ini) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || id[0] === 'A' || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas }]);
   if (baja) await p.evaluate(() => { const b = [...document.querySelectorAll('.bols')].at(-1); b.style.scrollMarginBottom = '130px'; b.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (cara) await p.evaluate(() => document.querySelector('.tj-bot button:last-child').click());
   if (id === 'otro') await p.evaluate(() => document.querySelector('.tj .cuenta-card__pide').click());

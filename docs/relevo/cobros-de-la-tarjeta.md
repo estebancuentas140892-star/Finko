@@ -126,6 +126,18 @@ Cambió el 2026-12-30 ([cómo funciona](tarjetas-ideas/avances.md)).
 | Otra moneda | [Nu](https://blog.nu.com.co/comision-por-compras-internacionales/): también al comprar por internet, y la cobra Mastercard. [Banco de Bogotá](https://www.bancodebogota.com/s/banco-de-bogota/pdf/productos-para-ti/tarifas/tarifas-tarjeta-credito-internacional.pdf) |
 | Avance | [los bancos comparados](tarjetas-ideas/avances.md); [Bancolombia](https://www.bancolombia.com/centro-de-ayuda/preguntas-frecuentes/intereses-primer-mes-compras-tarjeta-credito): intereses desde el primer día. El valor por retiro: tarifarios de Bancolombia, Nu y DAVIbank |
 
+## Lo que cobra una cuenta
+
+Dibujada el 2026-12-31 con la misma forma que escogió Esteban para la tarjeta. **Falta su visto.** Se abre en "Mi cuenta", con "¿Qué me cobra esta cuenta?". Las cifras de los ejemplos son inventadas. **No se pone el valor de ningún banco:** cambia según el plan de cada cuenta.
+
+| Lo que hace la persona | Cobro | Fuente, leída el 2026-12-31 |
+|---|---|---|
+| Solo la tengo abierta | Cuota de manejo | [Superfinanciera, corte del 1 de julio de 2026, en La República](https://www.larepublica.co/finanzas/cuotas-de-manejo-en-cuentas-de-ahorro-4445937): 11 de 25 no cobran. Que se quita con el sueldo o cierto saldo: [Banco de Bogotá](https://www.bancodebogota.com/documents/d/guest/tarifas-personas-2026-2027) |
+| Saco dinero en el cajero de otro banco | Retiro | La misma nota: la mayoría cobra en otra red. [Ley 2009 de 2019](https://normograma.com/keralty/compilacion/docs/ley_2009_2019.htm): no se cobra una operación fallida (artículo 3) ni ver el saldo por medios electrónicos (artículo 4) |
+| Envío dinero a otro banco | Transferencia | [Banco de la República, febrero de 2026](https://www.banrep.gov.co/sites/default/files/publicaciones/archivos/documento-tecnico-bre-b-febrero-2026.pdf): entre personas "se vienen ofreciendo sin costo". [Cada entidad define sus tarifas](https://www.banrep.gov.co/es/bre-b/preguntas-frecuentes) |
+| Sale dinero de mi cuenta | 4x1000 | lo ya comprobado arriba y el [ADR 403](../DECISIONS/403-entre-cuentas-propias-no-hay-4x1000.md) |
+| Gasto más de lo que tengo (solo corriente) | Intereses del sobregiro | [Superfinanciera](https://www.superfinanciera.gov.co/publicaciones/18830): es un crédito, gana intereses y se puede exigir desde el día siguiente. Es un concepto de 2002: **antes de publicar se confirma la norma vigente** |
+
 ## Banco por banco
 
 ### Qué se sugiere y qué escribe la persona
@@ -139,7 +151,8 @@ Regla de Esteban, 2026-12-30: **se pone lo que cambia rara vez, una o dos veces 
 | Bancolombia | se sugiere la cuota | sin comparar con su lista anterior |
 | DAVIbank | se sugiere la cuota. El seguro depende de la deuda: lo escribe la persona | sin comparar |
 | Nu | $0 los dos | sin comparar |
-| Banco de Bogotá, Lulo, BBVA, Occidente, Davivienda | la escribe la persona, porque falta comprobar el valor | |
+| Banco de Bogotá | se sugiere la cuota (confirmado el 2026-12-31) | sin comparar |
+| Lulo, BBVA, Occidente, Davivienda | la escribe la persona, porque falta comprobar el valor | |
 
 - Cada valor lleva su fecha. Vencido, no se muestra.
 - La persona siempre confirma.
@@ -152,7 +165,7 @@ Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** q
 | Banco | Cuota de manejo | Seguro de vida deudor | Rige desde |
 |---|---|---|---|
 | [Bancolombia](https://www.bancolombia.com/personas/tarifario/tarjeta-de-credito) | se puede sugerir | no aparece en su lista | 1 de diciembre de 2026 |
-| [Banco de Bogotá](https://www.bancodebogota.com/documents/d/guest/tarifas-personas-2026-2027) | **no se carga todavía:** falta confirmar que es al mes | no aparece en su lista | 1 de noviembre de 2026 |
+| [Banco de Bogotá](https://www.bancodebogota.com/documents/d/guest/tarifas-personas-2026-2027) | se puede sugerir: es al mes. En su página, la Gold LATAM Pass dice ["$42.490 mensual"](https://www.bancodebogota.com/personas/tarjetas-de-credito/gold-latam-pass), el mismo valor de la lista | no aparece en su lista | 1 de noviembre de 2026 |
 | [DAVIbank](https://cdn.aglty.io/scotiabank-colombia/davibank/pdf/tasas-y-tarifas/segmento-persona-natural.pdf) (Scotiabank Colpatria) | se puede sugerir | según la deuda: lo escribe la persona | 1 de noviembre de 2026 |
 | [AV Villas](https://www.avvillas.com.co/documents/d/productos-en-oficina/tarifas-1-de-noviembre-2026) | se puede sugerir la de cada mes; también cobra por trimestre | fijo por tarjeta | 1 de noviembre de 2026 |
 | [Banco Popular](https://www.bancopopular.com.co/wps/wcm/connect/bancopopular/57ef2648-fdb7-435d-b803-055931d9805d/Tarifario-2027.pdf?MOD=AJPERES&CVID=q9CztKI) | se puede sugerir | fijo por tarjeta | 1 de enero de 2027 |
@@ -174,7 +187,7 @@ Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** q
 | Infinite | $54.300 | $57.360 | $59.400 | | |
 
 - **Bancolombia:** Clásica, Oro y Platinum son las de Visa y MasterCard. En Amex cambia: Azul $32.900, Verde $39.990, Oro $43.650, Platinum e ICON $54.300, Platinum Metal $125.000, Libre $0. Otras: Única $9.900, Joven $18.400, Ideal $19.700, Agro $20.100, Selección $32.900, World Legend $125.000, E-Card y CTA $0.
-- **Banco de Bogotá:** su lista no dice cada cuánto la cobra; falta confirmar que es al mes. Joven $21.140, Aliada y Economía $35.170, ON Clásica $36.110, ON Gold $42.490, Compras y Combustibles $22.100, Crecer $32.920, Logros $27.610.
+- **Banco de Bogotá:** la cobra al mes. Joven $21.140, Aliada y Economía $35.170, ON Clásica $36.110, ON Gold $42.490, Compras y Combustibles $22.100, Crecer $32.920, Logros $27.610.
 - **DAVIbank:** Básica y ONE Cashback $33.700, Metal $137.900. ONE Light cobra $18.500 solo si pasa más de 12 meses sin uso.
 - **Popular:** Más Puntos, Más Cashback, Exprés, Zafiro, Auténtica y Claro $37.000; Más Destinos $57.000; Más Propósito y Posible $18.000; Cero $0; Visa Hogar $37.000, gratis con el crédito de vivienda vigente. No la cobra si la persona compra o debe un mínimo.
 - **Seguro al mes, Popular:** $3.626 Clásica y parecidas; $5.309 Oro; $5.854 Platinum, Black y Más Destinos.
@@ -186,4 +199,4 @@ Comparado con el documento de cada banco el 2026-12-30. **"Se puede sugerir"** q
 - No se encontró una API de cuotas de manejo.
 - **UVT de 2027:** varios medios dicen que la DIAN la fijó en $55.673, el valor que ya tiene la app, con la Resolución 000045 del 23 de diciembre de 2026 ([Infobae](https://www.infobae.com/colombia/2026/12/29/la-dian-fijo-la-uvt-para-2027-y-asi-incide-en-la-declaracion-de-renta-el-pago-de-impuestos-el-4x1000-sanciones-y-deducciones/)). Falta poner su número en `constants.js`: lo lleva la cuenta de Astrid.
 
-**Sigue:** cuando Primera impresión quede lista, tres opciones de diseño con los textos aprobados, los valores y los datos de Avanzado, para su visto. **Falta comprobar:** Banco de Bogotá (si es al mes), Lulo, BBVA, Banco de Occidente y Davivienda.
+**Sigue:** cuando Primera impresión quede lista, tres opciones de diseño con los textos aprobados, los valores y los datos de Avanzado, para su visto. **Falta comprobar:** Lulo, BBVA, Banco de Occidente y Davivienda. El 2026-12-31 sus sitios tampoco dejaron abrir el documento desde acá.
