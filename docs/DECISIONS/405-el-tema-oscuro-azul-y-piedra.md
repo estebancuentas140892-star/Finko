@@ -17,15 +17,19 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **D5. Ningún título deja una palabra suelta en un renglón,** en ningún celular ni con un nombre largo.
 - **D6. Lo que se puede dejar para después pesa menos que lo principal.** "Lo hago después" no es un botón: es una franja recta hundida al pie, de borde a borde, en el tono del fondo ([cómo](../relevo/lugares-que-se-acomodan/README.md), Esteban, 2026-12-31; reemplaza al verde suave de ese mismo día). El verde oscuro es para avanzar.
 - **D7. Acostado, las dos mitades terminan curvas arriba y abajo,** con la misma separación. Lo de la derecha lleva igual margen por los cuatro lados.
+- **D8. En la primera vez, lo principal es una franja recta de borde a borde,** en el verde del paisaje, y debajo va hundido lo secundario. Vale para "¿Cómo te llamas?", el valor sin teclas y "¿Dónde más tienes?", donde "Otro lugar" queda debajo de "Ver mi dinero" y ya no encima (383 D2) ([cómo](../relevo/franjas/README.md), Esteban, 2026-12-31).
+- **D9. De día, la casilla donde se escribe va en tostado,** para que no se pierda con el fondo crema.
+- **D10. La mano de Tino señala dentro de la casilla de los términos.** Cambia el tamaño del 392 D12. Nunca la marca por la persona.
 
 ## Alternativas rechazadas
 
 - **Todo azul:** las tarjetas se perdían con el fondo.
 - **Verde de noche o todo gris:** no eran el azul que pidió.
+- **Botones ovalados en la primera vez:** no le gusta esa forma.
 - **Separación clara, verde monte o casi negra, de noche:** la clara brillaba demasiado y las otras no se notaban.
 - **"Lo hago después" en verde oscuro o más vivo:** el oscuro competía con lo principal; el vivo no le gustó. El verde suave se vio primero y parecía un botón.
 
 ## Consecuencias
 
-- En la app: D1 y D2, desde el SW v1195. **D3 a D7 están en el lienzo:** entran con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
+- En la app: D1 y D2, desde el SW v1195. **D3 a D10 están en el lienzo:** entran con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
 - Un color nuevo se prueba en `portadas.test.js` sobre el azul y sobre la piedra.
