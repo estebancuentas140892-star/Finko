@@ -26,6 +26,7 @@ Escogido entre tres. Reemplaza las casillas claras. **En el lienzo; falta en la 
 - **Tamaño del logo:** el alto de la casilla menos 38 px, 74 px como máximo. Da 74 en 393 y 430; 70 en 360x780; 55 en 360x640 y 49 en 320x568. En la fila corta de los que faltan, el de hoy.
 - **Se toca igual:** el área mide lo mismo que la casilla. Falta programar que el logo se hunda al tocarlo y que el foco del teclado se vea.
 - El lugar ya puesto y las casillas donde se escribe siguen con su fondo.
+- **Descartado** (Esteban, 2026-12-31): una frase de ayuda bajo la pregunta, el banco con + en "Otro lugar", que sigue con las tarjetas, un solo cuero de fondo y bolsillos de billetera. "Lo hago después" sigue en verde suave.
 - **De paso:** las reglas de puntas de casillas (397) dejan de aplicar en estos lugares.
 
 ## Cómo se pone en la app
