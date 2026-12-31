@@ -109,6 +109,20 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El 
 
 **Apoyado hacia adelante se mide distinto.** Los hombros se abren y el cuerpo se ve más ancho que de lado: ahí llega hasta 1,65 en vez de 1,4. La cabeza y el cuello siguen con el 10 %.
 
+**Siempre del mismo color** (Esteban, 2026-12-31). La base es el de "¿Cómo te llamas?" (`balcon`), ya con la luz suave. Lo que se mide es el tono del medio de cada parte:
+
+| Parte | De día | De noche |
+|---|---|---|
+| Pelo | `#91512c` | `#894a28` |
+| Pelo, donde le da la luz | `#ae663a` | `#ae663a` |
+| Pecho y hocico | `#e79c5b` | `#d68d50` |
+| Oreja por dentro | `#ee6349` | `#dd563f` |
+| Contorno | `#522818` | `#3e180c` |
+
+- Todo dibujo nuevo pasa por [`mismo-color.py`](tino/mismo-color.py), después de la luz suave: lo mide y lo iguala, sin tocar el dibujo, la expresión, los ojos ni las cosas que lleva.
+- El de "¿Dónde tienes tu dinero?" era el más lejano: rojizo, con 22,8 de más en la fuerza del pelo. "¿Cuánto tienes?" tenía 7,2, y el de la libreta, 2,9. Quedaron en menos de 1,5. **Falta el visto de Esteban para llevarlos al lienzo.**
+- **Para Carlos Mario:** Gasté tiene 7,3 de más y Retiré 8,3, se ven algo más anaranjados. Falta igualarlos en el PR 281.
+
 **Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
 
 ## 3. En qué va cada ventana

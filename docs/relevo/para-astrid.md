@@ -25,15 +25,15 @@ Está en Contexto, punto 9, y en el ADR 397. Cambia el D12 del ADR 385.
 
 ## 4. La franja del tema claro, "verde de las lomas"
 
-Carlos Mario la escogió el 2026-12-30: la franja entre el paisaje y la hoja o el teclado. Esteban la confirmó el 2026-12-31, le puso su par de noche (petróleo `#1f6b6e`) y cambió la letra y el celular acostado: [qué tomar](tema-oscuro/README.md) y [ADR 405](../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md). Todo está en el lienzo. Toda captura nueva la lleva.
+Carlos Mario la escogió el 2026-12-30: la franja entre el paisaje y la hoja o el teclado. Esteban la confirmó el 2026-12-31, le puso su par de noche (petróleo `#1f6b6e`) y cambió la letra y el celular acostado: [qué tomar](tema-oscuro/README.md) y [ADR 405](../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md). El 2026-12-31 Esteban la dejó solo con el espacio y las dos curvas, sin filo, sombra ni resplandor. Todo está en el lienzo. Toda captura nueva la lleva.
 
 En `styles/themes.css`, tema claro:
 
 ```css
---fk-saludo-hueco: #a9d3a0;
---fk-teclas-separa: #a9d3a0;
---fk-saludo-flota: 0 4px 12px rgba(13, 60, 44, .32);
---fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, .6), 0 -3px 11px rgba(13, 60, 44, .24);
+--fk-saludo-hueco: #8cc08f;
+--fk-teclas-separa: #8cc08f;
+--fk-saludo-flota: none;
+--fk-saludo-abajo-luz: none;
 ```
 
 La esquina de arriba, donde va el sol, es otra cosa y la lleva otro hilo.

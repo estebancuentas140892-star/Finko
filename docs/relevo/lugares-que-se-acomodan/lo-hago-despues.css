@@ -1,4 +1,6 @@
 /* "Lo hago despues", una franja recta al pie (Esteban, 2026-12-31). Va sobre la rama del PR 309.
+   El texto va en la mitad de la franja (405 D16): el boton llega al borde de abajo de la pantalla, sin relleno
+   arriba ni abajo y con align-items:center. Los padding-top de aca son los de antes de centrarlo.
    En la muestra se uso con !important. Al programar, los valores pasan a --fk-* donde exista la medida.
    El pocillo es #i-suelto-tinto en un viewBox de 24, de un solo color: el de la letra. */
 body:not(.kid) #onboarding .pu--lugares .pu__salidas{justify-content:center}

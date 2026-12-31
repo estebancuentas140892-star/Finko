@@ -104,11 +104,42 @@ body.light-theme:not(.kid) .primer-uso .pu.pu.pu.zbajo.zbajo{--pu-paisaje:var(--
 .zg:not(.ab) small{margin:0 48px}
 .zac .zg:not(.ab) small{margin:0 46px}@media (max-width:640px) and (orientation:landscape){.zac .zg:not(.ab) small{margin:0 44px;height:52px}}
 .zac .zg:not(.ab):has(~ .sol) small{margin:0 58px}
-/* faltan los terminos: ambar claro, de dia y de noche (Esteban, 2026-12-31) */
-.z .ter.h1.falta i{filter:none;background:linear-gradient(#f3c25f,#fadb95)!important;box-shadow:inset 0 5px 9px -2px rgb(110 62 0/.55),0 1.5px 0 rgb(255 251 242/.5)!important}
-body:not(.light-theme) .z .ter.h1.falta i{box-shadow:inset 0 5px 9px -2px rgb(110 62 0/.55),0 1.5px 0 rgb(255 214 140/.25)!important}
+/* faltan los terminos: ambar claro, de dia y de noche (Esteban, 2026-12-31). Se ve hundida: la sombra del borde cae tambien sobre la mano */
+.z .ter.h1.falta i{filter:none;background:linear-gradient(#e2a63c,#f2c05c 45%,#f8d17a)!important;box-shadow:0 2px 0 rgb(255 251 242/.95)!important}
+.z .ter.h1.falta i::after{box-shadow:inset 0 8px 9px -4px rgb(70 34 0/.85),inset 5px 0 6px -4px rgb(92 48 0/.5),inset -5px 0 6px -4px rgb(92 48 0/.5),inset 0 0 0 1px rgb(110 62 0/.2)}
+.z .ter.h1.falta.hondo i{background:linear-gradient(#cf8f28,#e4ad48)!important}
+.z .ter.h1.falta.hondo i::after{box-shadow:inset 0 12px 12px -4px rgb(60 28 0/.9),inset 6px 0 7px -4px rgb(80 40 0/.6),inset -6px 0 7px -4px rgb(80 40 0/.6),inset 0 0 0 1px rgb(92 48 0/.3)}
+body:not(.light-theme) .z .ter.h1.falta i{box-shadow:0 2px 0 rgb(165 198 228/.38)!important}
 /* el sol y la luna, solo en "¿Como te llamas?" (Esteban, 2026-12-31) */
 .sol{width:66px!important;height:59px!important;display:grid;place-items:center;border-radius:0 0 0 34px!important;background:var(--fk-volver-cielo);box-shadow:var(--fk-esquina-honda-izq)!important}
 .sol svg{width:30px;height:30px;overflow:visible;filter:drop-shadow(0 1.5px 1.5px rgb(0 0 0/.25))}
 .zac .sol{border-radius:0 28px 0 34px!important}
 @media (max-width:640px) and (orientation:landscape){.zac .sol{width:56px!important;height:50px!important}}
+/* "Tu nombre" suave y con la rayita de escribir mientras no hay nada (Esteban, 2026-12-31) */
+.light-theme .z{--ph:#54401f}
+body:not(.light-theme) .z{--ph:#8fa2b5}
+.z .campo.n:not(.si){font-weight:500;letter-spacing:-.01em}
+.z .campo.n:not(.si) span::before{content:"";display:inline-block;width:2.5px;height:1.05em;border-radius:2px;margin-right:7px;vertical-align:-.17em;background:#2f7d5b}
+body:not(.light-theme) .z .campo.n:not(.si) span::before{background:#8bdcb0}
+/* las rayitas de Tino en cobre de dia, el verde de noche mas apagado y la casilla de noche con su filo */
+html body.light-theme:not(.kid) #onboarding#onboarding#onboarding .pu.pu .pu-llegada .pu__tino.pu__tino::after{background:#cb591b!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='24' stroke-linecap='round'%3E%3Cpath d='M26 68 41 19M62 95l67-47M76 137h52'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='24' stroke-linecap='round'%3E%3Cpath d='M26 68 41 19M62 95l67-47M76 137h52'/%3E%3C/svg%3E")!important}
+html body:not(.kid) #onboarding#onboarding .pu--saludo.pu--saludo:not(.zac) .pu__tino.pu__tino::after{margin-left:-9px!important;margin-top:-4px!important;scale:.9;transform-origin:0 100%}
+body:not(.light-theme) .z .ok.ok{background:linear-gradient(100deg,#48a07a,#66bb92)!important;box-shadow:inset 0 2px 0 rgb(255 255 255/.22),0 -5px 12px -4px rgb(0 4 12/.45)!important}
+body:not(.light-theme) .z .ter:not(.si):not(.falta) i{background:linear-gradient(#081220,#101d30)!important;box-shadow:inset 0 5px 8px -2px rgb(0 2 8/.95),0 2px 0 rgb(165 198 228/.5),0 0 0 1px rgb(165 198 228/.16)!important}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac,.zbajo) .pu-llegada.zl.zl.zl.zl{background-size:max(112vw,51vh) auto!important;background-position:5% 100%!important}
+/* la separacion es solo el espacio y las dos curvas: sin linea, filo, sombra ni resplandor (Esteban, 2026-12-31) */
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu:not(.zac) .pu-llegada.zl.zl.zl.zl{box-shadow:none!important;border-radius:0 0 28px 28px!important}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu:not(.zac) .pu-llegada.zl.zl.zl.zl::after{box-shadow:none!important}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu:not(.zac) .pu-cuadro.z.z.z.z::before{border-radius:28px 28px 0 0!important;box-shadow:0 0 0 48px var(--fk-saludo-hueco)!important}
+/* las franjas de abajo, con su texto en la mitad */
+.z .fr{padding-bottom:max(6px,env(safe-area-inset-bottom))!important}
+/* acostado, el hueco entre las dos mitades es del mismo color */
+html body.light-theme:not(.kid){--fk-saludo-hueco:#8cc08f!important}
+html body:not(.light-theme):not(.kid){--fk-saludo-hueco:#1f6b6e!important}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.zac.zac .pu-llegada.zl.zl.zl.zl,html body:not(.kid) #onboarding#onboarding#onboarding .pu.zac.zac .pu-llegada.zl.zl.zl.zl::after{box-shadow:none!important}
+/* Tino llega justo al borde del paisaje: que no se asome una raya de pasto debajo */
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-llegada .pu__tino.pu__tino{transform:translateY(1.5px)!important}
+/* "¿Como te llamas?", parado: sin separacion. El paisaje sigue detras de las curvas de la casilla (Esteban, 2026-12-31) */
+html body:not(.kid) #onboarding#onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-llegada.zl.zl.zl.zl{border-radius:0!important}
+html body:not(.kid) #onboarding#onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-cuadro.z.z.z.z::before{top:-2.5px!important;box-shadow:0 0 0 40px #a5d998!important}
+html body:not(.light-theme):not(.kid) #onboarding#onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-cuadro.z.z.z.z::before{box-shadow:0 0 0 40px #142f21!important}

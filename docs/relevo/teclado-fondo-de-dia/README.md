@@ -15,14 +15,14 @@
 
 - **El fondo de la calculadora es crema con durazno, `#eed8ba`,** un poco más oscuro arriba para que la primera fila no se pierda.
 - **Las teclas, en marfil** (`#fffaf3`), con sombra por los cuatro lados. Los signos y el %, en verde suave.
-- **Sin dorado,** ni en el borde ni en las teclas. La separación `#a9d3a0` se queda.
+- **Sin dorado,** ni en el borde ni en las teclas. La separación, `#8cc08f`, se queda (405 D3).
 - **El mismo fondo va en toda la app** ([ADR 406](../../DECISIONS/406-el-fondo-de-dia.md)). De noche no cambia nada.
 
 Reemplaza también la crema `#e2dac6`, que estuvo escrita aquí unos minutos. En la app desde el SW v1196: el fondo y las teclas de hoy. La distribución nueva llega con los PR 308 y 309.
 
 ```css
 --fk-teclas-hueco: var(--grano), linear-gradient(180deg, #e8cfad, #eed8ba 70%);
---fk-teclas-separa: #a9d3a0;
+--fk-teclas-separa: #8cc08f;
 --fk-teclas-luz: inset 0 1.5px 0 rgb(255 255 255 / .7), 0 -3px 11px rgb(60 52 26 / .24);
 --fk-tecla-serena: #fffaf3;
 --fk-tecla-loma: linear-gradient(165deg, #e2e6d2, #d0d9c3 50%, #bccbb0);
