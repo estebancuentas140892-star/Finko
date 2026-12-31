@@ -53,12 +53,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | el tema oscuro "Azul y piedra" (SW v1195) |
+| **Publicado** | el tema oscuro "Azul y piedra" y el fondo de día crema con durazno (SW v1196) |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros (PR 322 y 328). El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
-| **Sigue** | terminar Primera impresión; después, Inicio |
 
-### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:15 a. m.)
+### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
@@ -67,13 +66,14 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
 - **Se espera** su visto: las otras cuatro funciones de la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
+- **Tino** (PR 335): el de "¿Dónde tienes tu dinero?", [ponerlo](relevo/dibujos-de-tino.md). **Todos, con [luz suave](relevo/tino/luz-suave.py),** también en el PR 281.
 
 ### Lo publicado (cuenta de Carlos Mario)
 - Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242).
-- **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, leída, $55.673. El 8 de enero, el IPC.
+- **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, $55.673. El 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
 - En la app desde el PR 298 (SW v1188, [396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
@@ -114,7 +114,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los temas de toda la app (cuenta de Esteban)
-- **El fondo de día cambió para todos:** crema con durazno ([406](DECISIONS/406-el-fondo-de-dia.md)). Escogido, sin publicar: `styles/claro.css` de la rama `claude/project-thread-c3kyib`. Falta `--fk-saludo-abajo` (themes.css), aún verde arriba.
+- **Fondo de día,** en la app ([406](DECISIONS/406-el-fondo-de-dia.md), SW v1196). **Al traer `main`,** se queda su `styles/claro.css`.
 - Oscuro, en la app ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### Mis cuentas (cuenta de Esteban)

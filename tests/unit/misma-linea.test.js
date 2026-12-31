@@ -72,7 +72,7 @@ describe('el mismo diseño', () => {
     'styles/apunte.css': 4,
     'styles/aspecto.css': 4,
     'styles/botones-y-ventanas.css': 3,
-    'styles/claro.css': 25,
+    'styles/claro.css': 38, // es la hoja del tema: el fondo de día entero (ADR 406)
     'styles/components/captura.css': 87,
     'styles/factura-viva.css': 2,
     'styles/identidad.css': 36,
