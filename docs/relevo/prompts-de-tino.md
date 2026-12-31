@@ -1406,32 +1406,49 @@ Si algo falla, corrígelo antes de entregar.
 
 ## 45. "¿Dónde tienes tu dinero?", con el billete en la oreja
 
-Idea de Esteban, 2026-12-31: sin café, un billete en una oreja y la cabeza más inclinada. **Falta que escoja** entre [tres](tino/donde/billete-opciones.webp); este prompt es el de la 2, la recomendada. Se adjuntan cuatro: el [dibujo de hoy](tino/tino-donde.svg), la [guía](tino/donde/billete-guia.webp) (un montaje con piezas de Tino ya aprobadas), el [SVG de Tino](../../assets/tino/tino-saluda.svg) y el [billete](tino/donde/billete.webp).
+Idea de Esteban, 2026-12-31: sin café, un billete en una oreja y la cabeza más inclinada. Se le entregó para la 2, la recomendada de [tres](tino/donde/billete-opciones.webp); **falta su visto y el dibujo.** Se adjuntan cinco: el [boceto](tino/donde/billete-boceto.webp) (`node docs/relevo/tino/boceto-billete.cjs`, con [esta pose](tino/donde/billete-pose.webp) en PNG), el [Tino de hoy](tino/tino-donde.svg), el [original](../../assets/tino/tino-saluda.svg), el [billete](tino/donde/billete.webp) y la [ventana vacía](tino/donde/billete-ventana.webp).
 
 ```text
-Te adjunto cuatro archivos:
-1. EL DIBUJO DE HOY (tino-donde): es el que vas a corregir. Manda en todo lo que no te pida cambiar.
-2. LA GUÍA (billete-guia): un montaje hecho con recortes. Copia de ahí cuánto se inclina la cabeza y dónde va el billete. No copies sus uniones ni sus cortes.
-3. EL SVG DE TINO (tino-saluda): de ahí sale la oreja del fondo, que hoy tapan los granos.
-4. EL BILLETE (billete): es el de la app. Úsalo como modelo. No dibujes un dólar ni un billete real.
+Te adjunto cinco archivos y cada uno sirve para una cosa distinta.
 
-QUÉ PASA: la app dice "Dime dónde está tu dinero". Tino lo busca en su carriel y no lo encuentra, porque lo tiene en la oreja y no se ha dado cuenta. Está pensativo y curioso, no triste ni preocupado.
+1. EL BOCETO (1-boceto): es la guía de la pose. Copia de ahí cuánto se inclina la cabeza y dónde va el billete. Es un montaje de recortes: no copies sus uniones, ni los números, ni la línea roja, ni el fondo, ni los textos.
+2. EL TINO DE HOY (2-tino-de-hoy): es el dibujo que vas a corregir. Conserva su expresión, sus colores, el grosor de sus líneas, su tamaño y su lugar en el lienzo.
+3. EL TINO ORIGINAL (3-tino-original): es el personaje, y es el que manda. Si algo de la cabeza, el cuello o el cuerpo no coincide, vale este. De ahí sale también la oreja del fondo, que hoy tapan los granos.
+4. EL BILLETE (4-billete): es el billete de la app, inventado. Úsalo como modelo. No dibujes un dólar ni un billete real.
+5. LA VENTANA VACÍA (5-ventana-vacia): es la pantalla real de la app. Úsala solo para la segunda imagen.
+
+QUÉ PASA: la app dice "Dime dónde está tu dinero". Tino busca el suyo en el carriel y piensa: "¿dónde lo habré dejado?". Lo tiene en la oreja y no se ha dado cuenta. Es una escena quieta y tierna. Está pensativo y curioso: no está triste, ni preocupado, ni bravo.
+
+NO CAMBIES AL PERSONAJE. Es lo más importante:
+- La cabeza es la misma, con el mismo hocico, las mismas orejas y los mismos ojos. Solo se inclina.
+- El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
+- El cuello y el cuerpo son delgados: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. Cada brazo es delgado: 0,3 veces esa altura, no más.
 
 CAMBIA SOLO ESTAS CUATRO COSAS:
-1. EL CAFÉ. Quita todos los granos. Completa la frente y la oreja del fondo como en el SVG de Tino.
-2. LA CABEZA. Inclínala 11 grados hacia el carriel, girando desde el cuello: la nariz baja y la nuca sube. Gira completa, con las orejas, el lápiz, los ojos y la boca. No cambies su tamaño ni su forma, no alargues el hocico y no engordes el cuello. La espalda y la nuca siguen siendo una sola línea.
-3. EL BILLETE. Uno solo, doblado por la mitad, metido detrás de la oreja del fondo. Asoma hacia la derecha, sobre la frente, y nunca sube más que esa oreja. Verde claro, con su marco verde oscuro y el sombrero vueltiao en el óvalo. Lleva el mismo contorno café del dibujo. Simplifica las líneas finas: tiene que entenderse a 300 px de ancho.
-4. LA TAPA DEL CARRIEL. Bájala un poco, con la mano que la sostiene, para que la nariz y la barbilla no la toquen: deja un espacio limpio entre las dos.
+1. LA CABEZA. Inclínala 11 grados hacia el carriel, girando desde el cuello: la nariz baja y la nuca sube. Gira completa, como una sola pieza, con las orejas, el lápiz, los ojos, la boca y los bigotes. Los ojos siguen mirando adentro del carriel. La nuca y la espalda son una sola línea continua, sin saltos.
+2. EL BILLETE. Uno solo, doblado por la mitad y metido detrás de la oreja del fondo, la café. La oreja tapa una parte. Asoma hacia la derecha, por encima de la frente, y nunca sube más que esa oreja. Es verde muy claro, con marco verde oscuro y el sombrero vueltiao en su óvalo. Lleva el mismo contorno café oscuro de todo el dibujo. Quítale las letras y las líneas finas: tiene que entenderse en pequeño.
+3. EL CAFÉ. Quita todos los granos. Donde estaban, completa la frente, el contorno de la cabeza y la oreja del fondo, como en el Tino original.
+4. LA TAPA DEL CARRIEL. Bájala hasta la línea roja del boceto, junto con su broche y la mano que la sostiene. Entre la tapa y el hocico queda un espacio limpio: no se tocan. La tapa sigue unida al borde de atrás del carriel.
 
-NO TOQUES LO DEMÁS: la expresión, la mano en la barbilla, el lápiz en la oreja rosada, el resto del carriel, el cuerpo, los colores y el grosor de las líneas.
+DEJA IGUAL TODO LO DEMÁS: la ceja arqueada, la boca cerrada y torcida, la mano en la barbilla, el lápiz en la oreja rosada, el frente del carriel con su piel de vaca, los pliegues amarillos y la correa. La mano toca la barbilla por debajo, sin tapar la boca ni la nariz.
 
-ENTRÉGAME UNA SOLA IMAGEN: Tino solo, completo, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad, o en SVG, sin puntos sueltos. El cuerpo termina abajo en un corte recto, sin línea oscura; el carriel va completo y baja un poco más que el cuerpo.
+EL BORDE: Tino está detrás del borde de la ventana. Su cuerpo termina abajo en un corte recto horizontal, a 88 % del alto del lienzo, sin ninguna línea oscura debajo. Solo el carriel pasa de ahí: va completo, con su base redondeada, y no baja más que en el Tino de hoy.
+
+ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
+- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Nada toca los bordes de arriba ni de los lados. Es la que voy a usar.
+- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual y del mismo tamaño, con el mismo Tino de la imagen 1 encima. El cuerpo termina justo donde termina el paisaje, y solo el carriel cuelga un poco, sin tocar los cuadros. Las orejas y el billete quedan debajo de "Dime dónde está tu dinero", sin tocarlo. No cambies nada de la ventana.
+Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
+
+ESTILO: caricatura vectorial plana, igual que el Tino de hoy: contorno grueso y parejo café muy oscuro (#42180F), nunca negro, y colores lisos. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
 
 ANTES DE ENTREGAR, REVISA:
-1. ¿Se entiende en un segundo que busca el dinero y lo tiene en la oreja?
-2. ¿La cabeza es la misma, solo inclinada?
-3. ¿Se ve que es un billete, y no una hoja ni un papel?
-4. ¿Quedan dos orejas, dos brazos, un lápiz, un billete, un carriel y ningún grano de café?
-5. ¿La nariz no toca la tapa?
+1. ¿Se entiende en un segundo que busca su dinero y lo tiene en la oreja?
+2. Pon tu dibujo al lado del Tino original, con la cabeza del mismo tamaño: ¿el hocico, el cuello, el cuerpo y los brazos miden lo mismo?
+3. Achica el dibujo a 300 px de ancho: ¿se ve de una vez que es un billete, y no una hoja ni un papel?
+4. ¿Hay dos orejas, dos brazos, un lápiz, un billete, un carriel y ningún grano de café?
+5. ¿El hocico no toca la tapa?
+6. ¿El fondo es transparente y no tiene puntos?
 Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, monedas, otros billetes, hojas, flores, otros personajes ni un segundo Tino.
 ```
