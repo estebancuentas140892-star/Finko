@@ -14,7 +14,7 @@
 - **El fondo de la calculadora es crema con durazno, `#eed8ba`,** un poco más oscuro arriba para que la primera fila no se pierda.
 - **Las teclas, en marfil** (`#fffaf3`), con sombra por los cuatro lados. Los signos y el %, en verde suave.
 - **Sin dorado,** ni en el borde ni en las teclas. La separación `#a9d3a0` se queda.
-- El mismo fondo va en Mis cuentas (PR 322). **Las demás ventanas siguen en verde** hasta que Esteban diga otra cosa. De noche no cambia nada.
+- **El mismo fondo va en toda la app** ([ADR 406](../../DECISIONS/406-el-fondo-de-dia.md)). De noche no cambia nada.
 
 Reemplaza también la crema `#e2dac6`, que estuvo escrita aquí unos minutos. Es escogido, no aprobado: falta su visto en el lienzo.
 

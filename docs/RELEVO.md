@@ -113,14 +113,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
-### El tema oscuro de toda la app (cuenta de Esteban)
-- En la app: "Azul y piedra", SW v1195, [405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
-- **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** separación, letra y acostado. [Qué toma cada PR](relevo/tema-oscuro/README.md).
+### Los temas de toda la app (cuenta de Esteban)
+- **El fondo de día cambió para todos:** crema con durazno ([406](DECISIONS/406-el-fondo-de-dia.md)). Escogido, sin publicar: `styles/claro.css` de la rama `claude/project-thread-c3kyib`.
+- Oscuro, en la app ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
-### Mis cuentas: tarjetas, cuentas y cobros (cuenta de Esteban)
-**En pausa.** Sin programar. En el lienzo, "Otras ventanas", tres cuadros.
-- **Los cobros,** PR 322, rama `claude/project-thread-c3kyib`. **Siguiente paso:** dibujar "¿Qué me cobra esta cuenta?".
-- **El aspecto,** PR 328, rama `claude/project-thread-rw8g45`: tarjeta mate, billetera, ahorros y corriente con dos caras, avances y sobregiro. **Falta dibujar** qué cambia con el sobregiro en Deudas e Inicio. **Error de hoy:** BUG-071.
+### Mis cuentas (cuenta de Esteban)
+- **PR 322,** rama `claude/project-thread-c3kyib`. Sin programar. En el lienzo, "Otras ventanas", siete cuadros. **Siguiente paso:** el historial de lo que llega. **Se espera** su visto. Las tarjetas, PR 328. **Error de hoy:** BUG-071.
 - **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube.
 - **La renta:** pasar dinero entre cuentas propias no suma como consignación (ADR 404, D4). **Se espera** si está de acuerdo.
 
