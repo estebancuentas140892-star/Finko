@@ -23,7 +23,7 @@
 
 - **Estado:** en la app
 - **Aprobado:**
-  - 2026-12-29. Los [62 íconos](aprobado/iconos.jpg), en la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). Casillas en cuadrícula, con [curvas y puntas](aprobado/forma-de-casillas.jpg) ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); falta en la app.
+  - 2026-12-29. [62 íconos](aprobado/iconos.jpg), en la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). Casillas en cuadrícula, con [curvas y puntas](aprobado/forma-de-casillas.jpg) ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); falta en la app.
   - Principiante: consejos. Intermedio: otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-29. Volver, arriba a la izquierda, solo en ventanas y formularios; cerrar, a la derecha ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
