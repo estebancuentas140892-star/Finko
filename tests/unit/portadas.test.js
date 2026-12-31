@@ -176,3 +176,22 @@ describe('el fondo del tema claro', () => {
     expect(contraste(color(tinta), color('ini-papel'))).toBeGreaterThanOrEqual(6.5);
   });
 });
+
+// ADR 405: "Azul y piedra", el oscuro del teléfono. Se mide sobre la tarjeta y
+// sobre la parte más clara del fondo, donde cuesta más leer.
+describe('el tema oscuro del teléfono', () => {
+  const hoja = css('oscuro.css');
+  const color = (id) => rgb(hoja.match(new RegExp(`--fk-${id}: (#[0-9a-f]{6})`))[1]);
+  const luzDelFondo = rgb('#34506f');
+  it.each(['text-primary', 'text-secondary', 'text-muted', 'ini-apoyo'])('--fk-%s se lee', (tinta) => {
+    expect(contraste(color(tinta), color('pz-neutra'))).toBeGreaterThanOrEqual(7);
+    expect(contraste(color(tinta), luzDelFondo)).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(color(tinta), color('pz-suave'))).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each(['danger-text', 'danger', 'info-text', 'parte-metas-fuerte', 'parte-tesoreria-fuerte', 'parte-movimientos-fuerte'])('--fk-%s se lee en su tarjeta', (tinta) => {
+    expect(contraste(color(tinta), color('pz-neutra'))).toBeGreaterThanOrEqual(4.5);
+  });
+  it('el botón de plata se lee', () => {
+    for (const c of puntas(hoja.match(/--fk-metal-plata: ([^;]+);/)[1])) expect(contraste(color('metal-plata-tinta'), c)).toBeGreaterThanOrEqual(4.5);
+  });
+});

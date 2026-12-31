@@ -2,7 +2,7 @@
 
 > Rige el teléfono; el computador, [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 > NO contiene: qué se busca y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde está cada pantalla ([MAPA](MAPA.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-30.
+> Revisado: 2026-12-31.
 
 ---
 
@@ -78,7 +78,8 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** de su banco.
 - **Pocas cajas,** por color. La cifra manda.
 - **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel, solo la factura.
-- **Oscuro:** [cada espacio, su color](DECISIONS/392-como-te-llamas-con-paisaje.md); nunca todo de uno.
+- **Oscuro:** [azul de fondo y piedra en tarjetas y teclas](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
+- **Separación** (405), en la primera vez, Registrar y el teclado: verde de día, petróleo de noche, sin línea dorada. Acostado, las dos mitades curvas.
 - **Todo diseño, siempre en claro y oscuro.**
 - **Todo flota:** relieve, brillo y sombra; contorno, solo foco.
 - **Logos** en su metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
@@ -90,15 +91,16 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 ## 6. Cómo se escribe y cómo se lee
 
 - De tú, corto y amable. "Dinero", no "plata".
-- Pesos así: $1.350.000. Dólares, igual.
+- Pesos, dólares: $1.350.000.
 - Letra de 16 px; apoyos, 13 a 15. Lo que se toca, 44 px o más, separado 8.
 - **Cada dato o frase en su línea,** sin punto final: "Debes $50.000". Dos por ficha; más, al tocar.
-- **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual.
+- **Nombres, títulos y consejos, de corrido.** Si un nombre no cabe, va con otro igual. **Nunca una palabra suelta en un renglón,** en ningún celular.
+- **La pregunta manda;** el saludo acompaña, y "después" pesa menos que avanzar.
 - **Todo en una sola pantalla**, en secciones y formularios. Deslizar, solo en una lista larga. El botón principal siempre se ve.
-- **Sin huecos.** Lo corto, centrado; lo largo, a la izquierda ([400](DECISIONS/400-como-se-distribuye-el-texto.md)).
+- **Sin huecos.** Corto, centrado; largo, a la izquierda ([400](DECISIONS/400-como-se-distribuye-el-texto.md)).
 - **Con una mano.** Abajo se toca, arriba se lee. **Arriba, volver a la izquierda y cerrar a la derecha.** Las secciones, sin flecha. Deslizar a la derecha vuelve ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md)).
-- **Guiar, sí; lo obvio, no.** Cada pregunta, una vez. Lo que confunde, con [signo de pregunta por nivel](contexto/niveles.md).
-- **Explicar un cobro:** qué es, cuándo pasa, quién paga, quién recibe y un ejemplo con cifras. Antes, qué se puede entender mal ([ver](relevo/cobros-de-la-tarjeta.md)).
+- **Guiar, sí; lo obvio, no.** Lo que confunde, con [signo de pregunta por nivel](contexto/niveles.md).
+- **Un cobro:** qué es, cuándo pasa, quién paga, quién recibe, un ejemplo y qué se puede entender mal ([ver](relevo/cobros-de-la-tarjeta.md)).
 - Ninguna palabra se parte ni cifra se corta. Baja antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5), 3 a 1 en gráficas. Una comparación no parece botón. Color, nunca solo.
 - **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, y **con los casos extremos:** nombre larguísimo o ninguno; valor exagerado, en cero, negativo y oculto; lista vacía y llena; cada logo, ícono o dibujo, [en cada tamaño](contexto/niveles.md).
@@ -109,16 +111,16 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, solo si el usuario lo quiere, en [`relevo/`](relevo/), con:
 
-1. El enlace del lienzo y "Lee completa la página Contexto".
+1. El enlace y "Lee completa la página Contexto".
 2. Qué quiere y para qué.
 3. Reglas nuevas, para "Contexto".
 4. Casos extremos, error, vencido y deshacer.
-5. Cómo revisar (6) y sumas que cuadren.
+5. Cómo revisar.
 6. "Borra lo que reemplaces. Actualiza Contexto. Dime qué cambia en las demás ventanas y qué se repite. Detente ahí."
 
-**El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana" es **una sola página**, sin 2.1:
+**El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana", **una sola página**:
 
-- **El orden:** 1 Primera impresión, 2 Inicio, 3 Registrar, 4 Día a día, 5 Fijos, 6 Deudas, 7 Límites, 8 Fondo, 9 Reservas, 10 Metas, 11 Guardado, 12 Más y el buscador, 13 Mis cuentas, 14 Movimientos, 15 Me deben, 16 Calendario, 17 Análisis, 18 Ajustes. "Contexto", al final.
+- **El orden:** el de [APROBADO](APROBADO.md), de la 1 a la 18. "Contexto", al final.
 - **Adentro:** el **recorrido** en la app de hoy, cada función con su paso a paso y todos sus casos, en claro y oscuro; al final, **"Qué encontré"**. [Una sola ventana](relevo/lienzo-al-dia.md).
 
 ---

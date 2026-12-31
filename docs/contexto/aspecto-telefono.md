@@ -1,6 +1,6 @@
 # Ficha de contexto: El aspecto del teléfono
 
-> Revisado: 2026-12-27.
+> Revisado: 2026-12-31.
 
 > La letra, la portada de color, la hoja, las tarjetas y los botones del celular ([ADR 285](../DECISIONS/285-el-aspecto-del-telefono.md) y [301](../DECISIONS/301-el-estilo-nuevo.md)).
 >
@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px. La portada, la letra, las tarjetas y la barra, en todas las secciones; por dentro, en Inicio, Gastos, Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: ASP.19 (2026-12-27, SW v1145).
+- **Verificado contra**: OSC.1 (2026-12-31, SW v1195).
 
 **Dónde vive**
 
@@ -16,6 +16,7 @@
 |---|---|---|
 | Todo el aspecto | `styles/aspecto.css` | capa `aspecto`, después de todas las secciones; índice en su cabecera |
 | Los colores | `--fk-portada-*`, `--fk-raya-*`, `--fk-ini-*` | `tokens.css` (oscuro) y `themes.css` (claro) |
+| El tema oscuro | `styles/oscuro.css`, última en la capa `aspecto`, espejo de `claro.css` | azul de fondo y piedra en tarjetas ([405](../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)); solo el teléfono, sin el niño |
 | La letra | `--fk-font-telefono` (`tokens.css`), `assets/fonts/onest-variable.woff2` | `aspecto.css` la pone en las tres variables de letra |
 | La forma de tarjetas y fichas | `--fk-forma-pieza`, `-compacta`, `-ficha`, `-icono` | al principio de `aspecto.css`; ninguna tarjeta escribe su medida |
 | Las puntas según el lugar | clases `juntas`, `juntas-en-dos`, `alternan` y `alternan-sueltos`, en el contenedor | sección 1b de `aspecto.css` ([301](../DECISIONS/301-el-estilo-nuevo.md) D2) |
@@ -51,11 +52,13 @@
 
 **Pendiente**
 
+- La separación sin línea dorada, la letra de los lugares y el celular acostado (405, D3 a D7), con los PR 309, 308 y 281.
 - Ahorro, Mis cuentas, Movimientos, Me deben, Calendario, Análisis y Ajustes por dentro, cuando estén dibujadas.
 - Verlo en un iPhone y un Android reales.
 
 **Cambios realizados**
 
+- 2026-12-31 OSC.1 (ADR 405): el tema oscuro "Azul y piedra".
 - 2026-12-27 ASP.20 (ADR 360): fondo verde claro parejo (`--fondo` en `styles/claro.css`), plata sin filo, sello sobre metal y el fondo en una línea que compara.
 - 2026-12-27 CON.4 (ADR 371): la línea del fondo usa los colores de "Por qué te lo decimos" (`--cons-*`); sobre un botón va en su placa.
 - 2026-12-27 ASP.19 (ADR 357): el tema claro con luces verdes (`styles/claro.css`), la plata blanca y el valor con luz.

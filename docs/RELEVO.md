@@ -49,22 +49,20 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 **Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
 
-### Cómo va todo (2026-12-30, 5:50 p. m.)
+### Cómo va todo (2026-12-31)
 
 | | Qué |
 |---|---|
-| **Publicado hoy** | sin 4x1000 entre cuentas propias y la renta desde 1.040 UVT, para 2027 (SW v1194) |
+| **Publicado** | el tema oscuro "Azul y piedra" (SW v1195) |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros (PR 322 y 328). El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
 | **Sigue** | terminar Primera impresión; después, Inicio |
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:15 a. m.)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
-- **Teclado de día, también Astrid:** cambia el fondo ([Esteban](relevo/teclado-fondo-de-dia/README.md)).
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).
 - **"Decir tu nombre"** y **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
 - **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
 - **Se espera** su visto: las otras cuatro funciones de la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
@@ -114,6 +112,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
+
+### El tema oscuro de toda la app (cuenta de Esteban)
+- En la app: "Azul y piedra", SW v1195, [405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
+- **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** separación, letra y acostado. [Qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### Mis cuentas: tarjetas, cuentas y cobros (cuenta de Esteban)
 **En pausa.** Sin programar. En el lienzo, "Otras ventanas", tres cuadros.
