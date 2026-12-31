@@ -63,8 +63,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
 ### La pantalla de los lugares (cuenta de Astrid)
-- **"Decir tu nombre"** y **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
-- **Cambian** el borde, la caneca, el nombre, el valor y la lista: [franjas](relevo/franjas/README.md) y [con teclas](relevo/dime-cuanto-hay/README.md).
+- **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
+- **"Decir tu nombre", nueva, aprobada:** falta en la app. Cambian el valor y la lista: [franjas](relevo/franjas/README.md) y [con teclas](relevo/dime-cuanto-hay/README.md).
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 - **Tino** (PR 335): el de "¿Dónde tienes tu dinero?", [ponerlo](relevo/dibujos-de-tino.md). **Todos iguales, [terminados](relevo/tino/finales/);** falta PR 281.
