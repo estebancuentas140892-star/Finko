@@ -1404,127 +1404,38 @@ ANTES DE ENTREGAR, REVISA:
 Si algo falla, corrígelo antes de entregar.
 ```
 
-## 45. "¿Dónde tienes tu dinero?", con el billete en la oreja
+## 45. "¿Dónde tienes tu dinero?", con el billete en la oreja: tres bocetos
 
-Idea de Esteban, 2026-12-31: sin café, un billete en una oreja y la cabeza más inclinada. Se adjuntan cinco: el [boceto](tino/donde/billete-boceto.webp) (`node docs/relevo/tino/boceto-billete.cjs`, con [esta pose](tino/donde/billete-pose.webp) en PNG), el [Tino de hoy](tino/tino-donde.svg), el [original](../../assets/tino/tino-saluda.svg), el billete del sombrero (ya no: ver 46) y la [ventana vacía](tino/donde/billete-ventana.webp).
+Idea de Esteban, 2026-12-31: sin café ni lápiz, el billete de $100.000 en la oreja rosada, la cabeza más inclinada y el carriel del tamaño del original. **Los bocetos los hace la otra IA y él escoge: Claude no los monta.** Se copiaban las uniones y el billete de Claude, no el de la app. **Se pega en un chat nuevo,** con el [original](../../assets/tino/tino-saluda.svg), el [dibujo que ya salió](tino/donde/billete-segundo.webp) y el [billete](tino/donde/billete.webp) (`suelto(4)`, en `docs/relevo/billete/billetes.mjs`, PR 322).
 
-```text
-Te adjunto cinco archivos y cada uno sirve para una cosa distinta.
-
-1. EL BOCETO (1-boceto): es la guía de la pose. Copia de ahí cuánto se inclina la cabeza y dónde va el billete. Es un montaje de recortes: no copies sus uniones, ni los números, ni la línea roja, ni el fondo, ni los textos.
-2. EL TINO DE HOY (2-tino-de-hoy): es el dibujo que vas a corregir. Conserva su expresión, sus colores, el grosor de sus líneas, su tamaño y su lugar en el lienzo.
-3. EL TINO ORIGINAL (3-tino-original): es el personaje, y es el que manda. Si algo de la cabeza, el cuello o el cuerpo no coincide, vale este. De ahí sale también la oreja del fondo, que hoy tapan los granos.
-4. EL BILLETE (4-billete): es el billete de la app, inventado. Úsalo como modelo. No dibujes un dólar ni un billete real.
-5. LA VENTANA VACÍA (5-ventana-vacia): es la pantalla real de la app. Úsala solo para la segunda imagen.
-
-QUÉ PASA: la app dice "Dime dónde está tu dinero". Tino busca el suyo en el carriel y piensa: "¿dónde lo habré dejado?". Lo tiene en la oreja y no se ha dado cuenta. Es una escena quieta y tierna. Está pensativo y curioso: no está triste, ni preocupado, ni bravo.
-
-NO CAMBIES AL PERSONAJE. Es lo más importante:
-- La cabeza es la misma, con el mismo hocico, las mismas orejas y los mismos ojos. Solo se inclina.
-- El hocico es corto: de la esquina de la boca a la punta de la nariz mide 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. No lo alargues.
-- El cuello y el cuerpo son delgados: el cuello mide 0,8 veces esa altura, y el cuerpo, 1,6. Cada brazo es delgado: 0,3 veces esa altura, no más.
-
-CAMBIA SOLO ESTAS CUATRO COSAS:
-1. LA CABEZA. Inclínala 11 grados hacia el carriel, girando desde el cuello: la nariz baja y la nuca sube. Gira completa, como una sola pieza, con las orejas, el lápiz, los ojos, la boca y los bigotes. Los ojos siguen mirando adentro del carriel. La nuca y la espalda son una sola línea continua, sin saltos.
-2. EL BILLETE. Uno solo, doblado por la mitad y metido detrás de la oreja del fondo, la café. La oreja tapa una parte. Asoma hacia la derecha, por encima de la frente, y nunca sube más que esa oreja. Es verde muy claro, con marco verde oscuro y el sombrero vueltiao en su óvalo. Lleva el mismo contorno café oscuro de todo el dibujo. Quítale las letras y las líneas finas: tiene que entenderse en pequeño.
-3. EL CAFÉ. Quita todos los granos. Donde estaban, completa la frente, el contorno de la cabeza y la oreja del fondo, como en el Tino original.
-4. LA TAPA DEL CARRIEL. Bájala hasta la línea roja del boceto, junto con su broche y la mano que la sostiene. Entre la tapa y el hocico queda un espacio limpio: no se tocan. La tapa sigue unida al borde de atrás del carriel.
-
-DEJA IGUAL TODO LO DEMÁS: la ceja arqueada, la boca cerrada y torcida, la mano en la barbilla, el lápiz en la oreja rosada, el frente del carriel con su piel de vaca, los pliegues amarillos y la correa. La mano toca la barbilla por debajo, sin tapar la boca ni la nariz.
-
-EL BORDE: Tino está detrás del borde de la ventana. Su cuerpo termina abajo en un corte recto horizontal, a 88 % del alto del lienzo, sin ninguna línea oscura debajo. Solo el carriel pasa de ahí: va completo, con su base redondeada, y no baja más que en el Tino de hoy.
-
-ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Nada toca los bordes de arriba ni de los lados. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: la ventana vacía, igual y del mismo tamaño, con el mismo Tino de la imagen 1 encima. El cuerpo termina justo donde termina el paisaje, y solo el carriel cuelga un poco, sin tocar los cuadros. Las orejas y el billete quedan debajo de "Dime dónde está tu dinero", sin tocarlo. No cambies nada de la ventana.
-Haz primero la imagen 1. Después usa ese mismo dibujo, sin volver a dibujarlo, para la imagen 2.
-
-ESTILO: caricatura vectorial plana, igual que el Tino de hoy: contorno grueso y parejo café muy oscuro (#42180F), nunca negro, y colores lisos. Sin textura de pelo, sin brillos, sin degradados y sin sombra en el piso.
-
-ANTES DE ENTREGAR, REVISA:
-1. ¿Se entiende en un segundo que busca su dinero y lo tiene en la oreja?
-2. Pon tu dibujo al lado del Tino original, con la cabeza del mismo tamaño: ¿el hocico, el cuello, el cuerpo y los brazos miden lo mismo?
-3. Achica el dibujo a 300 px de ancho: ¿se ve de una vez que es un billete, y no una hoja ni un papel?
-4. ¿Hay dos orejas, dos brazos, un lápiz, un billete, un carriel y ningún grano de café?
-5. ¿El hocico no toca la tapa?
-6. ¿El fondo es transparente y no tiene puntos?
-Si algo falla, corrígelo antes de entregar.
-
-NO PONGAS: textos, letras, números, signos de pregunta, el signo pesos, nubes de pensamiento, gotas de sudor, líneas de movimiento, monedas, otros billetes, hojas, flores, otros personajes ni un segundo Tino.
-```
-
-## 46. El billete en la oreja, la corrección
-
-**Llegó el primer dibujo del prompt 45** ([cómo venía](tino/donde/billete-primero.webp)). Esteban, 2026-12-31: sin lápiz, el carriel más pequeño, como el del original, y el billete enrollado en la oreja rosada, donde iba el lápiz. **El modelo es el billete de $100.000 o más,** plano, y la IA lo enrolla ([imagen](tino/donde/billete.webp), sale de `suelto(4)` en `docs/relevo/billete/billetes.mjs`, PR 322). Medido por Claude: el carriel tenía 1,4 alturas de cabeza de ancho (el original, 1,2) y la cabeza no se había inclinado. **Se pega en el mismo chat,** con el [boceto corregido](tino/donde/billete-boceto.webp), que reemplaza al del 45.
+Medido el dibujo que ya salió: cabeza 11 grados más inclinada; hocico y ancho del carriel, 1,2 alturas de cabeza, como el original. **Por corregir al terminar el que escoja:** la correa doble, los restos en el pecho, la línea cortada de la espalda y los puntos sueltos del fondo.
 
 ```text
-Vas muy bien: la expresión, la mano en la barbilla y el estilo quedaron como quiero. Corrige este mismo dibujo, sin hacer uno nuevo. Este pedido reemplaza cualquier corrección anterior del billete.
+Quiero que me propongas 3 BOCETOS distintos de Tino, un guatín, para una pantalla de una app de finanzas de Colombia. Yo escojo uno y después lo terminas.
 
-Te adjunto dos archivos:
-1. EL BOCETO CORREGIDO (1-boceto-lugar-del-billete): reemplaza a los bocetos anteriores. Copia de ahí la inclinación de la cabeza, el tamaño y el lugar del carriel, y dónde va el billete. Es un montaje de recortes: no copies sus uniones, sus cortes, la línea roja, los números, los textos ni el fondo.
-2. EL BILLETE (2-billete-de-cien-mil): es el billete de la app, plano y completo. Es tu único modelo del billete: tú lo enrollas. Olvida cualquier otro billete que te haya pasado.
-El Tino original que te di al principio sigue mandando en la cabeza, el cuello y el cuerpo.
+Te adjunto tres archivos:
+1. EL TINO ORIGINAL (1-tino-original): es el personaje, y es el que manda.
+2. EL DIBUJO QUE VOY A MEJORAR (2-tino-actual): conserva su pose, su cara, la inclinación de la cabeza y el tamaño del carriel. El billete de ahí está mal: parece un tubo que le atraviesa la cabeza. No lo copies.
+3. EL BILLETE (3-billete): es el billete de la app, plano. Es el único modelo del billete.
 
-CAMBIA SOLO ESTAS CUATRO COSAS:
-1. EL BILLETE, ENROLLADO EN LA OREJA ROSADA. Toma el billete que te adjunto y enróllalo a lo largo, como cuando alguien enrolla un billete con los dedos y se lo pone detrás de la oreja. Va atravesado detrás de la oreja rosada, donde el Tino original lleva el lápiz: la línea roja del boceto marca el lugar. La oreja pasa por delante y tapa el centro. Por abajo, a la izquierda, asoma la punta larga; por arriba, entre las dos orejas, la otra punta, más corta y sin subir más que ellas. La oreja café queda libre.
-   Que parezca papel de verdad: un rollo un poco flojo e irregular, no un tubo perfecto. En la punta se ven las vueltas del papel, y a lo largo, el borde suelto que se levanta un poco. El dibujo del billete sigue la curva del rollo: se reconocen su verde, la franja tejida del borde y una parte del óvalo con las palmas o del sello redondo. Lo que queda por detrás no se ve: no lo aplastes para que quepa. Pásalo al estilo de Tino, con el mismo contorno café oscuro y colores lisos, y simplifica las líneas más finas.
-2. EL CARRIEL, MÁS PEQUEÑO. Tiene que quedar como en el boceto, parecido al del Tino original, para que no le quite protagonismo a la cara. Redúcelo completo, con su tapa, sus pliegues amarillos y su hebilla, hasta que de lado a lado mida 1,2 veces la altura de la cabeza, contada de la coronilla a la esquina de la boca. La base se queda a la misma altura: se achica hacia abajo, y así la tapa queda más lejos de la nariz. La mano que sostiene la tapa NO se achica: es igual de grande que la otra. Donde ahora hay carriel y ya no habrá, completa la barriga clara, el cuerpo y la correa. No engordes el cuerpo para llenar el espacio.
-3. LA CABEZA, INCLINADA. Tiene que quedar inclinada hacia el carriel como en el boceto, unos 11 grados más que en el Tino original. Gírala completa, desde el cuello: la nariz baja y la nuca sube. Es la misma cabeza, del mismo tamaño y con la misma cara. El hocico no se alarga y el cuello no engorda.
-4. SIN LÁPIZ. Aunque el Tino original lo tenga, acá va el billete en su lugar. Tampoco pongas granos de café.
+LA ESCENA: la app dice "Dime dónde está tu dinero". Tino mira adentro de su carriel, con la mano en la barbilla, y piensa: "¿dónde lo habré dejado?". Lo tiene en la oreja y no se ha dado cuenta. Está pensativo y tierno: no está triste, ni preocupado, ni bravo.
 
-DEJA IGUAL TODO LO DEMÁS: los ojos que miran adentro del carriel, las cejas, la boca cerrada y torcida, los bigotes, la mano en la barbilla, los colores, el grosor de las líneas, y el tamaño y el lugar de Tino. El cuerpo termina abajo en un corte recto, sin línea oscura. Solo el carriel cuelga un poco por delante de ese borde, completo y sin tocar los cuadros.
+LO QUE TIENES QUE RESOLVER: cómo lleva el billete en la oreja rosada, donde el Tino original lleva el lápiz.
+- Se tiene que ver puesto de verdad: se nota dónde lo sostiene la oreja, que tiene peso y que sigue la forma de la cabeza. No flota, no va tieso y no atraviesa la cabeza.
+- Tú decides cómo se dobla, se enrolla o cae. Es papel: con dobleces, bordes sueltos y curvas suaves. Nada de tubos lisos con espiral.
+- Se reconoce el billete adjunto por su verde, su borde tejido y su sello o sus palmas. Simplifica las líneas finas.
+- No tapa los ojos ni sube más que las orejas.
 
-ENTRÉGAME DOS IMÁGENES SEPARADAS, nunca juntas en una sola:
-- IMAGEN 1, EL DIBUJO LIMPIO: solo Tino, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad, no blanco, o en SVG. Sin puntos ni manchas sueltas. Es la que voy a usar.
-- IMAGEN 2, CÓMO SE VE EN LA APP: ese mismo dibujo, sin volver a dibujarlo, sobre la ventana vacía que te di al principio. No cambies nada de la ventana.
+LOS 3 BOCETOS: cada uno con una forma distinta de llevar el billete. No me des la misma con cambios pequeños. En los tres, Tino es igual y del mismo tamaño: solo cambia el billete.
 
-ANTES DE ENTREGAR, REVISA:
-1. Achica el dibujo a 300 px de ancho: ¿se ve de una vez que es un billete enrollado, con su verde y su dibujo, y no un lápiz, un cigarrillo ni un tubo liso?
-2. ¿Lo primero que se mira es la cara de Tino, y no el carriel?
-3. ¿La cabeza se ve inclinada hacia el carriel, y la nariz no toca la tapa?
-4. Pon tu dibujo al lado del Tino original, con la cabeza del mismo tamaño: ¿el hocico, el cuello, el cuerpo, los brazos y el ancho del carriel son parecidos?
-5. ¿Las dos manos son del mismo tamaño?
-6. ¿El billete está en la oreja rosada, y la café quedó libre?
-7. ¿Hay dos orejas, dos brazos, un billete, un carriel y ningún lápiz?
-Si algo falla, corrígelo antes de entregar.
-```
+NO CAMBIES AL PERSONAJE:
+- La misma cabeza, con el hocico corto, y el cuello, el cuerpo y los brazos delgados, como en el original.
+- La cabeza, inclinada hacia el carriel. La nariz no toca la tapa.
+- El carriel, del tamaño del que lleva el original: abierto, con piel de vaca y pliegues amarillos. Una sola correa con una sola hebilla.
+- Una sola línea para la espalda, sin cortes. Dos orejas, dos brazos y dos manos del mismo tamaño.
+- Sin lápiz y sin granos de café.
 
-## 47. El billete en la oreja, solo lo que falta
+ESTILO: caricatura plana, como el original: contorno grueso café muy oscuro, nunca negro, y colores lisos. Sin textura de pelo, brillos, degradados ni sombra en el piso. El cuerpo termina abajo en un corte recto, y solo el carriel cuelga un poco más.
 
-**No usar todavía:** a Esteban no le parece que el billete se vea puesto en la oreja. Falta que escoja [cómo se sostiene](tino/donde/billete-opciones.webp); después se cambia el punto 1.
-
-**Llegó el segundo dibujo** ([cómo venía](tino/donde/billete-segundo.webp), 2026-12-31), medido: la cabeza ya va 11 grados inclinada, y el hocico (1,2) y el ancho del carriel (1,2) son los del original. **Falla el billete,** que copió el modelo enrollado que hizo Claude, y la correa, el pecho y la espalda, que copiaron las uniones del boceto. Por eso **ya no se adjunta el boceto:** solo el [billete](tino/donde/billete.webp) y la [correa](tino/donde/correa.webp) de un Tino anterior.
-
-```text
-Ya casi está. La cabeza inclinada, la cara, el tamaño del carriel y la oreja donde va el billete quedaron bien: no los toques. Corrige este mismo dibujo, sin hacer uno nuevo.
-
-Te adjunto dos archivos:
-1. EL BILLETE PLANO (1-billete-plano): es el único modelo del billete.
-2. LA CORREA BIEN HECHA (2-correa-bien-hecha): es un recorte de un Tino anterior. Fíjate solo en la correa, la hebilla, la mano y el pecho.
-Olvida los bocetos que te pasé antes: eran montajes, y de ahí salieron los errores del pecho.
-
-CAMBIA SOLO ESTAS TRES COSAS:
-
-1. EL BILLETE. El que dibujaste parece un tubo liso, con una espiral en la punta y un sombrero. Bórralo completo y haz uno nuevo a partir del billete plano que te adjunto:
-- Dóblalo tú a lo largo, como alguien que dobla un billete con los dedos y se lo pone detrás de la oreja: queda una tira de papel angosta, medio enrollada y un poco aplastada, no un cilindro.
-- En la punta se ven dos o tres capas de papel, una sobre otra, un poco desparejas. Sin espiral. Un borde se levanta un poquito, y la tira se curva apenas, porque es papel.
-- Se tiene que reconocer el billete adjunto: el verde con amarillo claro, la franja verde oscura del borde a lo largo y, en la punta de abajo, una parte del sello redondo verde oscuro con el signo pesos. El dibujo se corta donde el papel se dobla: no lo encojas para que quepa.
-- Va en el mismo lugar y con la misma inclinación: detrás de la oreja rosada, que le tapa el centro. La punta larga sale abajo, a la izquierda; la corta, arriba, entre las dos orejas. Es un poco más ancho que el tubo de ahora.
-- En el estilo de Tino: el mismo contorno café oscuro y colores lisos. Simplifica las líneas más finas.
-
-2. LA CORREA Y EL PECHO. Hay restos que no van: dos hebillas montadas, un pedazo gris sobre la correa, otra tira oscura suelta al lado derecho del pecho y un trozo de correa de más junto a la esquina del carriel. Déjalo como en el recorte: una sola correa café oscura, con una sola hebilla dorada, que baja del cuello, cruza el pecho y llega al carriel. Alrededor, solo la barriga clara y el cuerpo, limpios.
-
-3. LAS LÍNEAS CORTADAS. El contorno de la espalda se corta y da un salto donde el cuello se une con el brazo: haz una sola línea continua, de la nuca hacia abajo. Completa también el contorno de los dedos que tocan la barbilla.
-
-DEJA IGUAL TODO LO DEMÁS: la cabeza, su inclinación, las orejas, los ojos, las cejas, la boca, el hocico, los bigotes, las manos, el carriel, los colores, y el tamaño y el lugar de Tino. No pongas lápiz ni granos de café.
-
-ENTRÉGAME UNA SOLA IMAGEN: solo Tino, en un lienzo cuadrado de 2048 x 2048 px, en PNG con fondo transparente de verdad. En la anterior quedaron puntitos sueltos en el fondo, sobre todo abajo a la izquierda: no dejes ninguno.
-
-ANTES DE ENTREGAR, REVISA:
-1. Pon el billete al lado del que te adjunté: ¿se nota que es el mismo, doblado?
-2. ¿Parece papel, y no un tubo, un lápiz ni un cigarrillo?
-3. ¿Hay una sola correa y una sola hebilla en el pecho?
-4. ¿La línea de la espalda va seguida, sin cortes?
-5. ¿El fondo no tiene puntos?
-Si algo falla, corrígelo antes de entregar.
+ENTRÉGAME una sola imagen con los 3 bocetos, uno al lado del otro, del mismo tamaño, con fondo liso claro y los números 1, 2 y 3 debajo. Nada más: ni textos, ni flechas, ni monedas, ni otros personajes. Después dime en una línea cómo se sostiene el billete en cada uno, y espera a que yo escoja.
 ```
