@@ -59,7 +59,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
-- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md), Esteban).
+- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md), Esteban). Cambió Borrar y %.
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
 
 ### La pantalla de los lugares (cuenta de Astrid)
@@ -67,7 +67,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. Cambian el valor y la lista: [franjas](relevo/franjas/README.md) y [con teclas](relevo/dime-cuanto-hay/README.md).
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
-- **Tino** (PR 335): el de "¿Dónde tienes tu dinero?", [ponerlo](relevo/dibujos-de-tino.md). **Todos iguales, [terminados](relevo/tino/finales/);** falta PR 281.
+- **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
 
 ### Lo publicado (cuenta de Carlos Mario)
 - Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales.
