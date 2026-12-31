@@ -149,18 +149,18 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/como-te-llamas-paisaje.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36). La del niño sigue con `saluda` |
-| ¿Dónde tienes tu dinero? | Mira su carriel abierto, pensativo: "¿dónde lo habré dejado?". Tiene un billete enrollado en la oreja y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/tino-donde.jpg)) y puesto en el lienzo. Falta en la app. [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, sus medidas y cómo se pone en la app. **Esteban prueba otra escena** (2026-12-31): sacude el carriel vacío, con el billete en la oreja o la billetera en la cabeza ([prompts 46 a 48](prompts-de-tino.md)). **No llevarlo a la app** hasta que escoja |
+| ¿Dónde tienes tu dinero? | Sacude el carriel vacío, boca abajo, y no cae nada: "¡ay, no, mi dinero!". Tiene la billetera en la cabeza y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/tino-donde.jpg)) y puesto en el lienzo. Falta en la app. [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, cómo se pone en la app |
 | Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **[dibujado](tino/tino-escribe.svg)** con los prompts 38 y 39 (las cejas, 2026-12-29), medido (se aleja 1 a 2 %) y **en la app** (`escribe`). `anota` no se borra: sale en otras |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 
-**El de "¿Dónde tienes tu dinero?"** (Esteban, 2026-12-31). Reemplaza al de los granos de café, que no convencía a Astrid porque la torre quedaba pegada al texto. **No se redibuja ni se ajusta.**
+**El de "¿Dónde tienes tu dinero?"** (Esteban, 2026-12-31). Reemplaza al del billete en la oreja. **No se redibuja ni se ajusta.**
 
-- **Medidas, a ojo y contra el original:** la cabeza, unos 10 grados más inclinada; hocico, brazo, nariz y carriel, dentro del 10 %. Se salen el ojo del fondo, más angosto, y el contorno, más grueso.
-- **Detalles que se le dijeron,** por si lo corrige: la línea de la espalda se corta un tramo pequeño en la nuca; el billete parece un dólar, no el de $100.000; el borde de la oreja, junto al billete, va irregular.
-- **El carriel cuelga 4,8 %,** más que la guía de 3,4 %, y no toca las casillas en ningún tamaño probado.
-- **Para la app** (rama del PR 309): las dos capas en `assets/tino/`; `donde: { ancho: 760, alto: 945 }` en `ilustraciones.js`; en `saludo.css`, `1.2306` pasa a `1.1834` y el recorte de abajo a `inset(0 0 4.84%)`.
-- **Probado en claro y oscuro:** 320, 360, 393 y 430 px, acostado y con contraste alto. Sin probar: en un celular de verdad.
+- **Es el mismo Tino,** comparado a ojo con el original. No se midió con la tabla de la regla 6.
+- **El corte:** trae cuerpo de sobra. La línea pasa al 95,2 % del alto. Por delante solo van la punta de la tapa, unas rayas y el polvo, sin tocar las casillas.
+- **Detalle que se le dijo:** la billetera es café oscuro, parecida al pelo. Se distingue por la punta verde del billete; en celulares pequeños, menos.
+- **Para la app** (rama del PR 309): las dos capas en `assets/tino/`; `donde: { ancho: 760, alto: 839 }` en `ilustraciones.js`; en `saludo.css`, `--tino-ancho` pasa de `min(322px, 82vw, ...)` a `min(350px, 89vw, ...)`, `1.2306` a `1.0512` y el recorte de abajo a `inset(0 0 4.79%)`.
+- **Visto en claro y oscuro:** 320, 360, 393 y 430 px, acostado, bajito y con contraste alto. En 390 x 410 no sale, como manda la regla 2. Sin probar: en un celular de verdad.
 
 **Las demás ventanas** usan los de la sección 5, y se revisan con estas reglas cuando llegue su turno.
 
