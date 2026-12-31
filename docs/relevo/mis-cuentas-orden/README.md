@@ -24,9 +24,16 @@
 
 El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la persona, solo cuánto.
 
-**Falta escoger** el diseño del renglón y del sueldo, que van en pareja: como la barra de abajo, pestañas de cuero con el sobre de pago (recomendada) o botones que encajan.
+- **El renglón:** pestañas de cuero que salen de la billetera (2026-12-31).
+
+**Falta escoger:**
+
+1. **Los íconos de las pestañas.** Esteban pidió cambiarlos. Cuatro parejas en el metal de la billetera ([`iconos.mjs`](iconos.mjs)): marranito y chequera (recomendada), moneda y cheque firmado, libreta y talonario, o moneda que crece y maletín.
+2. **El sueldo.** El sobre verde no combinó con lo de arriba. Otro bolsillo de la billetera (recomendada), un monedero o azul como los cuadros.
 
 **Falta su visto** de los cinco billetes.
+
+**Siguiente paso:** con eso escogido, pasarlo a `cobros-diseno/pantallas.js`, para que salga en todas las fotos de Mis cuentas, y montarlo en el lienzo (`Q-cuentas` y `Q-tarjeta`). En un celular de 320 px, la letra del billete hay que agrandarla: hoy baja a 11 px.
 
 **Propuesto por Claude, sin respuesta:**
 
@@ -34,4 +41,4 @@ El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la
 - "Solo informativo", que hoy sale vacío (BUG-069), se quita.
 - "Repartir mi ingreso" queda adentro, al tocar el sueldo.
 
-Se rehace con [`opciones.mjs`](opciones.mjs) (`FK_SOLO=valores`, `renglon`, `billete` o `credito`) y [`billetes.mjs`](../billete/billetes.mjs).
+Se rehace con [`opciones.mjs`](opciones.mjs) (`FK_SOLO=valores`, `sueldo`, `billete` o `credito`) y [`billetes.mjs`](../billete/billetes.mjs).
