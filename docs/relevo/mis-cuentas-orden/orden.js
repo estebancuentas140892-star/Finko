@@ -20,7 +20,7 @@ export const CSS = `
 .or-cu button span{display:inline-block;padding:9px 14px}
 /* Cómo va la billetera en el escogido. Por escoger. 1: asomada. 2: más afuera, con el nombre en el cuero. 3: el otro bolsillo va cerrado con su solapa. */
 .or-cu button:not(.ya){color:#cfdcf4}.or-cu .ya{color:#fff;font-size:1.3125rem}
-.s2 button:not(.ya){padding:14px 0 0}.s2 .ya{padding:0 0 84px;color:#ffe9c4;font-size:1.25rem;text-shadow:0 -1px 0 rgb(0 0 0/.75),0 1px 0 rgb(255 255 255/.12)}
+.s2 .ya span{top:-7px}.s2 button:not(.ya){padding:14px 0 0}.s2 .ya{padding:0 0 84px;color:#ffe9c4;font-size:1.25rem;text-shadow:0 -1px 0 rgb(0 0 0/.75),0 1px 0 rgb(255 255 255/.12)}
 .s3 button:not(.ya){padding:0 0 58px}
 /* Sin tarjetas de crédito, el jean va liso: no hay nada que escoger. */
 .liso .pf{bottom:0}.liso .pf::after{bottom:6px}
