@@ -1,6 +1,6 @@
 /* El fondo de dia, crema con durazno (ADR 406): lo que se suma a styles/claro.css
    en la primera vez, Registrar y la calculadora. Muestra: se pasan los valores, no se copia.
-   Escogido por Esteban el 2026-12-31. Falta su visto: no va en la app todavia. */
+   Escogido por Esteban el 2026-12-31. En la app desde el SW v1196, en styles/claro.css. */
 body.light-theme:not(.kid) {
   /* Casillas y botones blancos, en marfil */
   --fk-metal-plata: linear-gradient(180deg, #fffefb, #fffaf3 50%, #efe0c8);

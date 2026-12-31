@@ -1,7 +1,7 @@
 # ADR 406: El fondo de día, crema con durazno
 
 - **Fecha:** 2026-12-31
-- **Estado:** Escogido por Esteban; falta su visto y publicarlo. Cambia el [ADR 360](360-el-fondo-verde-claro-y-los-botones-que-flotan.md) D1. Lo demás del 360 sigue.
+- **Estado:** Vigente. Esteban pidió publicarlo el 2026-12-31 (SW v1196). Cambia el [ADR 360](360-el-fondo-verde-claro-y-los-botones-que-flotan.md) D1. Lo demás del 360 sigue.
 - **Alcance:** el teléfono, en el tema claro y en los tres niveles. El computador, el niño y el tema oscuro ([405](405-el-tema-oscuro-azul-y-piedra.md)) no cambian.
 
 ## Contexto
@@ -23,6 +23,6 @@ Al diseñar Mis cuentas, el verde muy claro no combinaba con el jean ni con el c
 
 ## Consecuencias
 
-- Vive en `styles/claro.css`: una pantalla nueva lo recibe sola. Listo y sin publicar en la rama `claude/project-thread-c3kyib`.
+- Vive en `styles/claro.css`: una pantalla nueva lo recibe sola. También lo que era plata: las teclas de la calculadora y los botones secundarios van en marfil y crema.
 - Un color nuevo se mide contra `#eed8ba` (`tests/unit/portadas.test.js`).
 - Los apartados de tono café (Movimientos y Ajustes) resaltan menos sobre este fondo: se revisan en su turno.

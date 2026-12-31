@@ -99,3 +99,13 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `TIPOS_POR_CLASE`
 - Líneas    : 570
 - Secciones : Mis cuentas
+
+### BUG-072 - En Gasté, lo que se debe en la tarjeta se sale de su cuadro
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : en "¿Con qué pagaste?", a 320 px, "Debes $1.450.000" no cabe en el cuadro de la tarjeta y se lee "Debes $1.450.0". A 393 px se ve completo.
+- Causa     : sin investigar. Arreglo: que el valor baje a su propio renglón cuando no quepa. Va con Registrar (PR 281).
+- Archivo   : `modules/ui/tres-preguntas.js`, `styles/tres-preguntas.css`
+- Función   : `.preg-rejilla--cuentas`
+- Líneas    : 134; 80 a 83
+- Secciones : Registrar
