@@ -42,10 +42,10 @@
   - Grande o no sale: cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va.
   - Se apoya en algo real: el borde de la ventana o el del celular. La línea dorada pasa por delante del cuerpo, completa; solo la mano y el carriel completo pasan por delante de ella. En "¿Qué quieres anotar?" el carriel va hacia atrás (2026-12-29). La mano puede apoyarse en una casilla sin tapar ícono ni texto. Ninguna casilla se mueve por él.
   - Claude nunca lo dibuja: entrega boceto y prompt. El usuario lo dibuja, uno a la vez.
-  - 2026-12-29. Primero, entrañable. Actúa según el lugar, también con la cara; lo gracioso, solo cuando haga falta, sin burlarse de nadie. **En la app**: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada la escena de Me llegó: ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
+  - 2026-12-29. Primero, entrañable. Actúa según el lugar, también con la cara; lo gracioso, solo cuando haga falta, sin burlarse de nadie. "¿Dónde tienes tu dinero?", [el de Esteban](aprobado/la-referencia.jpg), falta en la app. En la app: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada la escena de Me llegó: ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice qué cambió, con el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
-- **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en el dibujo del carro, la palma estirada en Me llegó, y otra pose en "¿Qué quieres anotar?": es la de hoy, corregida.
-- **Sigue:** lo último de cada ventana (2026-12-30): primero la información; después se ve si cabe y dónde. De a uno: Me llegó, Presté y Transferí (falta su visto de esas). El de "¡Mucho gusto, Laura!" no la convence: al final.
+- **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, el tablero en Carro, la palma estirada en Me llegó, otra pose en "¿Qué quieres anotar?": es la de hoy, corregida.
+- **Sigue:** lo último de cada ventana (2026-12-30): primero la información; después se ve si cabe y dónde. De a uno: Me llegó, Presté y Transferí (falta su visto). **Primero,** [`dibujos-de-tino.md`](relevo/dibujos-de-tino.md).
 
 ---
 
@@ -62,7 +62,7 @@
   - 2026-12-29. **"Decir tu nombre", completa**, en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
   - 2026-12-30. El triángulo de los avisos, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
-  - 2026-12-31. "¿Dónde tienes tu dinero?" manda; "Lo hago después", verde suave, con sombra y despegado; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su [logo](aprobado/la-referencia.jpg), sin casilla. Falta en la app.
+  - 2026-12-31. "¿Dónde tienes tu dinero?" manda; "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo, sin casilla. Falta en la app.
   - Espera su visto: esa ventana, [ejemplo para toda la app](aprobado/la-referencia.jpg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).
