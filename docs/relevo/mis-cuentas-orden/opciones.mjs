@@ -32,9 +32,13 @@ const CSS = `
 .su .ren{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px}.su .ren .t{flex:1;font-size:1.1875rem;font-weight:700}.su .ren b.v{font-size:1.5rem}.su .ren .k{margin:0;font-size:1rem}
 .ho{width:76px;height:84px;border-radius:15px;box-shadow:inset 0 0 0 1px rgb(20 40 90/.12),2px 3px 0 -1px #cfd8ea,4px 6px 0 -2px #aebbd6,3px 12px 12px -5px rgb(0 0 0/.5)}.ho i{height:29px;border-radius:15px 15px 0 0;font-size:.9375rem;line-height:32px}.ho strong{font-size:2.25rem;line-height:53px}.ho::before{left:18px}.ho::after{right:18px}
 .fila{display:flex;align-items:center;justify-content:center;margin:12px -11px 13px}
-.f1{-webkit-mask:linear-gradient(90deg,#0000 2%,#000 30%,#000 70%,#0000 98%);mask:linear-gradient(90deg,#0000 2%,#000 30%,#000 70%,#0000 98%);padding:8px 0 16px;margin:4px -11px -3px}.f1 .ho{z-index:4}.f1 .l1,.f1 .l2,.f1 .l3{box-shadow:inset 0 0 0 1px rgb(20 40 90/.16),0 5px 8px -3px rgb(0 0 0/.45)}.f1 .l1{z-index:3;zoom:.82}.f1 .l2{z-index:2;zoom:.68}.f1 .l3{z-index:1;zoom:.56}.f1 .iz{margin-right:-13px}.f1 .de{margin-left:-13px}.f1 .l1.iz{margin-right:-9px}.f1 .l1.de{margin-left:-9px}.f1 .l1 i,.f1 .l2 i,.f1 .l3 i{background:linear-gradient(180deg,#8394bb,#62739c)}.f1 .l1 strong,.f1 .l2 strong,.f1 .l3 strong{color:#46557a}
-.f2{height:98px;position:relative;align-items:flex-start;margin:8px -11px 4px;overflow:hidden}.f2 svg{position:absolute;inset:0;width:100%;height:100%}.f2 .ho{margin-top:7px}.f2 .n{position:absolute;left:50%;top:50%;width:44px;margin:-14px -22px;font-weight:700;text-align:center;line-height:28px;color:var(--fk-text-primary)}
-.f3{gap:0;-webkit-mask:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000);mask:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000);margin:4px -11px 0;padding:8px 0 13px}.f3 .dd{flex:none;display:grid;justify-items:center;gap:5px;width:54px;font-size:.875rem;color:var(--fk-text-primary)}.f3 .dd b{font-size:1.5rem;line-height:1;font-weight:700}.f3 .ho{margin:0 6px}
+.su .ren .cu{font-size:1.125rem;font-weight:700}.dsu{position:relative;flex:none;display:grid;justify-items:center;gap:5px;width:47px;font-size:.875rem;color:var(--fk-text-primary)}.dsu b{font-size:1.5rem;line-height:1;font-weight:700}
+.dsu.hoy{font-weight:700}.dsu.hoy::after{content:"";position:absolute;bottom:-11px;width:26px;height:5px;border-radius:3px;background:linear-gradient(#ffdf7a,#e0a21c);box-shadow:0 1px 2px rgb(0 0 0/.35)}
+.pts{flex:1;max-width:66px;height:22px;align-self:flex-end;margin-bottom:28px;background:radial-gradient(circle,var(--fk-text-primary) 2px,#0000 2.500px) center/13px 100%;opacity:.6}
+.f1{justify-content:flex-start;margin:2px 0 -2px;padding:8px 2px 14px}.f1 .ho{margin:0 8px}.f1 .dsu{flex:1 0 44px}.f1 .pts{flex:1 1 60px}.f1 .tr{opacity:.55}.f1 .tr~.tr{opacity:.35}.f1 .tr~.tr~.tr{opacity:.2}
+.f2{position:relative;justify-content:flex-start;height:84px;margin:12px 6px 12px}.f2 .ho{position:absolute;left:0}.f2 .ho:not(.fin){box-shadow:inset 0 0 0 1px rgb(20 40 90/.22),2px 2px 4px -1px rgb(0 0 0/.35)}.f2 .ho:not(.fin):not(.hy) i{background:linear-gradient(180deg,#8394bb,#62739c)}.f2 .m::before,.f2 .m::after{display:none}.f2 .m strong{visibility:hidden}.f2 .hy i{color:#3f2b03;background:linear-gradient(#ffdf7a,#e0a21c)}
+.f3{-webkit-mask:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000);mask:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000);margin:4px -11px 0;padding:8px 0 14px}.f3 .dsu{width:54px}.f3 .ho{margin:0 6px}
+.ho.esh i{color:#3f2b03;background:linear-gradient(#ffdf7a,#e0a21c)}
 .t2.sin button{font-size:1.1875rem;font-weight:700;color:#d9b98c;text-shadow:0 -1px 0 rgb(0 0 0/.7)}.t2.sin .ya{color:#ffe3b3}
 .or-tipos .ic{filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .or-ing{margin-top:14px}
@@ -42,7 +46,7 @@ const CSS = `
 /* Sin efectivo se ve el forro de la billetera, vacío. */
 const FORRO = '<div class="or-forro"><span><b>Efectivo</b>No llevas nada encima</span><b>$0</b></div>';
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--no-proxy-server'] });
-async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], forma = 1) {
+async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta, faltan = 30], forma = 1) {
   const c = await nav.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block' });
   const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERROR', rotulo, e.message));
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: 'intermedio', tema },
@@ -52,7 +56,7 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
   /* Se abre la que se pide y se cierra lo demás. */
   await p.evaluate((a) => document.querySelectorAll('#sec-tesoreria .cuenta-card').forEach((x) => { if (x.dataset.id === a && !x.classList.contains('cuenta-card--abierta')) x.querySelector('.list-item__detalle').click(); }), abre);
   await p.waitForTimeout(500);
-  await p.evaluate(async ([css, bil, v, a, total, forma, IC]) => {
+  await p.evaluate(async ([css, bil, v, a, total, forma, IC, faltan]) => {
     document.querySelectorAll('.cuenta-card--abierta').forEach((x) => { if (x.dataset.id !== a) x.classList.remove('cuenta-card--abierta'); });
     await (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar('mis');
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
@@ -61,13 +65,18 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
     s.querySelector('.hero-tesoreria__valor').textContent = total;
     cu.querySelector('.bols').before($(`<article class="tj or-bil${a === 'efectivo' ? ' lleno' : ''}">${bil}</article>`));
     const hoja = (m, d) => `<span class="ho"><i>${m}</i><strong>${d}</strong></span>`, ir = i('i-chevron-right', 'ch');
-    const arriba = `<span class="ren"><span class="t">Tu sueldo fijo</span><b class="v">$2.600.000</b>${ir}</span>`, abajo = '<span class="ren"><span class="k">Cada mes, el día 30</span><span class="k">Faltan 30 días</span></span>';
-    const lado = (m, d, l, k) => hoja(m, d).replace('"ho"', `"ho l${l} ${k}"`);
-    const num = (d, x, y, g, e, o) => `<span class="n" style="transform:translate(${x}px,${y}px) rotate(${g}deg);font-size:${e}rem;opacity:${o}">${d}</span>`;
+    const cuanto = faltan > 1 ? `Te llega en ${faltan} días` : faltan ? 'Te llega mañana' : 'Te llega hoy';
+    const arriba = `<span class="ren"><span class="t">Tu sueldo fijo</span><b class="v">$2.600.000</b>${ir}</span>`, abajo = `<span class="ren"><span class="cu">${cuanto}</span><span class="k">Cada mes, el día 30</span></span>`;
+    /* n: días desde el sueldo, que cae el sábado 30 de enero de 2027. */
+    const dia = (n) => { const d = new Date(2027, 0, 30 + n); return [['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'][d.getDay()], d.getDate()]; };
+    const suelto = (n, k = '') => { const [a, d] = dia(n), h = n === -faltan; return `<span class="dsu ${h ? 'hoy' : ''} ${k}">${h ? 'hoy' : a}<b>${d}</b></span>`; };
+    const paga = faltan ? hoja('SÁB', 30) : hoja('HOY', 30).replace('"ho"', '"ho esh"');
+    const rango = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, k) => a + k);
+    const lejos = faltan > 5, paso = faltan ? Math.min(62, 258 / faltan) : 0;
     const FIJO = {
-      1: `<span class="fila f1">${lado('ENE', 27, 3, 'iz')}${lado('ENE', 28, 2, 'iz')}${lado('ENE', 29, 1, 'iz')}${hoja('ENE', 30)}${lado('ENE', 31, 1, 'de')}${lado('FEB', 1, 2, 'de')}${lado('FEB', 2, 3, 'de')}</span>`,
-      2: `<span class="fila f2"><svg viewBox="0 0 370 98" preserveAspectRatio="none"><path d="M0 92Q185 20 370 92" fill="none" stroke="var(--fk-text-primary)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/></svg>${num(27, -156, 12, -17, 1.0625, 0.55)}${num(28, -113, -3, -12, 1.25, 0.8)}${num(29, -66, -14, -7, 1.5, 1)}${hoja('ENE', 30)}${num(31, 66, -14, 7, 1.5, 1)}${num(1, 113, -3, 12, 1.25, 0.8)}${num(2, 156, 12, 17, 1.0625, 0.55)}</span>`,
-      3: `<span class="fila f3">${[['mié', 27], ['jue', 28], ['vie', 29]].map(([a, d]) => `<span class="dd">${a}<b>${d}</b></span>`).join('')}${hoja('SÁB', 30)}${[['dom', 31], ['lun', 1], ['mar', 2]].map(([a, d]) => `<span class="dd">${a}<b>${d}</b></span>`).join('')}</span>`,
+      1: `<span class="fila f1">${lejos ? `${[0, 1, 2].map((k) => suelto(k - faltan)).join('')}<span class="pts"></span>${suelto(-1)}` : rango(-faltan, -1).map((n) => suelto(n)).join('')}${paga}${lejos ? '' : rango(1, 5 - faltan).map((n) => suelto(n, 'tr')).join('')}</span>`,
+      2: `<span class="fila f2">${rango(0, faltan).map((k) => { const fin = k === faltan, h = !k && !fin, [a, d] = dia(k - faltan); return (fin ? paga : hoja(h ? 'HOY' : a.toUpperCase(), d)).replace('class="ho', `style="z-index:${fin ? 99 : 60 - k};transform:translateX(${k * paso}px)${fin || h ? '' : ' scale(.94)'}" class="${fin ? 'fin' : h ? 'hy' : paso < 40 ? 'm' : ''} ho`); }).join('')}</span>`,
+      3: `<span class="fila f3">${rango(-3, -1).map((n) => suelto(n)).join('')}${paga}${rango(1, 3).map((n) => suelto(n)).join('')}</span>`,
     };
     const arch = `<div class="or-arch"><span>1 cuenta archivada</span>${i('i-chevron-right', 'ch')}</div>`;
     const hero = document.getElementById('tesoreria-hero');
@@ -87,16 +96,17 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
       ta.remove(); cu.after(caja); caja.innerHTML = `<div class="or-ing"><button class="su">${arriba}${FIJO[forma]}${abajo}</button></div>${arch}`; }
     if (v === 'prestado') { linea(cuadros(par, 1), P); cu.remove(); }
     scrollTo(0, 0);
-  }, [CSS, efectivo ? billete(efectivo, abre === 'efectivo') : FORRO, vista, abre, `$${(2370000 + efectivo).toLocaleString('es-CO')}`, forma, [icono(PAREJAS[0].ahorros), icono(PAREJAS[0].corrientes)]]);
+  }, [CSS, efectivo ? billete(efectivo, abre === 'efectivo') : FORRO, vista, abre, `$${(2370000 + efectivo).toLocaleString('es-CO')}`, forma, [icono(PAREJAS[0].ahorros), icono(PAREJAS[0].corrientes)], faltan]);
   await p.waitForTimeout(400);
   const src = `data:image/png;base64,${(await p.screenshot(corta ? { clip: await p.evaluate(() => { const a = document.querySelector('.or-bil').getBoundingClientRect(), b = document.querySelector('.bols').getBoundingClientRect(); return { x: 0, y: a.top - 62, width: 393, height: b.bottom - a.top + 74 }; }) } : undefined)).toString('base64')}`; await c.close(); return { rotulo, src };
 }
-const SUELDO = [['De día', 'light', 'mio'], ['Corrientes', 'light', 'corriente'], ['De noche', 'dark', 'mio']];
+const cuando = (r, tema, n) => [r, tema, 'mio', '', 80000, false, n];
+const SUELDO = [cuando('Falta un mes', 'light', 30), cuando('Faltan 3 días', 'light', 3), cuando('El mismo día', 'light', 0), cuando('De noche', 'dark', 30)];
 const OPC = {
   billete: ['El billete de la orquídea', 'El mismo, guardado y afuera', [['Guardado', 'light', 'mio'], ['Afuera', 'light', 'mio', 'efectivo'], ['Afuera, de noche', 'dark', 'mio', 'efectivo']], true],
-  'sueldo-1': ['1. Las hojas del almanaque', 'Los demás días son hojas de papel, detrás de la del sueldo', SUELDO, false, true],
-  'sueldo-2': ['2. La rueda de los días', 'Los días giran, sin cuadros, y el del sueldo queda arriba', SUELDO],
-  'sueldo-3': ['3. La semana en que llega', 'Dice qué día cae: esta vez, un sábado', SUELDO],
+  'sueldo-1': ['1. El sueldo se acerca a hoy', 'La fila empieza en hoy. En la última semana, la hoja se corre un puesto cada día', SUELDO, false, true],
+  'sueldo-2': ['2. Las hojas que faltan', 'Una hoja por cada día entre hoy y tu sueldo. Cada día queda una menos', SUELDO],
+  'sueldo-3': ['3. Como la escogiste', 'El 30 siempre en el centro. Solo cambia la frase, y hoy aparece al final', SUELDO],
   credito: ['Lo tuyo y Crédito', 'Con el ícono de la derecha en el borde', [['Lo tuyo', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['De noche', 'dark', 'prestado', 't1']]],
 };
 const solo = (process.env.FK_SOLO ?? '').split(',').filter(Boolean);

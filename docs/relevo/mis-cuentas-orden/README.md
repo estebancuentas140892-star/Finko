@@ -31,7 +31,7 @@ El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la
 **Falta escoger:**
 
 1. **Los íconos de Ahorros y Corrientes.** Nada de guardar: es la cuenta de todos los días. Descartó marranito, moneda, libreta, mata, mochila tejida, tienda, celular y tarjeta débito. Ahora: sin íconos, con el nombre grabado en el cuero (recomendada), el recibo del cajero o el sombrero vueltiao ([`iconos.mjs`](iconos.mjs)).
-2. **El sueldo.** Escogió el 30 entre los demás días (2026-12-31): "novedosa, diferente y se separa bien del resto", pero no lo convence del todo. Va **sin cuadro:** nada debe parecer un cuadro pegado. Ahora, sin los cuadritos grises y con el valor junto al título: las hojas del almanaque (recomendada), la rueda de los días o la semana en que llega. Descartó el sobre verde, el bolsillo, el monedero, el azul, el camino del mes, los próximos tres, y el cuadro blanco.
+2. **El sueldo.** "Hasta el momento, este" (2026-12-31): cada día con su nombre, sin cuadros, el del sueldo en una hoja de almanaque y el valor junto a "Tu sueldo fijo". Pidió que **se entienda que el sueldo se acerca.** Ahora, con "Te llega en 30 días": la fila empieza en hoy y la hoja se acerca (recomendada), una hoja por cada día que falta, o el 30 siempre en el centro. Descartó el sobre verde, el bolsillo, el monedero, el azul, el camino del mes, los próximos tres, y el cuadro blanco.
 
 **Falta su visto** de los cinco billetes.
 
