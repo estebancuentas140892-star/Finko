@@ -56,6 +56,8 @@ Pedido por Esteban el 2026-12-31. **Falta su visto.** Dibujo: `pantallas.js`, ve
 Pedido por Esteban el 2026-12-31: consultar qué día le pagaron y guardar la foto de la consignación. Dibujo: `LLEGO` en `orden.js` y ventanas `H-*`; en el lienzo, `Q-llego`. **Falta su visto.**
 
 - **Escogido:** un bolsillo más, "Me llegó". Adentro, **semana por semana**, como la fila del sueldo: cada día de pago lleva sus billetes y el día sin pagos, ninguno. Debajo, los pagos **por renglones, sin cuadro**, con el día a la izquierda.
+- **La cámara es un sticker** en su propia columna, pegada al borde derecho: el valor crece hacia la izquierda y nunca la mueve. Sin fotos en la semana, esa columna no sale (Esteban, 2026-12-31).
+- **La línea de hoy,** de día en dorado oscuro (`#a86a00` a `#8f5600`) y más gruesa, porque el dorado claro no se notaba; de noche, el dorado de siempre. Igual en la fila del sueldo.
 - Al tocar "Esta semana" se abre el mes; las flechas cambian de semana o de mes. Al tocar un día queda solo lo de ese día.
 - **Descartado:** la lista blanca debajo del sueldo (parecía del ingreso fijo), el recibo largo (parecía una sola factura y obligaba a deslizar), el calendario en caja blanca, de cuero, de pared o cosido, las fichas blancas, un día a la vez, los recibos cortos, el billete con el signo y el día dentro del billete.
 - Para quien se rebusca, y para quien tiene sueldo y un extra. Se llena solo con el + y el sueldo confirmado; no se anota dos veces. Movimientos lee lo mismo.
