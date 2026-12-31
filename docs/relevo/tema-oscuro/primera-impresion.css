@@ -1,5 +1,5 @@
 /* Primera impresion: letra, separacion, los lugares en Inicio y el celular acostado (Esteban, 2026-12-31).
-   La separacion es solo espacio y dos curvas: sin linea, filo, sombra ni resplandor (405 D3).
+   La separacion de 9 px queda solo acostado; parado va sin espacio y con sombra suave: ../franjas/ventanas.css y capas.js (405 D3).
    De noche va antes el bloque "noche". Se pone sobre la rama del PR 309. */
 body.light-theme{--fk-teclas-hueco:var(--fondo);--fk-saludo-hueco:#8cc08f;--fk-teclas-separa:#8cc08f;--fk-saludo-flota:none;--fk-saludo-abajo-luz:none;
 --fk-teclas-luz:inset 0 2px 0 #fff,0 -3px 11px rgb(13 60 44/.24);--fk-tecla-serena:#fff;--fk-tecla-loma:linear-gradient(165deg,#dcebdf,#cbe2d2 50%,#b5d2bf);--fk-tecla-borde:inset 0 1.5px 0 #fff,inset 0 -2.5px 0 rgb(13 74 56/.13),0 1px 2px rgb(13 60 44/.2),0 5px 10px -2px rgb(13 60 44/.32)}

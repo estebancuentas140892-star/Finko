@@ -63,7 +63,7 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 ## 5. Cómo se ve
 
-**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande, paisaje, lugares sin casilla, solo su logo; pocas palabras.
+**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande, paisaje, lugares solo con su logo; pocas palabras.
 
 **Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). Un dibujo puede tener otro color de noche.
 
@@ -82,10 +82,10 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Claro:** [crema con durazno, y tarjetas de marfil](DECISIONS/406-el-fondo-de-dia.md), sin gris ni negro. El papel, solo la factura.
 - **Oscuro:** [azul de fondo, piedra en tarjetas](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
 - **Teclas** sueltas, sin caja (405 D12).
-- **Separación** (405 D3), en la primera vez, Registrar y teclado: espacio y curvas, sin línea ni filo.
+- **Sin línea arriba de lo de abajo** (405 D3): parado, curvo sobre el paisaje, con sombra suave; acostado, 9 px.
 - **Todo flota:** relieve, brillo, sombra; contorno, solo foco.
 - **Logos** en su metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
-- **Tino:** lo último de cada ventana. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. Siempre del mismo color. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
+- **Tino:** lo último de cada ventana. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. **Mejorar uno es mejorarlos todos:** color, cara y objetos. [Lo dibuja el usuario](relevo/dibujos-de-tino.md), no Claude.
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
 
 ---
