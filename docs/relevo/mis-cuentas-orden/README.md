@@ -51,6 +51,7 @@ Pedido por Esteban el 2026-12-31. **Falta su visto.** Dibujo: `pantallas.js`, ve
 
 Pedido por Esteban el 2026-12-31: consultar qué día le pagaron y guardar la foto de la consignación. **Falta que escoja** cómo se ve en la sección (`llegado()` en `orden.js`: día por día, los últimos o barras) y su visto al historial (ventanas `H-*`).
 
+- **Descartado, 2026-12-31:** la lista blanca debajo del sueldo. Parecía parte del ingreso fijo y no iba con el jean ni el cuero. Falta que escoja entre un tercer bolsillo, "Me llegó", una carpeta de cuero y un bolsillo abajo (`est` en `llegado()`).
 - Para quien se rebusca, y para quien tiene sueldo y un extra. Se llena solo con el + y el sueldo confirmado; no se anota dos veces. Movimientos lee lo mismo.
 - Busca por quién pagó o por qué, en todos los meses, y suma lo encontrado. Una cámara señala los que tienen foto.
 - Cada ingreso abre su factura, con "Agregar la foto". Usa el almacén de documentos del teléfono (ADR 232) y lo planeado en el PR 122 (ADR 296): la foto no va a la nube ni a la copia de seguridad.
