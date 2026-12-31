@@ -8,7 +8,7 @@
 
 - **Objetivo**       : que Finko se vea moderno sin perder rapidez ni contraste.
 - **Estado actual**  : aplicado bajo 1024 px. La portada, la letra, las tarjetas y la barra, en todas las secciones; por dentro, en Inicio, Gastos, Más, Buscar, Registrar y Primer uso.
-- **Verificado contra**: OSC.1 (2026-12-31, SW v1195).
+- **Verificado contra**: ASP.21 (2026-12-31, SW v1196).
 
 **Dónde vive**
 
@@ -58,6 +58,7 @@
 
 **Cambios realizados**
 
+- 2026-12-31 ASP.21 (ADR 406): el fondo de día pasa de verde claro a crema con durazno, y lo blanco a marfil.
 - 2026-12-31 OSC.1 (ADR 405): el tema oscuro "Azul y piedra".
 - 2026-12-27 ASP.20 (ADR 360): fondo verde claro parejo (`--fondo` en `styles/claro.css`), plata sin filo, sello sobre metal y el fondo en una línea que compara.
 - 2026-12-27 CON.4 (ADR 371): la línea del fondo usa los colores de "Por qué te lo decimos" (`--cons-*`); sobre un botón va en su placa.

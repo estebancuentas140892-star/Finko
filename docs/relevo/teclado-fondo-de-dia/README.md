@@ -16,7 +16,7 @@
 - **Sin dorado,** ni en el borde ni en las teclas. La separación `#a9d3a0` se queda.
 - **El mismo fondo va en toda la app** ([ADR 406](../../DECISIONS/406-el-fondo-de-dia.md)). De noche no cambia nada.
 
-Reemplaza también la crema `#e2dac6`, que estuvo escrita aquí unos minutos. Es escogido, no aprobado: falta su visto en el lienzo.
+Reemplaza también la crema `#e2dac6`, que estuvo escrita aquí unos minutos. En la app desde el SW v1196: el fondo y las teclas de hoy. La distribución nueva llega con los PR 308 y 309.
 
 ```css
 --fk-teclas-hueco: var(--grano), linear-gradient(180deg, #e8cfad, #eed8ba 70%);
@@ -34,6 +34,6 @@ En la de Carlos Mario son `--fk-kp-fondo`, `--fk-kp-luz`, `--fk-kp-tecla`, `--fk
 ## Qué sigue
 
 1. Cambiarlo en el lienzo, en las pantallas de día con teclas: las cuentas de Astrid (PR 309) y de Carlos Mario (PR 308 y 281), cada una en lo suyo.
-2. Corregir el ADR 401 D2 y el 394 D29, y publicarlo con lo de esos PR, ya aprobado.
+2. Corregir el ADR 401 D2 y el 394 D29: los valores ya están en `styles/claro.css`.
 
 **Sin probar:** solo se vio "Dime cuánto hay" a 393 px. Faltan los demás celulares, el código familiar, Registrar y el contraste con `teclado-colores.test.js`.

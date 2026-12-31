@@ -163,12 +163,12 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
   });
 });
 
-// ADR 360: el fondo del tema claro. Los textos llegan a 7:1, también donde un
+// ADR 360 y 406: el fondo del tema claro. Los textos llegan a 7:1, también donde un
 // cuadro proyecta su sombra.
 describe('el fondo del tema claro', () => {
   const hoja = css('claro.css');
   const color = (id) => rgb(hoja.match(new RegExp(`--fk-${id}: (#[0-9a-f]{6})`))[1]);
-  const enSombra = velo('rgba(13, 60, 44, 0.16)', color('ini-papel'));
+  const enSombra = velo('rgba(74, 46, 13, 0.16)', color('ini-papel'));
   it.each(['text-primary', 'text-secondary', 'text-muted', 'ini-apoyo'])('--fk-%s se lee', (tinta) => {
     expect(contraste(color(tinta), enSombra)).toBeGreaterThanOrEqual(7);
   });

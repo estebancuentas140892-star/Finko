@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | el tema oscuro "Azul y piedra" (SW v1195) |
+| **Publicado** | el tema oscuro "Azul y piedra" y el fondo de día crema con durazno (SW v1196) |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros (PR 322 y 328). El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
 
@@ -114,7 +114,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los temas de toda la app (cuenta de Esteban)
-- **El fondo de día cambió para todos:** crema con durazno ([406](DECISIONS/406-el-fondo-de-dia.md)). Escogido, sin publicar: `styles/claro.css` de la rama `claude/project-thread-c3kyib`.
+- **Fondo de día,** en la app ([406](DECISIONS/406-el-fondo-de-dia.md), SW v1196). **Al traer `main`,** se queda su `styles/claro.css`.
 - Oscuro, en la app ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### Mis cuentas (cuenta de Esteban)
