@@ -117,7 +117,7 @@ const FILAS = [
     ['H-foto', 'Toca la foto', 'Se ve completa. Se puede descargar o quitar.', { v: 'cuentas', llega: { op: 1 } }],
     ['H-todo', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', llega: { op: 1 }, w: 320, h: 640 }]]],
   ['prueba3', 'Con el historial', [false, true].flatMap((fijo) => [852, 1110].map((h) => ['mis', '', '', { v: 'cuentas', h, llega: { op: 1, fijo, hist: true } }]))],
-  ['prueba4', 'Tonos', ['#e2dac6', '#d2cab7', '#c1baa9', '#b0aa9a'].map((tono) => ['mis', '', '', { v: 'cuentas', h: 1110, llega: { op: 1, fijo: true, hist: true, tono } }])],
+  ['prueba4', 'Tonos', ['#e2dac6', '#d2cab7', '#5b5850'].map((tono) => ['mis', '', '', { v: 'cuentas', h: 1110, llega: { op: 1, fijo: true, hist: true, tono } }])],
   ['prueba2', 'El historial', [['L-mes', '', '', { v: 'cuentas', llega: { op: 1 } }], ['L-fijo', '', '', { v: 'cuentas', llega: { op: 1, fijo: true } }]]],
   ['dos', 'Tiene dos ingresos fijos', [
     ['mis', 'Da clases y tiene un sueldo', 'La correa muestra el que llega primero. El otro, en una línea.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],

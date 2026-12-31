@@ -146,7 +146,7 @@ function llegado({ op = 1, fijo = false, hist = false }) {
 
 /** Acomoda la sección. `vista`: 'cuentas' o 'credito'. Sin efectivo se ve el forro de la billetera, vacío. */
 export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, vacia = false, avanzado = false, llega = null } = {}) {
-  if (llega?.tono) document.head.append(nodo(`<style>${CSS.match(/body\.light-theme\.light-theme:not\(\.kid\)\{.*\}/)[0].replaceAll('#e2dac6', llega.tono)}</style>`)); // para comparar fondos
+  if (llega?.tono) document.head.append(nodo(`<style>${CSS.match(/body\.light-theme\.light-theme:not\(\.kid\)\{.*\}/)[0].replaceAll('#e2dac6', llega.tono)}${llega.tono === '#5b5850' ? 'body.light-theme.light-theme:not(.kid){--fondo:var(--grano),#5b5850}body.light-theme.light-theme:not(.kid) :is(.su .dias,.su>.ren:not(.correa),.hs-t){color:#fff3df}.pts{filter:invert(1)}' : ''}</style>`)); // para comparar fondos
   const s = document.getElementById('sec-tesoreria'), hero = document.getElementById('tesoreria-hero');
   const caja = (k) => s.querySelector(`.tj.${k}`)?.closest('.zz-caja');
   const cu = caja('cuenta'), ta = caja('credito'), cuentas = S.cuentas.filter((c) => c.activa), tarjetas = [...s.querySelectorAll('.tj.credito')];
