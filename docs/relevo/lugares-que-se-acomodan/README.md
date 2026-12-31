@@ -21,6 +21,8 @@ Imágenes: [los cuatro tamaños](lugares-cuatro-tamanos.webp), [Inicio en los de
 
 Escogido entre tres. Reemplaza las casillas claras. **En el lienzo; falta en la app.** Imagen: [la referencia](../../aprobado/la-referencia.jpg).
 
+**Acostado, de día** (Esteban, 2026-12-31): entre el paisaje y el fondo crema va la franja verde, nunca una línea suelta. El fondo de día (`claro.css`, PR 322) pinta el `.pu-cuadro` completo y la tapa: acostado, el cuadro va sin fondo y `var(--fondo)` pasa a su `::before`, que es la mitad curva.
+
 - **Dónde:** los seis lugares, la lista de "Otro lugar", los que faltan por poner e Inicio sin cuentas.
 - **Cómo:** sin fondo, borde ni sombra. Solo el logo y, debajo, su nombre.
 - **Tamaño del logo:** el alto de la casilla menos 38 px, 74 px como máximo. Da 74 en 393 y 430; 70 en 360x780; 55 en 360x640 y 49 en 320x568. En la fila corta de los que faltan, el de hoy.
