@@ -71,6 +71,13 @@ Lo pidió Esteban el 2026-12-30: preguntarlo al crear la cuenta, porque casi sie
 | Gasté, Pagar y Transferir | si no alcanza, antes de guardar dice cuánto sale del sobregiro y pide confirmar |
 | Movimientos | el gasto va completo, y dice qué parte fue prestada |
 
+**Dibujado el 2026-12-31, falta su visto** (lienzo, "El sobregiro en las demás pantallas"):
+
+- Al gastar de más, el botón lleno es otra cuenta donde sí alcance; "Usar el sobregiro" va de segundo, porque endeuda. Si en ninguna alcanza, sale solo el sobregiro.
+- Ni con el sobregiro alcanza: dice cuánto falta y no deja seguir.
+- En Deudas no lleva cuotas ni fecha: "Se paga con lo próximo que entre". En Inicio y en su detalle, "Pasar dinero" abre Transferir hacia esa cuenta.
+- Al entrar dinero dice cuánto pagó del sobregiro y cuánto queda. Se puede deshacer.
+
 ## 5. El dibujo
 
 ![Ahorros y corriente](../../aprobado/mis-cuentas-ahorros-y-corriente.jpg)

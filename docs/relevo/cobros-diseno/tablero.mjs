@@ -77,6 +77,18 @@ const FILAS = [
     ['A--corriente', 'Celular muy pequeño', 'La lista completa cabe.', { corriente: {}, w: 320, h: 568 }],
     ['A-cajero-mas', 'Celular muy pequeño, saber más', 'El texto más largo.', { w: 320, h: 568 }],
     ['A-enviar', 'Letra al 130 %', 'Nada se corta.', { letra: 130 }]]],
+  ['sobre', 'Usar el sobregiro', [
+    ['S-usar', 'Gasta más de lo que tiene', 'Finko muestra cuánto le prestaría el banco y si le alcanza en otra cuenta. No guarda nada hasta que escoja.', { corriente: { saldo: 40000 } }],
+    ['S-pasa', 'Ni con el sobregiro alcanza', 'Dice cuánto falta y no deja pasar de ese máximo.', { corriente: { saldo: 40000 } }],
+    ['S-inicio', 'Lo debe', 'Inicio se lo recuerda. Mira solo el aviso: lo demás es la app de hoy.', { corriente: { saldo: 0, usado: 80000 } }],
+    ['S-deudas', 'Abre Deudas', 'El sobregiro sale solo en su lista. Mira solo ese renglón.', { corriente: { saldo: 0, usado: 80000 } }],
+    ['S-detalle', 'Toca el sobregiro', 'Cuánto debe, cuánto le queda y cómo pagarlo.', { corriente: { saldo: 0, usado: 80000 } }],
+    ['S-entra', 'Le entra dinero a esa cuenta', 'Primero paga el sobregiro. Lo que sobra es suyo.', { corriente: { saldo: 420000 } }]]],
+  ['sobre2', 'Usar el sobregiro, en otros celulares', [
+    ['S-usar', 'Celular muy pequeño', 'Los dos botones se ven sin deslizar.', { corriente: { saldo: 40000 }, w: 320, h: 568 }],
+    ['S-inicio', 'Celular pequeño', 'El aviso no se corta.', { corriente: { saldo: 0, usado: 80000 }, w: 360, h: 740 }],
+    ['S-deudas', 'Celular muy pequeño, en Deudas', 'El nombre y el valor caben.', { corriente: { saldo: 0, usado: 80000 }, w: 320, h: 640 }],
+    ['S-detalle', 'Letra al 130 %', 'Nada se corta.', { corriente: { saldo: 0, usado: 80000 }, letra: 130 }]]],
   ['crear', 'Lo que se pregunta al crear una cuenta', [
     ['recibe', '¿Aquí le pagan?', 'Si dice que sí, al guardar Finko le ofrece anotar ese ingreso.', { cerrada: true }],
     ['exenta', 'Si es de ahorros', 'Tres respuestas y ninguna viene puesta. La ayuda sale si dijo que ahí le pagan.', { cerrada: true }],
@@ -141,8 +153,12 @@ const TABLEROS = [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
     ['El aviso solo se ve en Inicio.', 'Con la app cerrada, Finko no puede avisar.'], ['Los íconos de Pagar deuda y Ver compras son propuesta.', 'También, que una tarjeta vencida lo diga en rojo sobre blanco.']] },
   { archivo: 'Q-cuentas.dc.html', orden: ['oscuro', 'claro'], titulo: 'Tus cuentas y tu llave', filas: ['cuentas', 'cobra', 'cobra2', 'crear', 'llave'], encontre: [
-    ['El sobregiro toca otras partes.', 'Lo que deba sale solo en Deudas, Inicio lo recuerda y, antes de gastar, Finko pide confirmar. Es propuesta y se dibuja aparte.'],
     ['Los cobros de la cuenta son ejemplos.', 'Las cifras son inventadas. Cada banco cobra distinto y según el plan, así que Finko explica y no pone un valor.']] },
+  /* Aparte: el lienzo solo dibuja 8.000 de alto por cuadro. */
+  { archivo: 'Q-sobregiro.dc.html', orden: ['oscuro', 'claro'], titulo: 'El sobregiro en las demás pantallas', filas: ['sobre', 'sobre2'], encontre: [
+    ['Hoy Finko no deja gastar más de lo que hay.', 'Esto solo cambia en una cuenta corriente con sobregiro. Las demás siguen igual.'],
+    ['El botón verde es la otra cuenta.', 'Usar el sobregiro endeuda, así que va de segundo.'],
+    ['Finko no dice cuánto cobra.', 'Cada banco pone sus intereses. La persona los anota si se los cobran.']] },
   { archivo: 'Q-cobros.dc.html', titulo: 'Los cobros de la tarjeta', filas: ['palabras', 'cuota', 'cobros', 'mas', 'otros'], encontre: [
     ['El ícono del seguro es provisional.', 'La sombrilla se cambia por el que escojas entre varias ideas.'],
     ['Se sugiere lo que cambia rara vez.', 'La cuota de manejo, con su fecha, y la persona confirma. En los bancos sin valor comprobado, ella la escribe.'],
@@ -161,24 +177,36 @@ const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregir
 async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
+  const S = id[0] === 'S' && id !== 'S-entra', deudaS = ['S-inicio', 'S-deudas', 'S-detalle'].includes(id);
   const conLlave = (i) => (i === cuenta && llaves ? { datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Correo', valor: 'laura@ejemplo.com' }, { tipo: 'Alfanumérica', valor: '@laura123' }].slice(0, llaves) } } : {});
   await sembrar(p, estadoBase({ config: { nombre: 'Laura', nivel: id === 'V' ? 'avanzado' : nivel, tema },
     cuentas: [{ id: 'c1', nombre: 'Nequi', banco: 'Nequi', tipo: 'billetera', saldo: 420000, activa: true, ...conLlave(0) }, ...(corriente ? [{ id: 'c3', nombre: 'Banco de Bogotá', banco: 'Banco de Bogotá', tipo: 'Corriente', saldo: 860000, activa: true, sinCuotaManejo: true, sobregiro: 500000, ...corriente, ...conLlave(1) }] : []), { id: 'c2', nombre: 'Bancolombia', banco: 'Bancolombia', tipo: 'Ahorros', saldo: 1350000, activa: true, sinCuotaManejo: true, exenta4x1000: gmf, recibe, ...conLlave(corriente ? 2 : 1) }],
-    compromisos: sinTarjetas ? [] : [...(bancos ? [['t3', 'Davivienda', 3000000, 85000, 620000], ['t4', 'Banco de Bogotá', 5000000, 310000, 2150000]].map(([i, b, cupoTotal, v, saldoTotal]) => ({ id: i, tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: b, acreedor: b, cupoTotal, saldoTotal, valorCuota: v, cuotaMensual: v, monto: v, diaPago: 12, diaCorte: 22, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-12-20' })) : []), ...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : corte, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
-    gastos: vencida ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: id === 'ini' ? '2026-12-02' : '2026-12-10', cuentaId: 'c2' }] }));
-  const ini = id === 'ini';
-  await p.goto(`${servidor.url}/#${ini ? 'dashboard' : 'tesoreria'}`);
-  await p.waitForSelector(ini ? '.gru-cosa' : '#sec-tesoreria.active');
+    compromisos: S ? (deudaS ? [{ id: 'sg', tipo: 'deuda', subtipo: 'entidad', categoria: 'Libre inversión', descripcion: 'Sobregiro Banco de Bogotá', acreedor: 'Banco de Bogotá', montoTotal: 80000, saldoTotal: 80000, valorCuota: 80000, cuotaMensual: 80000, monto: 80000, diaPago: 2, frecuencia: 'Mensual', activo: true, tasa: 0, fechaCreacion: '2026-12-20' }] : []) : sinTarjetas ? [] : [...(bancos ? [['t3', 'Davivienda', 3000000, 85000, 620000], ['t4', 'Banco de Bogotá', 5000000, 310000, 2150000]].map(([i, b, cupoTotal, v, saldoTotal]) => ({ id: i, tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: b, acreedor: b, cupoTotal, saldoTotal, valorCuota: v, cuotaMensual: v, monto: v, diaPago: 12, diaCorte: 22, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-12-20' })) : []), ...(dos ? [{ id: 't2', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Bancolombia viajes', acreedor: 'Bancolombia', cupoTotal: 2000000, saldoTotal: 350000, valorCuota: 80000, monto: 80000, diaPago: 15, diaCorte: 25, frecuencia: 'Mensual', activo: true, tasa: 2.1 }] : []), { id: 't1', tipo: 'deuda', subtipo: 'entidad', categoria: 'Tarjeta de crédito', descripcion: 'Tarjeta Bancolombia', acreedor: 'Bancolombia', cupoTotal: 4000000, saldoTotal: 710000, valorCuota: 162000, cuotaMensual: 162000, monto: 162000, diaPago: id === 'ini' ? 2 : vencida ? 15 : 10, diaCorte: vencida ? 25 : corte, frecuencia: 'Mensual', activo: true, tasa: 2.1, fechaCreacion: '2026-11-25', ...(cuota === null ? {} : { cuotaManejo: cuota }) }],
+    gastos: vencida || S ? [] : [{ id: 'pg', compromisoId: 't1', categoria: 'Deudas', descripcion: 'Tarjeta Bancolombia', monto: 162000, fecha: id === 'ini' ? '2026-12-02' : '2026-12-10', cuentaId: 'c2' }] }));
+  const ini = id === 'ini' || id === 'S-inicio';
+  await p.goto(`${servidor.url}/#${ini ? 'dashboard' : deudaS ? 'deudas' : S ? 'gast' : 'tesoreria'}`);
+  await p.waitForSelector(ini ? '.gru-cosa' : deudaS ? '#sec-compromisos.active #lista-compromisos' : S ? '#sec-gast.active' : '#sec-tesoreria.active');
   if (NOCHE && tema === 'dark') await p.addStyleTag({ content: NOCHE });
   if (letra > 100) await p.addStyleTag({ content: `html{font-size:${letra}%!important}` });
   await p.waitForTimeout(900);
-  if (ini) await p.evaluate(async () => (await import('/docs/relevo/cobros-diseno/pantallas.js')).avisar());
+  if (S && !deudaS) {
+    await p.click('.nav-item--registrar');
+    await p.click('.ent [data-action="apunte-escribir"]');
+    for (const t of [...(id === 'S-usar' ? '120' : '700'), '000']) await p.click(`#mano-teclas [data-tecla="${t}"]`);
+    await p.click('#mano-pie button');
+    await p.click('.preg-rejilla [data-valor="Restaurantes"]');
+    await p.waitForTimeout(500);
+    await p.locator('#modal-mano button:visible', { hasText: 'Banco de Bogotá' }).last().click();
+    await p.waitForTimeout(400);
+  }
+  if (S) await p.evaluate(async (i) => { const m = await import('/docs/relevo/cobros-diseno/pantallas.js'); if (i === 'S-inicio') m.avisarSobregiro(); if (i === 'S-deudas' || i === 'S-detalle') m.enDeudas(); if (i !== 'S-inicio' && i !== 'S-deudas') await m.encima(i); }, id);
+  else if (ini) await p.evaluate(async () => (await import('/docs/relevo/cobros-diseno/pantallas.js')).avisar());
   else if (cuenta >= 0) await p.evaluate((i) => { const a = document.querySelectorAll('.cuenta-card:not(.cuenta-card--tarjeta)')[i]; if (!a.classList.contains('cuenta-card--abierta')) a.querySelector('.list-item__detalle').click(); }, cuenta);
   else if (v) await p.evaluate(() => document.querySelectorAll('.cuenta-card--abierta').forEach((x) => x.classList.remove('cuenta-card--abierta')));
   else if (!cerrada) await p.evaluate((i) => document.querySelectorAll('.cuenta-card--tarjeta .list-item__detalle')[i].click(), abre);
   await p.waitForTimeout(600);
   if (!vence) await p.evaluate(() => { document.documentElement.dataset.sinVence = '1'; });
-  if (!ini) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || id[0] === 'A' || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas }]);
+  if (!ini && !S) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || id[0] === 'A' || id[0] === 'S' || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas }]);
   if (baja) await p.evaluate(() => { const b = [...document.querySelectorAll('.bols')].at(-1); b.style.scrollMarginBottom = '130px'; b.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (cara) await p.evaluate(() => document.querySelector('.tj-bot button:last-child').click());
   if (id === 'otro') await p.evaluate(() => document.querySelector('.tj .cuenta-card__pide').click());

@@ -171,18 +171,42 @@ export function pantalla(id) {
   if (op === 'C' && !paso) return { t: c.id === 'seguro' ? 'Si te pasa algo grave' : ({ manejo: 'Si no usas la tarjeta', interes: 'Si pagas a cuotas', moneda: 'Si compras en dólares', avance: 'Si pasas dinero a tu cuenta' })[c.id], s: `Se llama: ${c.id === 'avance' ? 'avance' : c.id === 'moneda' ? 'comisión por compra en otra moneda' : c.n.toLowerCase()}`, atras: 'C',
     c: `<p class="zz-t" style="margin:0 6px 2px">${c.una}</p><p class="zz-rot">Ejemplo</p>${suma(c)}`, p: `${listo('C')}<button class="zz-solo" ${ir(`C-${cual}-mas`)}>Saber más</button>` };
   if (op === 'C') return { t: c.n, atras: `C-${cual}`, c: `<div class="zz-paso">${parr([...c.que, ...c.ojo])}</div>`, p: listo('C') };
+  if (op === 'S') return {
+    usar: { t: 'No te alcanza en esta cuenta', s: 'Banco de Bogotá, cuenta corriente', c: `${suma({ cuenta: [['Vas a gastar', '$120.000'], ['Tienes', '$40.000'], ['El banco te presta', '$80.000']] })}<p class="zz-t" style="margin:4px 6px 0">Ese préstamo es tu sobregiro. Casi siempre cobra intereses. En Nequi sí te alcanza.</p>`, p: `<button class="btn btn-primary" ${ir('mis')}>Pagar con Nequi</button><button class="zz-solo" ${ir('mis')}>Usar el sobregiro</button>` },
+    pasa: { t: 'No te alcanza en esta cuenta', s: 'Ni usando todo tu sobregiro', c: `${suma({ cuenta: [['Vas a gastar', '$700.000'], ['Tienes', '$40.000'], ['El banco te presta hasta', '$500.000'], ['Te faltan', '$160.000']] })}`, p: `<button class="btn btn-primary" ${ir('mis')}>Escoger otra cuenta</button><button class="zz-solo" ${ir('mis')}>Corregir el valor</button>` },
+    detalle: { t: 'Sobregiro', s: 'Banco de Bogotá, cuenta corriente', c: `${suma({ cuenta: [['El banco te presta hasta', '$500.000'], ['Te queda', '$420.000'], ['Debes', '$80.000']] })}<p class="zz-t" style="margin:4px 6px 0">Se paga con lo próximo que entre a esa cuenta. También puedes pasarle dinero ahora.</p>`, p: `<button class="btn btn-primary" ${ir('mis')}>Pasar dinero</button>` },
+    entra: { t: 'Ya no debes el sobregiro', s: 'Banco de Bogotá, cuenta corriente', c: `${suma({ cuenta: [['Te llegaron', '$500.000'], ['Pagaste del sobregiro', '$80.000'], ['Tienes', '$420.000']] })}<p class="zz-t" style="margin:4px 6px 0">Si el banco te cobró intereses, anótalos como un gasto.</p>`, p: `${listo()}<button class="zz-solo" ${ir('mis')}>Deshacer</button>` },
+  }[cual];
   if (op === 'V') return { t: 'Qué te puede cobrar', s: 'Con los valores de tu tarjeta', c: `<div class="zz-total"><span>Tenerla un año te cuesta</span><b>$454.800</b></div>${lista([['$32.900', 'Al mes'], ['2,1 %', 'Al mes. Lo escribiste tú'], ['3 %', 'De cada compra. Lo escribiste tú'], ['$10.000', 'Por cada uno. Lo escribiste tú'], ['$5.000', 'Al mes. Lo escribiste tú']].map(([v, s], i) => fila(COBROS[i], ['Cuota de manejo', 'Intereses', 'Otra moneda', 'Avance', 'Seguro de vida'][i], s, `C-${COBROS[i].id}`, `<span class="zz-va">${v}</span>`)).join(''))}<p class="zz-rot" style="margin-top:2px">Es la cuota más el seguro, por 12 meses. No cuenta intereses ni compras.</p>`, p: listo() };
 }
 
 /** El aviso en Inicio, montado sobre un pago pendiente: sale desde un mes antes de que venza la tarjeta. */
+const cambiar = (l) => { const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) for (const [a, b] of l) w.currentNode.data = w.currentNode.data.replace(a, b); };
 export function avisar() {
-  const w = document.createTreeWalker(document.body, 4);
-  while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace('TestUser', 'Laura').replace(/^T$/, 'L');
+  cambiar([['TestUser', 'Laura'], [/^T$/, 'L']]);
   const c = document.querySelector('.gru-cosa');
   c.querySelector('.gru-franja span').textContent = 'Vence el 31 de enero';
   c.querySelector('h3').textContent = 'Tu tarjeta Bancolombia está por vencer';
   c.querySelector('.gru-cosa__monto').outerHTML = '<p style="margin:10px 0 14px;font-size:1rem;line-height:1.4;text-wrap:balance;color:var(--fk-text-primary)">Pregúntale a tu banco cuándo te llega la nueva</p>';
   c.querySelector('.ini-boton').lastChild.data = 'Ya la tengo';
+}
+
+/** El sobregiro que debe, en Inicio: sobre el mismo aviso de un pago pendiente. */
+export function avisarSobregiro() {
+  cambiar([['TestUser', 'Laura'], [/^T$/, 'L']]);
+  const c = document.querySelector('.gru-cosa');
+  c.querySelector('.gru-franja span').textContent = 'Mientras lo debas';
+  c.querySelector('h3').textContent = 'Debes tu sobregiro de Banco de Bogotá';
+  c.querySelector('.gru-cosa__monto').insertAdjacentHTML('afterend', '<p style="margin:0;font-size:1rem;line-height:1.4;text-wrap:balance;color:var(--fk-text-primary)">Casi siempre cobra intereses hasta que lo pagues</p>');
+  c.querySelector('.ini-boton').lastChild.data = 'Pasar dinero';
+  c.querySelector('.ini-boton .icon')?.remove();
+}
+
+/** El sobregiro en la lista de Deudas: no tiene cuotas ni fecha. */
+export function enDeudas() {
+  cambiar([['$960.000', '$80.000'], [/^Terminas en .*/, 'Es tu sobregiro'], ['Si pagas tus cuotas a tiempo.', 'Se paga con lo próximo que entre a esa cuenta'], [/^Te quedan 12 cuotas$/, 'Se paga con lo próximo que entre']]);
+  [...document.querySelectorAll('#sec-compromisos .fijo-bloque')].find((b) => b.querySelector('h2')?.textContent === 'Este mes')?.remove();
+  document.querySelectorAll('#sec-compromisos .deu-barra').forEach((b) => b.remove());
 }
 
 const pide = (texto) => `<button type="button" class="cuenta-card__pide">${texto}</button>`;
@@ -251,13 +275,19 @@ function montar(S) {
 
 /** Pinta una pantalla sobre Mis cuentas. `mis` es la sección, con la fila nueva. */
 export async function pintar(id, orden) {
-  const { htmlMiniHoja } = await import('/modules/ui/mini-hoja.js');
   if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = TARJETA + CSS + ORDEN; document.head.append(s); document.body.insertAdjacentHTML('beforeend', SOMBRILLA); }
   document.getElementById('zz')?.remove();
   const { S } = await import('/modules/core/state.js');
   nivel = S.config?.nivel ?? nivel;
   if (!document.querySelector('.zz')) { montar(S); ordenar(S, orden); }
   if (id === 'mis' || id === 'hoy') return;
+  return encima(id);
+}
+
+/** La ventana sola, sobre la pantalla que esté abierta. */
+export async function encima(id) {
+  const { htmlMiniHoja } = await import('/modules/ui/mini-hoja.js');
+  if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = CSS; document.head.append(s); }
   const x = pantalla(id);
   const o = document.createElement('div'); o.id = 'zz'; o.className = `modal-overlay${x.atras ? ' con-atras' : ''}`; o.setAttribute('data-open', '');
   o.innerHTML = `<div class="modal con-mini" style="height:100%"><form>${htmlMiniHoja({ id: 'zz-mini', titulo: x.t, sub: x.s ?? null, cuerpo: x.c, pie: x.p ?? '' })}</form></div>`;
