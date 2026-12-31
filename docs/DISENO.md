@@ -36,7 +36,7 @@
 - **La persona corrige, no llena.** Nada dudoso viene puesto.
 - **Ayuda a decidir.** Pregunta, deja escoger y muestra qué pasa con sus números.
 - **No inventa.** Si falta un dato, lo pide. Un cálculo, lo dice.
-- **No promete avisos.** Cerrada no puede: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([292](DECISIONS/292-tus-recordatorios.md)).
+- **No promete avisos.** Cerrada no puede: se escribe "Lo verás en Inicio", nunca "te avisamos". Suena el calendario del teléfono ([292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se puede deshacer.** Al guardar o borrar se ve qué pasó.
 - **Una sola cuenta** ([270](DECISIONS/270-inicio-por-niveles-en-el-telefono.md)): *disponible* es lo que hay en las cuentas; *libre*, lo disponible menos el fondo; *puedes gastar*, lo libre menos los pagos hasta fin de mes. *Te faltan* sí cuenta el ingreso que llega antes de cada pago ([302](DECISIONS/302-lo-que-falta-cuenta-lo-que-llega-antes.md)). Un fondo lejos de la mano va aparte. Reservas, metas e inversiones ya salieron.
 
@@ -76,13 +76,14 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Las puntas se acomodan al lugar:** juntas, redondas afuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia.** Sola, redonda; con opciones, punta abajo. [En cuadrícula](DECISIONS/397-las-puntas-en-cuadricula.md): esquina, curva afuera y en la contraria; lados, dos puntas afuera; el medio, curva. En una lista, el primer ícono, como el logo; el último, espejo.
 - **Avisos:** sello solo en el grande. Una casilla se hunde al escribir y va en ámbar suave al corregir.
 - **Detalle,** por celular ([313](DECISIONS/313-completo-y-sencillo.md)).
-- **Botones:** solo, redondo; dos juntos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; el de "¿Cómo te llamas?", deshacer; oro, el +; luz dorada, dónde estás; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
+- **Botones:** solo, redondo; dos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; el de "¿Cómo te llamas?", deshacer; oro, el +; luz dorada, dónde estás; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** de su banco.
 - **Pocas cajas,** por color. La cifra manda.
 - **Claro:** [crema con durazno, y tarjetas de marfil](DECISIONS/406-el-fondo-de-dia.md), sin gris ni negro. El papel, solo la factura.
-- **Oscuro:** [azul de fondo y piedra en tarjetas y teclas](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
-- **Separación** (405), en la primera vez, Registrar y el teclado: verde de día, petróleo de noche, sin línea dorada. Acostado, las dos mitades curvas.
-- **Todo flota:** relieve, brillo y sombra; contorno, solo foco.
+- **Oscuro:** [azul de fondo, piedra en tarjetas](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
+- **Teclas** sueltas, sin caja (405 D11).
+- **Separación** (405), en la primera vez, Registrar y el teclado: verde de día, petróleo de noche, sin línea dorada. Acostado, mitades curvas.
+- **Todo flota:** relieve, brillo, sombra; contorno, solo foco.
 - **Logos** en su metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
 - **Tino:** lo último de cada ventana. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
@@ -110,7 +111,7 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 ## 7. El lienzo, y pedirle algo a Claude Design
 
-Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, solo si el usuario lo quiere, en [`relevo/`](relevo/), con:
+Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, si él lo quiere, en [`relevo/`](relevo/), con:
 
 1. El enlace y "Lee completa la página Contexto".
 2. Qué quiere y para qué.

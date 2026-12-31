@@ -36,7 +36,7 @@ Solo dibujado, de día y de noche: 320x568, 360x640, 360x780, 393x873, 430x932, 
 
 ## Qué no cambia
 
-- **La ventana del valor con las teclas** se rediseña aparte: no se toma de acá.
+- **La ventana del valor con las teclas** va aparte: [cómo](../dime-cuanto-hay/README.md).
 - "Agregar otro lugar" y "Otro lugar" siguen con sus dos nombres, por decidir.
 
 **Descartado** (Esteban): botones ovalados, la franja en verde oscuro, casillas de día claras (se perdían con el fondo) y la mano grande por fuera de la casilla o la casilla sin mano.
