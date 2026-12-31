@@ -9,10 +9,24 @@
 - El billete va completo y entra detrás del cuero, sin corte ni franja vacía.
 - El fondo claro de la app le gusta: es suave y no molesta a la vista. Es el de hoy (ADR 360).
 
-- **Ahorros y corriente:** en el renglón donde decía "Tus cuentas y lo que te llega" van "Cuentas de ahorros" y "Corrientes", y se toca una para ver las suyas. "Ahorro" solo se confunde con el de la barra. Las billeteras digitales van con las de ahorros, y Efectivo se ve en las dos. Sin cuenta corriente, ese renglón no sale.
-- **El billete de la orquídea.** El primero le pareció bonito, pero no parecía un billete. Ahora lleva papel con margen, trenzas, medallón, sello, serie, hilo y doblez, con otros dos detrás. Guardado y afuera es el mismo. Reemplaza al del vueltiao.
+- **Ahorros y corriente:** en el renglón donde decía "Tus cuentas y lo que te llega" van "Cuentas de ahorros" y "Corrientes", y se toca una para ver las suyas. "Ahorro" solo se confunde con el de la barra. Las billeteras digitales van con las de ahorros, y Efectivo se ve en las dos. Solo sale cuando la persona tiene de las dos. **Le gustó la idea (2026-12-31), no el diseño.**
+- **El billete con aspecto de verdad.** Le gustó mucho (2026-12-31): papel con margen, trenzas, medallón, sello, serie, hilo y doblez, con otros detrás. Guardado y afuera es el mismo. Reemplaza al del vueltiao.
+- **Un billete para cada valor,** idea de Esteban (2026-12-31), y desde cierto monto, uno solo:
 
-**Falta su visto** del billete nuevo y del renglón.
+| Efectivo | Billete | Color |
+|---|---|---|
+| Menos de $10.000 | La ballena del Pacífico | azul |
+| De $10.000 a $19.999 | La rama de café | rosado |
+| De $20.000 a $49.999 | El sombrero vueltiao | naranja |
+| De $50.000 a $99.999 | La orquídea | morado |
+| $100.000 o más | Las palmas del Cocora | verde |
+| Nada | Ninguno: se ve el forro vacío | cuero |
+
+El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la persona, solo cuánto.
+
+**Falta escoger** el diseño del renglón y del sueldo, que van en pareja: como la barra de abajo, pestañas de cuero con el sobre de pago (recomendada) o botones que encajan.
+
+**Falta su visto** de los cinco billetes.
 
 **Propuesto por Claude, sin respuesta:**
 
@@ -20,4 +34,4 @@
 - "Solo informativo", que hoy sale vacío (BUG-069), se quita.
 - "Repartir mi ingreso" queda adentro, al tocar el sueldo.
 
-Se rehace con [`opciones.mjs`](opciones.mjs) (`FK_SOLO=billete`, `tipos` o `credito`) y [`billetes.mjs`](../billete/billetes.mjs).
+Se rehace con [`opciones.mjs`](opciones.mjs) (`FK_SOLO=valores`, `renglon`, `billete` o `credito`) y [`billetes.mjs`](../billete/billetes.mjs).
