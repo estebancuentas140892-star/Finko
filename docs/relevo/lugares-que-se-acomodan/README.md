@@ -31,6 +31,15 @@ Escogido entre tres. Reemplaza las casillas claras. **En el lienzo; falta en la 
 - **Descartado** (Esteban, 2026-12-31): una frase de ayuda bajo la pregunta, el banco con + en "Otro lugar", que sigue con las tarjetas, un solo cuero de fondo y bolsillos de billetera.
 - **De paso:** las reglas de puntas de casillas (397) dejan de aplicar en estos lugares.
 
+## Los últimos ajustes (Esteban, 2026-12-31)
+
+Aprobados, de día y de noche. **En el lienzo, en todos los tamaños; falta en la app.** Medidas en 393x873:
+
+1. **Tino sube 14 px,** a la escala de su dibujo en cada celular (8 en 320x568). Así el polvito y las rayitas del carriel casi no caen sobre el cuadro. No más: con 18 se ve el corte recto de su barriga. Acostado no cambia.
+2. **"Lo hago después", sin la rayita clara de arriba:** la separan el tono y la sombra por dentro. Con contraste alto sí lleva línea.
+3. **Los lugares suben 8 px,** para que el aire de arriba y el de abajo se parezcan. Solo donde la pregunta va sobre el paisaje: en 320x568, 360x640 y acostado, no.
+4. **Daviplata, 10 % más grande** que los demás logos, también en Inicio: su dibujo se veía más pequeño.
+
 ## "Lo hago después", una franja al pie (Esteban, 2026-12-31)
 
 Escogió "Más suave" entre tres franjas rectas. Reemplaza al botón verde. **En el lienzo; falta en la app.** Estilos: [`lo-hago-despues.css`](lo-hago-despues.css).
