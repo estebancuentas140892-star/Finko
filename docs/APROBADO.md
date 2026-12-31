@@ -9,7 +9,7 @@
 
 | Estado | Qué significa | Qué se hace |
 |---|---|---|
-| `sin dibujo` | Funciona, pero con un diseño anterior | No se copia su forma. Espera su turno |
+| `sin dibujo` | Tiene un diseño anterior | No se copia su forma. Espera su turno |
 | `en diseño` | Hay muestra y falta que escoja algo | Seguir desde "Falta escoger" |
 | `aprobado` | Ya escogió, y no está en la app | Lienzo, su visto, pruebas y app ([METODO](METODO.md), 3) |
 | `en la app` | Publicado | Falta que diga que quedó satisfecho |
@@ -55,15 +55,15 @@
 - **Aprobado:**
   - 2026-12-28. "En total tienes" es el primer renglón, y "Otro lugar" va encima de "Ver mi dinero" ([imagen](aprobado/primera-impresion-total.jpg), [383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
   - 2026-12-29. La segunda ronda ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: con lugares, todo baja y Tino espera arriba ([imagen](aprobado/primera-impresion-tres.jpg)); "Otro lugar" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
-  - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir; los seis cuadros encajan con "Lo hago después" ([imagen](aprobado/primera-impresion-casillas.jpg)).
+  - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir ([imagen](aprobado/primera-impresion-casillas.jpg)).
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - Volver es la punta, y enfrente, [el sol o la luna](aprobado/sol-y-luna.jpg) ([cómo](relevo/sol-y-luna/README.md)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-29. **"Decir tu nombre", completa**, en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), ADR 390): Tino anota.
   - 2026-12-30. El triángulo de los avisos, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
-  - 2026-12-31. "¿Dónde tienes tu dinero?" manda; "Lo hago después", verde suave, con sombra y despegado; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Falta en la app.
-  - Espera su visto: dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
+  - 2026-12-31. "¿Dónde tienes tu dinero?" manda; "Lo hago después", verde suave, con sombra y despegado; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su [logo](aprobado/la-referencia.jpg), sin casilla. Falta en la app.
+  - Espera su visto: esa ventana, [ejemplo para toda la app](aprobado/la-referencia.jpg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).
 - **Falta su visto:** las otras cuatro funciones, el sol, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
@@ -128,7 +128,7 @@
 ## 8 a 11. Ahorro: Fondo, Reservas, Metas y Guardado
 
 - **Estado:** sin dibujo
-- **Aprobado:** guardar para una emergencia, con el valor en grande y su línea ([374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)); la meta de un viaje, con su avión ([369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). .
+- **Aprobado:** guardar para una emergencia, con el valor en grande y su línea ([374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)); la meta de un viaje, con su avión ([369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). **En la app.**
   - 2026-12-28. La cuarta parte, hoy Inversión, se llama **Guardado:** lo que se ahorra sin un plan. Intermedio ve además CDT y fondos ([propuesta](relevo/ahorro-sin-meta.md)).
 - **Sigue:** su turno. El pedido: [`ahorro.md`](relevo/ahorro.md).
 
@@ -151,7 +151,7 @@
 ## 14. Movimientos
 
 - **Estado:** sin dibujo
-- **Aprobado:** 2026-12-28. Al tocar un registro se abre su factura, ya sellada. , los gastos del día a día.
+- **Aprobado:** 2026-12-28. Al tocar un registro se abre su factura, ya sellada. **En la app**, los gastos del día a día.
 - **Sigue:** su turno. El pedido: [`movimientos.md`](relevo/movimientos.md).
 
 ## 15. Me deben

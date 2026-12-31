@@ -63,9 +63,9 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 ## 5. Cómo se ve
 
-**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande, paisaje, casillas neutras, color en el logo; pocas palabras.
+**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande, paisaje, lugares sin casilla, solo su logo; pocas palabras.
 
-**Cada espacio pide lo suyo** (Esteban, 2026-12-31): su letra, color y forma se deciden al diseñarlo, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)).
+**Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). Un dibujo puede tener otro color de noche.
 
 **En común** ([301](DECISIONS/301-el-estilo-nuevo.md)): Onest ([factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), [barra](DECISIONS/318-la-barra-con-los-iconos-llenos.md) verde noche y lo que significa cada color.
 
