@@ -32,9 +32,9 @@
 
 ## 3. Cómo se comporta
 
-- **Como en la vida real.** Lo anotado se refleja donde va.
+- **Como en la vida real.** Lo anotado se ve donde va.
 - **La persona corrige, no llena.** Nada dudoso viene puesto.
-- **Ayuda a decidir, no rellena.** Pregunta, deja escoger y muestra qué pasa con sus números.
+- **Ayuda a decidir.** Pregunta, deja escoger y muestra qué pasa con sus números.
 - **No inventa.** Si falta un dato, lo pide. Un cálculo, lo dice.
 - **No promete avisos.** Cerrada no puede: se escribe "Lo verás en Inicio", nunca "te avisamos". Quien suena es el calendario del teléfono ([292](DECISIONS/292-tus-recordatorios.md)).
 - **Todo se puede deshacer.** Al guardar o borrar se ve qué pasó.
@@ -44,7 +44,7 @@
 
 ## 4. Cada cosa en su lugar
 
-Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
+Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 | Lugar | Para qué |
 |---|---|
@@ -63,13 +63,15 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 ## 5. Cómo se ve
 
-**Se mira antes:** el [manual de marca](marca/README.md) y el ejemplo, ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande y con gracia; paisaje de día y noche; casillas neutras, color en el logo; pocas palabras.
+**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande, paisaje, casillas neutras, color en el logo; pocas palabras.
 
-**Un solo estilo** ([301](DECISIONS/301-el-estilo-nuevo.md)): una sola letra (Onest; [factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), tarjetas blancas y [barra](DECISIONS/318-la-barra-con-los-iconos-llenos.md) en verde noche.
+**Cada espacio pide lo suyo** (Esteban, 2026-12-31): su letra, color y forma se deciden al diseñarlo, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)).
+
+**En común** ([301](DECISIONS/301-el-estilo-nuevo.md)): Onest ([factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), [barra](DECISIONS/318-la-barra-con-los-iconos-llenos.md) verde noche y lo que significa cada color.
 
 - **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo: su línea dorada sube a los lados; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
 - **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre.
-- **Íconos:** [una sola familia](DECISIONS/396-una-sola-familia-de-iconos.md), **siempre sueltos, nunca en un cuadro,** sin líneas negras, en el color que se lea sobre su fondo. Cada uno: claro en pequeño, de Colombia y distinto. Uno nuevo, [entre varias ideas](relevo/iconos-una-familia/README.md).
+- **Íconos:** [una sola familia](DECISIONS/396-una-sola-familia-de-iconos.md), **siempre sueltos, nunca en un cuadro,** sin líneas negras, en el color que se lea sobre su fondo. Claro en pequeño, de Colombia y distinto. Uno nuevo, [entre varios](relevo/iconos-una-familia/README.md).
 - **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md).** El dorado nunca avisa. **Rojo,** vencido (o un logo); **naranja o ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar. **Cada apartado, lo suyo:** un color, ícono o botón no se lleva a otro si ahí significa otra cosa.
 - **Las puntas se acomodan al lugar:** juntas, redondas afuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia.** Sola, redonda; con opciones, punta abajo. [En cuadrícula](DECISIONS/397-las-puntas-en-cuadricula.md): esquina, curva afuera y en la contraria; lados, dos puntas afuera; el medio, curva. En una lista, el primer ícono, como el logo; el último, espejo.
 - **Avisos:** sello solo en el grande. Una casilla se hunde al escribir y va en ámbar suave al corregir.
@@ -80,10 +82,9 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Claro:** [verde muy claro y parejo](DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md), sin gris ni negro. El papel, solo la factura.
 - **Oscuro:** [azul de fondo y piedra en tarjetas y teclas](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
 - **Separación** (405), en la primera vez, Registrar y el teclado: verde de día, petróleo de noche, sin línea dorada. Acostado, las dos mitades curvas.
-- **Todo diseño, siempre en claro y oscuro.**
 - **Todo flota:** relieve, brillo y sombra; contorno, solo foco.
 - **Logos** en su metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
-- **Tino:** lo último de cada ventana. Uno por pantalla, grande y [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
+- **Tino:** lo último de cada ventana. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
 
 ---
@@ -103,7 +104,7 @@ Se mira antes en cuál va ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Un cobro:** qué es, cuándo pasa, quién paga, quién recibe, un ejemplo y qué se puede entender mal ([ver](relevo/cobros-de-la-tarjeta.md)).
 - Ninguna palabra se parte ni cifra se corta. Baja antes que achicarse ([ficha](contexto/telefonos.md)).
 - Contraste de 7 a 1 en textos (mínimo 4,5), 3 a 1 en gráficas. Una comparación no parece botón. Color, nunca solo.
-- **Se revisa** en 320, 360, 393 y 430 px, letra al 130 %, y **con los casos extremos:** nombre larguísimo o ninguno; valor exagerado, en cero, negativo y oculto; lista vacía y llena; cada logo, ícono o dibujo, [en cada tamaño](contexto/niveles.md).
+- **Se revisa** en claro y oscuro, 320, 360, 393 y 430 px, letra al 130 %, y **al límite:** nombre larguísimo o ninguno; valor exagerado, cero, negativo y oculto; lista vacía y llena; cada logo o dibujo, [en cada tamaño](contexto/niveles.md).
 
 ---
 
