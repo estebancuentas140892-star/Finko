@@ -9,33 +9,31 @@
 
 ## Qué escogió
 
-**Esteban, 2026-12-31** ([imagen](muestra.jpg)). Con el tema claro quedó totalmente satisfecho. **Después cambió la separación:** ya no es la franja oscura, es la suave `#a9d3a0`, y de noche petróleo ([ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md) D3).
+**Lo último, Esteban, 2026-12-31, 8:38 a. m.** ([imagen](muestra.jpg)) Reemplaza el verde de las ventanas, que escogió de noche con la luz nocturna del computador encendida:
 
-- **El fondo es el mismo de las ventanas** en claro: verde muy claro, con luz arriba y grano ([360](../../DECISIONS/360-el-fondo-verde-claro-y-los-botones-que-flotan.md)).
-- **Sin línea dorada** arriba de las teclas.
-- **Que se note la separación** entre la calculadora y lo de arriba: una franja verde suave y la sombra del teclado.
-- De noche sigue el azul del cielo, con la separación petróleo `#1f6b6e`.
+- **El fondo de la calculadora es crema cálida, `#e2dac6`,** un poco más oscuro arriba para que la primera fila no se pierda.
+- **Las teclas, en marfil** (`#fffaf3`), con sombra por los cuatro lados. Los signos y el %, en verde suave.
+- **Sin dorado,** ni en el borde ni en las teclas. La separación `#a9d3a0` se queda.
+- El mismo fondo va en Mis cuentas (PR 322). **Las demás ventanas siguen en verde** hasta que Esteban diga otra cosa. De noche no cambia nada.
 
-Los signos y el % en verde agua, las teclas en blanco y el tono exacto de la franja los puso Claude para que combinen.
-
-## Los valores
-
-En `styles/themes.css`, tema claro, con los nombres de la rama de Astrid:
+Es escogido, no aprobado: falta su visto en el lienzo.
 
 ```css
---fk-teclas-hueco: var(--fondo);
+--fk-teclas-hueco: var(--grano), linear-gradient(180deg, #dcd2ba, #e2dac6 70%);
 --fk-teclas-separa: #a9d3a0;
---fk-teclas-luz: inset 0 2px 0 #fff, 0 -3px 11px rgb(13 60 44 / .24);
---fk-tecla-serena: #fff;
---fk-tecla-loma: linear-gradient(165deg, #dcebdf, #cbe2d2 50%, #b5d2bf);
---fk-tecla-borde: inset 0 1.5px 0 #fff, inset 0 -2.5px 0 rgb(13 74 56 / .13), 0 1px 2px rgb(13 60 44 / .2), 0 5px 10px -2px rgb(13 60 44 / .32);
+--fk-teclas-luz: inset 0 1.5px 0 rgb(255 255 255 / .7), 0 -3px 11px rgb(60 52 26 / .24);
+--fk-tecla-serena: #fffaf3;
+--fk-tecla-loma: linear-gradient(165deg, #e2e6d2, #d0d9c3 50%, #bccbb0);
+--fk-tecla-borde: inset 0 1.5px 0 #fff, inset 0 -2.5px 0 rgb(74 46 13 / .14), 0 0 0 .5px rgb(74 46 13 / .2), 0 0 5px rgb(74 46 13 / .24), 0 6px 10px -2px rgb(74 46 13 / .34);
 ```
 
-En la de Carlos Mario son `--fk-kp-fondo`, `--fk-kp-luz`, `--fk-kp-tecla`, `--fk-kp-signo` y `--fk-kp-relieve`. `--fondo` solo existe en `styles/claro.css`, para el teléfono.
+`--grano` solo existe en `styles/claro.css`, para el teléfono.
+
+En la de Carlos Mario son `--fk-kp-fondo`, `--fk-kp-luz`, `--fk-kp-tecla`, `--fk-kp-signo` y `--fk-kp-relieve`.
 
 ## Qué sigue
 
-1. Que lo revise en el lienzo, ventana 1: ya está en las 19 pantallas de día con teclas (2026-12-31, 12:45 a. m.). Registrar, cuando salga de la pausa.
-2. Corregir el ADR 401 D2 y el 394 D29, y publicarlo con lo de esos PR.
+1. Cambiarlo en el lienzo, en las pantallas de día con teclas: las cuentas de Astrid (PR 309) y de Carlos Mario (PR 308 y 281), cada una en lo suyo.
+2. Corregir el ADR 401 D2 y el 394 D29, y publicarlo con lo de esos PR, ya aprobado.
 
-**Sin probar:** en el lienzo se vio "Dime cuánto hay" a 320, 360, 393 y 430 px, y acostado. Faltan el código familiar, Registrar, las demás ventanas de la app y el contraste con `teclado-colores.test.js`.
+**Sin probar:** solo se vio "Dime cuánto hay" a 393 px. Faltan los demás celulares, el código familiar, Registrar y el contraste con `teclado-colores.test.js`.
