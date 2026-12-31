@@ -1,4 +1,4 @@
-/* "¿Cuánto tienes?" con las teclas. Hoja de muestra, con !important: se pasan los valores, no se copia entera. Va sobre la app del SW v1196, junto con montaje.js. Valores en limpio: README.md */
+/* "¿Cuánto tienes?" con las teclas. Hoja de muestra, con !important: se pasan los valores, no se copia entera. Va sobre la rama claude/project-thread-qj7g1a (PR 309), junto con montaje.js. Valores en limpio: README.md */
 @media (orientation:portrait){html[data-teclado] body:not(.kid) .primer-uso .pu--abierto > .pu-llegada{justify-content:flex-start!important;padding:0 12px 6px!important}}
 @media (orientation:portrait){html[data-teclado] body:not(.kid) .pu--abierto .pu-globo.pu-globo.pu-globo{display:block!important;width:100%;padding:0!important;margin:0!important;text-align:center}}
 body:not(.kid) .pu--abierto .pu-globo.pu-globo.pu-globo>b{display:flex!important;align-items:center;justify-content:center;height:59px;margin:0 60px;font-size:min(1.375rem,5.6vw)!important;font-weight:600!important;line-height:1.15!important;letter-spacing:0!important;text-wrap:balance}
@@ -203,3 +203,5 @@ html[data-teclado] body:not(.kid) .op2.op2.op2.op2 .pu-dato:has(.pu-falta) :is(.
 html[data-teclado] body:not(.kid) .op2.op2.op2.op2 .pu-dato:has(.pu-falta) input::placeholder{color:var(--av)!important;opacity:.8!important}
 html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--mal .kp__accion.kp__accion.kp__accion.kp__accion{background:var(--h1)!important;box-shadow:var(--hs1),inset 1.5px 0 0 var(--ry)!important}
 html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--mal .kp__accion.kp__accion.kp__accion.kp__accion,html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--mal .kp__accion.kp__accion.kp__accion.kp__accion *{color:var(--apg)!important}body{--apg:#6a5636}body:not(.light-theme){--apg:#93a5bd}
+/* sin el sol ni la luna */
+.muestra-tema.muestra-tema{display:none!important}

@@ -23,7 +23,7 @@
 | Caneca, en la esquina hundida de la casilla | `#aecfae` a `#c3dfbd` | `#0f3024` a `#174634` |
 | Casilla con aviso | `#f0c26b` a `#f6d38c`, letra `#3d2300` | `#4a3615` a `#5d4620`, letra `#ffe9bd` |
 
-- **Arriba:** el saludo, pequeño, entre volver y el sol; la pregunta, en grande, con el nombre del lugar.
+- **Arriba:** el saludo, pequeño, junto a volver, sin el sol ni la luna (Esteban, 2026-12-31: van solo en "¿Cómo te llamas?"); la pregunta, en grande, con el nombre del lugar.
 - **Tino escribe detrás de la casilla.** Solo la libreta pasa por delante. Con un aviso o el total arriba, se apoya en el borde y no tapa el texto.
 - **"Ver mi dinero" y "Agregar otro lugar"** salen al tocar "Listo".
 - **Si la cuenta no da** (dividir entre cero), "Listo" se apaga: queda en el tono de la franja.
