@@ -140,10 +140,10 @@
 
 ## 13. Mis cuentas
 
-- **Estado:** sin dibujo
+- **Estado:** en diseño
 - **Aprobado:**
   - 2026-12-27. Cada cuenta y tarjeta, con los colores de su banco, montadas como en una billetera ([372](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md)). Falta su visto.
-  - 2026-12-29. Efectivo, adelante y como un billete con el vueltiao: cerrado asoma igual; abierto, completo ([imagen](aprobado/mis-cuentas-billete.jpg), [dibujo](relevo/billete/colombiano.mjs)).
+  - 2026-12-31, escogido: jean con dos bolsillos, billetera de cuero, pestañas, un billete por valor y el sueldo que se acerca ([detalle](relevo/mis-cuentas-orden/README.md)). Falta su visto.
   - 2026-12-23. La tarjeta de crédito es un medio de pago ([pedido](relevo/tarjeta-de-credito.md)).
   - 2026-12-30. Tarjeta [mate, por renglones](relevo/tarjetas-ideas/README.md), en su billetera ([imagen](aprobado/mis-cuentas-tarjeta.jpg)), y sus datos, los cobros y la llave de Bre-B ([detalle](relevo/cobros-de-la-tarjeta.md)). Falta su visto.
 - **Sigue:** su turno. El pedido: [`mis-cuentas.md`](relevo/mis-cuentas.md).
