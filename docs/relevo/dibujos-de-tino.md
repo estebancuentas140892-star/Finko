@@ -123,9 +123,10 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El 
 - El de "¿Dónde tienes tu dinero?" era el más lejano: rojizo, con 22,8 de más en la fuerza del pelo. "¿Cuánto tienes?" tenía 7,2, y el de la libreta, 2,9. Quedaron en menos de 1,5. En el lienzo.
 - **Los mismos acabados en todos** (Esteban, 2026-12-31): **lo que se mejora en un Tino va en todos, con sus objetos.** Oreja canela, ojos marfil con brillo, nariz y lengua con volumen, carriel de cuero como la billetera, lápiz y libreta con textura. Lo hace [`acabados.py`](tino/acabados.py) sin cambiar ninguna forma, al final: `luz-suave.py`, `mismo-color.py`, [`adelante.py`](tino/adelante.py) (la capa que va por delante) y `acabados.py`. Un dibujo nuevo se le agrega ahí, con sus medidas.
 - **Una correa siempre va hacia alguna parte** (Esteban, 2026-12-31). En "¿Dónde tienes tu dinero?", la que sale del aro derecho del carriel quedaba suelta detrás de la tapa. [`correa.py`](tino/correa.py) la sigue por detrás de la tapa y de la barriga, y acorta las dos rayitas de abajo para que no la crucen. La otra, la que sale de debajo del brazo, estaba bien y no se toca. El [original](tino/tino-donde.svg) sigue como llegó: valen los [terminados](tino/finales/). Se revisa en todo dibujo que llegue, y va en el prompt.
+- **La nariz** (Esteban, 2026-12-31; para todos los Tinos, los de ahora y los que lleguen): café como su pelo, con su fosa, el labio partido y casi sin brillo. Discreta: no llama la atención ni parece pegada. La pone [`nariz.py`](tino/nariz.py), de última, sin cambiar la silueta. Descartadas: la de un solo color ("parece una mancha"), la de anillo grueso y la grande y brillante.
 - **Los cuatro terminados,** de día y de noche: [`finales/`](tino/finales/). Son los que se ponen en la app.
 - **Funciona mejor del pecho o la barriga hacia arriba,** grande, y no de cuerpo entero (Esteban, 2026-12-31).
-- **A Gasté y Retiré les faltan los acabados,** en el PR 281.
+- **A Gasté y Retiré les faltan los acabados y la nariz,** en el PR 281.
 - **Para Carlos Mario:** Gasté tiene 7,3 de más y Retiré 8,3, se ven algo más anaranjados. Falta igualarlos en el PR 281.
 
 **Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.

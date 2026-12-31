@@ -11,7 +11,6 @@
 | Lo principal ("Continuar", "Intentar otra vez") | franja recta de borde a borde, `#83c58a` a `#a9db98`, letra `#0c3a29` | `#48a07a` a `#66bb92`, letra `#08281d` |
 | Lo secundario, debajo | franja hundida, la misma de "Lo hago después" | igual |
 | Casilla para escribir | tostado, `#cda775` a `#dabb8e`; ejemplo `#54401f`, letra `#0f3d2b` | `#0c1829` a `#16263c`; ejemplo `#8fa2b5` |
-| Caneca, en la esquina derecha de la casilla | `#bb8d54` a `#cca470`; ícono `#0f3829` a `#2a7257`; por corregir, `#d59f3f` a `#e6b867` | `#060b15` a `#0c1625`; ícono `#b9c4ce` a blanco; por corregir, `#2c1e08` a `#413014` |
 | Casilla por corregir | ámbar, `#f0c26b` a `#f6d38c` | `#4a3615` a `#5d4620` |
 
 - **Dos opciones** ("Es para un niño" y "Tengo un código familiar"; "Son $50.000" y "Son $50"): sueltas, con una línea fina entre ellas.
@@ -35,7 +34,7 @@
 - **"Tu nombre":** más delgado, con la rayita de escribir (`#2f7d5b` de día, `#8bdcb0` de noche). Lo que escribe la persona va grueso.
 - **Las rayitas del habla:** de día en cobre, `#cb591b`, y más gruesas. El paisaje se corre para que la palmera no quede detrás. **En Inicio falta correrlo.**
 - **"Continuar"** reemplaza a "Ver mi dinero" (Esteban, 2026-12-31): dice qué sigue. "Intentar otra vez" queda igual.
-- **La caneca** (Esteban, 2026-12-31): [tapa abierta](caneca.svg), hundida en la esquina de la casilla, como el botón de volver. 64 px de ancho y el ícono de 34; en la casilla del nombre, 30. En la app, `i-trash` se usa en muchas pantallas: cambiarlo las cambia todas, y "Aseo", en Servicios, usa el mismo.
+- **Sin caneca** (Esteban, 2026-12-31): para quitar un lugar se borra el valor y se toca Volver ([cómo](../dime-cuanto-hay/README.md)).
 - **Casilla de los términos, de noche:** `#081220` a `#101d30`, con filo.
 - **Franjas de abajo:** el mismo aire arriba y abajo del texto. En iPhone, por encima de la barra del celular.
 
