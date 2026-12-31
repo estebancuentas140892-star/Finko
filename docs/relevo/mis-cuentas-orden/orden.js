@@ -15,8 +15,8 @@ export const CSS = `
 /* El jean, con dos bolsillos. El escogido está abierto, con la billetera adentro; el otro, cerrado con su solapa y su botón. */
 #sec-tesoreria{--je1:#4d74b0;--je2:#2c4a7c}#sec-tesoreria:not(.light-theme *){--je1:#34527f;--je2:#1c3053}
 .tela{background:repeating-linear-gradient(62deg,rgb(255 255 255/.13) 0 1px,#0000 1px 3px),repeating-linear-gradient(-28deg,rgb(0 10 40/.12) 0 1px,#0000 1px 4px),radial-gradient(90% 70% at 40% 40%,var(--je1),var(--je2))}
-.pf{bottom:-128px;box-shadow:0 5px 7px -1px rgb(0 0 0/.45)}.pf::after{content:"";position:absolute;inset:auto 0 5px;height:5px;border:dashed #f0a94e;border-width:1.5px 0}
-.or-cu{height:92px;margin:14px 2px 16px}.or-cu button{padding:0 0 24px;color:#dbe6fa;text-shadow:0 1px 1px rgb(0 0 0/.6)}.or-cu .ya{color:#ffe3b3}
+.pf{bottom:-122px;box-shadow:0 5px 7px -1px rgb(0 0 0/.45)}.pf::after{content:"";position:absolute;inset:auto 0 5px;height:5px;border:dashed #f0a94e;border-width:1.5px 0}
+.or-cu{height:92px;margin:8px 2px 16px}.or-cu button{padding:0 0 24px;color:#dbe6fa;text-shadow:0 1px 1px rgb(0 0 0/.6)}.or-cu .ya{color:#ffe3b3}
 .or-cu button span{display:inline-block;padding:9px 14px}
 .or-cu button:not(.ya){color:#cfdcf4}.or-cu .ya{color:#fff;font-size:1.3125rem}
 .or-cu button:not(.ya){padding:0 0 58px}
@@ -24,7 +24,7 @@ export const CSS = `
 .liso .pf{bottom:0}.liso .pf::after{bottom:6px}
 .or-l{margin:14px 6px 22px;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}.or-l b{font-weight:700}
 /* Las pestañas salen de la billetera. */
-.or-tipos{display:flex;align-items:flex-end;gap:4px;margin:8px 5px -14px}
+.or-tipos{display:flex;align-items:flex-end;gap:4px;margin:2px 5px -14px}
 .or-tipos button{flex:1;min-width:0;min-height:56px;padding:0 4px 12px;border:0;text-align:center!important;font:700 1.1875rem Onest,sans-serif;white-space:nowrap;color:#d9b98c;text-shadow:0 -1px 0 rgb(0 0 0/.7);border-radius:18px 18px 0 0;background:linear-gradient(180deg,#5b3620,#40240f);box-shadow:inset 0 1px 0 rgb(255 255 255/.18)}
 .or-tipos button{position:relative}.or-tipos button::before{content:"";position:absolute;inset:5px 5px 0;border:1.5px solid rgb(0 0 0/.34);border-bottom:0;border-radius:13px 13px 0 0;box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 -1px 0 rgb(255 255 255/.1)}
 .or-tipos .ya{min-height:62px;padding-bottom:14px;color:#ffe3b3;background:linear-gradient(180deg,#9b6039,#6b3f22);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.35),0 -3px 8px rgb(0 0 0/.28)}
@@ -43,7 +43,7 @@ export const CSS = `
 .zz .tj.ab+.tj.or-bil{margin-top:-14px}.or-bil svg{display:block;width:100%}.zz .tj.or-bil.lleno{height:auto}.zz .or-bil.lleno+.bols{margin-top:-26px}
 .or-forro{display:flex;justify-content:space-between;height:100%;margin:26px 12px 0;padding:8px 16px;border-radius:10px 10px 0 0;background:linear-gradient(#2c1a10,#3d2517);box-shadow:inset 0 5px 9px rgb(0 0 0/.6);color:#f3e3cd;font-size:.9375rem;line-height:1.35}.or-forro b{display:block;font-size:1.0625rem}
 /* El sueldo: la correa con su título, la fila de días y cuánto falta. */
-.or-caja{position:relative;padding-top:8px}
+.or-caja{position:relative;padding-top:2px}
 .su{box-sizing:border-box;display:block;width:100%;padding:0;border:0;font:inherit;text-align:left;color:var(--fk-text-primary);background:none}
 .su .icon,.or-arch .icon{flex:none;width:18px;height:18px;--fk-icon-size:18px}
 .su .ren{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;font-size:1rem}.su .cu{font-size:1.125rem;font-weight:700}
@@ -59,7 +59,7 @@ export const CSS = `
 .ho{flex:none;display:block}
 .or-arch{display:flex;align-items:center;justify-content:space-between;margin:6px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}
 /* Los días van sueltos sobre el fondo. Antes del pago, una pila de billetes; ese día, el billete sale de la correa. */
-.su .dias{margin:8px 0 0;padding:4px 2px 18px}.tr.tr.tr{opacity:.8}
+.su .dias{margin:4px 0 0;padding:4px 2px 15px}.tr.tr.tr{opacity:.8}
 .ho.bi{width:84px;height:60px;margin:-4px 0 0 6px}.ho.saq{position:relative;z-index:1;align-self:flex-start;width:122px;height:52px;margin:0 6px 0 0}.ho.saq svg{position:absolute;inset:-28px 0 auto;height:70px!important}.su .correa.abre{height:62px;padding-bottom:15px}.ho svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0/.35))}
 /* En 320 px, los días se juntan y la hoja baja un poco. */
 @media (max-width:359px){.zz.w .chip{display:none}.dsu{flex-basis:36px}.dsu b{font-size:1.25rem}.ho.bi{width:74px;height:53px}.ho.saq{width:108px}.ho.saq svg{height:62px!important}.su .correa{padding:0 24px}.correa .t{font-size:1.0625rem}.correa .v{font-size:1.3125rem}.su .ren{font-size:.9375rem}.su .cu{font-size:1rem}.su .ren:not(.correa){flex-wrap:wrap;gap:0 8px}.su .ren:not(.correa)>*{white-space:nowrap}.or-bil .lle{font-size:15px}.pts{flex-basis:26px}.or-tipos button{font-size:1.0625rem}}
@@ -68,6 +68,10 @@ body.light-theme.light-theme:not(.kid){--fk-ini-papel:#e2dac6;--fk-ini-hoja:#e2d
 body.light-theme:not(.kid) #zz .con-mini .mini-hoja__panel{--fk-pz-neutra:#fffaf3;--fk-pz-suave:#ece4d2}
 .or-arch.or-mas{min-height:44px;margin-top:4px;font-size:1rem}.or-mas b{font-weight:600}.su+.or-mas{margin-top:12px}
 .su .su-otro{margin-top:8px;font-size:.9375rem}.su-otro span{text-decoration:underline;text-underline-offset:3px}
+/* Lo que ha llegado: los últimos días, los últimos ingresos o barras. */
+.lle-d{display:flex;margin:4px 0 0;padding:6px 0 12px}.lle-d span{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:6px;font-size:.875rem}.lle-d b{font-size:1rem;line-height:1.1;font-weight:700;letter-spacing:-.02em}.lle-d .hoy{font-weight:700}.lle-d .no b{opacity:.55;font-weight:500}
+.lle-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 6px;font-size:1rem}.lle-f small{display:block;margin-top:1px;font-size:.875rem;color:var(--fk-text-secondary)}.lle-f b{font-weight:700;white-space:nowrap}.lle-f span{font-weight:600}
+.lle-b{display:flex;align-items:flex-end;gap:10px;height:74px;margin:8px 6px 10px}.lle-b span{flex:1;display:grid;justify-items:center;gap:4px;font-size:.875rem}.lle-b i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(#3f9a5c,#1f6b3f);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 2px 3px rgb(0 0 0/.25)}.lle-b .hoy{font-weight:700}
 /* Sin cuentas: la billetera abierta y su único botón. */
 .zz .tj.or-bil:has(.or-sola){height:150px;margin-top:0}.or-forro.or-sola{margin-top:8px;padding:22px 16px;text-align:center;justify-content:center}.or-sola b{margin-bottom:4px;font-size:1.1875rem}
 .or-pon{position:absolute;inset:auto 8px 9px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0;border:0;background:none;color:#ffe3b3;font:700 1.125rem Onest,sans-serif;text-shadow:0 -1px 0 rgb(0 0 0/.6)}.or-pon .icon{--fk-icon-size:24px;width:24px;height:24px}
@@ -114,8 +118,26 @@ function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'C
   return `<button type="button" class="su"><span class="ren correa${faltan ? '' : ' abre'}"><svg aria-hidden="true">${grano('grc')}${costura(faltan ? 41 : 57)}</svg><span class="t">${nombre}</span><b class="v">${pesos(valor)}</b>${FLECHA}</span><span class="dias">${fila}</span><span class="ren"><span class="cu">${cuanto}</span><span>${cada}</span></span>${otro ? `<span class="ren su-otro"><span>${otro}</span></span>` : ''}</button>`;
 }
 
+/* Lo que entra sin fecha: quien se rebusca (sin sueldo fijo) o quien hace algo extra. `op` 1, 2 o 3. */
+const ULTIMOS = [['Domicilios', 'Hoy, a Nequi', 35000], ['Arreglé una nevera', 'Ayer, en efectivo', 120000], ['Domicilios', 'Martes, a Nequi', 45000]];
+const renglones = (l) => l.map(([a, b, v]) => `<div class="lle-f"><span>${a}<small>${b}</small></span><b>${pesos(v)}</b></div>`).join('');
+const correa = (t, v) => `<span class="ren correa"><svg aria-hidden="true">${grano('grl')}${costura(41)}</svg><span class="t">${t}</span><b class="v">${pesos(v)}</b>${FLECHA}</span>`;
+function llegado({ op = 1, fijo = false }) {
+  if (fijo) {
+    const linea = `<div class="or-arch or-mas"><b>Extra este mes</b><span style="display:flex;align-items:center;gap:6px"><b>$350.000</b>${FLECHA}</span></div>`;
+    if (op === 1) return sueldo({}) + linea;
+    if (op === 2) return sueldo({}) + renglones([['Clases de inglés', 'Ayer, a Nequi', 200000]]) + linea;
+    return `<button type="button" class="su">${correa('Te llegó este mes', 2950000)}</button>${renglones([['Tu sueldo fijo', 'El próximo llega en 30 días', 2600000], ['Extra', 'Dos veces este mes', 350000]])}`;
+  }
+  const dias = [['lun', 60000], ['mar', 45000], ['mié', 120000], ['hoy', 35000]], pie = '<span class="ren"><span class="cu">Unos $40.000 al día</span><span>Ver todo</span></span>';
+  const cuerpo = op === 1 ? `<span class="lle-d">${dias.map(([d, v]) => `<span class="${d === 'hoy' ? 'hoy' : ''}${v ? '' : ' no'}">${d}<b>${v ? pesos(v) : 'nada'}</b></span>`).join('')}</span>${pie}`
+    : op === 2 ? renglones(ULTIMOS.slice(0, 2))
+      : `<span class="lle-b">${[['vie', 30000], ['sáb', 90000], ['dom', 0], ...dias].map(([d, v]) => `<span class="${d === 'hoy' ? 'hoy' : ''}"><i style="height:${Math.max(3, v / 2400)}px"></i>${d}</span>`).join('')}</span>${pie}`;
+  return `<button type="button" class="su">${correa('Te llegó este mes', 1240000)}${cuerpo}</button>`;
+}
+
 /** Acomoda la sección. `vista`: 'cuentas' o 'credito'. Sin efectivo se ve el forro de la billetera, vacío. */
-export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, vacia = false, avanzado = false } = {}) {
+export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, vacia = false, avanzado = false, llega = null } = {}) {
   const s = document.getElementById('sec-tesoreria'), hero = document.getElementById('tesoreria-hero');
   const caja = (k) => s.querySelector(`.tj.${k}`)?.closest('.zz-caja');
   const cu = caja('cuenta'), ta = caja('credito'), cuentas = S.cuentas.filter((c) => c.activa), tarjetas = [...s.querySelectorAll('.tj.credito')];
@@ -161,5 +183,5 @@ export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80
     cuadros.after(nodo(`<div class="or-tipos"><button type="button" class="${corriente ? '' : 'ya'}">Ahorros</button><button type="button" class="${corriente ? 'ya' : ''}">Corrientes</button></div>`));
     todas.forEach((t) => { if (esCorriente(t) !== corriente) t.remove(); });
   } else cu.style.marginTop = '16px';
-  cu.after(nodo(`<div class="or-caja">${pago ? sueldo(pago) : ''}${avanzado ? ['Cómo se reparte tu dinero', 'Lo que te cobraron este año'].map((x) => `<div class="or-arch or-mas"><b>${x}</b>${FLECHA}</div>`).join('') : ''}${archivadas ? `<div class="or-arch"><span>${cuantas(archivadas, 'cuenta que ya no usas', 'cuentas que ya no usas')}</span>${FLECHA}</div>` : ''}</div>`));
+  cu.after(nodo(`<div class="or-caja">${llega ? llegado(llega) : pago ? sueldo(pago) : ''}${avanzado ? ['Cómo se reparte tu dinero', 'Lo que te cobraron este año'].map((x) => `<div class="or-arch or-mas"><b>${x}</b>${FLECHA}</div>`).join('') : ''}${archivadas ? `<div class="or-arch"><span>${cuantas(archivadas, 'cuenta que ya no usas', 'cuentas que ya no usas')}</span>${FLECHA}</div>` : ''}</div>`));
 }

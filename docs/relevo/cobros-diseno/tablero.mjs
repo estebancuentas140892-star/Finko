@@ -108,6 +108,8 @@ const FILAS = [
     ['I-dia', 'Responde "Cada mes"', 'Pregunta el día. El que se usó va de primero.', { v: 'cuentas', pago: null }],
     ['mis', 'Queda su sueldo fijo', 'Aparece la correa con el próximo.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000 }],
     ['I-cada', 'Celular muy pequeño', 'Las cinco respuestas caben.', { v: 'cuentas', pago: null, w: 320, h: 568 }]]],
+  ['prueba', 'Lo que llega sin fecha', [1, 2, 3].flatMap((op) => [false, true].map((fijo) => ['mis', `${op}`, '', { v: 'cuentas', llega: { op, fijo } }]))],
+  ['prueba2', 'El historial', [['L-mes', '', '', { v: 'cuentas', llega: { op: 1 } }], ['L-fijo', '', '', { v: 'cuentas', llega: { op: 1, fijo: true } }]]],
   ['dos', 'Tiene dos ingresos fijos', [
     ['mis', 'Da clases y tiene un sueldo', 'La correa muestra el que llega primero. El otro, en una línea.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
     ['D', 'Toca la correa', 'Ve los dos y cuánto suman al mes. Toca uno para cambiarlo.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
@@ -238,7 +240,7 @@ const NOCHE = process.env.FK_NOCHE ? await readFile(process.env.FK_NOCHE, 'utf8'
 
 /* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
 const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregiro', 'manejo'];
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null, vacia = false, una = false, muchas = false, soloBanco = false, avanzado = false, fondo = false } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null, vacia = false, una = false, muchas = false, soloBanco = false, avanzado = false, fondo = false, llega = null } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const S = id[0] === 'S' && id !== 'S-entra', deudaS = ['S-inicio', 'S-deudas', 'S-detalle'].includes(id);
@@ -270,7 +272,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   else if (!cerrada) await p.evaluate((i) => document.querySelectorAll('.cuenta-card--tarjeta .list-item__detalle')[i].click(), abre);
   await p.waitForTimeout(600);
   if (!vence) await p.evaluate(() => { document.documentElement.dataset.sinVence = '1'; });
-  if (!ini && !S) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || id[0] === 'A' || id[0] === 'S' || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas, vacia, avanzado }]);
+  if (!ini && !S) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || id[0] === 'A' || id[0] === 'S' || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas, vacia, avanzado, llega }]);
   if (fondo) await p.evaluate(() => { const u = [...document.querySelectorAll('.or-mas')].at(-1); u.style.scrollMarginBottom = '130px'; u.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (baja) await p.evaluate(() => { const b = [...document.querySelectorAll('.bols')].at(-1); b.style.scrollMarginBottom = '130px'; b.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (cara) await p.evaluate(() => document.querySelector('.tj-bot button:last-child').click());

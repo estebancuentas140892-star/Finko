@@ -207,6 +207,13 @@ export function pantalla(id) {
     cero: { t: '¿Ya no usas Nequi?', s: 'No tiene dinero', c: '<p class="zz-t" style="margin:0 6px 6px">Deja de salir en tu billetera. Sus movimientos se conservan, y puedes volver a usarla cuando quieras.</p>', p: `<button class="btn btn-primary" ${ir('mis')}>Dejar de usarla</button><button class="zz-solo" ${ir('mis')}>Seguir usándola</button>` },
     archivadas: { t: 'Cuentas que ya no usas', s: 'No suman a tu dinero', c: `<div class="zz-lista">${[['Nequi', 'Billetera digital'], ['Davivienda', 'Cuenta de ahorros']].map(([a, b]) => `<button type="button" class="zz-fila" ${ir('mis')}><span><b>${a}</b><small>${b}</small></span><span class="zz-va zz-pide">Volver a usar</span></button>`).join('')}</div>` },
   }[cual];
+  /* El historial de lo que llega, por día. Cada uno abre su factura; los otros meses están en Movimientos. */
+  if (op === 'L') {
+    const fijo = cual === 'fijo', dias = fijo
+      ? [['Ayer', [['Tu sueldo', 'A Bancolombia', '$2.600.000'], ['Clases de inglés', 'A Nequi', '$200.000']]], ['Martes 15', [['Vendí la bicicleta', 'En efectivo', '$150.000']]]]
+      : [['Hoy', [['Domicilios', 'A Nequi', '$35.000']]], ['Ayer', [['Arreglé una nevera', 'En efectivo', '$120.000']]], ['Martes 29', [['Domicilios', 'A Nequi', '$45.000']]]];
+    return { t: 'Te llegó en diciembre', s: fijo ? '$2.950.000. De eso, $350.000 fue extra' : '$1.240.000. Unos $40.000 al día', c: dias.map(([d, l]) => `<p class="zz-rot">${d}</p>${lista(l.map(([a, b, v]) => `<button class="zz-fila" ${ir('mis')}><span><b>${a}</b><small>${b}</small></span><span class="zz-va">${v}</span></button>`).join(''))}`).join(''), p: `<button class="zz-solo" ${ir('mis')}>Ver otros meses</button>` };
+  }
   if (op === 'D') return { t: 'Tus ingresos fijos', s: 'Al mes suman $3.300.000', c: lista([['Tus clases de inglés', '$700.000. El 5, a Nequi'], ['Tu sueldo', '$2.600.000. El 30, a Bancolombia']].map(([t, x]) => fila({ ico: 'i-me-llego' }, t, x, 'I-ficha')).join('')) };
   if (op === 'S') return {
     usar: { t: 'No te alcanza en esta cuenta', s: 'Banco de Bogotá, cuenta corriente', c: `${suma({ cuenta: [['Vas a gastar', '$120.000'], ['Tienes', '$40.000'], ['El banco te presta', '$80.000']] })}<p class="zz-t" style="margin:4px 6px 0">Ese préstamo es tu sobregiro. Casi siempre cobra intereses. En Nequi sí te alcanza.</p>`, p: `<button class="btn btn-primary" ${ir('mis')}>Pagar con Nequi</button><button class="zz-solo" ${ir('mis')}>Usar el sobregiro</button>` },
