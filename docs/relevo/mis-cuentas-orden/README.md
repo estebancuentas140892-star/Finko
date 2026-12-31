@@ -30,8 +30,8 @@ El color no avisa nada: poco efectivo no es malo. No dice qué billetes lleva la
 
 **Falta escoger:**
 
-1. **El ícono de Ahorros.** Nada de guardar: descartó marranito, moneda, libreta y mata, porque parecería un sitio para ahorrar, y es la cuenta de todos los días. Ahora: mochila tejida (recomendada), tienda del barrio, celular con el peso o tarjeta débito ([`iconos.mjs`](iconos.mjs)).
-2. **El sueldo.** Debe verse aparte de la billetera y como un salario fijo. Descartó el sobre verde, el bolsillo, el monedero y el azul. Ahora, con su título "Tu sueldo fijo": la hoja del almanaque (recomendada), el camino del mes o los próximos tres.
+1. **Los íconos de Ahorros y Corrientes.** Nada de guardar: es la cuenta de todos los días. Descartó marranito, moneda, libreta, mata, mochila tejida, tienda, celular y tarjeta débito. Ahora: sin íconos, con el nombre grabado en el cuero (recomendada), el recibo del cajero o el sombrero vueltiao ([`iconos.mjs`](iconos.mjs)).
+2. **Dónde reposa el sueldo.** Escogió la hoja del almanaque, con "Cada mes, el día 30" (2026-12-31), pero **sin cuadro blanco:** nada debe parecer un cuadro pegado, sino parte del diseño, como la billetera, que no tiene fondo. Ahora: colgado de la billetera (recomendada), suelto sobre el fondo o el día entre los días. Descartó el sobre verde, el bolsillo, el monedero, el azul, el camino del mes y los próximos tres.
 
 **Falta su visto** de los cinco billetes.
 

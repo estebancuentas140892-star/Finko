@@ -28,9 +28,13 @@ const CSS = `
 .su-f{display:flex;align-items:center;gap:14px}.su-f>span:not(.ho){flex:1;min-width:0}.su b.v{display:block;font-size:1.625rem;line-height:1.15;font-weight:800;letter-spacing:-.03em}.su .k{display:block;margin-top:2px;font-size:.9375rem;line-height:1.35}.su .icon{flex:none;width:18px;height:18px;--fk-icon-size:18px}
 .ho{position:relative;flex:none;display:block;width:66px;height:72px;overflow:visible;border-radius:13px;text-align:center;color:#17233f;background:linear-gradient(180deg,#fff,#e6ebf5);box-shadow:inset 0 0 0 1px rgb(20 40 90/.14),0 4px 7px -2px rgb(0 0 0/.42),3px 4px 0 -1px #b9c5dd}
 .ho i{display:block;height:25px;border-radius:13px 13px 0 0;color:#fff;font:700 .8125rem/27px Onest,sans-serif;letter-spacing:.06em;background:linear-gradient(180deg,#3f6ad0,#1f418f)}.ho strong{display:block;font-size:1.875rem;line-height:45px;font-weight:800;letter-spacing:-.03em}.ho::before,.ho::after{content:"";position:absolute;z-index:1;top:-5px;width:6px;height:13px;border-radius:4px;background:linear-gradient(90deg,#8f9aac,#f4f7fb 50%,#7e899c);box-shadow:0 1px 2px rgb(0 0 0/.45)}.ho::before{left:15px}.ho::after{right:15px}
-.su2{padding:12px 18px 13px;color:#fff;background:linear-gradient(180deg,#2f7a5f,#14503a 50%,#0b3225);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.35),0 7px 12px -5px rgb(0 0 0/.55)}.su2 .k{color:#dcebe3}
-.via{position:relative;height:14px;margin:14px 6px 10px;border-radius:7px;background:rgb(0 0 0/.36);box-shadow:inset 0 1.5px 3px rgb(0 0 0/.5)}.via::before{content:"";position:absolute;inset:3px 95% 3px 3px;border-radius:5px;background:#8fe0b4}.via u{position:absolute;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;text-align:center;font:800 15px/26px Georgia,'Liberation Serif',serif;text-decoration:none;color:#5b3c05;background:radial-gradient(circle at 35% 28%,#fff0b8,#e6b02a 65%,#a8740f);box-shadow:0 2px 4px rgb(0 0 0/.5)}.via u:first-child{left:7px}.via u:last-child{left:calc(100% - 7px)}.pie{display:flex;justify-content:space-between;gap:10px;font-size:.9375rem;line-height:1.3}.pie b{font-weight:700}.pie span:last-child{text-align:right}
-.su3{padding:10px 16px 12px}.su3 .meses{display:flex;gap:8px;margin:14px 0 0}.su3 .ho{width:54px;height:56px}.su3 .ho i{height:20px;line-height:22px}.su3 .ho strong{font-size:1.5rem;line-height:35px}.su3 .m{display:grid;justify-items:center;gap:3px;flex:1;font-size:.875rem}.su3 .m:not(:first-child) .ho i{background:linear-gradient(180deg,#7d8aa6,#56617c)}.su3 .m:first-child{font-weight:700}
+.su.su{padding:0;border-radius:0;background:none;box-shadow:none}
+.su1{padding:6px 6px 0!important}.su1 .su-f{gap:20px}
+.gr .ho{width:88px;height:96px;border-radius:16px;box-shadow:inset 0 0 0 1px rgb(20 40 90/.12),2px 3px 0 -1px #cfd8ea,4px 6px 0 -2px #aebbd6,5px 14px 14px -5px rgb(0 0 0/.5)}.gr .ho i{height:33px;border-radius:16px 16px 0 0;font-size:1rem;line-height:36px}.gr .ho strong{font-size:2.625rem;line-height:61px}.gr .ho::before{left:21px}.gr .ho::after{right:21px}.gr .ho::before,.gr .ho::after{width:7px;height:16px;top:-7px}
+.gr b.v{font-size:1.875rem}.gr .k{font-size:1rem}
+.su2{text-align:center}.tira{display:flex;align-items:center;justify-content:center;gap:9px;margin:-6px -5px 0;-webkit-mask:linear-gradient(90deg,#0000,#000 27%,#000 73%,#0000);mask:linear-gradient(90deg,#0000,#000 27%,#000 73%,#0000)}.tira .d{flex:none;width:50px;height:54px;border-radius:12px;font:700 1.375rem/54px Onest,sans-serif;text-align:center;color:var(--fk-text-primary);background:color-mix(in srgb,var(--fk-text-primary),transparent 88%)}.tira .ho{margin:10px 4px 12px}.su2 .su-f{padding:0 6px;text-align:left}
+.su3{padding:0 6px!important}.su3 .su-f{align-items:flex-end;gap:20px}.su3 .ho{margin-top:36px}.su3 .icon{margin-bottom:39px}.cor{position:absolute;top:-52px;width:13px;height:60px;border-radius:0 0 7px 7px;background:linear-gradient(90deg,#4a2a17,#8a5533 45%,#5b3620);outline:1px dashed #e7c08a;outline-offset:-4px;box-shadow:1px 3px 4px rgb(0 0 0/.35)}.cor:nth-of-type(1){left:17px}.cor:nth-of-type(2){right:17px}.su3 .t{display:block;font-size:1.1875rem;font-weight:700}
+.t2.sin button{font-size:1.1875rem;font-weight:700;color:#d9b98c;text-shadow:0 -1px 0 rgb(0 0 0/.7)}.t2.sin .ya{color:#ffe3b3}
 .or-tipos .ic{filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.5))}
 .or-ing{margin-top:14px}
 .or-arch{display:flex;align-items:center;justify-content:space-between;margin:16px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}.or-arch .icon{width:18px;height:18px;--fk-icon-size:18px}`;
@@ -56,10 +60,11 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
     s.querySelector('.hero-tesoreria__valor').textContent = total;
     cu.querySelector('.bols').before($(`<article class="tj or-bil${a === 'efectivo' ? ' lleno' : ''}">${bil}</article>`));
     const hoja = (m, d) => `<span class="ho"><i>${m}</i><strong>${d}</strong></span>`, ir = i('i-chevron-right', 'ch');
+    const valor = '<b class="v">$2.600.000</b>', cuando = '<span class="k">Cada mes, el día 30<br>Faltan 30 días</span>';
     const FIJO = {
-      1: `<button class="su"><span class="su-f">${hoja('ENE', 30)}<span><b class="v">$2.600.000</b><span class="k">Cada mes, el día 30<br>Faltan 30 días</span></span>${ir}</span></button>`,
-      2: `<button class="su su2"><span class="su-f"><span><b class="v">$2.600.000</b><span class="k">Cada mes, el día 30</span></span>${ir}</span><span class="via" style="display:block"><u>$</u><u>$</u></span><span class="pie"><span>30 dic, <b>ya llegó</b></span><span>30 ene, <b>faltan 30 días</b></span></span></button>`,
-      3: `<button class="su su3"><span class="su-f"><span><b class="v">$2.600.000</b><span class="k">Cada mes, el día 30</span></span>${ir}</span><span class="meses">${[['ENE', 30, 'Sigue'], ['FEB', 28, 'Después'], ['MAR', 30, 'Después']].map(([m, d, t]) => `<span class="m">${hoja(m, d)}${t}</span>`).join('')}</span></button>`,
+      1: `<button class="su su1 gr"><span class="su-f">${hoja('ENE', 30)}<span>${valor}${cuando}</span>${ir}</span></button>`,
+      2: `<button class="su su2"><span class="tira"><span class="d">27</span><span class="d">28</span><span class="d">29</span>${hoja('ENE', 30)}<span class="d">31</span><span class="d">1</span><span class="d">2</span></span><span class="su-f"><span>${valor}</span>${cuando}${ir}</span></button>`,
+      3: `<button class="su su3 gr"><span class="su-f">${hoja('ENE', 30).replace('<i>', '<s class="cor"></s><s class="cor"></s><i>')}<span><span class="t">Tu sueldo fijo</span>${valor}${cuando}</span>${ir}</span></button>`,
     };
     const arch = `<div class="or-arch"><span>1 cuenta archivada</span>${i('i-chevron-right', 'ch')}</div>`;
     const hero = document.getElementById('tesoreria-hero');
@@ -74,9 +79,9 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
     const par = [['Lo tuyo', '4 cuentas'], ['Crédito', '2 tarjetas']];
     if (v === 'mio' || v === 'corriente') {
       const cor = v === 'corriente', d = cuadros(par, 0);
-      d.after($(`<div class="or-tipos t2"><button class="${cor ? '' : 'ya'}">${IC[0]}Ahorros</button><button class="${cor ? 'ya' : ''}">${IC[1]}Corrientes</button></div>`));
+      d.after($(`<div class="or-tipos t2${IC[0] ? '' : ' sin'}"><button class="${cor ? '' : 'ya'}">${IC[0]}Ahorros</button><button class="${cor ? 'ya' : ''}">${IC[1]}Corrientes</button></div>`));
       cu.querySelectorAll('.tj.cuenta').forEach((t) => { if (/corriente/.test(t.querySelector('.tj-cab p').textContent) !== cor) t.remove(); });
-      ta.remove(); cu.after(caja); caja.innerHTML = `<h2 class="or-tit">Tu sueldo fijo</h2><div class="or-ing">${FIJO[forma]}</div>${arch}`; }
+      ta.remove(); cu.after(caja); caja.innerHTML = `${forma === 3 ? '' : '<h2 class="or-tit">Tu sueldo fijo</h2>'}<div class="or-ing">${FIJO[forma]}</div>${arch}`; }
     if (v === 'prestado') { linea(cuadros(par, 1), P); cu.remove(); }
     scrollTo(0, 0);
   }, [CSS, efectivo ? billete(efectivo, abre === 'efectivo') : FORRO, vista, abre, `$${(2370000 + efectivo).toLocaleString('es-CO')}`, forma, [icono(PAREJAS[0].ahorros), icono(PAREJAS[0].corrientes)]]);
@@ -86,9 +91,9 @@ async function foto([rotulo, tema, vista, abre = '', efectivo = 80000, corta], f
 const SUELDO = [['De día', 'light', 'mio'], ['Corrientes', 'light', 'corriente'], ['De noche', 'dark', 'mio']];
 const OPC = {
   billete: ['El billete de la orquídea', 'El mismo, guardado y afuera', [['Guardado', 'light', 'mio'], ['Afuera', 'light', 'mio', 'efectivo'], ['Afuera, de noche', 'dark', 'mio', 'efectivo']], true],
-  'sueldo-1': ['1. La hoja del almanaque', 'El día en que llega, en grande, y cuánto falta', SUELDO, false, true],
-  'sueldo-2': ['2. El camino del mes', 'De un sueldo al siguiente. La luz avanza cada día', SUELDO],
-  'sueldo-3': ['3. Los próximos tres', 'Se ve que llega todos los meses', SUELDO],
+  'sueldo-1': ['2. El almanaque suelto', 'Sin cuadro: reposa sobre el fondo, como la billetera', SUELDO],
+  'sueldo-2': ['3. El día entre los días', 'Los demás días se pierden en el fondo', SUELDO],
+  'sueldo-3': ['1. Colgado de la billetera', 'Dos correas de cuero lo unen con lo de arriba', SUELDO, false, true],
   credito: ['Lo tuyo y Crédito', 'Con el ícono de la derecha en el borde', [['Lo tuyo', 'light', 'mio'], ['Crédito', 'light', 'prestado', 't1'], ['De noche', 'dark', 'prestado', 't1']]],
 };
 const solo = (process.env.FK_SOLO ?? '').split(',').filter(Boolean);
