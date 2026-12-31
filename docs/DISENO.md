@@ -85,7 +85,7 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Separación** (405 D3), en la primera vez, Registrar y teclado: espacio y curvas, sin línea ni filo.
 - **Todo flota:** relieve, brillo, sombra; contorno, solo foco.
 - **Logos** en su metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
-- **Tino:** lo último de cada ventana. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
+- **Tino:** lo último de cada ventana. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. Siempre del mismo color. **Claude [lo describe](relevo/dibujos-de-tino.md) y el usuario lo dibuja.**
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
 
 ---
