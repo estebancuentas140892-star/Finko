@@ -53,7 +53,12 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 - Entero: de pie en la línea.
 - Con un objeto a un lado: en la esquina. La cabrilla del carro se une a la derecha de la pantalla, como si el celular fuera el carro.
 
-**El cuerpo termina en la línea; el carriel no se corta** (Astrid, 2026-12-28). El cuerpo y lo que sale del borde, como el billete, acaban rectos en la línea dorada. El carriel va completo y cuelga por delante, como si jugara con la ventana: hasta 3,4 % del alto de Tino, que es lo que cabe sin tocar las casillas en los ocho tamaños. Las herramientas lo suelen bajar más: si es lo único que falla, Claude lo sube y se lo dice a Astrid.
+**El cuerpo termina en la línea; el carriel no se corta** (Astrid, 2026-12-28). La línea se le pasa por encima al cuerpo y a lo que sale del borde, como el billete. El carriel va completo y cuelga por delante, como si jugara con la ventana: hasta 3,4 % del alto de Tino, que es lo que cabe sin tocar las casillas en los ocho tamaños. Las herramientas lo suelen bajar más: si es lo único que falla, Claude lo sube y se lo dice a Astrid.
+
+**El dibujo trae cuerpo de sobra** (Esteban, 2026-12-31; vale para las cuatro cuentas). Se dibuja un poco más de cuerpo del que se va a ver, entre 5 y 10 % del alto. Claude escoge dónde pasa la línea y lo que sobra queda escondido detrás: así no hay que acomodar a Tino a la línea. Antes se pedía que terminara justo en ella.
+
+- Todo prompt nuevo lo pide: "dibuja el cuerpo un poco más abajo de la línea punteada; esa parte no se verá". Los prompts viejos que dicen "termina recto en la línea" se corrigen al usarlos.
+- Lo que cuelga por delante, como el carriel, se dibuja contando con dónde irá la línea.
 
 **Tino se ve detrás de la línea dorada, y el cruce se traza con cuidado** (Astrid, 2026-12-28; vale para todas las ventanas).
 
@@ -219,7 +224,7 @@ El prompt completo de cada uno: [`prompts-de-tino.md`](prompts-de-tino.md).
 
 1. Como los anteriores: SVG, colores planos, sin fondo. El pelo y la luz los pone `scripts/tino.mjs`. Las líneas, café muy oscuro #42180F, nunca negras.
 2. La cara ocupa cerca de la mitad del alto.
-3. De la cintura para arriba. El cuerpo termina en una línea recta: el borde de la hoja.
+3. De la cintura para arriba, con un poco más de cuerpo del que se va a ver (sección 2, regla 3). Abajo se corta donde pase la línea.
 4. Que nada quede cortado arriba ni a los lados. Si algo sigue (una baranda), recto y del mismo ancho: la app lo alarga.
 5. Lo que tiene en las manos va a la altura del pecho, nunca en el piso.
 
