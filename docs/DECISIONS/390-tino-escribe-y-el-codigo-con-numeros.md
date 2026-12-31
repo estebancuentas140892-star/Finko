@@ -7,7 +7,7 @@
 ## Decisión
 
 - **D1. Tino anota, concentrado,** en "Dime cuánto hay". El dibujo es de Astrid.
-- **D2. Con la calculadora se va,** y en su lugar queda el saludo. No cabe grande, y pequeño no sale ([386](386-tino-grande-o-no-sale-en-los-pequenos.md)).
+- **D2** (reemplazada en el lienzo por el [405](405-el-tema-oscuro-azul-y-piedra.md) D13: Tino se queda; en la app sigue así)**. Con la calculadora se va,** y en su lugar queda el saludo. No cabe grande, y pequeño no sale ([386](386-tino-grande-o-no-sale-en-los-pequenos.md)).
 - **D3. El verde abarca hasta el botón** y termina en su curva dorada, junto a las teclas.
 - **D4. El código de la familia son 8 números, con límite de intentos:** 10 fallos por conexión y 100 entre todas, cada 10 minutos. Así se escribe con las teclas de Finko, sin cambiar de teclado.
 - **D5. Un fallo devuelve cero filas, no un error:** en Postgres el error desharía la cuenta de intentos. Quien se pasa recibe 429, que la app ya sabe leer.
