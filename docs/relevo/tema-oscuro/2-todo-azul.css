@@ -1,2 +1,0 @@
-/* 2. El mismo azul, y las tarjetas en un azul más claro. */
-body { --n-pagina: #17273c; --n-ventana: #17273c; --n-pagina-fondo: radial-gradient(110% 60% at 50% 0, #34506f, transparent 75%), linear-gradient(180deg, #22374f, #17273c 55%, #0e1927); --n-ventana-fondo: radial-gradient(110% 60% at 50% 0, #34506f, transparent 75%), linear-gradient(180deg, #22374f, #17273c 55%, #0e1927); --n-tarjeta: #263c56; --n-tarjeta-2: #304966; --n-suave: #3f5d7f; --n-raya: #435c79; --n-apoyo: #c8d6e4; --n-plata-1: #55769a; --n-plata-2: #3a5675; --n-tecla: #304863; --n-signo: #4a698b; }

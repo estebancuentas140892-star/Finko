@@ -25,13 +25,14 @@
 - **Aprobado:**
   - 2026-12-29. Los [62 íconos](aprobado/iconos.jpg), en la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). Casillas en cuadrícula, con [curvas y puntas](aprobado/forma-de-casillas.jpg) ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); falta en la app.
   - 2026-12-24. Un solo estilo ([301](DECISIONS/301-el-estilo-nuevo.md)).
-  - 2026-12-23. Principiante: guía y consejos. Intermedio: pagar en otra moneda. Avanzado: estadísticas e inversión.
+  - 2026-12-23. Principiante: consejos. Intermedio: otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-28. Volver va arriba a la izquierda y cerrar, arriba a la derecha ([381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md) D16).
   - 2026-12-29. Flecha, solo en ventanas y formularios ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
   - 2026-12-29. El teclado hace [cuentas](aprobado/teclado.jpg) (387); [fondo de día](relevo/teclado-fondo-de-dia/README.md), falta su visto. El de letras se quita.
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
+  - 2026-12-31. Oscuro: ["Azul y piedra"](aprobado/tema-oscuro.jpg); falta su visto.
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). También, contar hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una a la vez
 

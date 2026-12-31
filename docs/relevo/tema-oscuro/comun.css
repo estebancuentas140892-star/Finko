@@ -4,7 +4,8 @@
   body:not(.kid, .light-theme) {
     --fk-ini-papel: var(--n-pagina); --fk-ini-hoja: var(--n-ventana); --fk-ini-hoja-ficha: var(--n-tarjeta-2); --fk-ini-hoja-suave: var(--n-suave);
     --fk-ventana-fondo: var(--n-ventana);
-    --fk-bg-surface: var(--n-tarjeta); --fk-bg-elevated: var(--n-tarjeta-2); --fk-danger-text: #ffb3ae; --fk-pz-neutra: var(--n-tarjeta); --fk-pz-suave: var(--n-suave); --fk-pz-borde: var(--n-raya);
+    --fk-bg-surface: var(--n-tarjeta); --fk-bg-elevated: var(--n-tarjeta-2); --fk-danger-text: #ffb3ae; --fk-danger: #ff8f8a; --fk-info-text: #a9c4ff;
+    --fk-parte-metas-fuerte: #cfa6e2; --fk-parte-tesoreria-fuerte: #9db4fa; --fk-parte-movimientos-fuerte: #d9ab87; --fk-pz-neutra: var(--n-tarjeta); --fk-pz-suave: var(--n-suave); --fk-pz-borde: var(--n-raya);
     --fk-ini-apoyo: var(--n-apoyo); --fk-text-primary: #f3f7f5; --fk-text-secondary: var(--n-apoyo); --fk-text-muted: var(--n-apoyo);
     --fk-pz-sombra: inset 0 1.5px 0 rgba(255, 255, 255, 0.13), inset 0 -2px 0 rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.3), 0 14px 26px -8px rgba(0, 0, 0, 0.6);
     --fk-metal-plata: linear-gradient(165deg, var(--n-plata-1), var(--n-plata-2)); --fk-metal-plata-en-cuadro: var(--fk-metal-plata);
