@@ -28,7 +28,7 @@
   - 2026-12-29. Volver, arriba a la izquierda, solo en ventanas y formularios; cerrar, a la derecha ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
-  - El teclado hace cuentas (387), sin el de letras. 2026-12-31: [teclas sueltas](aprobado/dime-cuanto-hay.jpg) (405 D11); falta en la app.
+  - El teclado hace cuentas (387), sin el de letras. 2026-12-31: [teclas sueltas](aprobado/dime-cuanto-hay.jpg) (405 D12); falta en la app.
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
   - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). Claro, [crema con durazno](DECISIONS/406-el-fondo-de-dia.md), en la app
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). Hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
@@ -57,7 +57,7 @@
   - 2026-12-29. La segunda ronda ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: "Otro lugar" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
   - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir ([imagen](aprobado/primera-impresion-casillas.jpg)).
   - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
-  - Volver es la punta, y enfrente, [el sol o la luna](aprobado/sol-y-luna.jpg) ([cómo](relevo/sol-y-luna/README.md)).
+  - Volver es la punta, y enfrente, [el sol o la luna](relevo/sol-y-luna/README.md), no en el nombre ([imagen](aprobado/sol-y-luna.jpg)).
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-29. "Decir tu nombre", en la app ([imagen](aprobado/como-te-llamas-paisaje.jpg), [392](DECISIONS/392-como-te-llamas-con-paisaje.md), [394](DECISIONS/394-la-primera-vez-con-paisaje.md) D21 a D23).
   - 2026-12-30. El triángulo de los avisos, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).

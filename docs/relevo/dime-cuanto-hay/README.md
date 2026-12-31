@@ -1,7 +1,7 @@
 # "¿Cuánto tienes?", con las teclas
 
 > La ventana del valor mientras se escribe. La escogió Esteban el 2026-12-31. **En el lienzo; falta en la app.** Reemplaza la de sin Tino, que escogió Astrid el 2026-12-29.
-> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D11 a D13. Imagen: [de día y de noche](../../aprobado/dime-cuanto-hay.jpg). Sin teclas: [en franjas](../franjas/README.md).
+> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D12 a D14. Imagen: [de día y de noche](../../aprobado/dime-cuanto-hay.jpg). Sin teclas: [en franjas](../franjas/README.md).
 > Se borra cuando esté en la app.
 
 ## Quién toma qué

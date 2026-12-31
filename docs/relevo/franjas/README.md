@@ -17,6 +17,8 @@
 - **Arriba:** el saludo, pequeño; la pregunta, en grande. "¿Dónde más tienes?" es el título de la lista.
 - **"En total tienes"** va sin barra: el primer renglón, con una línea verde debajo.
 - **Los lugares que faltan** van en la misma fila, solo con el logo. "Otro lugar" va debajo de "Ver mi dinero".
+- **Acostado,** cada mitad es una pieza entera: la de Tino, curva a la derecha; el panel, curvo a la izquierda (28 px), y 9 px parejos entre las dos. Las franjas se recortan con el panel: **nada cruza la separación.** Tino llega hasta el borde de abajo.
+- **El sol o la luna,** en la mitad de Tino. En "¿Cómo te llamas?" no va.
 - **Tino** es el de siempre en cada ventana, con la luz suave.
 
 ## La mano de Tino
