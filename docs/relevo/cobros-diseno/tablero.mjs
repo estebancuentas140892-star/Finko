@@ -23,9 +23,9 @@ const FILAS = [
     ['mis', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', corriente: {}, w: 320, h: 900 }]]],
   ['sueldo', 'Saber cuándo le llega el sueldo', [
     ['mis', 'Falta un mes', 'La fila empieza en hoy. Unos puntos resumen los días de en medio.', { v: 'cuentas', pago: { faltan: 30 } }],
-    ['mis', 'Faltan 3 días', 'En la última semana, la billetera se corre un puesto cada día.', { v: 'cuentas', pago: { faltan: 3 } }],
+    ['mis', 'Faltan 3 días', 'En la última semana, la pila de billetes se corre un puesto cada día.', { v: 'cuentas', pago: { faltan: 3 } }],
     ['mis', 'Es mañana', 'Queda al lado de hoy.', { v: 'cuentas', pago: { faltan: 1 } }],
-    ['mis', 'Es hoy', 'La billetera llega a hoy y la fecha se pone dorada.', { v: 'cuentas', pago: { faltan: 0 } }],
+    ['mis', 'Es hoy', 'El billete sale de la correa, como de un cajero.', { v: 'cuentas', pago: { faltan: 0 } }],
     ['mis', 'Le pagan cada quincena', 'Muestra el pago más cercano.', { v: 'cuentas', pago: { faltan: 15, fecha: [2027, 0, 15], valor: 1300000, cada: 'El 15 y el 30' } }],
     ['mis', 'No tiene sueldo fijo', 'Ese espacio no sale.', { v: 'cuentas', pago: null }]]],
   ['billetes', 'El billete, según su efectivo', [

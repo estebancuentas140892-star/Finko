@@ -107,15 +107,20 @@ function papel(c, id) {
 }
 const sello = (x, y, r, c) => `<path d="${roseta(x, y, r + 3, 3, 16, 5)}" stroke="${c.m}" stroke-width=".6" fill="none"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c.m}"/>${txt(x, y + r * 0.42, r * 1.3, '$', c.p, `${S} font-weight="700" text-anchor="middle"`)}`;
 const sombra = 'filter="drop-shadow(0 -1px 1.6px rgb(0 0 0/.38))"';
-export function billete(cuanto = 80000, abierto = false) {
+export function billete(cuanto = 80000, abierto = false, letra = true) {
   const k0 = cualVa(cuanto), c = BILLETES[k0], valor = `$${cuanto.toLocaleString('es-CO')}`, detras = BILLETES.slice(Math.max(0, k0 - 2), k0).reverse(), x = 214, y = 88;
   let rayos = ''; for (let g = 0; g < 360; g += 4) rayos += `M${n(x + 18 * Math.cos(rad(g)))} ${n(y + 22 * Math.sin(rad(g)))}L${n(x + 46 * Math.cos(rad(g)))} ${n(y + 56 * Math.sin(rad(g)))}`;
   let hilo = ''; for (let k = 22; k < 150; k += 21) hilo += `<rect x="158" y="${k}" width="5" height="14" fill="url(#boh)"/>`;
-  const letras = `${txt(18, 41, 17, 'Efectivo', c.t, `${F} font-weight="700"`)}${txt(18, 58, 13.5, 'Lo que llevas encima', c.t, `${F} font-weight="500" class="lle"`)}`
+  const letras = !letra ? `${sello(300, 88, 24, c)}${sello(72, 88, 24, c)}` : `${txt(18, 41, 17, 'Efectivo', c.t, `${F} font-weight="700"`)}${txt(18, 58, 13.5, 'Lo que llevas encima', c.t, `${F} font-weight="500" class="lle"`)}`
     + (abierto
       ? `${txt(18, 84, 13.5, 'Tienes', c.t, `${F} font-weight="500"`)}${txt(17, 113, valor.length > 10 ? 21 : valor.length > 8 ? 26 : 31, valor, c.t, `${F} font-weight="800" letter-spacing="-1"`)}${txt(18, 142, 10, 'COLOMBIA', c.m, `${S} font-weight="700" letter-spacing="2.2"`)}${sello(300, 48, 15, c)}<g transform="translate(340 88) rotate(-90)">${txt(0, 0, valor.length > 9 ? 17 : 21, valor, c.m, `${S} font-weight="700" text-anchor="middle"`)}</g>${txt(296, 140, 11, 'FK 2026', '#b3202c', `${S} font-weight="700" letter-spacing="1" text-anchor="middle"`)}<path d="M276 116c6-14 11-13 9-3 7-10 10-7 9 0 5-5 9-4 13 0 4-7 8-5 11-1" fill="none" stroke="${c.t}" stroke-width="1.1" stroke-linecap="round"/>`
       : `${txt(343, 48, 18, valor, c.t, `${F} font-weight="800" letter-spacing="-.4" text-anchor="end"`)}${sello(300, 100, 15, c)}`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -21 ${W + 14} ${H + 21}" class="bil" aria-hidden="true"><defs><clipPath id="bom"><ellipse cx="${x}" cy="${y}" rx="42" ry="53"/></clipPath><radialGradient id="bqc" cx=".35" cy=".3"><stop stop-color="#f0857a"/><stop offset="1" stop-color="#b3222f"/></radialGradient><clipPath id="boc"><rect x="7" y="7" width="${W - 14}" height="${H - 14}"/></clipPath><linearGradient id="boh" x2="1" y2="1"><stop stop-color="#67808f"/><stop offset=".5" stop-color="#e3eeec"/><stop offset="1" stop-color="#577585"/></linearGradient><radialGradient id="bq1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e2b8e6"/></radialGradient><radialGradient id="bq2"><stop stop-color="#fbeaf8"/><stop offset="1" stop-color="#cf93d8"/></radialGradient><linearGradient id="bod"><stop stop-color="#000" stop-opacity="0"/><stop offset=".48" stop-color="#000" stop-opacity=".13"/><stop offset=".52" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
 ${detras[1] ? `<g transform="translate(4 -15) rotate(.9 180 86)" ${sombra}>${papel(detras[1], 'bo1')}</g>` : ''}${detras[0] ? `<g transform="translate(-3 -7) rotate(-.8 180 86)" ${sombra}>${papel(detras[0], 'bo2')}</g>` : ''}
 <g ${sombra}>${papel(c, 'bo3')}${hilo}<ellipse cx="${x}" cy="${y}" rx="46" ry="57" fill="${c.o}" stroke="${c.m}" stroke-width="2.4"/><path d="${rayos}" stroke="${c.m}" stroke-width=".5" opacity=".6"/><ellipse cx="${x}" cy="${y}" rx="42" ry="53" fill="none" stroke="${c.m}" stroke-width=".7"/><g clip-path="url(#bom)"><g transform="translate(${x} ${y})">${ARTE[c.id](c)}</g></g><ellipse cx="${x}" cy="${y}" rx="42" ry="53" fill="none" stroke="${c.m}" stroke-width="1"/>${letras}<rect x="112" width="14" height="${H}" fill="url(#bod)"/></g></svg>`;
+}
+/** Un solo billete sin letras, para dibujarlo pequeño dentro de otro dibujo: mide W x H. `id` lo distingue de los demás de la página. */
+export function suelto(k, id) {
+  const uno = billete(BILLETES[k].desde, false, false).replace(/<svg[^>]*>/, '').replace('</svg>', '').replace(/<g transform="translate\((4 -15|-3 -7)\)[^>]*>[\s\S]*?<\/g>/g, '');
+  return `<g>${uno.replace(/id="(\w+)"/g, `id="$1${id}"`).replace(/url\(#(\w+)\)/g, `url(#$1${id})`)}</g>`;
 }
