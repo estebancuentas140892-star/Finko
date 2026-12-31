@@ -121,7 +121,7 @@ const TABLEROS = [
   { archivo: 'Q-orden.dc.html', orden: ['oscuro', 'claro'], titulo: 'Mis cuentas', filas: ['orden', 'sueldo', 'billetes'], encontre: [
     ['Agregar una cuenta sale de aquí.', 'Se crea desde el +, como lo demás. Falta que el + pida el cupo de una tarjeta y el sueldo.'],
     ['El color del billete no avisa nada.', 'Cambia según cuánto efectivo hay. No dice qué billetes lleva.'],
-    ['Con cinco cuentas o más, el sueldo queda abajo.', 'Hay que deslizar un poco para verlo. Inicio también lo recuerda.']] },
+    ['Con varias cuentas, la fecha del sueldo queda abajo.', 'Hay que deslizar un poco para verla.']] },
   /* Oscuro primero: alguien lo dejó así a mano en el lienzo el 2026-12-30. */
   { archivo: 'Q-tarjeta.dc.html', orden: ['oscuro', 'claro'], titulo: 'La tarjeta de crédito', filas: ['fechas', 'billetera', 'aviso', 'signos'], encontre: [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],

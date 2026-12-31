@@ -111,7 +111,7 @@ export function billete(cuanto = 80000, abierto = false) {
   const k0 = cualVa(cuanto), c = BILLETES[k0], valor = `$${cuanto.toLocaleString('es-CO')}`, detras = BILLETES.slice(Math.max(0, k0 - 2), k0).reverse(), x = 214, y = 88;
   let rayos = ''; for (let g = 0; g < 360; g += 4) rayos += `M${n(x + 18 * Math.cos(rad(g)))} ${n(y + 22 * Math.sin(rad(g)))}L${n(x + 46 * Math.cos(rad(g)))} ${n(y + 56 * Math.sin(rad(g)))}`;
   let hilo = ''; for (let k = 22; k < 150; k += 21) hilo += `<rect x="158" y="${k}" width="5" height="14" fill="url(#boh)"/>`;
-  const letras = `${txt(18, 41, 17, 'Efectivo', c.t, `${F} font-weight="700"`)}${txt(18, 58, 13.5, 'Lo que llevas encima', c.t, `${F} font-weight="500"`)}`
+  const letras = `${txt(18, 41, 17, 'Efectivo', c.t, `${F} font-weight="700"`)}${txt(18, 58, 13.5, 'Lo que llevas encima', c.t, `${F} font-weight="500" class="lle"`)}`
     + (abierto
       ? `${txt(18, 84, 13.5, 'Tienes', c.t, `${F} font-weight="500"`)}${txt(17, 113, valor.length > 10 ? 21 : valor.length > 8 ? 26 : 31, valor, c.t, `${F} font-weight="800" letter-spacing="-1"`)}${txt(18, 142, 10, 'COLOMBIA', c.m, `${S} font-weight="700" letter-spacing="2.2"`)}${sello(300, 48, 15, c)}<g transform="translate(340 88) rotate(-90)">${txt(0, 0, valor.length > 9 ? 17 : 21, valor, c.m, `${S} font-weight="700" text-anchor="middle"`)}</g>${txt(296, 140, 11, 'FK 2026', '#b3202c', `${S} font-weight="700" letter-spacing="1" text-anchor="middle"`)}<path d="M276 116c6-14 11-13 9-3 7-10 10-7 9 0 5-5 9-4 13 0 4-7 8-5 11-1" fill="none" stroke="${c.t}" stroke-width="1.1" stroke-linecap="round"/>`
       : `${txt(343, 48, 18, valor, c.t, `${F} font-weight="800" letter-spacing="-.4" text-anchor="end"`)}${sello(300, 100, 15, c)}`);

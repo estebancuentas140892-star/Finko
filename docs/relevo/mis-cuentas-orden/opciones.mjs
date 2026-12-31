@@ -26,10 +26,9 @@ async function foto([rotulo, tema, vista, pago], k) {
 }
 const CASOS = TIPO ? [['Solo de ahorros', 'light', 'ahorro', {}], ['Solo corriente', 'light', 'corriente', {}], ['Solo de ahorros, de noche', 'dark', 'ahorro', {}], ['Solo corriente, de noche', 'dark', 'corriente', {}]] : PAGO ? [['Falta un mes', 'light', 'cuentas', { faltan: 30 }], ['Faltan 3 días', 'light', 'cuentas', { faltan: 3 }], ['Es hoy', 'light', 'cuentas', { faltan: 0 }], ['De noche', 'dark', 'cuentas', { faltan: 30 }]] : [['Cuentas', 'light', 'cuentas', {}], ['Crédito', 'light', 'credito', {}], ['Cuentas, de noche', 'dark', 'cuentas', {}], ['Crédito, de noche', 'dark', 'credito', {}]];
 const OPC = TIPO ? [['Con un solo tipo de cuenta', 'Las pestañas no salen. Cada tarjeta dice si es de ahorros o corriente']] : PAGO ? [
-  ['1. El bolsillo del jean', 'El sueldo te llega al bolsillo: el mismo jean de arriba', true],
-  ['2. El gancho dorado', 'Los billetes van sujetos con un gancho, y la fecha, grabada en él'],
-  ['3. El carriel', 'El bolso paisa, lleno de billetes'],
-  ['4. El cajero', 'Los billetes salen del cajero. El día de pago se enciende la luz verde'],
+  ['1. La ranura dorada', 'El dorado que te gustó, con la fecha grabada. El billete sale más cuando se acerca el pago', true],
+  ['2. El cajero con pantalla', 'La fecha va en la pantalla, y el día de pago se enciende la luz verde'],
+  ['3. La abertura en la correa', 'El billete sale de la misma correa azul de tu sueldo'],
 ] : SENAL ? [
   ['1. La billetera asomada', 'En el bolsillo que ves está la billetera, con billetes o con tarjetas. El otro queda vacío'],
   ['2. El nombre en el cuero', 'La billetera sale más y el nombre va grabado en ella'],

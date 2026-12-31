@@ -16,13 +16,13 @@ export const CSS = `
 #sec-tesoreria{--je1:#4d74b0;--je2:#2c4a7c}#sec-tesoreria:not(.light-theme *){--je1:#34527f;--je2:#1c3053}
 .tela{background:repeating-linear-gradient(62deg,rgb(255 255 255/.13) 0 1px,#0000 1px 3px),repeating-linear-gradient(-28deg,rgb(0 10 40/.12) 0 1px,#0000 1px 4px),radial-gradient(90% 70% at 40% 40%,var(--je1),var(--je2))}
 .pf{bottom:-128px;box-shadow:0 5px 7px -1px rgb(0 0 0/.45)}.pf::after{content:"";position:absolute;inset:auto 0 5px;height:5px;border:dashed #f0a94e;border-width:1.5px 0}
-.or-cu{height:92px;margin:18px 2px 22px}.or-cu button{padding:0 0 24px;color:#dbe6fa;text-shadow:0 1px 1px rgb(0 0 0/.6)}.or-cu .ya{color:#ffe3b3}
+.or-cu{height:92px;margin:14px 2px 16px}.or-cu button{padding:0 0 24px;color:#dbe6fa;text-shadow:0 1px 1px rgb(0 0 0/.6)}.or-cu .ya{color:#ffe3b3}
 .or-cu button span{display:inline-block;padding:9px 14px}
 .or-cu button:not(.ya){color:#cfdcf4}.or-cu .ya{color:#fff;font-size:1.3125rem}
 .or-cu button:not(.ya){padding:0 0 58px}
 /* Sin tarjetas de crédito, el jean va liso: no hay nada que escoger. */
 .liso .pf{bottom:0}.liso .pf::after{bottom:6px}
-.or-l{margin:14px 6px 12px;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}.or-l b{font-weight:700}
+.or-l{margin:14px 6px 22px;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}.or-l b{font-weight:700}
 /* Las pestañas salen de la billetera. */
 .or-tipos{display:flex;align-items:flex-end;gap:4px;margin:8px 5px -14px}
 .or-tipos button{flex:1;min-width:0;min-height:56px;padding:0 4px 12px;border:0;text-align:center!important;font:700 1.1875rem Onest,sans-serif;white-space:nowrap;color:#d9b98c;text-shadow:0 -1px 0 rgb(0 0 0/.7);border-radius:18px 18px 0 0;background:linear-gradient(180deg,#5b3620,#40240f);box-shadow:inset 0 1px 0 rgb(255 255 255/.18)}
@@ -37,13 +37,13 @@ export const CSS = `
 .zz.w .bols{margin-inline:-11px;filter:drop-shadow(0 -2px 2px rgb(0 0 0/.5)) drop-shadow(0 7px 7px rgb(0 0 0/.35))}.zz.w .bols>div span+span{border-left:0}
 .zz.w .bols>div::before{content:"";position:absolute;top:6px;bottom:2px;left:50%;width:2px;margin-left:-1px;background:linear-gradient(90deg,rgb(0 0 0/.5) 50%,rgb(255 255 255/.18) 50%)}
 .zz.w .bols>div span{text-shadow:0 -1px 0 rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.12)}
-.zz.w .tj.or-bil{margin-inline:-3px}.or-tipos:has(+.zz-caja .w){margin:8px 12px -4px}
+.zz.w .tj.or-bil{margin-inline:-3px}.or-tipos:has(+.zz-caja .w){margin:2px 12px -4px}
 /* El efectivo, como un billete detrás del cuero. */
-.zz .tj.or-bil{height:136px;margin:-46px -5px 0;padding:0!important;overflow:hidden;border-radius:0;background:none;box-shadow:none}
+.zz .tj.or-bil{height:125px;margin:-46px -5px 0;padding:0!important;overflow:hidden;border-radius:0;background:none;box-shadow:none}
 .zz .tj.ab+.tj.or-bil{margin-top:-14px}.or-bil svg{display:block;width:100%}.zz .tj.or-bil.lleno{height:auto}.zz .or-bil.lleno+.bols{margin-top:-26px}
 .or-forro{display:flex;justify-content:space-between;height:100%;margin:26px 12px 0;padding:14px 16px;border-radius:10px 10px 0 0;background:linear-gradient(#2c1a10,#3d2517);box-shadow:inset 0 5px 9px rgb(0 0 0/.6);color:#f3e3cd;font-size:.9375rem;line-height:1.35}.or-forro b{display:block;font-size:1.0625rem}
 /* El sueldo: la correa con su título, la fila de días y cuánto falta. */
-.or-caja{position:relative;padding-top:11px}
+.or-caja{position:relative;padding-top:8px}
 .su{box-sizing:border-box;display:block;width:100%;padding:0;border:0;font:inherit;text-align:left;color:var(--fk-text-primary);background:none}
 .su .icon,.or-arch .icon{flex:none;width:18px;height:18px;--fk-icon-size:18px}
 .su .ren{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;font-size:1rem}.su .cu{font-size:1.125rem;font-weight:700}
@@ -60,10 +60,9 @@ export const CSS = `
 .or-arch{display:flex;align-items:center;justify-content:space-between;margin:6px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}
 /* Los días van sueltos sobre el fondo y el día de pago son billetes con su fecha. Tres formas, por escoger. */
 .su .dias{margin:8px 0 0;padding:4px 2px 10px}.tr.tr.tr{opacity:.8}
-.ho.bi{width:112px;height:102px;margin-top:-8px!important;margin:0 -2px 0 4px}.ho.bi svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0/.35))}
-@container (max-width:18rem){.zz.w .chip{display:none}}
+.ho.bi{position:relative;z-index:1;width:112px;height:102px;margin-top:-8px!important;margin:0 -2px 0 4px}.ho.bi svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0/.35))}
 /* En 320 px, los días se juntan y la hoja baja un poco. */
-@media (max-width:359px){.dsu{flex-basis:36px}.dsu b{font-size:1.25rem}.ho.bi{width:94px;height:78px}.su .correa{padding:0 24px}.correa .t{font-size:1.0625rem}.correa .v{font-size:1.3125rem}.su .ren{font-size:.9375rem}.su .cu{font-size:1rem}.pts{flex-basis:26px}.or-tipos button{font-size:1.0625rem}}
+@media (max-width:359px){.zz.w .chip{display:none}.dsu{flex-basis:36px}.dsu b{font-size:1.25rem}.ho.bi{width:94px;height:78px}.su .correa{padding:0 24px}.correa .t{font-size:1.0625rem}.correa .v{font-size:1.3125rem}.su .ren{font-size:.9375rem}.su .cu{font-size:1rem}.su .ren:not(.correa){flex-wrap:wrap;gap:0 8px}.su .ren:not(.correa)>*{white-space:nowrap}.or-bil .lle{font-size:15px}.pts{flex-basis:26px}.or-tipos button{font-size:1.0625rem}}
 `;
 const pesos = (n) => `$${n.toLocaleString('es-CO')}`;
 const nodo = (h) => { const t = document.createElement('template'); t.innerHTML = h; return t.content.firstElementChild; };
@@ -94,26 +93,25 @@ const pagoEn = (dia, num) => {
   return `<span class="ho bi"><svg viewBox="0 0 112 102" aria-hidden="true"><defs><linearGradient id="mb" x2="0" y2="1"><stop stop-color="#8a5231"/><stop offset="1" stop-color="#4a2917"/></linearGradient></defs><rect x="3" y="33" width="106" height="50" rx="9" fill="url(#mb)" stroke="#28140a" stroke-width="1.500"/><path d="M6.500 60V44Q6.500 36.500 14 36.500H98Q105.500 36.500 105.500 44V60" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1.200"/>${mini(1, 13, 13, -13, 80, 50)}${mini(2, 14, 10, -6, 80, 50)}${mini(3, 16, 9, 1, 80, 50)}${mini(4, 18, 12, 8, 80, 50)}<path d="${borde}" fill="#000" opacity=".35" transform="translate(0 -1.500)"/><path d="${borde}" fill="url(#mb)" stroke="#28140a" stroke-width="1.500"/><path d="${surco}" transform="translate(0 1)" fill="none" stroke="#fff" stroke-opacity=".2"/><path d="${surco}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.300"/>${letras(33, 90, dia, 15, tinta)}${letras(74, 91, num, 28, tinta)}</svg></span>`;
 };
 
-/* Otras ideas para el día de pago, por escoger. 1: el bolsillo del jean. 2: el gancho dorado. 3: el carriel. 4: el cajero. */
-const fila3 = (y) => `${mini(1, 13, y + 4, -13, 80, 50)}${mini(2, 14, y + 1, -6, 80, 50)}${mini(3, 16, y, 1, 80, 50)}${mini(4, 18, y + 3, 8, 80, 50)}`;
-const otras = (forma, dia, num) => {
-  const hoy = dia === 'HOY', dib = {
-    1: () => {
-      const b = 'M4 42H108V78Q108 84 102 86L60 100Q56 101 52 100L10 86Q4 84 4 78Z', t = hoy ? '#ffd96b' : '#fff';
-      return `<defs><linearGradient id="pj" x2="0" y2="1"><stop style="stop-color:var(--je1)"/><stop offset="1" style="stop-color:var(--je2)"/></linearGradient><pattern id="pt" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0h1v3H0z" fill="#fff" opacity=".16"/></pattern></defs>${fila3(5)}<path d="${b}" fill="url(#pj)" stroke="#14254a"/><path d="${b}" fill="url(#pt)"/><path d="M8 48.500H104M8 48.500V77Q8 81 12 82.500L53 96Q56 97 59 96L100 82.500Q104 81 104 77V48.500" fill="none" stroke="#f0a94e" stroke-width="1.400" stroke-dasharray="4 2.500"/>${[8, 104].map((x) => `<circle cx="${x}" cy="46" r="3.500" fill="#d98a4a" stroke="#6b3a16"/>`).join('')}${letras(32, 76, dia, 15, t)}${letras(74, 78, num, 28, t)}`;
-    },
-    2: () => `<defs><linearGradient id="gd" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset=".45" stop-color="#e2ac28"/><stop offset=".65" stop-color="#ffe07c"/><stop offset="1" stop-color="#a86c0b"/></linearGradient></defs>${mini(2, 6, 14, -9, 98, 62)}${mini(3, 6, 18, -4, 98, 62)}${mini(4, 6, 24, 0, 100, 64)}<path d="M2 57Q2 50 9 50H96Q104 50 104 58V76Q104 84 96 84H9Q2 84 2 77Z" fill="#000" opacity=".28" transform="translate(1 3)"/><path d="M2 57Q2 50 9 50H96Q104 50 104 58V76Q104 84 96 84H9Q2 84 2 77Z" fill="url(#gd)" stroke="#6b4606"/><path d="M6 55H97Q100 55 100 58V76Q100 80 96 80H6" fill="none" stroke="#6b4606" stroke-opacity=".45"/>${letras(30, 73, dia, 16, '#4a3003')}${letras(73, 76, num, 29, '#4a3003')}`,
-    3: () => `<defs><linearGradient id="ca" x2="0" y2="1"><stop stop-color="#7d4a2b"/><stop offset="1" stop-color="#3f2212"/></linearGradient></defs><path d="M13 58C6 14 34 3 56 3S106 14 99 58" fill="none" stroke="#1c0e07" stroke-width="6.500"/><path d="M13 58C6 14 34 3 56 3S106 14 99 58" fill="none" stroke="#7d4a2b" stroke-width="3.500"/><g transform="translate(6 11) scale(.9)">${fila3(3)}</g><path d="M8 50H104L107 90Q107 100 97 100H15Q5 100 5 90Z" fill="url(#ca)" stroke="#170b05" stroke-width="2.500"/><path d="M7 48H105V72Q105 90 88 90H24Q7 90 7 72Z" fill="#2a160b" stroke="#120803" stroke-width="1.500"/><g stroke-width="2" stroke-linecap="round">${Array.from({ length: 58 }, (_, k) => { const x = 10 + (k % 29) * 3.25, y = 52 + Math.floor(k / 29) * 5; return `<path d="M${x.toFixed(1)} ${y}l${((k * 7) % 5) - 2} 7" stroke="${['#6b3d1e', '#8e5830', '#4a2812', '#b27a4a'][(k * 5) % 4]}"/>`; }).join('')}</g><path d="M7 65H105V72Q105 90 88 90H24Q7 90 7 72Z" fill="#8a5231"/><path d="M7 65.500H105" stroke="#cf2434" stroke-width="2"/><path d="M7 67.500H105" stroke="#f3c22b" stroke-width="1.500"/>${letras(33, 85, dia, 13, hoy ? '#ffd96b' : '#ffe9c4')}${letras(73, 87, num, 23, hoy ? '#ffd96b' : '#ffe9c4')}`,
-    4: () => `<defs><linearGradient id="ac" x2="0" y2="1"><stop stop-color="#f4f7fa"/><stop offset=".5" stop-color="#aab5c0"/><stop offset="1" stop-color="#6c7884"/></linearGradient></defs><rect x="2" y="6" width="108" height="30" rx="9" fill="url(#ac)" stroke="#3b4651"/><rect x="9" y="17" width="94" height="9" rx="4.500" fill="#0c1218"/>${[7, 105].map((x) => `<circle cx="${x}" cy="12" r="1.800" fill="#56616c"/>`).join('')}<circle cx="96" cy="12" r="2.500" fill="${hoy ? '#35e08a' : '#d6a21c'}"/><clipPath id="cj"><path d="M0 22H112V102H0Z"/></clipPath><g clip-path="url(#cj)">${mini(3, 14, 26, -2, 82, 68)}${mini(4, 15, 2, 1, 82, 94)}</g><path d="M13 22H99V28H13Z" fill="#000" opacity=".35"/><rect x="21" y="42" width="70" height="42" rx="8" fill="${hoy ? '#ffd96b' : '#fffdf5'}" stroke="#14593f"/>${letras(56, 55, dia, 12)}${letras(56, 80, num, 27)}`,
+/* El billete que sale de una ranura, más afuera cuanto más cerca está el pago. 1: boca dorada. 2: cajero con pantalla. 3: abertura en la correa azul. */
+const otras = (forma, dia, num, faltan) => {
+  const hoy = dia === 'HOY', cerca = faltan ? Math.max(0.3, 1 - faltan / 14) : 1;
+  /* Los billetes salen hacia abajo desde la ranura, que está en y. */
+  const salen = (y, largo, h = 58) => `<clipPath id="ra${forma}"><path d="M-10 ${y}H122V140H-10Z"/></clipPath><g clip-path="url(#ra${forma})">${mini(2, 15, y + largo - h - 3, 2.500, 82, h)}${mini(3, 15, y + largo - h - 2, -2, 82, h)}${mini(4, 15, y + largo - h, 0, 82, h)}<path d="M15 ${y}H97V${y + 7}H15Z" fill="url(#ras)"/></g>`;
+  const defs = '<defs><linearGradient id="gd" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset=".45" stop-color="#e2ac28"/><stop offset=".65" stop-color="#ffe07c"/><stop offset="1" stop-color="#a86c0b"/></linearGradient><linearGradient id="ac" x2="0" y2="1"><stop stop-color="#f4f7fa"/><stop offset=".5" stop-color="#b4bec8"/><stop offset="1" stop-color="#75818d"/></linearGradient><linearGradient id="ras" x2="0" y2="1"><stop stop-opacity=".6"/><stop offset="1" stop-opacity="0"/></linearGradient></defs>';
+  const dib = {
+    1: () => `<rect x="2" y="4" width="108" height="45" rx="10" fill="url(#gd)" stroke="#6b4606"/><rect x="5.500" y="7.500" width="101" height="38" rx="7" fill="none" stroke="#fff6cf" stroke-opacity=".7"/>${letras(33, 30, dia, 16, '#4a3003')}${letras(77, 32, num, 28, '#4a3003')}<rect x="9" y="37" width="94" height="7" rx="3.500" fill="#2b1a02"/>${salen(40, 10 + 46 * cerca)}`,
+    2: () => `<rect x="2" y="2" width="108" height="49" rx="9" fill="url(#ac)" stroke="#3b4651"/><rect x="9" y="7" width="84" height="29" rx="5" fill="#0d2b3f" stroke="#33424f"/><path d="M10 12Q10 8 14 8H60L38 35H14Q10 35 10 31Z" fill="#fff" opacity=".1"/>${letras(31, 27, dia, 14, hoy ? '#ffd96b' : '#d9f3ff')}${letras(70, 30, num, 24, hoy ? '#ffd96b' : '#fff')}<circle cx="101.500" cy="14" r="3" fill="${hoy ? '#35e08a' : '#d6a21c'}" stroke="#3b4651"/><circle cx="101.500" cy="25" r="3" fill="#56616c"/><rect x="9" y="40" width="94" height="7" rx="3.500" fill="#0c1218"/>${salen(43, 10 + 44 * cerca)}`,
+    3: () => `<rect x="4" y="-15" width="104" height="13" rx="6.500" fill="url(#ac)" stroke="#2f3943"/><rect x="9" y="-11" width="94" height="6" rx="3" fill="#0c1218"/>${salen(-8, 72 + 28 * cerca, 138)}<g transform="translate(0 ${28 * cerca - 28})"><rect x="22" y="43" width="68" height="43" rx="8" fill="${hoy ? '#ffd96b' : '#fffdf5'}" stroke="#14593f"/>${letras(56, 57, dia, 13)}${letras(56, 81, num, 27)}</g>`,
   }[forma];
-  return `<span class="ho bi"><svg viewBox="0 0 112 102" aria-hidden="true">${dib()}</svg></span>`;
+  return `<span class="ho bi"><svg viewBox="0 0 112 102" aria-hidden="true">${defs}${dib()}</svg></span>`;
 };
 
 /* La fila empieza en hoy. Si falta poco, la hoja del sueldo se corre un puesto cada día; si falta mucho, unos puntos resumen los del medio. */
 function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'Cada mes, el día 30', idea = 0 } = {}) {
   const dia = (n) => new Date(fecha[0], fecha[1], fecha[2] + n);
   const suelto = (n, k = '') => { const d = dia(n), hoy = n === -faltan; return `<span class="dsu ${hoy ? 'hoy' : ''} ${k}">${hoy ? 'hoy' : DIAS[d.getDay()]}<b>${d.getDate()}</b></span>`; };
-  const rotulo = faltan ? DIAS[dia(0).getDay()].toUpperCase() : 'HOY', hoja = idea ? otras(idea, rotulo, fecha[2]) : pagoEn(rotulo, fecha[2]);
+  const rotulo = faltan ? DIAS[dia(0).getDay()].toUpperCase() : 'HOY', hoja = idea ? otras(idea, rotulo, fecha[2], faltan) : pagoEn(rotulo, fecha[2]);
   const punto = '<span class="pts"></span>';
   const partes = faltan > 5
     ? [...[0, 1, 2].map((k) => suelto(k - faltan)), punto, suelto(-1), hoja]
