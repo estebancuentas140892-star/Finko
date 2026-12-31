@@ -80,7 +80,7 @@ Lo pidió Esteban el 2026-12-30: preguntarlo al crear la cuenta, porque casi sie
 
 ## 5. El dibujo
 
-![Ahorros y corriente](../../aprobado/mis-cuentas-ahorros-y-corriente.jpg)
+![Ahorros y corriente](ahorros-y-corriente.jpg)
 
 **Lo que escogió Esteban** (2026-12-30): **dos caras,** como la de crédito, con "Mi dinero" y "Mi cuenta".
 

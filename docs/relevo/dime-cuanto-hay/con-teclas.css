@@ -205,3 +205,12 @@ html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--ma
 html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--mal .kp__accion.kp__accion.kp__accion.kp__accion,html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--mal .kp__accion.kp__accion.kp__accion.kp__accion *{color:var(--apg)!important}body{--apg:#6a5636}body:not(.light-theme){--apg:#93a5bd}
 /* sin el sol ni la luna */
 .muestra-tema.muestra-tema{display:none!important}
+
+/* Esteban, 2026-12-31: el paisaje llega recto hasta abajo y las teclas, con sus dos curvas, se montan sobre el. Sin franja, sombra, filo ni resplandor. De noche, el verde baja un punto. */
+body:not(.light-theme){--va:linear-gradient(100deg,#48a07a,#66bb92)}
+@media (orientation:portrait){
+html[data-teclado] body:not(.kid) .primer-uso.primer-uso.primer-uso:has(.op2){overflow:visible!important}
+html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2{border-radius:0!important;box-shadow:none!important;margin-bottom:-36px!important;padding-bottom:28px!important}
+html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2::after{content:none!important}
+html[data-teclado] body:not(.kid) #onboarding[data-open]:has(.op2)~.bandeja--flotante.bandeja--flotante.bandeja--flotante{box-shadow:none!important}
+}

@@ -18,12 +18,13 @@
 | Números, sueltos, sin caja, 33 px | letra verde noche | blanca |
 | Signos, sueltos | `#17694b` | `#8fdcb6` |
 | Borrar y %, franja hundida de borde a borde | `#dcc096` a `#e3caa3`, letra `#0f3a2c` | `#0c1627` a `#111e33`, blanca |
-| "Listo", en la misma franja | `#83c58a` a `#a9db98`, letra `#0c3a29` | `#62bd90` a `#8bdcb0`, letra `#08281d` |
+| "Listo", en la misma franja | `#83c58a` a `#a9db98`, letra `#0c3a29` | `#48a07a` a `#66bb92`, letra `#08281d` |
 | Casilla del valor, un hueco verde claro | `#cfe6bd` a `#e8f5d8` | `#1a4a37` a `#245f47` |
 | Caneca, en la esquina hundida de la casilla | `#aecfae` a `#c3dfbd` | `#0f3024` a `#174634` |
 | Casilla con aviso | `#f0c26b` a `#f6d38c`, letra `#3d2300` | `#4a3615` a `#5d4620`, letra `#ffe9bd` |
 
 - **Arriba:** el saludo, pequeño, junto a volver, sin el sol ni la luna (Esteban, 2026-12-31: van solo en "¿Cómo te llamas?"); la pregunta, en grande, con el nombre del lugar.
+- **El paisaje y las teclas se tocan, sin separación** (Esteban, 2026-12-31): el paisaje llega recto hasta abajo y las teclas, con sus dos curvas de 28 px, se montan sobre él. Sin franja, sombra, filo claro ni resplandor dorado. Acostado conserva su separación.
 - **Tino escribe detrás de la casilla.** Solo la libreta pasa por delante. Con un aviso o el total arriba, se apoya en el borde y no tapa el texto.
 - **"Ver mi dinero" y "Agregar otro lugar"** salen al tocar "Listo".
 - **Si la cuenta no da** (dividir entre cero), "Listo" se apaga: queda en el tono de la franja.
