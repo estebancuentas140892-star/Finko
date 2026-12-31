@@ -68,7 +68,7 @@ Pedido por Esteban el 2026-12-31: consultar qué día le pagaron y guardar la fo
 
 Esteban vio el 2026-12-31 un aviso anterior. Ahora salen de la rama del PR 309, que no está en la app: el aviso del [ADR 391](../../DECISIONS/391-el-aviso-del-color-del-lugar.md) (D6 a D9) y la X en la esquina (394 D21). Volver es la esquina de enfrente. Un traslado entre dos cuentas va en verde.
 
-**Para tomar las fotos,** correr `tablero.mjs` desde una copia con esa rama unida, hasta que se publique.
+**Para tomar las fotos,** correr `tablero.mjs` desde una copia con esa rama unida, hasta que se publique. Esa copia lleva también el `styles/claro.css` de esta rama: si no, las ventanas que salen desde Gasté, Inicio o Deudas quedan con el verde de antes.
 
 ## El fondo de día, crema con durazno
 
