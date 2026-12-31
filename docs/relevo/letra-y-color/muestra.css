@@ -1,0 +1,70 @@
+/* La letra y el color de "¿Dónde tienes tu dinero?" en Fondo, Me deben y Ajustes.
+   Es una muestra, con !important: la usa muestra.mjs y la app no la carga.
+   1: solo la letra. 2: además, el color, las tarjetas y los botones. 3: además, la separación. */
+
+/* ── 1. LA LETRA: siete tamaños, los de esa pantalla ─────────── */
+body { --l-cifra: 700 min(3rem, 12.4vw)/1.05 var(--fk-font-telefono); --l-manda: 700 1.75rem/1.15 var(--fk-font-telefono); --l-grupo: 600 1.375rem/1.25 var(--fk-font-telefono);
+  --l-avanza: 600 1.25rem/1.2 var(--fk-font-telefono); --l-suave: 600 1.125rem/1.25 var(--fk-font-telefono); --l-nombre: 600 1rem/1.35 var(--fk-font-telefono); --l-frase: 400 1rem/1.4 var(--fk-font-telefono); --l-apoyo: 400 .875rem/1.4 var(--fk-font-telefono); }
+body :is(.fondo-movil__tiempo, .medeben-total__cifra) { font: var(--l-cifra) !important; letter-spacing: -.015em !important; }
+body .section__header.portada .section__title { font: var(--l-manda) !important; letter-spacing: -.015em !important; }
+body :is(.fondo-movil__seccion, .medeben-grupo__titulo, .config-grupo__label, .fondo-movil__de, .config-yo__nombre) { font: var(--l-grupo) !important; letter-spacing: 0 !important; text-wrap: balance; }
+body :is(.fondo-movil__aportar) { font: var(--l-avanza) !important; }
+body :is(.fondo-movil__ajustar, .fondo-compromiso__accion, .como-funciona, .medeben-grupo__suma, .medeben-fila__monto, .fondo-movil__par-v, .config-valor__cifra, .list-item__amount) { font: var(--l-suave) !important; }
+body :is(.list-item__title, .nudge__title, .fondo-compromiso__monto, .medeben-fila__nombre, .config-fila__nombre, .config-valor__nombre) { font: var(--l-nombre) !important; text-wrap: balance; }
+body :is(.fondo-movil__frase, .fondo-movil__rotulo, .medeben-total__rotulo) { font: var(--l-frase) !important; text-wrap: pretty; }
+body :is(.fondo-movil__frase strong, .medeben-total__rotulo, .fondo-movil__rotulo) { font-weight: 600 !important; }
+body :is(.fondo-movil__par-k, .fondo-movil__nota span, .fondo-compromiso__estado, .fondo-aportes__cuenta, .list-item__subtitle, .nudge__desc, .medeben-total__chip, .medeben-total__quienes > span:last-child, .medeben-fila__linea, .medeben-fila__cuando, .medeben-fila__etiqueta, .medeben-puente__t, .config-fila__estado, .config-valor__linea, .config-valores__pie-txt) { font: var(--l-apoyo) !important; text-wrap: pretty; }
+body .medeben-fila__pago-t { font: 600 .8125rem/1.2 var(--fk-font-telefono) !important; white-space: nowrap; }
+body .medeben-total__cara { font-size: .8125rem !important; width: 34px !important; height: 34px !important; }
+body .medeben-total__caras.medeben-total__caras.medeben-total__caras > * { margin: 0 3px 0 0 !important; }
+body .medeben-fila__linea:has(.medeben-fila__monto) { display: block !important; }
+body .medeben-fila__linea > .medeben-fila__monto { display: block !important; }
+body .medeben-fila--pagado .medeben-fila__linea > .medeben-fila__monto { display: inline !important; }
+body .fondo-movil__acciones { grid-template-columns: 1fr auto; }
+body .medeben-grupo__cabeza { min-height: 40px; align-items: center !important; }
+
+/* ── 2. EL COLOR: la cifra en su portada, tarjetas con relieve y botones por su peso ── */
+html:is([data-op="2"], [data-op="3"]) {
+  & body { --m-tarjeta: linear-gradient(180deg, #fff, #f7faf8 55%, #e4ece7); --m-relieve: inset 0 2px 0 #fff, inset 0 -2.5px 0 rgb(13 74 56 / .13), 0 1px 3px rgb(13 60 44 / .2), 0 8px 16px -4px rgb(13 60 44 / .34);
+    --m-suave: linear-gradient(180deg, #d3ebcb, #b4d9aa); --m-suave-tinta: #0f3d2b; --m-suave-borde: inset 0 2px 0 #f6fdf3, inset 0 -3px 0 rgb(13 74 56 / .24), 0 1px 5px rgb(13 60 44 / .36), 0 3px 5px rgb(13 60 44 / .36), 0 9px 16px -2px rgb(13 60 44 / .5); --m-rotulo: #ffe9a8; }
+  & body:not(.light-theme) { --m-tarjeta: linear-gradient(165deg, #48525c, #333c45); --m-relieve: var(--fk-noche-borde); --m-suave: linear-gradient(180deg, #2b4a66, #1c3550); --m-suave-tinta: #eaf2ee; --m-suave-borde: var(--fk-noche-borde); }
+  /* Los títulos van en la tinta de la pregunta: en verde, "La fecha ya pasó" diría que va bien. */
+  & :is(.fondo-movil__seccion, .medeben-grupo__titulo, .config-grupo__label) { color: var(--fk-text-primary) !important; }
+  & :is(.fondo-movil__par-c, .fondo-compromiso__tarjeta, .fondo-aportes__tarjeta, .nudge, .medeben-lista, .config-lista, .config-valores, .medeben-puente) { background: var(--m-tarjeta) !important; box-shadow: var(--m-relieve) !important; border: 0 !important; }
+  & :is(.fondo-aportes__lista, .fondo-aporte) { background: none !important; }
+  & .fondo-movil__nota { border: 0 !important; background: none !important; padding-inline: 4px !important; }
+  & :is(.fondo-movil__ajustar, .fondo-compromiso__accion, .como-funciona) { background: var(--m-suave) !important; color: var(--m-suave-tinta) !important; box-shadow: var(--m-suave-borde) !important; border: 0 !important; }
+  & .fondo-compromiso__accion { border-radius: 22px !important; padding: 0 14px !important; }
+  & .fondo-movil__aportar { background: var(--fk-metal-esmeralda) !important; color: #fff !important; box-shadow: var(--fk-metal-cuadro-borde) !important; border: 0 !important; }
+  & :is(.cat-teja, .nudge__icon, .config-fila__teja, .medeben-puente__ico) { background: none !important; box-shadow: none !important; }
+  & :is(.cat-teja, .nudge__icon, .config-fila__teja) .icon { --fk-icon-size: 28px; width: 28px !important; height: 28px !important; }
+  /* La portada: rótulo dorado, cifra blanca y el color de su sección. */
+  & .m-portada, & .medeben-total { margin: -14px -16px 0 !important; padding: 20px 20px 24px !important; border-radius: 0 0 28px 28px !important; color: #fff !important; box-shadow: inset 0 -1.5px 0 #e9bd48, 0 8px 18px -6px rgb(13 60 44 / .5) !important; }
+  & .m-portada { margin-top: -60px !important; padding-top: 68px !important; }
+  /* Sin el nombre, como Inicio (ADR 335): queda el ojo sobre la cifra. */
+  & #sec-personales > .section__header { position: absolute !important; z-index: 2; top: 0; left: 0; right: 0; margin: 0 !important; padding: 34px 16px 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; pointer-events: none; }
+  & #sec-personales > .section__header::before, & #sec-personales > .section__header::after { display: none !important; }
+  & #sec-personales > .section__header .section__title { visibility: hidden; }
+  & #sec-personales > .section__header button { pointer-events: auto; }
+  & .medeben-total { margin-top: -16px !important; padding-top: 26px !important; }
+  & .medeben-fila__circulo { border: 0 !important; background: linear-gradient(180deg, #fff, #eef3f0) !important; box-shadow: var(--fk-metal-plata-borde) !important; }
+  & body:not(.light-theme) .medeben-fila__circulo { background: var(--fk-metal-plata) !important; }
+  & .m-portada { background: linear-gradient(180deg, var(--fk-portada-fondo-1), var(--fk-portada-fondo-2)) !important; }
+  & .medeben-total { background: linear-gradient(180deg, var(--fk-portada-personales-1), var(--fk-portada-personales-2)) !important; }
+  & .medeben-total::before, & .medeben-total::after { display: none !important; }
+  & .m-portada :is(.fondo-movil__tiempo, .fondo-movil__de, .fondo-movil__frase, strong) { color: #fff !important; }
+  & .m-portada .icon { color: #fff !important; }
+  & .m-portada .fondo-movil__tramo { background: rgb(255 255 255 / .22) !important; }
+  & :is(.m-portada .fondo-movil__rotulo, .medeben-total__rotulo) { color: var(--m-rotulo) !important; }
+  & .config-yo { background: linear-gradient(180deg, var(--fk-portada-config-1), var(--fk-portada-config-2)) !important; }
+}
+
+/* ── 3. LA SEPARACIÓN: verde de día y petróleo de noche, sin línea dorada ── */
+html[data-op="3"] {
+  & body { --m-separa: #a9d3a0; --m-luz: inset 0 2px 0 #fff, 0 -3px 11px rgb(13 60 44 / .24); }
+  & body:not(.light-theme) { --m-separa: #1f6b6e; --m-luz: inset 0 1.5px 0 rgb(255 255 255 / .16), 0 -2px 6px rgb(0 0 0 / .22); }
+  & :is(.m-portada, .medeben-total, .section__header.portada) { box-shadow: none !important; }
+  & .section__header.portada::before { box-shadow: none !important; border: 0 !important; }
+  & .m-separa { position: relative; height: 42px; margin: -28px -16px 0; z-index: -1; background: var(--m-separa); }
+  & .m-separa::after { content: ''; position: absolute; inset: 36px 0 -60px; -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); border-radius: 28px 28px 0 0; background: var(--fondo); box-shadow: var(--m-luz); }
+}
