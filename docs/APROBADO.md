@@ -81,18 +81,17 @@
 ## 3. Registrar (el +)
 
 - **Estado:** en la app
-- **Va por partes:** ya están cómo empieza y Gasté completo, de las tres preguntas a la factura con su sello.
-- **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md). Se toca en [`muestra.html`](relevo/factura-al-final/muestra.html).
+- **Lo nuevo manda** (Esteban, 2026-12-31): Gasté es [una conversación con Tino](aprobado/registrar-conversacion.jpg), [paso a paso](relevo/factura-al-final/README.md), PR 281. Falta su visto. La app aún usa las tres casillas: ese formulario no se corrige ni se copia.
+- **Aprobado, 2026-12-28** ([empezar](aprobado/registrar-1.jpg), [llenar y factura](aprobado/registrar-2.jpg)). Detalle: [381](DECISIONS/381-llenar-facil-y-la-factura-al-final.md).
   - El + de Inicio va por pasos: qué se anota, cómo y el formulario. En una sección, directo a cómo.
-  - Tres preguntas con la respuesta en grande. Al aprobar sale la factura con el sello "Anotado", la misma que abre después el registro.
+  - Al aprobar sale la factura con el sello "Anotado", la misma que abre después el registro.
   - Las casillas, en color profundo. Hablar y Leer documento, del color de lo que se anota: el dorado es solo del +.
   - El papel no lleva íconos, y cada dato va en su casilla, sin saltos de línea.
   - Me llegó, Retiré y Transferí comparten el azul. Cada cuadro lleva su dibujo y una frase: "Sueldo, una venta", "Del banco a efectivo", "Entre tus cuentas" ([imagen](relevo/factura-al-final/imagenes/aprobado-dibujo-y-frase.webp)).
   - 2026-12-29. Volver y cerrar, como la caneca de Nequi, hundidos y sin línea dorada en la barra ([imagen](aprobado/registrar-volver.jpg), [cómo](relevo/factura-al-final/barra-sin-linea.md)).
   - La parte verde también termina curva a los lados; sin línea dorada desde el 2026-12-31 (405).
-- **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, que el micrófono se encienda solo (381 D12), y volver o cerrar abajo.
-- **Falta escoger:** si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno.
-- **Sigue:** que pruebe Gasté; después, los otros cuatro ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va primero al lienzo. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
+- **Descartado:** casillas arriba para ir escogiendo, tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, que el micrófono se encienda solo (381 D12), y volver o cerrar abajo.
+- **Sigue:** tras Primera impresión, programar esa conversación; después, los otros cuatro. Cada Tino que llegue va primero al lienzo. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
 
 ## 4. Gastos: Día a día
 
