@@ -69,10 +69,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Regla estricta para las cuatro cuentas:** [una sola ventana por sección, sin 1.1 ni 1.2](relevo/lienzo-al-dia.md).
 - **Se espera** su visto: las otras cuatro funciones de la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
-
-### Tino en "¿Dónde tienes tu dinero?" (cuenta de Esteban)
-- Rama `claude/project-thread-f7ey9w`. Sin café, billete en la oreja ([tres opciones](relevo/tino/donde/billete-opciones.webp)). **Se espera** que escoja. **Siguiente paso:** el prompt 45.
-- **Para Astrid:** es el que tenías en pausa; Esteban lo retomó.
+- **Tino ahí** lo retomó Esteban: [billete en la oreja](relevo/dibujos-de-tino.md).
 
 ### Lo publicado (cuenta de Carlos Mario)
 - Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado.
