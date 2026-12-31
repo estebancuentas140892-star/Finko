@@ -117,6 +117,8 @@ const CSS = `
 .tj b button::before,.tj .tj-cob::before,.tj .zz-signo::before{content:"";position:absolute;inset:-14px -10px}
 .tj .zz-signo{position:relative}.tj .tj-dat .zz-signo .icon{margin:0}
 .tj .tj-llave .zz-copia{flex:none;min-height:44px}
+.tj .tj-lin{display:flex;justify-content:space-between;gap:12px}
+.tj .tj-corr{position:relative;display:inline-flex;align-items:center;gap:8px;font-weight:inherit;letter-spacing:inherit}.tj .tj-corr::before{content:"";position:absolute;inset:-6px -10px}.tj .tj-corr .icon{--fk-icon-size:20px;width:20px;height:20px}
 .tj-llave small{margin-left:8px;font-size:.875rem;font-weight:500}
 .tj.credito.ab .tj-cu{display:flex;flex-direction:column;justify-content:center;min-height:138px}
 @container (max-width:19rem){.tj .tj-dat{gap:10px 8px;font-size:.8125rem}.tj .tj-dat>div{white-space:nowrap}.tj .zz-signo{gap:3px}}
@@ -179,6 +181,21 @@ export function pantalla(id) {
     cada: { t: '¿Cada cuánto te llega?', s: '$2.600.000 a Bancolombia', c: opciones('Solo esta vez', 'Cada mes', 'Cada quincena', 'Cada semana', 'Otra') },
     dia: { t: '¿Qué día te llega?', s: 'Cada mes', atras: 'I-cada', c: opciones('El 30', 'El último día del mes', 'Otro día') },
   }[cual];
+  if (op === 'R') return {
+    plan: { t: 'Reparte tus $2.600.000', s: 'Con lo que tienes anotado', c: `${suma({ cuenta: [['Tus pagos de este mes', '$1.140.000'], ['Para guardar', '$260.000'], ['Para gastar', '$1.200.000']] })}<p class="zz-t" style="margin:4px 6px 0">Son unos $40.000 al día hasta el próximo sueldo.</p>`, p: `<button class="btn btn-primary" ${ir('mis')}>Así está bien</button><button class="zz-solo" ${ir('R-cuanto')}>Cambiar lo que guardo</button>` },
+    cuanto: { t: '¿Cuánto quieres guardar?', s: 'Después de tus pagos quedan $1.460.000', atras: 'R-plan', c: `<div class="zz-rej">${['$100.000', '$260.000', '$400.000', '$500.000', 'Otro valor'].map((x) => `<button type="button" ${ir('R-para')}>${x}</button>`).join('')}</div>`, p: `<button class="zz-solo" ${ir('mis')}>Este mes no guardo</button>` },
+    para: { t: '¿Para qué lo guardas?', s: '$260.000', atras: 'R-cuanto', c: lista([['i-ahorro', 'Tu fondo', 'Hoy cubre 2 meses'], ['i-metas', 'Viaje a Cartagena', 'Te faltan $740.000'], ['i-apartados', 'SOAT de la moto', 'En marzo. Te faltan $180.000']].map(([i, t, x]) => fila({ ico: i }, t, x, 'mis')).join('')) },
+    falta: { t: 'No alcanza para todos tus pagos', s: 'Te llegaron $2.600.000', c: `${suma({ cuenta: [['Tus pagos de este mes', '$2.900.000'], ['Te llegaron', '$2.600.000'], ['Te faltan', '$300.000']] })}<p class="zz-t" style="margin:4px 6px 0">Finko te muestra qué pagar primero y qué puede esperar.</p>`, p: `<button class="btn btn-primary" ${ir('mis')}>Ver qué pago primero</button><button class="zz-solo" ${ir('mis')}>Ahora no</button>` },
+  }[cual];
+  if (op === 'K') return {
+    saldo: { t: '¿Cuánto hay en Bancolombia?', s: 'Míralo en la app de tu banco', c: '<div class="zz-cifra"><strong>$1.300.000</strong><p>Finko tenía $1.350.000</p></div>', p: `<button class="btn btn-primary" ${ir('K-menos')}>Seguir</button>` },
+    menos: { t: 'Hay $50.000 menos', s: '¿Sabes qué pasó?', atras: 'K-saldo', c: opciones('Olvidé anotar un gasto', 'El banco me cobró algo', 'No sé, solo corrígelo') },
+    mas: { t: 'Hay $50.000 más', s: '¿Sabes qué pasó?', atras: 'K-saldo', c: opciones('Me llegó dinero', 'Anoté un gasto de más', 'No sé, solo corrígelo') },
+    archivar: { t: '¿Ya no usas Nequi?', s: 'Todavía tiene $420.000', c: opciones('Pasé ese dinero a otra cuenta', 'Me lo gasté', 'Sigue ahí, pero no la uso') + '<p class="zz-t" style="margin:4px 6px 0">Sus movimientos se conservan, y puedes volver a usarla cuando quieras.</p>' },
+    cero: { t: '¿Ya no usas Nequi?', s: 'No tiene dinero', c: '<p class="zz-t" style="margin:0 6px 6px">Deja de salir en tu billetera. Sus movimientos se conservan, y puedes volver a usarla cuando quieras.</p>', p: `<button class="btn btn-primary" ${ir('mis')}>Dejar de usarla</button><button class="zz-solo" ${ir('mis')}>Seguir usándola</button>` },
+    archivadas: { t: 'Cuentas que ya no usas', s: 'No suman a tu dinero', c: `<div class="zz-lista">${[['Nequi', 'Billetera digital'], ['Davivienda', 'Cuenta de ahorros']].map(([a, b]) => `<button type="button" class="zz-fila" ${ir('mis')}><span><b>${a}</b><small>${b}</small></span><span class="zz-va zz-pide">Volver a usar</span></button>`).join('')}</div>` },
+  }[cual];
+  if (op === 'D') return { t: 'Tus ingresos fijos', s: 'Al mes suman $3.300.000', c: lista([['Tus clases de inglés', '$700.000. El 5, a Nequi'], ['Tu sueldo', '$2.600.000. El 30, a Bancolombia']].map(([t, x]) => fila({ ico: 'i-me-llego' }, t, x, 'I-ficha')).join('')) };
   if (op === 'S') return {
     usar: { t: 'No te alcanza en esta cuenta', s: 'Banco de Bogotá, cuenta corriente', c: `${suma({ cuenta: [['Vas a gastar', '$120.000'], ['Tienes', '$40.000'], ['El banco te presta', '$80.000']] })}<p class="zz-t" style="margin:4px 6px 0">Ese préstamo es tu sobregiro. Casi siempre cobra intereses. En Nequi sí te alcanza.</p>`, p: `<button class="btn btn-primary" ${ir('mis')}>Pagar con Nequi</button><button class="zz-solo" ${ir('mis')}>Usar el sobregiro</button>` },
     pasa: { t: 'No te alcanza en esta cuenta', s: 'Ni usando todo tu sobregiro', c: `${suma({ cuenta: [['Vas a gastar', '$700.000'], ['Tienes', '$40.000'], ['El banco te presta hasta', '$500.000'], ['Te faltan', '$160.000']] })}`, p: `<button class="btn btn-primary" ${ir('mis')}>Escoger otra cuenta</button><button class="zz-solo" ${ir('mis')}>Corregir el valor</button>` },
@@ -258,8 +275,8 @@ function cuenta(a, S) {
   if (c.tipo === 'Corriente') filas.push([signo('Cupo de sobregiro', 'sobregiro'), c.sobregiro ? pesos(c.sobregiro) : pide('¿Tienes?')]);
   const llave = `<div class="tj-dat"><div class="tj-llave"><div>${signo('Tu llave de Bre-B', 'llave')}<b>${v ? `<button type="button" class="zz-ver" data-v="${v}" aria-label="Ver la llave completa">•••• ${v.slice(-4)}</button>${l.length > 1 ? `<small>y ${l.length - 1} más</small>` : ''}` : pide('Agrégala')}</b></div>${v ? `<button type="button" class="zz-copia" data-action="cuenta-llave-copiar" data-cuenta-id="${c.id}" data-llave="0">${copiar()}</button>` : ''}</div></div>`;
   const usado = c.usado ? `${pares([['Debes de sobregiro', pesos(c.usado)], ['Te queda', pesos(c.sobregiro - c.usado)]])}<div class="tj-bar"><i style="width:${(100 * c.usado) / c.sobregiro}%"></i></div>` : '';
-  const caras = `<div class="tj-cu" data-cara="0"><div class="tj-pago"><p class="tj-k">Tienes</p><p class="tj-c">${saldo}</p></div>${usado}${llave}</div>`
-    + `<div class="tj-cu" data-cara="1" style="display:none"><div class="tj-dat">${filas.map(([k, x], i) => `<div${i > 1 ? ' class="tj-ancha"' : ''}>${k}<b>${x}</b></div>`).join('')}<button type="button" class="tj-cob" ${ir(c.tipo === 'Corriente' ? 'A--corriente' : 'A')}>¿Qué me cobra esta cuenta?</button></div></div>`;
+  const caras = `<div class="tj-cu" data-cara="0"><div class="tj-pago"><p class="tj-k">Tienes</p><p class="tj-c"><button type="button" class="tj-corr" ${ir('K-saldo')} aria-label="Corregir ${saldo}">${saldo}${ico('i-edit')}</button></p></div>${usado}${llave}</div>`
+    + `<div class="tj-cu" data-cara="1" style="display:none"><div class="tj-dat">${filas.map(([k, x], i) => `<div${i > 1 ? ' class="tj-ancha"' : ''}>${k}<b>${x}</b></div>`).join('')}<div class="tj-ancha tj-lin"><button type="button" class="tj-cob" ${ir(c.tipo === 'Corriente' ? 'A--corriente' : 'A')}>¿Qué me cobra?</button><button type="button" class="tj-cob" ${ir('K-archivar')}>Ya no la uso</button></div></div></div>`;
   return marco({ ...comun, fin: c.tipo === 'billetera' ? '' : CHIP, dentro: caras, botones: dosCaras('Mi dinero', 'Mi cuenta', faltanEn(filas)) });
 }
 

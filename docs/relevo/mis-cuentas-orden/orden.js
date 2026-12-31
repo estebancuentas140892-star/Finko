@@ -63,6 +63,10 @@ export const CSS = `
 .ho.bi{width:84px;height:60px;margin:-4px 0 0 6px}.ho.saq{position:relative;z-index:1;align-self:flex-start;width:122px;height:52px;margin:0 6px 0 0}.ho.saq svg{position:absolute;inset:-28px 0 auto;height:70px!important}.su .correa.abre{height:62px;padding-bottom:15px}.ho svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0/.35))}
 /* En 320 px, los días se juntan y la hoja baja un poco. */
 @media (max-width:359px){.zz.w .chip{display:none}.dsu{flex-basis:36px}.dsu b{font-size:1.25rem}.ho.bi{width:74px;height:53px}.ho.saq{width:108px}.ho.saq svg{height:62px!important}.su .correa{padding:0 24px}.correa .t{font-size:1.0625rem}.correa .v{font-size:1.3125rem}.su .ren{font-size:.9375rem}.su .cu{font-size:1rem}.su .ren:not(.correa){flex-wrap:wrap;gap:0 8px}.su .ren:not(.correa)>*{white-space:nowrap}.or-bil .lle{font-size:15px}.pts{flex-basis:26px}.or-tipos button{font-size:1.0625rem}}
+.su .su-otro{margin-top:8px;font-size:.9375rem}.su-otro span{text-decoration:underline;text-underline-offset:3px}
+/* Sin cuentas: la billetera abierta y su único botón. */
+.zz .tj.or-bil:has(.or-sola){height:150px;margin-top:0}.or-forro.or-sola{margin-top:8px;padding:22px 16px;text-align:center;justify-content:center}.or-sola b{margin-bottom:4px;font-size:1.1875rem}
+.or-pon{position:absolute;inset:auto 8px 9px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0;border:0;background:none;color:#ffe3b3;font:700 1.125rem Onest,sans-serif;text-shadow:0 -1px 0 rgb(0 0 0/.6)}.or-pon .icon{--fk-icon-size:24px;width:24px;height:24px}
 `;
 const pesos = (n) => `$${n.toLocaleString('es-CO')}`;
 const nodo = (h) => { const t = document.createElement('template'); t.innerHTML = h; return t.content.firstElementChild; };
@@ -93,7 +97,7 @@ const pila = () => `<span class="ho bi"><svg viewBox="0 0 84 60" aria-hidden="tr
 const cajero = () => `<span class="ho saq"><svg viewBox="0 0 160 92" aria-hidden="true"><defs><clipPath id="ran"><path d="M-10 6H170V120H-10Z"/></clipPath><linearGradient id="ras" x2="0" y2="1"><stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><path d="M-3.500 16V5Q-3.500 -5 6 -5H154Q163.500 -5 163.500 5V16" fill="none" stroke="#e7c08a" stroke-width="1.500" stroke-dasharray="6 4" opacity=".85"/><rect x="1" y="0" width="158" height="13" rx="6.500" fill="#03060f" stroke="#0a1330"/><path d="M7 13.700H153" stroke="#fff" stroke-opacity=".35"/><g clip-path="url(#ran)"><g transform="translate(7.800 -1) rotate(1.500 72 -200) scale(.4)">${papel(3, 'c3')}</g><g transform="translate(7.800 -1) scale(.4)">${papel(4, 'c4')}</g><path d="M6 6H154V27H6Z" fill="url(#ras)"/></g></svg></span>`;
 
 /* La fila empieza en hoy. Si falta poco, la hoja del sueldo se corre un puesto cada día; si falta mucho, unos puntos resumen los del medio. */
-function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'Cada mes, el día 30' } = {}) {
+function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'Cada mes, el día 30', nombre = 'Tu sueldo fijo', otro = '' } = {}) {
   const dia = (n) => new Date(fecha[0], fecha[1], fecha[2] + n);
   const suelto = (n, k = '') => { const d = dia(n), hoy = n === -faltan; return `<span class="dsu ${hoy ? 'hoy' : ''} ${k}">${hoy ? 'hoy' : DIAS[d.getDay()]}<b>${d.getDate()}</b></span>`; };
   const hoja = faltan ? pila() : cajero();
@@ -103,11 +107,11 @@ function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'C
     : [...rango(-faltan, -1).map((n) => suelto(n)), hoja, ...rango(1, 5 - faltan).map((n) => suelto(n, 'tr'))];
   const fila = partes.join('');
   const cuanto = faltan > 1 ? `Te llega en ${faltan} días` : faltan ? 'Te llega mañana' : 'Te llega hoy';
-  return `<button type="button" class="su"><span class="ren correa${faltan ? '' : ' abre'}"><svg aria-hidden="true">${grano('grc')}${costura(faltan ? 41 : 57)}</svg><span class="t">Tu sueldo fijo</span><b class="v">${pesos(valor)}</b>${FLECHA}</span><span class="dias">${fila}</span><span class="ren"><span class="cu">${cuanto}</span><span>${cada}</span></span></button>`;
+  return `<button type="button" class="su"><span class="ren correa${faltan ? '' : ' abre'}"><svg aria-hidden="true">${grano('grc')}${costura(faltan ? 41 : 57)}</svg><span class="t">${nombre}</span><b class="v">${pesos(valor)}</b>${FLECHA}</span><span class="dias">${fila}</span><span class="ren"><span class="cu">${cuanto}</span><span>${cada}</span></span>${otro ? `<span class="ren su-otro"><span>${otro}</span></span>` : ''}</button>`;
 }
 
 /** Acomoda la sección. `vista`: 'cuentas' o 'credito'. Sin efectivo se ve el forro de la billetera, vacío. */
-export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0 } = {}) {
+export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, vacia = false } = {}) {
   const s = document.getElementById('sec-tesoreria'), hero = document.getElementById('tesoreria-hero');
   const caja = (k) => s.querySelector(`.tj.${k}`)?.closest('.zz-caja');
   const cu = caja('cuenta'), ta = caja('credito'), cuentas = S.cuentas.filter((c) => c.activa), tarjetas = [...s.querySelectorAll('.tj.credito')];
@@ -141,10 +145,17 @@ export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80
   }
   ta?.remove();
   cu.querySelector('.bols').before(nodo(`<article class="tj or-bil${afuera ? ' lleno' : ''}">${efectivo ? billete(efectivo, afuera) : '<div class="or-forro"><span><b>Efectivo</b>No llevas nada encima</span><b>$0</b></div>'}</article>`));
+  if (vacia) {
+    cu.querySelectorAll('.tj.cuenta').forEach((t) => t.remove());
+    cu.querySelector('.or-forro').outerHTML = '<div class="or-forro or-sola"><span><b>Tu billetera está vacía</b>Empieza por la cuenta que más usas</span></div>';
+    cu.querySelector('.bols>div').outerHTML = `<button type="button" class="or-pon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Poner mi primera cuenta</button>`;
+    cu.style.marginTop = '22px';
+    return;
+  }
   const esCorriente = (t) => /corriente/.test(t.querySelector('.tj-cab p').textContent), todas = [...cu.querySelectorAll('.tj.cuenta')];
   if (todas.some(esCorriente) && !todas.every(esCorriente)) {
     cuadros.after(nodo(`<div class="or-tipos"><button type="button" class="${corriente ? '' : 'ya'}">Ahorros</button><button type="button" class="${corriente ? 'ya' : ''}">Corrientes</button></div>`));
     todas.forEach((t) => { if (esCorriente(t) !== corriente) t.remove(); });
   } else cu.style.marginTop = '16px';
-  cu.after(nodo(`<div class="or-caja">${pago ? sueldo(pago) : ''}${archivadas ? `<div class="or-arch"><span>${cuantas(archivadas, 'cuenta archivada', 'cuentas archivadas')}</span>${FLECHA}</div>` : ''}</div>`));
+  cu.after(nodo(`<div class="or-caja">${pago ? sueldo(pago) : ''}${archivadas ? `<div class="or-arch"><span>${cuantas(archivadas, 'cuenta que ya no usas', 'cuentas que ya no usas')}</span>${FLECHA}</div>` : ''}</div>`));
 }

@@ -110,7 +110,7 @@ Escogido no es aprobado
 - PR 329, ADR 404: desde 2027 declara quien reciba 1.040 UVT. Listo, sin publicar. **Se espera** su sí.
 
 ### Los cobros de la tarjeta (cuenta de Esteban)
-- PR 322, rama `claude/project-thread-c3kyib`. En el lienzo, en "Otras ventanas", los seis cuadros de Mis cuentas con [lo escogido](relevo/mis-cuentas-orden/README.md). Sin programar: **se espera** su visto y el de los [valores](relevo/cobros-de-la-tarjeta.md). **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube.
+- PR 322, rama `claude/project-thread-c3kyib`. En el lienzo, en "Otras ventanas", los siete cuadros de Mis cuentas con [lo escogido](relevo/mis-cuentas-orden/README.md). Sin programar: **se espera** su visto y el de los [valores](relevo/cobros-de-la-tarjeta.md). **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube.
 
 ---
 

@@ -45,4 +45,13 @@ Pedido por Esteban el 2026-12-31. **Falta su visto.** Dibujo: `pantallas.js`, ve
 - Al confirmar suben la cuenta y el total, y la correa pasa al próximo. Se puede deshacer.
 - El + de esta sección pregunta qué se anota. El valor y la cuenta se escriben en Registrar (PR 281); lo nuevo es "¿Cada cuánto te llega?" y "¿Qué día te llega?". "Solo esta vez" no crea sueldo fijo.
 
-**Falta dibujar en Mis cuentas** (de [`mis-cuentas.md`](../mis-cuentas.md)): repartir lo que llegó, la sección vacía, corregir el saldo, archivar y volver a usar una cuenta, y dos ingresos fijos.
+- **Dos ingresos fijos:** la correa muestra el que llega primero y nombra el otro. Al tocarla salen los dos.
+
+## Repartir, corregir y dejar de usar
+
+Dibujado el 2026-12-31, propone Claude. **Falta su visto.** Ventanas `R-*` y `K-*`.
+
+- **Repartir** se ofrece en el aviso, al confirmar el sueldo. Viene hecho: pagos del mes, lo que guarda y lo que queda para gastar. Solo cambia lo que guarda y para qué. Si no alcanza, no sugiere guardar: lleva a ordenar los pagos. Reemplaza "Distribuir mi ingreso". Finko no mueve el dinero del banco.
+- **Corregir el saldo:** el lápiz junto al valor. Si sabe qué pasó, queda anotado; si no, se corrige y ya.
+- **"Ya no la uso"** reemplaza "Archivar", en "Mi cuenta". Si la cuenta tiene dinero, pregunta qué pasó con él. Al pie dice cuántas ya no usa, para volver a usarlas.
+- **Sin cuentas:** la billetera vacía y un solo botón, que abre "¿Dónde tienes tu dinero?".
