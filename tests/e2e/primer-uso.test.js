@@ -162,7 +162,7 @@ test.describe('primer uso (ADR 271)', () => {
   test('dice qué falta junto a cada campo; 0 también es una respuesta', async ({ page }) => {
     await page.goto('/');
     await page.locator('#form-onboarding [type="submit"]').click();
-    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Escribe tu nombre para seguir.');
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Escribe tu nombre para seguir');
     await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
     await expect(page.locator('#onboarding-nombre')).toBeFocused();
 
@@ -321,13 +321,16 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola! Soy Tino', { useInnerText: true });
     await onb(page).locator('.pu-casilla__marca').click();
     await seguir.click();
-    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un número. Escribe tu nombre.');
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un número. Escribe tu nombre');
     await expect(nombre).toBeFocused();
     await expect(nombre).toHaveValue('3001234567');
     await nombre.fill('alguien@ejemplo.com');
     await expect(page.locator('#onboarding-falta-nombre')).toBeVisible();
     await seguir.click();
-    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un correo. Escribe tu nombre.');
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un correo. Escribe tu nombre');
+    await nombre.fill('Bancolombia: Transferiste $50.000');
+    await seguir.click();
+    await expect(page.locator('#onboarding-falta-nombre')).toHaveText('Es un mensaje. Escribe solo tu nombre');
     await nombre.fill('maria de los angeles');
     await expect(page.locator('#onboarding-falta-nombre')).toHaveCount(0);
     await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola, Maria!');
@@ -742,17 +745,36 @@ for (const [letra, izquierda] of [[100, 'davivienda'], [200, 'efectivo']]) {
   });
 }
 
-// Del nombre a "Continuar" todo es un solo conjunto (ADR 351).
-test('las piezas del nombre encajan: el mismo ancho y 5 px entre ellas', async ({ page }) => {
-  await page.setViewportSize({ width: 393, height: 787 });
-  await page.goto('/');
-  const cajas = await page.locator('#onboarding').evaluate((r) => ['.pu-nombre', '.pu-aceptar', '.pu-boton', '.pu__salidas']
-    .map((q) => r.querySelector(q).getBoundingClientRect()).map(({ left, right, top, bottom }) => ({ left, right, top, bottom })));
-  for (const c of cajas) expect([Math.round(c.left), Math.round(c.right)]).toEqual([Math.round(cajas[0].left), Math.round(cajas[0].right)]);
-  for (const i of [1, 2]) expect(Math.round(cajas[i].top - cajas[i - 1].bottom)).toBe(5);
-  // Y todo cabe sin deslizar.
-  await expect.poll(() => page.locator('#onboarding').evaluate((r) => r.scrollHeight - r.clientHeight)).toBe(0);
-});
+// Sin botones ovalados (ADR 405 D8): "Continuar" y las otras salidas van de borde a borde, y nada se desliza.
+for (const [ancho, alto, letra] of [[393, 787, 100], [320, 568, 100], [360, 640, 130], [430, 932, 100]]) {
+  test(`en el nombre, las franjas van de borde a borde y todo cabe, ${ancho} x ${alto} al ${letra} %`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto('/');
+    await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
+    const medir = () => onb(page).evaluate((r) => {
+      const [boton, salidas] = ['.pu-boton', '.pu__salidas'].map((q) => r.querySelector(q).getBoundingClientRect());
+      return { ancho: [boton.left, boton.right, salidas.left, salidas.right].map(Math.round), junto: Math.round(salidas.top - boton.bottom), alPie: Math.round(window.innerHeight - salidas.bottom), sobra: r.scrollHeight - r.clientHeight };
+    });
+    await expect.poll(medir).toEqual({ ancho: [0, ancho, 0, ancho], junto: 0, alPie: 0, sobra: 0 });
+  });
+}
+
+// Un nombre se lee completo, sea como sea (ADR 407 D3).
+for (const [ancho, alto] of [[320, 568], [393, 787], [568, 320]]) {
+  test(`un nombre larguísimo se lee completo y no se sale, ${ancho} x ${alto}`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto('/');
+    for (const nombre of ['Maximiliano Alexander Buenaventura de la Santísima Trinidad', 'W'.repeat(60), '<b>"Ana" & O’Neil</b>', 'Laura']) {
+      await page.locator('#onboarding-nombre').fill(nombre);
+      const m = await onb(page).evaluate((r) => {
+        const [campo, saludo] = ['#onboarding-nombre', '#onboarding-saludo'].map((q) => r.querySelector(q));
+        return { oculto: campo.scrollHeight > campo.clientHeight + 1 || campo.scrollWidth > campo.clientWidth + 1, chica: parseFloat(getComputedStyle(campo).fontSize) < 16, saludo: saludo.scrollWidth > saludo.clientWidth + 1 || saludo.scrollHeight > saludo.clientHeight + 1, sobra: r.scrollHeight - r.clientHeight };
+      });
+      expect(m, nombre.slice(0, 12)).toEqual({ oculto: false, chica: false, saludo: false, sobra: 0 });
+    }
+    await expect(page.locator('#onboarding-saludo')).toHaveText('¡Hola, Laura!');
+  });
+}
 
 // Los teléfonos fijos donde Tino no se puede perder (ADR 343): 393 x 787 es lo
 // que deja un Redmi Note 11 con los botones de Android a la vista.
@@ -760,19 +782,25 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
   for (const [ancho, alto, letra] of [[393, 787, 100], [393, 787, 115], [393, 787, 130], [360, 640, 100], [360, 720, 115]]) {
     test(`${ancho} x ${alto}, con la letra al ${letra} %`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
-      const seVe = async (donde, parte = 0.64) => {
+      const seVe = async (donde) => {
         await expect.poll(() => page.locator(`${donde} .pu__tino img`).first().evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
         // Las manos llegan al 64 % del dibujo; el globo no le pisa las orejas.
-        await expect.poll(() => page.locator(donde).evaluate((raiz, parte) => {
+        await expect.poll(() => page.locator(donde).evaluate((raiz) => {
           const caja = (q) => raiz.querySelector(q).getBoundingClientRect();
           const tino = caja('.pu__tino img');
-          return caja(raiz.querySelector('.pu-nombre') ? '.pu-nombre' : '.pu-cuadro').top - tino.top >= parte * tino.height
-            && tino.top >= caja('.pu-globo').bottom && tino.width >= 130;
-        }, parte), donde).toBe(true);
+          return caja('.pu-cuadro').top - tino.top >= 0.64 * tino.height && tino.top >= caja('.pu-globo').bottom && tino.width >= 130;
+        }), donde).toBe(true);
       };
+      // En el nombre va de fondo: el cuerpo llega al borde de lo de abajo y no toca la pregunta.
+      const deCerca = () => page.locator('#onboarding').evaluate((raiz) => {
+        const caja = (q) => raiz.querySelector(q).getBoundingClientRect();
+        const capa = raiz.querySelector('.pu__tino > i'), e = getComputedStyle(capa, '::before');
+        const arriba = capa.getBoundingClientRect().top + parseFloat(e.top);
+        return e.backgroundImage.includes('tino-balcon-') && parseFloat(e.width) >= 0.45 * window.innerWidth && arriba >= caja('.pu__titulo').bottom && Math.abs(arriba + 0.947 * parseFloat(e.width) - caja('.pu-cuadro').top) <= 3;
+      });
       await page.goto('/');
       await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
-      await seVe('#onboarding', 1); // de cerca, y los dedos no tocan el nombre (ADR 388)
+      await expect.poll(deCerca).toBe(true);
       await page.locator('#onboarding-nombre').fill('Camila');
       await onb(page).locator('.pu-casilla__marca').click();
       await page.locator('#form-onboarding [type="submit"]').click();
@@ -819,9 +847,11 @@ for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [32
     await page.setViewportSize({ width: ancho, height: alto });
     await page.goto('/');
     const medir = () => onb(page).evaluate((r) => {
-      const [b, tino] = ['.pu-globo > b', '.pu__tino img'].map((q) => r.querySelector(q).getBoundingClientRect());
+      const b = r.querySelector('.pu-globo > b').getBoundingClientRect();
       const atras = r.querySelector('.pu__volver')?.getBoundingClientRect();
-      return { tino: Math.round((100 * tino.width) / window.innerWidth), libre: !atras || b.left >= atras.right, sobra: r.scrollHeight - r.clientHeight };
+      const capa = r.querySelector('.pu__tino > i');
+      const tino = capa ? parseFloat(getComputedStyle(capa, '::before').width) : r.querySelector('.pu__tino img').getBoundingClientRect().width;
+      return { tino: Math.round((100 * tino) / window.innerWidth), libre: !atras || b.left >= atras.right, sobra: r.scrollHeight - r.clientHeight };
     });
     const grande = async () => {
       await expect.poll(async () => (await medir()).tino).toBeGreaterThanOrEqual(50);
@@ -829,7 +859,7 @@ for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [32
     };
     if (enElNombre) {
       await grande();
-      await expect(onb(page).getByText('El guatín que te ayuda con tu dinero')).toBeVisible();
+      await expect(onb(page).getByText('Te ayudo con tu dinero')).toBeVisible();
     } else {
       await expect(onb(page).locator('.pu__tino')).toBeHidden();
       expect((await medir()).sobra).toBe(0);
@@ -925,7 +955,7 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     const antes = await alto();
     await continuar.click();
     await expect(page.locator('#onboarding-falta-nombre')).toBeVisible();
-    // El aviso del nombre lleva el triángulo con sombrero, y Continuar, el verde de la selva (ADR 394 D8 y D10).
+    // El aviso del nombre lleva el triángulo con sombrero (ADR 394 D8).
     await expect(onb(page).locator('#onboarding-falta-nombre use')).toHaveAttribute('href', '#i-aviso-sombrero');
     expect(await alto()).toBe(antes);
 
@@ -945,7 +975,7 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     await expect(pieza).toHaveCSS('outline-style', 'none');
     const mano = () => onb(page).locator('.pu-casilla__marca').evaluate((m) => getComputedStyle(m, '::before').backgroundImage);
     expect(await mano()).toContain('tino-mano.webp');
-    await expect(onb(page).locator('[type="submit"]')).toHaveCSS('background-image', /^radial-gradient/);
+    await expect(onb(page).locator('[type="submit"]')).toHaveCSS('background-image', /^linear-gradient/);
     // Con un teclado de verdad, la línea vuelve.
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
@@ -1034,91 +1064,70 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
     });
   }
 
-  for (const ancho of [393, 1280]) {
-    test(`a ${ancho} px, el oscuro que dejó la hora se quita en la primera vez; el escogido después se respeta (ADR 399 D3 y D4)`, async ({ page }) => {
-      await page.setViewportSize({ width: ancho, height: 800 });
-      const conOscuroGuardado = async () => {
-        await page.evaluate(() => localStorage.setItem('fk_theme', 'dark'));
-        await page.reload();
-        return page.evaluate(() => [document.body.classList.contains('light-theme'), localStorage.getItem('fk_theme')]);
-      };
-      const pideLugares = () => expect(page.locator('#form-lugares')).toBeVisible();
-      await page.clock.setFixedTime(new Date('2026-12-30T07:00:00-05:00'));
-      await page.goto('/');
-      await expect(page.locator('#onboarding-nombre')).toBeVisible();
-      expect(await conOscuroGuardado(), 'sin decir su nombre').toEqual([true, null]);
-      await pasarNombre(page);
-      await pideLugares();
-      expect(await conOscuroGuardado(), 'con su nombre, sin lugares').toEqual([true, null]);
-      await pideLugares();
-      await page.locator('[data-action="onboarding-despues"]').click();
-      await expect(page.locator('#onboarding')).toBeHidden();
-      expect(await conOscuroGuardado(), 'ya entró a Inicio').toEqual([false, 'dark']);
-    });
-  }
-
-  test('quien llega desde 2027 ya no pasa por la limpieza (ADR 399 D4)', async ({ page }) => {
-    await page.clock.setFixedTime(new Date('2027-01-05T07:00:00-05:00'));
-    await pasarNombre(page);
-    await expect(page.locator('#form-lugares')).toBeVisible();
-    await page.evaluate(() => localStorage.setItem('fk_theme', 'dark'));
+  test('el sol o la luna cambia el tema, lo guarda y sigue al recargar; lo escrito no se pierde (ADR 405 D18)', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#onboarding-nombre').fill('Laura');
+    const claro = () => page.evaluate(() => [document.body.classList.contains('light-theme'), localStorage.getItem('fk_theme')]);
+    await page.getByRole('button', { name: 'Cambiar a tema oscuro' }).click();
+    await expect.poll(claro).toEqual([false, 'dark']);
+    await expect(page.locator('#onboarding-nombre')).toHaveValue('Laura');
     await page.reload();
-    await expect(page.locator('#form-lugares')).toBeVisible();
-    expect(await page.evaluate(() => localStorage.getItem('fk_theme'))).toBe('dark');
+    await expect(page.locator('#onboarding-nombre')).toBeVisible();
+    expect(await claro()).toEqual([false, 'dark']);
+    await page.getByRole('button', { name: 'Cambiar a tema claro' }).click();
+    await expect.poll(claro).toEqual([true, 'light']);
+    // Solo está en esta pantalla, y en el teléfono.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(onb(page).locator('.pu__tema')).toBeHidden();
   });
 
-  test('el paisaje y lo de abajo flotan, cada uno con su curva, y aceptar va centrado entre su casilla y "Leer"', async ({ page }) => {
+  test('lo de abajo empieza curvo encima del paisaje, sin línea, y la mano de Tino va por delante (ADR 405 D3)', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#onboarding-nombre')).toBeVisible();
     const m = await onb(page).evaluate(o => {
       const caja = s => o.querySelector(s).getBoundingClientRect();
-      const r = document.createRange();
-      r.selectNodeContents(o.querySelector('.pu-aceptar__texto'));
-      const t = r.getBoundingClientRect();
-      const punta = (s, p) => { const e = getComputedStyle(o.querySelector(s), p); return [e.borderTopLeftRadius, e.borderBottomLeftRadius]; };
+      const cuadro = getComputedStyle(o.querySelector('.pu-cuadro'));
       return {
-        puntas: [punta('.pu-llegada', '::after'), punta('.pu-cuadro', '::before')],
-        izquierda: t.left - caja('.pu-casilla__marca').right,
-        derecha: caja('.pu-leer-uno').left - t.right,
-        sobra: o.scrollHeight - o.clientHeight,
+        punta: cuadro.borderTopLeftRadius,
+        porDetras: Math.round(caja('.pu-llegada').bottom - caja('.pu-cuadro').top),
+        sinLinea: getComputedStyle(o.querySelector('.pu-llegada'), '::after').content,
+        capas: [...o.querySelectorAll('.pu__tino > i')].map(e => getComputedStyle(e).zIndex).concat(cuadro.zIndex),
       };
     });
-    expect(m.puntas).toEqual([['0px', '28px'], ['34px', '0px']]);
-    expect(Math.abs(m.izquierda - m.derecha)).toBeLessThan(2);
-    expect(m.izquierda).toBeGreaterThan(8);
-    expect(m.sobra).toBeLessThanOrEqual(0);
+    expect(m).toEqual({ punta: '28px', porDetras: 34, sinLinea: 'none', capas: ['auto', '2', '1'] });
   });
 
   for (const tema of ['light', 'dark']) {
-    test(`sin aceptar, la casilla lleva el ámbar del nombre vacío; al aceptar, el renglón no cambia (${tema})`, async ({ page }) => {
+    test(`lo que falta va en ámbar, y al aceptar, la casilla en verde (${tema})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: tema });
       await page.goto('/');
       const fondo = s => onb(page).locator(s).evaluate(e => getComputedStyle(e).backgroundImage);
-      const renglon = await fondo('.pu-aceptar');
-      const vacia = await fondo('.pu-casilla__marca');
-      const nombre = await fondo('.pu-nombre');
+      const [marca, nombre] = [await fondo('.pu-casilla__marca'), await fondo('.pu-nombre')];
       await onb(page).locator('.pu-boton').first().click();
       await expect(page.locator('#onboarding-falta-casilla')).toBeVisible();
-      // De noche el nombre va en ámbar oscuro y la casilla, encendida: la letra del nombre es clara (ADR 392 D13).
-      if (tema === 'light') expect(await fondo('.pu-casilla__marca')).toBe(await fondo('.pu-nombre'));
-      else expect(await fondo('.pu-nombre')).not.toBe(nombre);
-      expect(await fondo('.pu-casilla__marca')).not.toBe(vacia);
+      const ambar = await fondo('.pu-casilla__marca');
+      expect(ambar).not.toBe(marca);
+      expect(await fondo('.pu-nombre')).not.toBe(nombre);
       await onb(page).locator('.pu-casilla__marca').click();
       await expect(page.locator('#onboarding-acepto')).toBeChecked();
-      expect(await fondo('.pu-aceptar')).toBe(renglon);
+      expect([marca, ambar]).not.toContain(await fondo('.pu-casilla__marca'));
+      await page.locator('#onboarding-nombre').fill('Laura');
+      expect(await fondo('.pu-nombre')).toBe(nombre);
     });
   }
 
-  test('de noche, cada espacio tiene su color (D13): el nombre, los términos y Continuar son distintos', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await page.goto('/');
-    const fondo = s => onb(page).locator(s).first().evaluate(e => getComputedStyle(e).backgroundImage);
-    const colores = [await fondo('.pu-nombre'), await fondo('.pu-aceptar'), await fondo('.pu__pie > .pu-boton')];
-    expect(new Set(colores).size).toBe(3);
-    expect(await fondo('.pu-leer-uno')).toBe(await fondo('.pu__salidas > .pu-enlace'));
-    // La ventana de los documentos es del mismo lugar.
-    await onb(page).locator('.pu-leer-uno').click();
-    expect(await fondo('.pu-leer-doc')).toBe(await fondo('.pu__salidas > .pu-enlace'));
+  test('acostado, los tres documentos van a la vista en vez de "Leer", y cada uno abre el suyo (ADR 405 D16)', async ({ page }) => {
+    for (const [width, height] of [[780, 360], [568, 320]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      await expect(onb(page).locator('.pu-leer-uno')).toBeHidden();
+      const docs = onb(page).locator('.pu-docs > button');
+      await expect(docs).toHaveText(['Términos y condiciones', 'Tratamiento de mis datos', 'Política de privacidad']);
+      expect(await docs.evaluateAll((bs) => bs.every((b) => b.scrollWidth <= b.clientWidth && b.offsetHeight >= 44 && b.offsetHeight <= 52))).toBe(true);
+      expect(await onb(page).evaluate((r) => r.scrollHeight - r.clientHeight)).toBe(0);
+    }
+    await onb(page).getByRole('button', { name: 'Política de privacidad' }).click();
+    await expect(page.locator('#modal-legal[data-open]')).toBeVisible();
   });
 
   test('quien vuelve y borra su nombre ve la casilla vacía con su aviso, no el nombre anterior', async ({ page }) => {
@@ -1132,7 +1141,7 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
     await expect(page.locator('#onboarding-acepto')).toBeChecked();
   });
 
-  test('mientras se escribe: el logo sigue, Tino no sale y quien habla es Finko', async ({ page }) => {
+  test('mientras se escribe: siguen el logo y la pregunta, y Tino no sale', async ({ page }) => {
     await page.goto('/');
     await page.locator('#onboarding-nombre').fill('Laura');
     await page.evaluate(() => {
@@ -1141,8 +1150,7 @@ test.describe('"¿Cómo te llamas?" con paisaje (ADR 392)', () => {
     });
     await expect(onb(page).locator('.pu-llegada__marca svg')).toBeVisible();
     await expect(onb(page).locator('.pu__tino')).toBeHidden();
-    await expect(onb(page).locator('.pu-globo__finko')).toBeVisible();
-    await expect(onb(page).locator('.pu-globo__tino')).toBeHidden();
+    await expect(page.locator('#onboarding-titulo')).toBeVisible();
     expect((await onb(page).locator('.pu-boton').first().boundingBox()).y).toBeLessThan(475);
   });
 });

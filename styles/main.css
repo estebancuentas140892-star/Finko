@@ -62,6 +62,7 @@
 @import './claro.css' layer(aspecto);
 @import './oscuro.css' layer(aspecto);
 @import './saludo.css' layer(aspecto);
+@import './nombre.css' layer(aspecto);
 @import './utils.css'      layer(utils);
 
 /* ── FUENTES SELF-HOSTED ─────────────────────────────────────── */

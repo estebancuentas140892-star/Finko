@@ -1035,10 +1035,10 @@ test.describe.serial('Onboarding', () => {
     // configurado en playwright.config.js lo resuelve.
     await page.goto('/');
 
-    // Tino saluda, y su dibujo carga de verdad (un 404 dejaría el sol vacío).
-    const tino = page.locator('#form-onboarding .pu__tino[data-pose="balcon"] img').first();
-    await expect(tino).toBeVisible();
-    await expect.poll(() => tino.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+    // Tino saluda, y su dibujo existe de verdad: va de fondo, así que un 404 no se vería.
+    await expect(page.locator('#form-onboarding .pu__tino[data-pose="balcon"]')).toBeVisible();
+    const dibujos = await page.locator('#form-onboarding').evaluate((f) => ['--tino-cuerpo', '--tino-mano'].map((v) => getComputedStyle(f).getPropertyValue(v).match(/tino-[\w-]+\.webp/)[0]));
+    for (const d of dibujos) expect((await page.request.get(`/assets/tino/${d}`)).status()).toBe(200);
     await page.locator('#onboarding-nombre').fill('María Camila');
     await page.locator('#onboarding .pu-casilla__marca').click();
     await page.locator('#form-onboarding [type="submit"]').click();

@@ -5,17 +5,20 @@
 
 /**
  * Qué escribió quien no puso un nombre, o null. Basta una letra y que no haya
- * una arroba: los nombres raros pasan.
+ * una arroba ni lo que trae un mensaje del banco pegado (un valor, un enlace,
+ * dos puntos o un código): los nombres raros pasan.
  * @param {string} texto
- * @returns {'correo' | 'numero' | 'letras' | null}
+ * @returns {'correo' | 'numero' | 'letras' | 'mensaje' | null}
  */
 export function noEsNombre(texto) {
   const t = String(texto ?? '').trim();
   if (!t) return null;
   if (t.includes('@')) return 'correo';
-  if (/\p{L}/u.test(t)) return null;
+  if (/\p{L}/u.test(t)) return _MENSAJE.test(t) ? 'mensaje' : null;
   return /\d/.test(t) ? 'numero' : 'letras';
 }
+
+const _MENSAJE = /\$\s*\d|https?:|www\.|\p{L}:\s+[\p{L}\d]|(?:\S+\s+){2,}\S*\d{5}/iu;
 
 /** Las que van en minúscula dentro de un nombre: "María de los Ángeles". */
 const _MENORES = new Set(['de', 'del', 'la', 'las', 'los', 'y']);

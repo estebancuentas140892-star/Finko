@@ -22,7 +22,9 @@ describe('la primera pantalla (ADR 130 D1, ADR 271 D1)', () => {
     const tino = d.querySelector('.pu__tino');
     expect(tino?.dataset.pose).toBe('balcon');
     expect(tino.getAttribute('aria-hidden')).toBe('true');
-    expect(tino.querySelector('img').getAttribute('src')).toBe('assets/tino/tino-balcon.webp');
+    // El cuerpo y la mano los pone el estilo, de día o de noche: sin internet no sale una imagen rota (ADR 407).
+    expect(tino.querySelectorAll('i')).toHaveLength(2);
+    expect(tino.querySelector('img')).toBeNull();
     expect(d.querySelector('#onboarding-titulo').textContent).toBe('¿Cómo te llamas?');
   });
 });

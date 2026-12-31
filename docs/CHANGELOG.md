@@ -12,6 +12,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2026-12)
 
+### feat(primera-impresion): PI.7, "Decir tu nombre", nueva · 2026-12-31
+
+SW v1197. [ADR 407](DECISIONS/407-decir-tu-nombre-en-la-app.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `styles/nombre.css`: franjas, sol o luna y acostado. El niño y los lugares no cambian.
+- Un nombre larguísimo se ve completo, y un mensaje pegado se avisa.
+- Salieron clases sin uso de seis hojas.
+
 ### style(aspecto): ASP.21, el fondo de día crema con durazno · 2026-12-31
 
 SW v1196. [ADR 406](DECISIONS/406-el-fondo-de-dia.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).

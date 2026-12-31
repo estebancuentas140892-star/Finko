@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-31. Última tarea cerrada: el fondo de día. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2026-12-31. Última tarea cerrada: "Decir tu nombre". En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9309/9309 de unidad (2026-12-31, SW v1196) |
-| Tests E2E | 1.593/1.593 y 3 omitidas (SW v1196). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9310/9310 de unidad (2026-12-31, SW v1197) |
+| Tests E2E | 1.597/1.597 y 3 omitidas (SW v1197). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**"Decir tu nombre", nueva - 2026-12-31**
+La primera ventana, en claro y oscuro ([ADR 407](DECISIONS/407-decir-tu-nombre-en-la-app.md)). SW v1197.
 
 **El fondo de día, crema con durazno - 2026-12-31**
 En todo el teléfono, con tarjetas de marfil ([ADR 406](DECISIONS/406-el-fondo-de-dia.md)). SW v1196.
@@ -40,9 +43,6 @@ Ingresos de 1.040 UVT ([ADR 404](DECISIONS/404-el-tope-de-renta-desde-2027.md)).
 
 **Sin 4x1000 entre cuentas propias - 2026-12-30**
 Desde 2027, por la Ley 2646 ([ADR 403](DECISIONS/403-entre-cuentas-propias-no-hay-4x1000.md)). SW v1193.
-
-**El Calendario cuenta lo atrasado - 2026-12-30**
-La cifra de arriba suma lo que quedó sin pagar de otros meses ([ADR 402](DECISIONS/402-el-calendario-cuenta-lo-atrasado.md)). SW v1192.
 
 ---
 
