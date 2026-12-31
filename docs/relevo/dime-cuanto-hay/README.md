@@ -18,12 +18,13 @@
 | Números, sueltos, sin caja, 33 px | letra verde noche | blanca |
 | Signos, sueltos | `#17694b` | `#8fdcb6` |
 | Borrar y %, franja hundida de borde a borde | `#dcc096` a `#e3caa3`, letra `#0f3a2c` | `#0c1627` a `#111e33`, blanca |
-| "Listo", en la misma franja | `#83c58a` a `#a9db98`, letra `#0c3a29` | `#62bd90` a `#8bdcb0`, letra `#08281d` |
+| "Listo", en la misma franja | `#83c58a` a `#a9db98`, letra `#0c3a29` | `#48a07a` a `#66bb92`, letra `#08281d` |
 | Casilla del valor, un hueco verde claro | `#cfe6bd` a `#e8f5d8` | `#1a4a37` a `#245f47` |
 | Caneca, en la esquina hundida de la casilla | `#aecfae` a `#c3dfbd` | `#0f3024` a `#174634` |
 | Casilla con aviso | `#f0c26b` a `#f6d38c`, letra `#3d2300` | `#4a3615` a `#5d4620`, letra `#ffe9bd` |
 
 - **Arriba:** el saludo, pequeño, junto a volver, sin el sol ni la luna (Esteban, 2026-12-31: van solo en "¿Cómo te llamas?"); la pregunta, en grande, con el nombre del lugar.
+- **Entre el paisaje y las teclas va un espacio liso de 9 px** (Esteban, 2026-12-31): `#8cc08f` de día y `#1f6b6e` de noche, con las dos curvas de 28 px, igual en acostado. Sin línea, filo, sombra ni resplandor.
 - **Tino escribe detrás de la casilla.** Solo la libreta pasa por delante. Con un aviso o el total arriba, se apoya en el borde y no tapa el texto.
 - **"Ver mi dinero" y "Agregar otro lugar"** salen al tocar "Listo".
 - **Si la cuenta no da** (dividir entre cero), "Listo" se apaga: queda en el tono de la franja.
@@ -39,4 +40,4 @@ Solo dibujado, de día y de noche: 320x568 con letra al 130 %, 360x640, 393x873,
 
 **Falta:** las pruebas, un celular de verdad, medir el contraste, y que cada número suelto muestre que se tocó y dónde está el foco, sin achicar el espacio para tocarlo (44 px o más).
 
-**Descartado** (Esteban): teclas con caja, con curvas y puntas, "Listo" en verde oscuro, "Listo" como botón aparte, y la casilla tostada con las teclas arriba.
+**Descartado** (Esteban): teclas con caja, con curvas y puntas, "Listo" en verde oscuro, "Listo" como botón aparte, la casilla tostada con las teclas arriba, y el paisaje pegado a las teclas, sin separación.
