@@ -43,7 +43,7 @@ export const CSS = `
 .zz .tj.ab+.tj.or-bil{margin-top:-14px}.or-bil svg{display:block;width:100%}.zz .tj.or-bil.lleno{height:auto}.zz .or-bil.lleno+.bols{margin-top:-26px}
 .or-forro{display:flex;justify-content:space-between;height:100%;margin:26px 12px 0;padding:8px 16px;border-radius:10px 10px 0 0;background:linear-gradient(#2c1a10,#3d2517);box-shadow:inset 0 5px 9px rgb(0 0 0/.6);color:#f3e3cd;font-size:.9375rem;line-height:1.35}.or-forro b{display:block;font-size:1.0625rem}
 /* El sueldo: la correa con su título, la fila de días y cuánto falta. */
-.or-caja{position:relative;padding-top:2px}
+.or-caja{position:relative;padding-top:14px}.or-tipos~.or-caja{padding-top:11px}.or-tipos~.or-caja .dias{margin-top:0;padding-bottom:10px}
 .su{box-sizing:border-box;display:block;width:100%;padding:0;border:0;font:inherit;text-align:left;color:var(--fk-text-primary);background:none}
 .su .icon,.or-arch .icon{flex:none;width:18px;height:18px;--fk-icon-size:18px}
 .su .ren{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;font-size:1rem}.su .cu{font-size:1.125rem;font-weight:700}
@@ -60,7 +60,7 @@ export const CSS = `
 .or-arch{display:flex;align-items:center;justify-content:space-between;margin:6px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}
 /* Los días van sueltos sobre el fondo. Antes del pago, una pila de billetes; ese día, el billete sale de la correa. */
 .su .dias{margin:4px 0 0;padding:4px 2px 15px}.tr.tr.tr{opacity:.8}
-.ho.bi{width:84px;height:60px;margin:-4px 0 0 6px}.ho.saq{position:relative;z-index:1;align-self:flex-start;width:122px;height:52px;margin:0 6px 0 0}.ho.saq svg{position:absolute;inset:-28px 0 auto;height:70px!important}.su .correa.abre{height:62px;padding-bottom:15px}.ho svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0/.35))}
+.ho.bi{width:84px;height:60px;margin:0 0 0 6px}.ho .br{width:100%;height:auto;margin:0;filter:none}.ho.saq{position:relative;z-index:1;align-self:flex-start;width:122px;height:52px;margin:0 6px 0 0}.ho.saq svg{position:absolute;inset:-28px 0 auto;height:70px!important}.su .correa.abre{height:62px;padding-bottom:15px}.ho svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0/.35))}
 /* En 320 px, los días se juntan y la hoja baja un poco. */
 @media (max-width:359px){.zz.w .chip{display:none}.dsu{flex-basis:36px}.dsu b{font-size:1.25rem}.ho.bi{width:74px;height:53px}.ho.saq{width:108px}.ho.saq svg{height:62px!important}.su .correa{padding:0 24px}.correa .t{font-size:1.0625rem}.correa .v{font-size:1.3125rem}.su .ren{font-size:.9375rem}.su .cu{font-size:1rem}.su .ren:not(.correa){flex-wrap:wrap;gap:0 8px}.su .ren:not(.correa)>*{white-space:nowrap}.or-bil .lle{font-size:15px}.pts{flex-basis:26px}.or-tipos button{font-size:1.0625rem}}
 /* De día, mezcla de crema y durazno (Esteban, 2026-12-31). Lo blanco va en marfil; bancos, billetes y jean no cambian. De noche sigue el azul. */
@@ -73,15 +73,14 @@ body.light-theme:not(.kid) #zz .con-mini .mini-hoja__panel{--fk-pz-neutra:#fffaf
 body:not(.light-theme) .rc-busca{background:#22344a;color:#c9d6e4;box-shadow:inset 0 2px 5px rgb(0 0 0/.5)}body:not(.light-theme) .rc-busca .ya{color:#fff}
 .ca-m{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0;color:var(--fk-text-primary)}.ca-m b{display:block;font-size:1.5rem;font-weight:800;line-height:1.15;letter-spacing:-.01em}.ca-m strong{font-weight:700}.ca-m button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:inherit}.ca-m .no{opacity:.35}.ca-m .icon{--fk-icon-size:26px;width:26px;height:26px}.ca-m .iz{transform:scaleX(-1)}
 .ca{display:grid;grid-template-columns:repeat(7,1fr);margin-top:10px;color:var(--fk-text-primary)}.ca i{font:600 .875rem Onest,sans-serif;text-align:center;color:var(--fk-text-secondary);padding-bottom:4px}.ca button{position:relative;display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center!important}.ca button b{font-weight:500;opacity:.6}.ca .con b{font-weight:800;opacity:1}
-.ca .bi{display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgb(0 0 0/.35))}
-.ca-b button{height:54px;gap:3px;font-size:1.0625rem}.ca-b .bi{width:35px;height:19px}.ca-b .ya .bi{transform:scale(1.22) translateY(1px)}.ca-b .ya b{position:relative}
-.ca-s{margin:14px 0 18px}.ca-s button{gap:5px;height:88px}.ca-s small{font-size:.9375rem;color:var(--fk-text-secondary)}.ca-s button b{font-size:1.5rem;line-height:1}.ca-s .bi{width:42px;height:23px;margin-top:5px}.ca-s .ya small{font-weight:700;color:inherit}.ca-s .ya::after,.ca-b .ya::after{content:"";position:absolute;left:50%;translate:-50% 0;bottom:-6px;width:26px;height:4px;border-radius:2px;background:linear-gradient(#ffd977,#d99a1f);box-shadow:0 1px 2px rgb(0 0 0/.3)}.ca-b .ya::after{bottom:-4px}
+
+.ca-b button{height:54px;gap:3px;font-size:1.0625rem}.ca-b .ya b{position:relative}
+.ca-s{margin:14px 0 18px}.ca-s button{gap:4px;height:auto;min-height:5.375rem;padding-bottom:9px}.ca-s small{font-size:.9375rem;color:var(--fk-text-secondary)}.ca-s button b{font-size:1.5rem;line-height:1}.ca-s .ya small{font-weight:700;color:inherit}.ca-s .ya::after,.ca-b .ya::after{content:"";position:absolute;left:50%;translate:-50% 0;bottom:-6px;width:26px;height:4px;border-radius:2px;background:linear-gradient(#ffd977,#d99a1f);box-shadow:0 1px 2px rgb(0 0 0/.3)}.ca-b .ya::after{bottom:-4px}
 .ca-m .ca-t{display:block;width:auto;height:auto;min-height:48px;font:inherit;font-size:1rem;line-height:1.35;text-align:center!important}.ca-t b{display:flex!important;align-items:center;justify-content:center;gap:4px}.ca-t .icon{--fk-icon-size:22px!important;width:22px!important;height:22px!important}.ca-m:has(+.abierto) .ca-t .icon{transform:scaleY(-1)}
 .ca-r{margin:18px 6px 14px;text-align:center;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}.ca-r b{display:block;font-size:1.375rem;font-weight:800;line-height:1.2}.ca-r strong{font-weight:700}.ca-u{margin:0 6px 9px;font-size:1.0625rem;font-weight:700;color:var(--fk-text-primary)}
-.br{display:block;height:auto;margin-top:5px;overflow:visible}.ca-s button:has(.br){height:92px}
+.br{display:block;width:46px;height:auto;margin-top:-3px;overflow:visible}.ca-b .br{width:36px;margin-top:-6px}
 .ab-l{margin:0 2px}.ab-l button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:6px 4px;border:0;border-top:1px solid color-mix(in srgb,var(--fk-text-primary) 20%,transparent);background:none;color:var(--fk-text-primary);font:inherit;font-size:1rem;text-align:left}.ab-l i{flex:none;width:38px;font:500 .875rem/1.1 Onest,sans-serif;text-align:center;color:var(--fk-text-secondary)}.ab-l i b{display:block;font-size:1.375rem;font-weight:800;color:var(--fk-text-primary)}.ab-l span{flex:1;min-width:0}.ab-l span b{display:block;font-weight:600;line-height:1.25}.ab-l small{display:block;font-size:.875rem;color:var(--fk-text-secondary)}.ab-l strong{font-size:1.0625rem;font-weight:800;white-space:nowrap}
 .ab-l .rc-foto{flex:none;--fk-icon-size:24px;width:24px;height:24px;color:#1f7a4d}body:not(.light-theme) .ab-l .rc-foto{color:#7fd6a6}
-.pas button{height:92px}.pas button>b{margin-top:18px}.pa{display:grid;place-items:center;align-content:center;gap:3px;width:42px;height:62px;border-radius:5px;background:linear-gradient(rgb(255 255 255/.35),#0000),var(--t);box-shadow:inset 0 0 0 2px #fffdf7,inset 0 0 0 3.5px var(--m),0 4px 6px rgb(0 0 0/.35);color:#1d1a16}.pas .pa b{opacity:1}.pa em{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fffdf7;color:var(--m);font:800 .75rem/1 Onest,sans-serif}
 .or-cu.tres{gap:8px}.or-cu.tres circle{transform-box:fill-box;transform-origin:center;transform:scaleX(1.4)}.or-cu.tres button{font-size:1.0625rem!important}.or-cu.tres button span{padding-inline:2px}
 /* Sin cuentas: la billetera abierta y su único botón. */
 .zz .tj.or-bil:has(.or-sola){height:150px;margin-top:0}.or-forro.or-sola{margin-top:8px;padding:22px 16px;text-align:center;justify-content:center}.or-sola b{margin-bottom:4px;font-size:1.1875rem}
@@ -111,15 +110,23 @@ const mini = (k, x, y, g = 0, w = 88, h = 46) => { const b = BILLETES[k]; return
 const letras = (x, y, t, px, tinta = '#0b3323') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Onest,sans-serif" font-weight="800" font-size="${px}" fill="${tinta}">${t}</text>`;
 /* El día de pago, sin fecha: ya la dicen la fila y el renglón de abajo. Son los billetes de Finko, los mismos del efectivo. */
 /* Antes: la pila pequeña, un billete sobre otro. */
-const pila = () => `<span class="ho bi"><svg viewBox="0 0 84 60" aria-hidden="true">${[[2, 10, 9], [3, 7.5, 13], [4, 5, 17]].map(([k, x, y]) => `<g transform="translate(${x} ${y}) scale(.2)" style="filter:drop-shadow(0 3px 3px rgb(0 0 0/.4))">${papel(k, `p${k}`)}</g>`).join('')}</svg></span>`;
+/* Los billetes de un ingreso (Esteban, 2026-12-31): entre más dinero, más billetes. Adelante va el que corresponde al valor
+   y detrás los de menor valor, cada uno de otro color. Uno, dos desde $50.000, tres desde $100.000, cuatro desde $500.000 y cinco desde $1.000.000. */
+let monton = 0;
+const billetico = (v) => {
+  if (!v) return '';
+  const n = 1 + [50000, 100000, 500000, 1000000].filter((x) => v >= x).length, sube = n > 3 ? 17 : 27, gira = n > 3 ? -1.4 : -2.2; monton += 1;
+  return `<svg class="br" viewBox="-8 -92 384 258" aria-hidden="true">${Array.from({ length: n }, (_, k) => n - 1 - k).map((k) => `<g transform="translate(${k * 9} ${-k * sube}) rotate(${k * gira})" style="filter:drop-shadow(0 4px 4px rgb(0 0 0/.4))">${papel(Math.max(0, cualVa(v) - k), `m${monton}${k}`)}</g>`).join('')}</svg>`;
+};
+const pila = (v) => `<span class="ho bi">${billetico(v)}</span>`;
 /* El día de pago: el billete sale de una abertura cortada en la correa. */
-const cajero = () => `<span class="ho saq"><svg viewBox="0 0 160 92" aria-hidden="true"><defs><clipPath id="ran"><path d="M-10 6H170V120H-10Z"/></clipPath><linearGradient id="ras" x2="0" y2="1"><stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><path d="M-3.500 16V5Q-3.500 -5 6 -5H154Q163.500 -5 163.500 5V16" fill="none" stroke="#e7c08a" stroke-width="1.500" stroke-dasharray="6 4" opacity=".85"/><rect x="1" y="0" width="158" height="13" rx="6.500" fill="#03060f" stroke="#0a1330"/><path d="M7 13.700H153" stroke="#fff" stroke-opacity=".35"/><g clip-path="url(#ran)"><g transform="translate(7.800 -1) rotate(1.500 72 -200) scale(.4)">${papel(3, 'c3')}</g><g transform="translate(7.800 -1) scale(.4)">${papel(4, 'c4')}</g><path d="M6 6H154V27H6Z" fill="url(#ras)"/></g></svg></span>`;
+const cajero = (v) => `<span class="ho saq"><svg viewBox="0 0 160 92" aria-hidden="true"><defs><clipPath id="ran"><path d="M-10 6H170V120H-10Z"/></clipPath><linearGradient id="ras" x2="0" y2="1"><stop stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><path d="M-3.500 16V5Q-3.500 -5 6 -5H154Q163.500 -5 163.500 5V16" fill="none" stroke="#e7c08a" stroke-width="1.500" stroke-dasharray="6 4" opacity=".85"/><rect x="1" y="0" width="158" height="13" rx="6.500" fill="#03060f" stroke="#0a1330"/><path d="M7 13.700H153" stroke="#fff" stroke-opacity=".35"/><g clip-path="url(#ran)"><g transform="translate(7.800 -1) rotate(1.500 72 -200) scale(.4)">${papel(Math.max(0, cualVa(v) - 1), 'c3')}</g><g transform="translate(7.800 -1) scale(.4)">${papel(cualVa(v), 'c4')}</g><path d="M6 6H154V27H6Z" fill="url(#ras)"/></g></svg></span>`;
 
 /* La fila empieza en hoy. Si falta poco, la hoja del sueldo se corre un puesto cada día; si falta mucho, unos puntos resumen los del medio. */
 function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'Cada mes, el día 30', nombre = 'Tu sueldo fijo', otro = '' } = {}) {
   const dia = (n) => new Date(fecha[0], fecha[1], fecha[2] + n);
   const suelto = (n, k = '') => { const d = dia(n), hoy = n === -faltan; return `<span class="dsu ${hoy ? 'hoy' : ''} ${k}">${hoy ? 'hoy' : DIAS[d.getDay()]}<b>${d.getDate()}</b></span>`; };
-  const hoja = faltan ? pila() : cajero();
+  const hoja = faltan ? pila(valor) : cajero(valor);
   const punto = '<span class="pts"></span>';
   const partes = faltan > 5
     ? [...[0, 1, 2].map((k) => suelto(k - faltan)), punto, suelto(-1), hoja]
@@ -135,7 +142,6 @@ function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'C
 const FOTO = '<svg class="icon rc-foto" role="img" aria-label="Tiene foto"><use href="#i-camara"/></svg>';
 const IZQ = '<svg class="icon iz" aria-hidden="true"><use href="#i-chevron-right"/></svg>', ABRE = '<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>';
 const PAGOS = { 2: 20, 3: 90, 5: 30, 7: 35, 9: 45, 10: 110, 12: 50, 14: 40, 15: 60, 16: 70, 18: 20, 19: 100, 21: 80, 22: 50, 23: 120, 26: 60, 28: 60, 29: 45, 30: 120, 31: 35 };
-const billetico = (v) => (v ? `<svg class="bi" viewBox="0 0 88 46" aria-hidden="true">${mini(cualVa(v), 0, 0)}</svg>` : '');
 const buscar = (q) => `<div class="rc-busca"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="${q ? 'ya' : ''}">${q || 'Quién te pagó o por qué'}</span></div>`;
 /* Un pago: su día a la izquierda, sin cuadro (Esteban, 2026-12-31). `cuando` es '30 mié', o '30 dic' al buscar. */
 const renglon = ([cuando, a, b, v, f]) => { const [d, n] = cuando.split(' '); return `<button type="button" data-ir="${f ? 'H-recibo' : 'H-sin'}"><i><b>${d}</b>${n}</i><span><b>${a}</b><small>${b}</small></span>${f ? FOTO : ''}<strong>${pesos(v)}</strong></button>`; };
@@ -162,17 +168,6 @@ const LLEGO = {
   quieta: () => `${semana({ dias: ESTA, pagos: {}, ya: 31, dice: 'No te ha llegado nada', lista: [] })}<p class="ca-u">Lo último que te llegó</p>${renglones([['15 dic', 'Vendí una bicicleta', 'De Julián, en efectivo', 150000, 1]])}`,
   primero: () => semana({ dias: ESTA, pagos: { 31: 35000 }, ya: 31, primero: true, lista: [['31 hoy', 'Domicilios', 'A Nequi', 35000]] }),
   largo: () => semana({ dias: ESTA, pagos: { 30: 3750000, 31: 125000000 }, ya: 31, lista: [['31 hoy', 'Diseño de la fachada y los planos de la casa de Santa Elena', 'De María del Pilar Rodríguez Santamaría', 125000000, 1], ['30 mié', 'Sin nombre', 'En efectivo', 3750000]] }),
-};
-
-/* El billete de cada día, en tres maneras: falta que Esteban escoja. */
-const COSAS = [[31, 35000], [30, 120000], [29, 45000], [28, 60000]];
-const real = (v, d, w = 44, n = 1) => `<svg class="br" style="width:${w}px" viewBox="-6 -${10 * n} ${340 + 8 * n} ${170 + 12 * n}" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<g transform="translate(${(n - 1 - k) * 9} ${-(n - 1 - k) * 17}) rotate(${(n - 1 - k) * -3})" style="filter:drop-shadow(0 4px 4px rgb(0 0 0/.4))">${papel(cualVa(v), `d${d}${k}`)}</g>`).join('')}</svg>`;
-const tira7 = (pinta, clase = '') => `<div class="ca ca-s ${clase}">${ESTA.map((d, k) => { const c = COSAS.find((x) => x[0] === d); return `<button type="button" class="${c ? 'con' : ''}${d === 31 ? ' ya' : ''}"><small>${d === 31 ? 'hoy' : NOMBRES[k]}</small>${pinta(d, c?.[1])}</button>`; }).join('')}</div>`;
-const conReal = (d, v) => `<b>${d}</b>${v ? real(v, d) : ''}`;
-const PRUEBA = {
-  b1: () => `${buscar()}${cabeza('Esta semana', 260000, true)}${tira7(conReal)}`,
-  b2: () => `${buscar()}${cabeza('Esta semana', 260000, true)}${tira7((d, v) => `<b>${d}</b>${v ? real(v, d, 46, v > 99000 ? 3 : v > 49000 ? 2 : 1) : ''}`)}`,
-  b3: () => `${buscar()}${cabeza('Esta semana', 260000, true)}${tira7((d, v) => (v ? `<span class="pa" style="--t:${BILLETES[cualVa(v)].f[0]};--m:${BILLETES[cualVa(v)].m}"><b>${d}</b><em>$</em></span>` : `<b>${d}</b>`), 'pas')}`,
 };
 
 /** Acomoda la sección. `vista`: 'cuentas', 'credito' o 'ingresos'. `ingresos`: el caso de LLEGO, o null si nunca le ha llegado nada. Sin efectivo se ve el forro de la billetera, vacío. */
@@ -205,7 +200,7 @@ export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80
   if (bolsillos.length < 2) { s.classList.add('liso'); portada.style.setProperty('padding-bottom', '26px', 'important'); cuadros.className = 'or-nada'; cuadros.textContent = ''; }
   (cu ?? ta).before(cuadros);
   vestir((vista === 'credito' ? ta : cu).querySelector('.zz'));
-  if (vista === 'ingresos') { cuadros.after(nodo(`<div>${(LLEGO[ingresos] ?? PRUEBA[ingresos])()}</div>`)); cu?.remove(); ta?.remove(); return; }
+  if (vista === 'ingresos') { cuadros.after(nodo(`<div>${LLEGO[ingresos]()}</div>`)); cu?.remove(); ta?.remove(); return; }
   if (vista === 'credito') {
     cuadros.after(nodo(`<p class="or-l">Debes <b>${pesos(tarjetas.reduce((t, x) => t + Number(x.dataset.debe), 0))}</b><br>Es dinero prestado: no suma arriba</p>`));
     cu?.remove();

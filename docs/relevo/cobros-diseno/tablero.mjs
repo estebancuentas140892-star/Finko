@@ -109,7 +109,7 @@ const FILAS = [
     ['mis', 'Queda su sueldo fijo', 'Aparece la correa con el próximo.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000 }],
     ['I-cada', 'Celular muy pequeño', 'Las cinco respuestas caben.', { v: 'cuentas', pago: null, w: 320, h: 568 }]]],
   ['historial', 'Buscar cuándo le pagaron', [
-    ['mis', 'Toca "Me llegó"', 'Ve la semana: cada día de pago lleva su billete, y debajo sale quién le pagó. La cámara dice cuáles tienen foto.', { v: 'ingresos' }],
+    ['mis', 'Toca "Me llegó"', 'Ve la semana: cada día de pago lleva sus billetes, más si llegó más, y debajo sale quién le pagó. La cámara dice cuáles tienen foto.', { v: 'ingresos' }],
     ['mis', 'Toca la flecha', 'Pasa a la semana anterior. Deslizar hace lo mismo.', { v: 'ingresos', ingresos: 'antes' }],
     ['mis', 'Toca "Esta semana"', 'Se abre el mes completo. Las flechas cambian de mes.', { v: 'ingresos', ingresos: 'mes' }],
     ['mis', 'Toca el 10', 'Vuelve a esa semana y deja solo lo de ese día. Si lo toca otra vez, sale todo.', { v: 'ingresos', ingresos: 'undia' }],
@@ -129,7 +129,6 @@ const FILAS = [
     ['mis', 'Celular muy pequeño', 'Los tres bolsillos y los siete días caben.', { v: 'ingresos', w: 320, h: 640 }],
     ['mis', 'Celular muy pequeño, el mes', 'Los días siguen fáciles de tocar.', { v: 'ingresos', ingresos: 'mes', w: 320, h: 700 }],
     ['mis', 'Letra al 130 %', 'Nada se corta.', { v: 'ingresos', letra: 130 }]]],
-  ['prueba2', 'Billetes', ['b1', 'b2', 'b3'].map((ingresos) => ['mis', '', '', { v: 'ingresos', ingresos, h: 760 }])],
   ['dos', 'Tiene dos ingresos fijos', [
     ['mis', 'Da clases y tiene un sueldo', 'La correa muestra el que llega primero. El otro, en una línea.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
     ['D', 'Toca la correa', 'Ve los dos y cuánto suman al mes. Toca uno para cambiarlo.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
