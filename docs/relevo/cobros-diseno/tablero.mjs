@@ -109,7 +109,7 @@ const FILAS = [
     ['mis', 'Queda su sueldo fijo', 'Aparece la correa con el próximo.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000 }],
     ['I-cada', 'Celular muy pequeño', 'Las cinco respuestas caben.', { v: 'cuentas', pago: null, w: 320, h: 568 }]]],
   ['historial', 'Buscar cuándo le pagaron', [
-    ['mis', 'Toca "Me llegó"', 'Ve la semana: cada día de pago lleva sus billetes, más si llegó más. El martes no le llegó nada y queda vacío. Debajo sale quién le pagó. La cámara dice cuáles tienen foto.', { v: 'ingresos' }],
+    ['mis', 'Toca "Me llegó"', 'Ve la semana: cada día de pago lleva sus billetes. El martes no llegó nada y queda vacío. Debajo, quién le pagó. La cámara dice cuáles tienen foto.', { v: 'ingresos' }],
     ['mis', 'Toca la flecha', 'Pasa a la semana anterior. Deslizar hace lo mismo.', { v: 'ingresos', ingresos: 'antes' }],
     ['mis', 'Toca "Esta semana"', 'Se abre el mes completo. Las flechas cambian de mes.', { v: 'ingresos', ingresos: 'mes' }],
     ['mis', 'Toca el 10', 'Vuelve a esa semana y deja solo lo de ese día. Si lo toca otra vez, sale todo.', { v: 'ingresos', ingresos: 'undia' }],
