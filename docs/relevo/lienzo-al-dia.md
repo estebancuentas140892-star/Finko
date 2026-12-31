@@ -92,3 +92,5 @@ Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.j
 **Si responde que alguien guardó antes:** no se fuerza. Se vuelve al paso 2. El lienzo no guarda versiones que se puedan recuperar: antes de quitar algo, se copia.
 
 **Si la sesión no puede editar el lienzo:** se anota en el bloque del relevo "Falta en el lienzo: ventana N" y se le dice al usuario.
+
+**Límite del lienzo:** 512 archivos entre todas las cuentas. Al 2026-12-31 estaba casi lleno. Si no deja subir: juntar día y noche de cada fila en una sola imagen, como `cobros-diseno/tablero.mjs`, y quitar solo las imágenes propias que ya no se usan.
