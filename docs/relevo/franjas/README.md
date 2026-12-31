@@ -1,6 +1,6 @@
 # La primera vez, sin botones ovalados
 
-> Tres ventanas: "¿Cómo te llamas?", el valor cuando bajan las teclas y "¿Dónde más tienes?". Las escogió Esteban el 2026-12-31. **En el lienzo; faltan en la app.** Las programa quien lleva la ventana 1.
+> Tres ventanas: "¿Cómo te llamas?", el valor cuando bajan las teclas y "¿Dónde más tienes?". Las escogió Esteban el 2026-12-31. **"¿Cómo te llamas?", aprobada ese día en claro y oscuro; las otras dos esperan su visto.** Faltan en la app. Las programa quien lleva la ventana 1.
 > El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D3, D8 a D10, D15 y D16. Imagen: [las tres, de día y de noche](../../aprobado/primera-impresion-franjas.jpg). Estilos: [`ventanas.css`](ventanas.css), con [`capas.js`](capas.js) para el paisaje y Tino por detrás.
 > Se borra cuando esté en la app.
 
