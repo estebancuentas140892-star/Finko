@@ -23,9 +23,9 @@ const FILAS = [
     ['mis', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', corriente: {}, w: 320, h: 900 }]]],
   ['sueldo', 'Saber cuándo le llega el sueldo', [
     ['mis', 'Falta un mes', 'La fila empieza en hoy. Unos puntos resumen los días de en medio.', { v: 'cuentas', pago: { faltan: 30 } }],
-    ['mis', 'Faltan 3 días', 'En la última semana, la hoja se corre un puesto cada día.', { v: 'cuentas', pago: { faltan: 3 } }],
+    ['mis', 'Faltan 3 días', 'En la última semana, los billetes se corren un puesto cada día.', { v: 'cuentas', pago: { faltan: 3 } }],
     ['mis', 'Es mañana', 'Queda al lado de hoy.', { v: 'cuentas', pago: { faltan: 1 } }],
-    ['mis', 'Es hoy', 'La hoja llega a hoy.', { v: 'cuentas', pago: { faltan: 0 } }],
+    ['mis', 'Es hoy', 'Los billetes llegan a hoy, con la cinta dorada.', { v: 'cuentas', pago: { faltan: 0 } }],
     ['mis', 'Le pagan cada quincena', 'Muestra el pago más cercano.', { v: 'cuentas', pago: { faltan: 15, fecha: [2027, 0, 15], valor: 1300000, cada: 'El 15 y el 30' } }],
     ['mis', 'No tiene sueldo fijo', 'Ese espacio no sale.', { v: 'cuentas', pago: null }]]],
   ['billetes', 'El billete, según su efectivo', [
@@ -121,7 +121,7 @@ const TABLEROS = [
   { archivo: 'Q-orden.dc.html', orden: ['oscuro', 'claro'], titulo: 'Mis cuentas', filas: ['orden', 'sueldo', 'billetes'], encontre: [
     ['Agregar una cuenta sale de aquí.', 'Se crea desde el +, como lo demás. Falta que el + pida el cupo de una tarjeta y el sueldo.'],
     ['El color del billete no avisa nada.', 'Cambia según cuánto efectivo hay. No dice qué billetes lleva.'],
-    ['Falta escoger el almanaque y cómo se nota el bolsillo.', 'Aquí van los que recomiendo: la tira con el fajo y el jean más claro.']] },
+    ['Falta escoger los billetes del sueldo y cómo se nota el bolsillo.', 'Aquí van los que recomiendo: el fajo y el jean más claro.']] },
   /* Oscuro primero: alguien lo dejó así a mano en el lienzo el 2026-12-30. */
   { archivo: 'Q-tarjeta.dc.html', orden: ['oscuro', 'claro'], titulo: 'La tarjeta de crédito', filas: ['fechas', 'billetera', 'aviso', 'signos'], encontre: [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],

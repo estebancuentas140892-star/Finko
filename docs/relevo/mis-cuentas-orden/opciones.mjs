@@ -26,13 +26,13 @@ async function foto([rotulo, tema, vista, pago], k) {
 }
 const CASOS = TIPO ? [['Solo de ahorros', 'light', 'ahorro', {}], ['Solo corriente', 'light', 'corriente', {}], ['Solo de ahorros, de noche', 'dark', 'ahorro', {}], ['Solo corriente, de noche', 'dark', 'corriente', {}]] : PAGO ? [['Falta un mes', 'light', 'cuentas', { faltan: 30 }], ['Faltan 3 días', 'light', 'cuentas', { faltan: 3 }], ['Es hoy', 'light', 'cuentas', { faltan: 0 }], ['De noche', 'dark', 'cuentas', { faltan: 30 }]] : [['Cuentas', 'light', 'cuentas', {}], ['Crédito', 'light', 'credito', {}], ['Cuentas, de noche', 'dark', 'cuentas', {}], ['Crédito, de noche', 'dark', 'credito', {}]];
 const OPC = TIPO ? [['Con un solo tipo de cuenta', 'Las pestañas no salen. Cada tarjeta dice si es de ahorros o corriente']] : PAGO ? [
-  ['1. El fajo', 'Los días van como te gustaron. En vez del almanaque, un fajo de billetes con la fecha en su cinta', true],
-  ['2. Los billetes abiertos', 'En abanico, con la fecha en el de adelante'],
-  ['3. El sobre del sueldo', 'Un sobre con los billetes asomados y la fecha escrita'],
+  ['1. El sobre de la nómina', 'De papel, abierto, con más billetes asomados y la fecha en una etiqueta', true],
+  ['2. El sobre de correo', 'Blanco, con el borde amarillo, azul y rojo'],
+  ['3. El sobre de cuero', 'Del mismo cuero de la billetera, con la fecha grabada'],
 ] : SENAL ? [
-  ['1. El jean más claro', 'El bolsillo escogido es de jean desgastado; el otro queda más oscuro', true],
-  ['2. Se asoma más', 'El billete o la tarjeta sale más, y el nombre va bordado en dorado'],
-  ['3. Costura y marquilla', 'Una costura gruesa bajo el nombre y la marquilla roja al lado'],
+  ['1. El parche de los jeans', 'Más grande y de cuero claro, con el nombre quemado, como el de atrás de un jean', true],
+  ['2. La solapa de cuero', 'El bolsillo escogido tiene su solapa, con broche'],
+  ['3. La placa de cobre', 'Del mismo metal de los taches, con el nombre grabado'],
 ] : [
   ['La billetera, sin puntadas', 'Cuero liso con un surco marcado y el borde oscuro'],
 ];
