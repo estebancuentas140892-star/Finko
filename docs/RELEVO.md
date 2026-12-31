@@ -115,8 +115,8 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### El tema oscuro de toda la app (cuenta de Esteban)
-- Rama `claude/project-thread-u66e8y`. **Qué diseño lleva:** el fondo, las tarjetas y las ventanas en oscuro. Solo dibujos: la app no cambia.
-- **Siguiente paso:** mostrar tres opciones ([`tema-oscuro/`](relevo/tema-oscuro/README.md)) y montar en el lienzo la que escoja.
+- PR 333, rama `claude/project-thread-u66e8y`. **Qué diseño lleva:** el fondo, las tarjetas y las ventanas en oscuro. Solo dibujos: la app no cambia.
+- **Siguiente paso:** que Esteban escoja entre [cuatro](relevo/tema-oscuro/README.md); después, montarla en el lienzo.
 
 ### Mis cuentas: tarjetas, cuentas y cobros (cuenta de Esteban)
 **En pausa.** Sin programar. En el lienzo, "Otras ventanas", tres cuadros.
