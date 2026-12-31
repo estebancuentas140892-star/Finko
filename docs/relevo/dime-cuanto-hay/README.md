@@ -24,7 +24,7 @@
 | Casilla con aviso | `#f0c26b` a `#f6d38c`, letra `#3d2300` | `#4a3615` a `#5d4620`, letra `#ffe9bd` |
 
 - **Arriba:** el saludo, pequeño, junto a volver, sin el sol ni la luna (Esteban, 2026-12-31: van solo en "¿Cómo te llamas?"); la pregunta, en grande, con el nombre del lugar.
-- **Entre el paisaje y las teclas va la separación** (Esteban, 2026-12-31: la echó de menos cuando se quitó). Debe verse pareja de lado a lado, sin que se asome otro color en las curvas.
+- **Entre el paisaje y las teclas va un espacio liso de 9 px** (Esteban, 2026-12-31): `#8cc08f` de día y `#1f6b6e` de noche, con las dos curvas de 28 px, igual en acostado. Sin línea, filo, sombra ni resplandor.
 - **Tino escribe detrás de la casilla.** Solo la libreta pasa por delante. Con un aviso o el total arriba, se apoya en el borde y no tapa el texto.
 - **"Ver mi dinero" y "Agregar otro lugar"** salen al tocar "Listo".
 - **Si la cuenta no da** (dividir entre cero), "Listo" se apaga: queda en el tono de la franja.

@@ -206,5 +206,16 @@ html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp--mal.kp--mal.kp--ma
 /* sin el sol ni la luna */
 .muestra-tema.muestra-tema{display:none!important}
 
-/* De noche, el verde baja un punto (Esteban, 2026-12-31). */
-body:not(.light-theme){--va:linear-gradient(100deg,#48a07a,#66bb92)}
+/* De noche, el verde baja un punto. Entre el paisaje y las teclas, un espacio liso de 9 px con las dos curvas: sin linea, filo, sombra ni resplandor (Esteban, 2026-12-31). */
+body{--hueco:#8cc08f}
+body:not(.light-theme){--va:linear-gradient(100deg,#48a07a,#66bb92);--hueco:#1f6b6e}
+html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp.kp :is([data-tecla="borrar"],[data-tecla="%"],.kp__accion).kp__k.kp__k.kp__k.kp__k,html body:not(.kid) .bandeja--flotante.bandeja--flotante .kp.kp .kp__accion.kp__accion.kp__accion.kp__accion{margin-bottom:-1rem!important}
+html[data-teclado] body:not(.kid) .modal-overlay.primer-uso.primer-uso.primer-uso.primer-uso,html[data-teclado] body:not(.kid) .modal-overlay.primer-uso.primer-uso.primer-uso.primer-uso::before,html[data-teclado] body:not(.kid) .modal-overlay.primer-uso.primer-uso.primer-uso.primer-uso .modal--onboarding{background:var(--hueco)!important}
+html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2,html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2>.pu-llegada.pu-llegada,html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2>.pu-llegada.pu-llegada::before{box-shadow:none!important;filter:none!important}
+html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2::after,html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2>.pu-llegada.pu-llegada::after{content:none!important}
+html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2>.pu-cuadro.pu-cuadro.pu-cuadro::before{box-shadow:none!important}
+@media (orientation:portrait){
+html[data-teclado] body:not(.kid) .primer-uso .op2.op2.op2.op2{margin-bottom:calc(9px - 1rem)!important}
+html[data-teclado] body:not(.kid) #onboarding[data-open]:has(.op2)~.bandeja--flotante.bandeja--flotante.bandeja--flotante{box-shadow:0 0 0 1px var(--hueco)!important}
+}
+@media (orientation:landscape){html[data-teclado] body:not(.kid) #onboarding[data-open]:has(.op2)~.bandeja--flotante.bandeja--flotante.bandeja--flotante{box-shadow:none!important}}
