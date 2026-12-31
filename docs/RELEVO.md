@@ -114,6 +114,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
+### El tema oscuro de toda la app (cuenta de Esteban)
+- Rama `claude/project-thread-u66e8y`. **Qué diseño lleva:** el fondo, las tarjetas y las ventanas en oscuro. Solo dibujos: la app no cambia.
+- **Siguiente paso:** mostrar tres opciones ([`tema-oscuro/`](relevo/tema-oscuro/README.md)) y montar en el lienzo la que escoja.
+
 ### Mis cuentas: tarjetas, cuentas y cobros (cuenta de Esteban)
 **En pausa.** Sin programar. En el lienzo, "Otras ventanas", tres cuadros.
 - **Los cobros,** PR 322, rama `claude/project-thread-c3kyib`. **Siguiente paso:** dibujar "¿Qué me cobra esta cuenta?".
