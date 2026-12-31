@@ -29,20 +29,19 @@ export const CSS = `
 .or-l{margin:14px 6px 12px;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}.or-l b{font-weight:700}
 /* Las pestañas salen de la billetera. */
 .or-tipos{display:flex;align-items:flex-end;gap:4px;margin:8px 5px -14px}
-.or-tipos button{flex:1;min-width:0;min-height:56px;padding:0 4px 12px;border:0;text-align:center!important;font:700 1.1875rem Onest,sans-serif;white-space:nowrap;color:#d9b98c;text-shadow:0 -1px 0 rgb(0 0 0/.7);border-radius:18px 18px 0 0;background:linear-gradient(180deg,#5b3620,#40240f);box-shadow:inset 0 1px 0 rgb(255 255 255/.18);outline:1.5px dashed rgb(231 192 138/.45);outline-offset:-6px}
-.or-tipos .ya{min-height:62px;padding-bottom:14px;color:#ffe3b3;background:linear-gradient(180deg,#9b6039,#6b3f22);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.35),0 -3px 8px rgb(0 0 0/.28);outline-color:#f0cd97}
+.or-tipos button{flex:1;min-width:0;min-height:56px;padding:0 4px 12px;border:0;text-align:center!important;font:700 1.1875rem Onest,sans-serif;white-space:nowrap;color:#d9b98c;text-shadow:0 -1px 0 rgb(0 0 0/.7);border-radius:18px 18px 0 0;background:linear-gradient(180deg,#5b3620,#40240f);box-shadow:inset 0 1px 0 rgb(255 255 255/.18)}
+.or-tipos button{position:relative}.or-tipos button::before{content:"";position:absolute;inset:5px 5px 0;border:1.5px solid rgb(0 0 0/.34);border-bottom:0;border-radius:13px 13px 0 0;box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 -1px 0 rgb(255 255 255/.1)}
+.or-tipos .ya{min-height:62px;padding-bottom:14px;color:#ffe3b3;background:linear-gradient(180deg,#9b6039,#6b3f22);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.35),0 -3px 8px rgb(0 0 0/.28)}
 .or-tipos+*{position:relative;z-index:1}
-/* La billetera: el cuero va por detrás y asoma a los lados; costura del mismo tono y borde quemado. Tres formas, por escoger. */
-.zz.w{position:relative;isolation:isolate;padding:0 11px;--c1:#7d4a2b;--c2:#4a2917;--hilo:#c08f5f;--filo:#28140a}
-.zz.w:not(.light-theme *){--c1:#5f3821;--c2:#2f190e;--hilo:#96683f;--filo:#140904}
+/* La billetera: el cuero va por detrás y asoma a los lados; sin puntadas, para que no parezca jean: un surco repujado y el borde quemado. */
+.zz.w{position:relative;isolation:isolate;padding:0 11px;--c1:#7d4a2b;--c2:#4a2917;--filo:#28140a}
+.zz.w:not(.light-theme *){--c1:#5f3821;--c2:#2f190e;--filo:#140904}
 .zz.w::before{content:"";position:absolute;z-index:-1;inset:-10px 0 18px;border-radius:20px 20px 26px 26px;background:var(--grano),linear-gradient(90deg,#0000 97%,rgb(0 0 0/.25)),linear-gradient(var(--c1),var(--c2));box-shadow:inset 0 0 0 1.5px var(--filo),inset 0 3px 0 rgb(255 255 255/.16),0 5px 9px rgb(0 0 0/.4)}
-.zz.w::after{content:"";position:absolute;z-index:-1;inset:-5px 5px 18px;border:1px dashed var(--hilo);border-bottom:0;border-radius:15px 15px 0 0;opacity:.9}
+.zz.w::after{content:"";position:absolute;z-index:-1;inset:-5px 5px 18px;border:1.5px solid rgb(0 0 0/.42);border-bottom:0;border-radius:15px 15px 0 0;box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 -1px 0 rgb(255 255 255/.1)}
 .zz.w .bols{margin-inline:-11px;filter:drop-shadow(0 -2px 2px rgb(0 0 0/.5)) drop-shadow(0 7px 7px rgb(0 0 0/.35))}.zz.w .bols>div span+span{border-left:0}
 .zz.w .bols>div::before{content:"";position:absolute;top:6px;bottom:2px;left:50%;width:2px;margin-left:-1px;background:linear-gradient(90deg,rgb(0 0 0/.5) 50%,rgb(255 255 255/.18) 50%)}
 .zz.w .bols>div span{text-shadow:0 -1px 0 rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.12)}
 .zz.w .tj.or-bil{margin-inline:-3px}.or-tipos:has(+.zz-caja .w){margin:8px 12px -4px}
-.w2{--c1:#6a2f22!important;--c2:#3a1510!important;--hilo:#a4604a!important}.w2 .esq{position:absolute;bottom:0;width:30px;height:30px;background:linear-gradient(135deg,#fff0ad,#e2ac28 48%,#ffe07c 66%,#a86c0b);box-shadow:inset 0 0 0 1px rgb(80 48 0/.6)}.w2 .esq.i{left:0;border-radius:0 30px 0 26px}.w2 .esq.d{right:0;border-radius:30px 0 26px 0}
-.w3 .tira{position:absolute;z-index:2;top:-8px;left:50%;width:32px;height:42px;margin-left:-16px;border-radius:7px 7px 16px 16px;background:var(--grano),linear-gradient(var(--c1),var(--c2));box-shadow:inset 0 0 0 1.5px var(--filo),inset 0 2px 0 rgb(255 255 255/.2),0 3px 4px rgb(0 0 0/.5)}.w3 .tira::before{content:"";position:absolute;inset:5px;border:1px dashed var(--hilo);border-radius:5px 5px 14px 14px}.w3 .tira::after{content:"";position:absolute;bottom:6px;left:6px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#0000 6px,rgb(80 48 0/.6) 6.500px 7px,#0000 7.500px),linear-gradient(135deg,#fff0ad,#e2ac28 48%,#ffe07c 66%,#a86c0b);box-shadow:0 0 0 1px rgb(0 0 0/.5),0 2px 3px rgb(0 0 0/.5)}
 /* El efectivo, como un billete detrás del cuero. */
 .zz .tj.or-bil{height:136px;margin:-46px -5px 0;padding:0!important;overflow:hidden;border-radius:0;background:none;box-shadow:none}
 .zz .tj.ab+.tj.or-bil{margin-top:-14px}.or-bil svg{display:block;width:100%}.zz .tj.or-bil.lleno{height:auto}.zz .or-bil.lleno+.bols{margin-top:-26px}
@@ -88,14 +87,13 @@ const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const grano = (id) => `<filter id="${id}" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/></filter><rect width="100%" height="100%" filter="url(#${id})" opacity=".5"/>`;
 const GRANO = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62"/></filter><rect width="200" height="200" filter="url(#g)" opacity=".45"/></svg>')}")`;
 /* El bolsillo de adelante, recto y con la muesca del dedo. */
-function vestir(zz, forma) {
-  zz.classList.add('w', `w${forma}`);
+function vestir(zz) {
+  zz.classList.add('w');
   zz.style.setProperty('--grano', GRANO);
-  const muesca = forma === 1 ? 'H150C166 8 164 25 185.500 25S205 8 221 8' : '';
-  const b = zz.querySelector('.bols'), borde = `M0 8${muesca}H371V58Q371 84 345 84H26Q0 84 0 58Z`, id = `w${forma}${zz.querySelector('.credito') ? 'c' : ''}`;
-  const hilo = forma === 1 ? 'H147C163 13.500 162 30.500 185.500 30.500S208 13.500 224 13.500' : '';
-  b.querySelector('.cuero').innerHTML = `<defs><linearGradient id="${id}" x2="0" y2="1"><stop style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><clipPath id="${id}k"><path d="${borde}"/></clipPath></defs><path d="${borde}" fill="url(#${id})"/><foreignObject width="371" height="84" clip-path="url(#${id}k)"><div xmlns="http://www.w3.org/1999/xhtml" style="height:84px;background:var(--grano)"></div></foreignObject><path d="${borde}" fill="none" stroke="var(--filo)" stroke-width="1.5"/><path d="M4 10.200${muesca.replaceAll(' 8', ' 10.200').replaceAll('25', '27.200')}H367" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.200"/><path d="M5.500 13.500${hilo}H365.500V58Q365.500 78.500 345 78.500H26Q5.500 78.500 5.500 58Z" fill="none" stroke="var(--hilo)" stroke-dasharray="3 2.500" stroke-width="1"/>`;
-  b.insertAdjacentHTML('beforeend', ['', '<i class="esq i"></i><i class="esq d"></i>', '<i class="tira"></i>'][forma - 1]);
+  const muesca = 'H150C166 8 164 25 185.500 25S205 8 221 8';
+  const b = zz.querySelector('.bols'), borde = `M0 8${muesca}H371V58Q371 84 345 84H26Q0 84 0 58Z`, id = `w${zz.querySelector('.credito') ? 'c' : ''}`;
+  const surco = 'M5.500 13.500H147C163 13.500 162 30.500 185.500 30.500S208 13.500 224 13.500H365.500V58Q365.500 78.500 345 78.500H26Q5.500 78.500 5.500 58Z';
+  b.querySelector('.cuero').innerHTML = `<defs><linearGradient id="${id}" x2="0" y2="1"><stop style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient><clipPath id="${id}k"><path d="${borde}"/></clipPath></defs><path d="${borde}" fill="url(#${id})"/><foreignObject width="371" height="84" clip-path="url(#${id}k)"><div xmlns="http://www.w3.org/1999/xhtml" style="height:84px;background:var(--grano)"></div></foreignObject><path d="${borde}" fill="none" stroke="var(--filo)" stroke-width="1.5"/><path d="M4 10.200${muesca.replaceAll(' 8', ' 10.200').replaceAll('25', '27.200')}H367" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.200"/><path d="${surco}" transform="translate(0 1.200)" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.200"/><path d="${surco}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.500"/>`;
 }
 const COSTURA = [5, 41].map((y) => `<line x1="0" x2="100%" y1="${y}" y2="${y}" stroke="#e7c08a" stroke-width="1.5" stroke-dasharray="6 4" opacity=".85"/>`).join('');
 
@@ -124,7 +122,7 @@ function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'C
 }
 
 /** Acomoda la sección. `vista`: 'cuentas' o 'credito'. Sin efectivo se ve el forro de la billetera, vacío. */
-export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, forma = 1, senal = 1, sin = 1 } = {}) {
+export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, senal = 1, sin = 1 } = {}) {
   const s = document.getElementById('sec-tesoreria'), hero = document.getElementById('tesoreria-hero');
   const caja = (k) => s.querySelector(`.tj.${k}`)?.closest('.zz-caja');
   const cu = caja('cuenta'), ta = caja('credito'), cuentas = S.cuentas.filter((c) => c.activa), tarjetas = [...s.querySelectorAll('.tj.credito')];
@@ -143,7 +141,7 @@ export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80
   const cuadros = nodo(`<div class="or-cu s${senal}${solo && sin === 2 ? ' ancho' : ''}">${[['cuentas', 'Cuentas'], ...(solo && sin === 2 ? [] : [['credito', solo ? 'Crédito<small>Sin tarjetas</small>' : 'Crédito']])].map(([k, a]) => `<button type="button" class="${k === vista ? 'ya' : solo ? 'vacio' : ''}">${adorno(k)}<span>${a}</span></button>`).join('')}</div>`);
   if (solo && sin === 1) { s.classList.add('liso'); portada.style.setProperty('padding-bottom', '26px', 'important'); cuadros.className = 'or-nada'; cuadros.textContent = ''; }
   (cu ?? ta).before(cuadros);
-  vestir((vista === 'credito' ? ta : cu).querySelector('.zz'), forma);
+  vestir((vista === 'credito' ? ta : cu).querySelector('.zz'));
   if (vista === 'credito') {
     cuadros.after(nodo(`<p class="or-l">Debes <b>${pesos(tarjetas.reduce((t, x) => t + Number(x.dataset.debe), 0))}</b><br>Es dinero prestado: no suma arriba</p>`));
     cu?.remove();

@@ -1,5 +1,5 @@
 /* Lo que falta escoger en Mis cuentas, con todo lo demás ya escogido (orden.js).
-   FK_SOLO=billetera, la forma de la billetera; FK_SOLO=senal, cómo se nota el bolsillo escogido; FK_SOLO=pago, el almanaque del sueldo; FK_SOLO=sin, quien no tiene tarjetas de crédito.
+   FK_SOLO=billetera, la billetera sin puntadas; FK_SOLO=senal, cómo se nota el bolsillo escogido; FK_SOLO=pago, el almanaque del sueldo; FK_SOLO=sin, quien no tiene tarjetas de crédito.
    Con la app servida en FK_URL: node docs/relevo/mis-cuentas-orden/opciones.mjs <carpeta> */
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -38,9 +38,7 @@ const OPC = SIN ? [
   ['2. Se asoma más', 'El billete o la tarjeta sale más, y el nombre va bordado en dorado'],
   ['3. Costura y marquilla', 'Una costura gruesa bajo el nombre y la marquilla roja al lado'],
 ] : [
-  ['1. La clásica', 'El cuero rodea las tarjetas, como cuando abres la billetera. Costura fina del mismo color y borde oscuro', true],
-  ['2. La elegante', 'Cuero vinotinto con esquinas de metal'],
-  ['3. La del broche', 'Una tirita con su broche separa los dos botones'],
+  ['La billetera, sin puntadas', 'Cuero liso con un surco marcado y el borde oscuro'],
 ];
 for (const [k, [t, s, la]] of OPC.entries()) {
   const f = await Promise.all(CASOS.map((x) => foto(x, k + 1)));
