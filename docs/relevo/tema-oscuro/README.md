@@ -18,8 +18,14 @@ Son hojas de muestra, con `!important`: se pasan los valores a las reglas de cad
 | | De día | De noche |
 |---|---|---|
 | Separación (`--fk-saludo-hueco`, `--fk-teclas-separa`) | `#a9d3a0` | `#1f6b6e` |
-| Luz del borde (`--fk-teclas-luz`) | `inset 0 2px 0 #fff, 0 -3px 11px rgb(13 60 44 / .24)` | `inset 0 1.5px 0 rgb(255 255 255 / .16), 0 -2px 6px rgb(0 0 0 / .22)` |
+| Luz del borde (`--fk-teclas-luz`) | `inset 0 1.5px 0 rgb(255 255 255 / .7), 0 -3px 11px rgb(60 52 26 / .24)` | `inset 0 1.5px 0 rgb(255 255 255 / .16), 0 -2px 6px rgb(0 0 0 / .22)` |
 | "Lo hago después" | `#d3ebcb` a `#b4d9aa`, letra `#0f3d2b` | el azul de hoy, letra `#eaf2ee` |
+
+## El fondo de día, crema con durazno
+
+[ADR 406](../../DECISIONS/406-el-fondo-de-dia.md), escogido y **sin publicar: falta su visto.** Manda sobre el verde de `registrar-dia.css` y `primera-impresion.css`. Los valores: [`fondo-de-dia.css`](fondo-de-dia.css) y [la calculadora](../teclado-fondo-de-dia/README.md).
+
+En el lienzo desde el 2026-12-31, en todas las pantallas de día. **Registrar** tiene solo el color cambiado sobre sus imágenes: la próxima captura sale de la muestra, y su calculadora todavía lleva la distribución anterior.
 
 ## El lienzo
 

@@ -28,9 +28,9 @@
   - 2026-12-29. Volver, arriba a la izquierda, solo en ventanas y formularios; cerrar, a la derecha ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
-  - 2026-12-29. El teclado hace [cuentas](aprobado/teclado.jpg) (387). El de letras se quita.
+  - 2026-12-29. El teclado hace [cuentas](aprobado/teclado.jpg) (387). Sin el de letras.
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
-  - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Separación verde de día y petróleo de noche, sin línea dorada: falta en la app ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)).
+  - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). Claro, [crema con durazno](DECISIONS/406-el-fondo-de-dia.md), falta
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). Hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una a la vez
 
@@ -128,7 +128,7 @@
 ## 8 a 11. Ahorro: Fondo, Reservas, Metas y Guardado
 
 - **Estado:** sin dibujo
-- **Aprobado:** guardar para una emergencia, con el valor en grande y su línea ([374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)); la meta de un viaje, con su avión ([369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). En la app.
+- **Aprobado:** guardar para una emergencia, con el valor en grande y su línea ([374](DECISIONS/374-guardar-para-una-emergencia-con-su-linea.md)); la meta de un viaje, con su avión ([369](DECISIONS/369-la-meta-de-un-viaje-con-avion.md)). .
   - 2026-12-28. La cuarta parte, hoy Inversión, se llama **Guardado:** lo que se ahorra sin un plan. Intermedio ve además CDT y fondos ([propuesta](relevo/ahorro-sin-meta.md)).
 - **Sigue:** su turno. El pedido: [`ahorro.md`](relevo/ahorro.md).
 
@@ -151,7 +151,7 @@
 ## 14. Movimientos
 
 - **Estado:** sin dibujo
-- **Aprobado:** 2026-12-28. Al tocar un registro se abre su factura, ya sellada. En la app, los gastos del día a día.
+- **Aprobado:** 2026-12-28. Al tocar un registro se abre su factura, ya sellada. , los gastos del día a día.
 - **Sigue:** su turno. El pedido: [`movimientos.md`](relevo/movimientos.md).
 
 ## 15. Me deben
