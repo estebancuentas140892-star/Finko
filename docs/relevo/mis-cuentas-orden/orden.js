@@ -68,21 +68,23 @@ body.light-theme.light-theme:not(.kid){--fk-ini-papel:#eed8ba;--fk-ini-hoja:#eed
 body.light-theme:not(.kid) #zz .con-mini .mini-hoja__panel{--fk-pz-neutra:#fffaf3;--fk-pz-suave:#f4e6d1}
 .or-arch.or-mas{min-height:44px;margin-top:4px;font-size:1rem}.or-mas b{font-weight:600}.su+.or-mas{margin-top:12px}
 .su .su-otro{margin-top:8px;font-size:.9375rem}.su-otro span{text-decoration:underline;text-underline-offset:3px}
-/* El bolsillo "Me llegó": buscador y el recibo largo, por mes y por día. */
+/* El bolsillo "Me llegó". */
 .rc-busca{display:flex;align-items:center;gap:10px;min-height:50px;margin:18px 0 0;padding:0 16px;border-radius:25px;background:#fbe9cf;box-shadow:inset 0 2px 5px rgb(74 46 13/.3);color:#4e4637}.rc-busca .ya{font-weight:600;color:#26231e}.rc-busca .icon{flex:none;--fk-icon-size:22px;width:22px;height:22px}
-.rc-t{margin:16px 4px 0;padding:12px 18px 18px;color:#26231e;background:linear-gradient(90deg,rgb(0 0 0/.07),#0000 6% 94%,rgb(0 0 0/.07)),#fffdf7;filter:drop-shadow(0 5px 6px rgb(74 46 13/.35));-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
-body:not(.light-theme) .rc-busca{background:#22344a;color:#c9d6e4;box-shadow:inset 0 2px 5px rgb(0 0 0/.5)}body:not(.light-theme) .rc-busca .ya{color:#fff}body:not(.light-theme) .rc-t{filter:drop-shadow(0 5px 6px rgb(0 0 0/.5))}
-.rc-m{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0;padding:6px 0 10px;border-bottom:2px dashed #26231e;font-size:1.1875rem}.rc-m strong,.rc-m b{font-weight:700}.rc-m b{flex:1;min-width:0}.rc-t .icon{flex:none;--fk-icon-size:20px;width:20px;height:20px}.rc-t .rc-foto{--fk-icon-size:24px;width:24px;height:24px;color:#1f7a4d}.rc-t2 .rc-m{padding:12px 0;font-size:1rem;border-bottom:1px dashed #8d877b}.rc-t2 .rc-m:last-child{border:0}.rc-d{margin:12px 0 2px;font-size:.9375rem;font-weight:600;color:#7a4a1c}
-.rc-r{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:4px 0;border:0;border-bottom:1px dashed #b8b1a3;background:none;color:inherit;font:inherit;font-size:1rem;text-align:left}.rc-r span{flex:1;min-width:0}.rc-r b{display:block;font-weight:600;line-height:1.25;overflow-wrap:break-word}.rc-r small{display:block;font-size:.875rem;color:#57524a}.rc-r strong{font-weight:700;white-space:nowrap}.rc-r:last-child{border:0}
-.rc-no{margin:0;padding:18px 0 10px;text-align:center;font-size:1rem}.rc-no b{display:block;margin-bottom:4px;font-size:1.125rem}
-.pl{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin:0 0 9px;padding:7px 14px;border:0;border-radius:16px;background:#fffdf7;box-shadow:inset 0 1.5px 0 #fff,0 1px 2px rgb(74 46 13/.2),0 7px 12px -4px rgb(74 46 13/.4);color:#26231e;font:inherit;font-size:1rem;text-align:left}.pl span{flex:1;min-width:0}.pl b{display:block;font-weight:600;line-height:1.25}.pl small{display:block;font-size:.875rem;color:#57524a}.pl strong{font-weight:700;white-space:nowrap}.pl .icon{flex:none;--fk-icon-size:20px;width:20px;height:20px}.pl .rc-foto{--fk-icon-size:24px;width:24px;height:24px;color:#1f7a4d}
-.ml-t{margin:16px 6px 9px;font-size:1.0625rem;font-weight:700;color:var(--fk-text-primary)}
-.ca-m{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0;color:var(--fk-text-primary)}.ca-m p{margin:0;text-align:center;font-size:1rem;line-height:1.35}.ca-m b{display:block;font-size:1.5rem;font-weight:800;line-height:1.15;letter-spacing:-.01em}.ca-m strong{font-weight:700}.ca-m button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:inherit}.ca-m .no{opacity:.35}.ca-m .icon{--fk-icon-size:26px;width:26px;height:26px}.ca-m .iz{transform:scaleX(-1)}
+body:not(.light-theme) .rc-busca{background:#22344a;color:#c9d6e4;box-shadow:inset 0 2px 5px rgb(0 0 0/.5)}body:not(.light-theme) .rc-busca .ya{color:#fff}
+.pl{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin:0 0 9px;padding:7px 14px;border:0;border-radius:16px;background:#fffdf7;box-shadow:inset 0 1.5px 0 #fff,0 1px 2px rgb(74 46 13/.2),0 7px 12px -4px rgb(74 46 13/.4);color:#26231e;font:inherit;font-size:1rem;text-align:left}.pl span{flex:1;min-width:0}.pl b{display:block;font-weight:600;line-height:1.25;overflow-wrap:break-word}.pl small{display:block;font-size:.875rem;color:#57524a}.pl strong{font-weight:700;white-space:nowrap}.pl .icon{flex:none;--fk-icon-size:20px;width:20px;height:20px}.pl .rc-foto{--fk-icon-size:24px;width:24px;height:24px;color:#1f7a4d}
+.ca-m{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0;color:var(--fk-text-primary)}.ca-m b{display:block;font-size:1.5rem;font-weight:800;line-height:1.15;letter-spacing:-.01em}.ca-m strong{font-weight:700}.ca-m button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:inherit}.ca-m .no{opacity:.35}.ca-m .icon{--fk-icon-size:26px;width:26px;height:26px}.ca-m .iz{transform:scaleX(-1)}
 .ca{display:grid;grid-template-columns:repeat(7,1fr);margin-top:10px;color:var(--fk-text-primary)}.ca i{font:600 .875rem Onest,sans-serif;text-align:center;color:var(--fk-text-secondary);padding-bottom:4px}.ca button{position:relative;display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center!important}.ca button b{font-weight:500;opacity:.6}.ca .con b{font-weight:800;opacity:1}
 .ca .bi{display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgb(0 0 0/.35))}
-.ca-b button{height:47px;gap:2px;font-size:1.0625rem}.ca-b .bi{width:35px;height:19px}.ca-b .ya .bi{transform:scale(1.22) translateY(1px)}.ca-b .ya b{position:relative}
-.ca-s{margin:14px 0 18px}.ca-s button{gap:5px;height:88px}.ca-s small{font-size:.9375rem;color:var(--fk-text-secondary)}.ca-s button b{font-size:1.5rem;line-height:1}.ca-s .bi{width:42px;height:23px;margin-top:5px}.ca-s .ya small{font-weight:700;color:inherit}.ca-s .ya::after,.ca-b .ya::after{content:"";position:absolute;left:50%;translate:-50% 0;bottom:-6px;width:26px;height:4px;border-radius:2px;background:linear-gradient(#ffd977,#d99a1f);box-shadow:0 1px 2px rgb(0 0 0/.3)}.ca-b .ya::after{bottom:-4px}.ca-b+.ml-t{margin-top:16px}
-.ca-l button{width:42px;height:46px;margin:auto;font-size:1.125rem;justify-content:center}.ca-l .con::after{content:"";position:absolute;bottom:3px;width:7px;height:7px;border-radius:50%;background:#1f7a4d}body:not(.light-theme) .ca-l .con::after{background:#7fd6a6}.ca-l .ya{height:42px;border-radius:50%;background:linear-gradient(#3b66ad,#244684);color:#fff;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.35),0 4px 7px rgb(0 0 0/.35)}.ca-l .ya::after{display:none}
+.ca-b button{height:54px;gap:3px;font-size:1.0625rem}.ca-b .bi{width:35px;height:19px}.ca-b .ya .bi{transform:scale(1.22) translateY(1px)}.ca-b .ya b{position:relative}
+.ca-s{margin:14px 0 18px}.ca-s button{gap:5px;height:88px}.ca-s small{font-size:.9375rem;color:var(--fk-text-secondary)}.ca-s button b{font-size:1.5rem;line-height:1}.ca-s .bi{width:42px;height:23px;margin-top:5px}.ca-s .ya small{font-weight:700;color:inherit}.ca-s .ya::after,.ca-b .ya::after{content:"";position:absolute;left:50%;translate:-50% 0;bottom:-6px;width:26px;height:4px;border-radius:2px;background:linear-gradient(#ffd977,#d99a1f);box-shadow:0 1px 2px rgb(0 0 0/.3)}.ca-b .ya::after{bottom:-4px}
+.ca-m .ca-t{display:block;width:auto;height:auto;min-height:48px;font:inherit;font-size:1rem;line-height:1.35;text-align:center!important}.ca-t b{display:flex!important;align-items:center;justify-content:center;gap:4px}.ca-t .icon{--fk-icon-size:22px!important;width:22px!important;height:22px!important}.ca-m:has(+.abierto) .ca-t .icon{transform:scaleY(-1)}
+.ca-r{margin:18px 6px 14px;text-align:center;font-size:1rem;line-height:1.4;color:var(--fk-text-primary)}.ca-r b{display:block;font-size:1.375rem;font-weight:800;line-height:1.2}.ca-r strong{font-weight:700}.ca-u{margin:0 6px 9px;font-size:1.0625rem;font-weight:700;color:var(--fk-text-primary)}
+.br{display:block;height:auto;margin-top:5px;overflow:visible}.ca-s button:has(.br){height:92px}
+.ab-l{margin:0 2px}.ab-l button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:6px 4px;border:0;border-top:1px solid color-mix(in srgb,var(--fk-text-primary) 20%,transparent);background:none;color:var(--fk-text-primary);font:inherit;font-size:1rem;text-align:left}.ab-l i{flex:none;width:38px;font:500 .875rem/1.1 Onest,sans-serif;text-align:center;color:var(--fk-text-secondary)}.ab-l i b{display:block;font-size:1.375rem;font-weight:800;color:var(--fk-text-primary)}.ab-l span{flex:1;min-width:0}.ab-l span b{display:block;font-weight:600;line-height:1.25}.ab-l small{display:block;font-size:.875rem;color:var(--fk-text-secondary)}.ab-l strong{font-size:1.0625rem;font-weight:800;white-space:nowrap}
+:is(.ab-l,.ab-d) .rc-foto{flex:none;--fk-icon-size:24px;width:24px;height:24px;color:#1f7a4d}body:not(.light-theme) :is(.ab-l,.ab-d) .rc-foto{color:#7fd6a6}
+.ab-d{margin:22px 0 0;text-align:center;color:var(--fk-text-primary)}.ab-d p{margin:0;font-size:1.0625rem;line-height:1.45;color:inherit}.ab-d p b{font-size:1.1875rem;font-weight:700}.ab-d strong{display:block;margin:2px 0 6px;font-size:2.75rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}.ab-d button{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:0 12px;border:0;background:none;color:inherit;font:600 1rem Onest,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.ab-p{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin:4px 2px 0}.ab-p button{position:relative;padding:12px 12px 16px;border:0;background:#fffdf7;color:#26231e;font:inherit;text-align:left;transform:rotate(var(--g));filter:drop-shadow(0 4px 5px rgb(74 46 13/.35));-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/11px 100%}.ab-p small{display:flex;align-items:center;justify-content:space-between;min-height:22px;font-size:.875rem;color:#57524a}.ab-p strong{display:block;font-size:1.375rem;font-weight:800;line-height:1.2}.ab-p b{display:block;font-size:1rem;font-weight:600;line-height:1.25}.ab-p .rc-foto{--fk-icon-size:22px;width:22px;height:22px;color:#1f7a4d}
+.pas button{height:92px}.pas button>b{margin-top:18px}.pa{display:grid;place-items:center;align-content:center;gap:3px;width:42px;height:62px;border-radius:5px;background:linear-gradient(rgb(255 255 255/.35),#0000),var(--t);box-shadow:inset 0 0 0 2px #fffdf7,inset 0 0 0 3.5px var(--m),0 4px 6px rgb(0 0 0/.35);color:#1d1a16}.pas .pa b{opacity:1}.pa em{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fffdf7;color:var(--m);font:800 .75rem/1 Onest,sans-serif}
 .or-cu.tres{gap:8px}.or-cu.tres circle{transform-box:fill-box;transform-origin:center;transform:scaleX(1.4)}.or-cu.tres button{font-size:1.0625rem!important}.or-cu.tres button span{padding-inline:2px}
 /* Sin cuentas: la billetera abierta y su único botón. */
 .zz .tj.or-bil:has(.or-sola){height:150px;margin-top:0}.or-forro.or-sola{margin-top:8px;padding:22px 16px;text-align:center;justify-content:center}.or-sola b{margin-bottom:4px;font-size:1.1875rem}
@@ -131,41 +133,59 @@ function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'C
 }
 
 /* Lo que entra sin fecha: quien se rebusca (sin sueldo fijo) o quien hace algo extra. `op` 1, 2 o 3. */
-/* El bolsillo "Me llegó" (Esteban, 2026-12-31). Cada caso: buscado, título, total, días y meses anteriores. */
-const FOTO = '<svg class="icon rc-foto" role="img" aria-label="Tiene foto"><use href="#i-camara"/></svg>', ABAJO = '<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>';
-const LLEGO = {
-  sueldo: ['', 'Diciembre', 2950000, [['Ayer', [['Tu sueldo', 'A Bancolombia', 2600000], ['Clases de inglés', 'A Nequi', 200000, 1]]], ['Martes 15', [['Vendí una bicicleta', 'De Julián, en efectivo', 150000, 1]]]], [['Noviembre', 2780000], ['Octubre', 2600000]]],
-  dia: ['', 'Diciembre', 1240000, [['Hoy', [['Domicilios', 'A Nequi', 35000]]], ['Ayer', [['Arreglé una nevera', 'De Marta, a Nequi', 120000, 1]]], ['Martes 29', [['Domicilios', 'A Nequi', 45000]]]], [['Noviembre', 1085000], ['Octubre', 970000]]],
-  busca: ['Marta', 'Te pagó 3 veces', 290000, [['30 de diciembre', [['Arreglé una nevera', 'A Nequi', 120000, 1]]], ['14 de noviembre', [['Arreglé una lavadora', 'A Nequi', 90000, 1]]], ['3 de octubre', [['Arreglé una estufa', 'En efectivo', 80000]]]], []],
-  nada: ['Marcos', '', 0, [], []],
-  primero: ['', 'Diciembre', 35000, [['Hoy', [['Domicilios', 'A Nequi', 35000]]]], []],
-  largo: ['', 'Diciembre', 128750000, [['Hoy', [['Diseño de la fachada y los planos de la casa de Santa Elena', 'De María del Pilar Rodríguez Santamaría, a Bancolombia', 125000000, 1]]], ['Ayer', [['Sin nombre', 'En efectivo', 3750000]]]], [['Noviembre', 98400000]]],
+/* El bolsillo "Me llegó" (Esteban, 2026-12-31): la semana, como la fila del sueldo; al tocar su título, el mes.
+   Descartados: la lista debajo del sueldo, el recibo largo, y el calendario en caja blanca, de cuero, de pared, en jean, con el mes de entrada. */
+const FOTO = '<svg class="icon rc-foto" role="img" aria-label="Tiene foto"><use href="#i-camara"/></svg>';
+const IZQ = '<svg class="icon iz" aria-hidden="true"><use href="#i-chevron-right"/></svg>', ABRE = '<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>';
+const PAGOS = { 2: 20, 3: 90, 5: 30, 7: 35, 9: 45, 10: 110, 12: 50, 14: 40, 15: 60, 16: 70, 18: 20, 19: 100, 21: 80, 22: 50, 23: 120, 26: 60, 28: 60, 29: 45, 30: 120, 31: 35 };
+const billetico = (v) => (v ? `<svg class="bi" viewBox="0 0 88 46" aria-hidden="true">${mini(cualVa(v), 0, 0)}</svg>` : '');
+const buscar = (q) => `<div class="rc-busca"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="${q ? 'ya' : ''}">${q || 'Quién te pagó o por qué'}</span></div>`;
+const papelito = ([a, b, v, f]) => `<button type="button" class="pl" data-ir="${f ? 'H-recibo' : 'H-sin'}"><span><b>${a}</b><small>${b}</small></span>${f ? FOTO : ''}<strong>${pesos(v)}</strong></button>`;
+const cabeza = (t, v, fin, dice = 'Te llegaron') => `<div class="ca-m"><button type="button" aria-label="Anterior">${IZQ}</button><button type="button" class="ca-t"><b>${t}${ABRE}</b>${v ? `${dice} <strong>${pesos(v)}</strong>` : dice}</button><button type="button" class="${fin ? 'no' : ''}" aria-label="Siguiente">${FLECHA}</button></div>`;
+const NOMBRES = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
+/* `ya` es el día que se ve; `solo`, si la persona lo tocó y quedó nada más lo de ese día. */
+const semana = ({ t = 'Esta semana', dias, pagos, ya, lista, fin = true, dice, primero = false }) => {
+  const total = lista.reduce((n, x) => n + x[2], 0), suma = Object.values(pagos).reduce((n, x) => n + x, 0) || total;
+  return `${primero ? '' : buscar()}${cabeza(t, suma, fin, dice)}<div class="ca ca-s">${dias.map((d, k) => `<button type="button" class="${pagos[d] ? 'con' : ''}${d === ya ? ' ya' : ''}"><small>${fin && d === 31 ? 'hoy' : NOMBRES[k]}</small><b>${d}</b>${billetico(pagos[d])}</button>`).join('')}</div>${lista.map(papelito).join('')}`;
 };
-const tiquete = (cual) => {
-  const [q, titulo, total, dias, meses] = LLEGO[cual];
-  const renglon = ([a, b, v, f]) => `<button type="button" class="rc-r" data-ir="${f ? 'H-recibo' : 'H-sin'}"><span><b>${a}</b><small>${b}</small></span>${f ? FOTO : ''}<strong>${pesos(v)}</strong></button>`;
-  const resto = cual === 'dia' ? `<button type="button" class="rc-r"><span><b>Los demás días</b><small>22 más en diciembre</small></span><strong>$1.040.000</strong>${ABAJO}</button>` : '';
-  return `${cual === 'primero' ? '' : `<div class="rc-busca"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="${q ? 'ya' : ''}">${q || 'Quién te pagó o por qué'}</span></div>`}<div class="rc-t">${titulo ? `<p class="rc-m"><b>${titulo}</b><strong>${pesos(total)}</strong></p>` : `<p class="rc-no"><b>No hay nada con "${q}"</b>Prueba con otra palabra</p>`}${dias.map(([d, l]) => `<p class="rc-d">${d}</p>${l.map(renglon).join('')}`).join('')}${resto}</div>${meses.length ? `<div class="rc-t rc-t2">${meses.map(([m, v]) => `<p class="rc-m"><b>${m}</b><strong>${pesos(v)}</strong>${ABAJO}</p>`).join('')}</div>` : ''}`;
+const ESTA = [28, 29, 30, 31, 1, 2, 3];
+const mesDe = (t, v, hueco, cuantos, pagos, fin) => `${buscar()}${cabeza(t, v, fin)}<div class="ca ca-b abierto">${[...'LMMJVSD'].map((d) => `<i>${d}</i>`).join('')}${'<span></span>'.repeat(hueco)}${Array.from({ length: cuantos }, (_, k) => `<button type="button" class="${pagos[k + 1] ? 'con' : ''}${fin && k === 30 ? ' ya' : ''}"><b>${k + 1}</b>${billetico((pagos[k + 1] ?? 0) * 1000)}</button>`).join('')}</div>`;
+const halla = (q, t, v, lista) => `${buscar(q)}<p class="ca-r"><b>${t}</b>${v ? `Suman <strong>${pesos(v)}</strong>` : 'Prueba con otra palabra'}</p>${lista.map(papelito).join('')}`;
+const LLEGO = {
+  dia: () => semana({ dias: ESTA, pagos: { 28: 60000, 29: 45000, 30: 120000, 31: 35000 }, ya: 31, lista: [['Domicilios', 'Hoy, a Nequi', 35000], ['Arreglé una nevera', 'Ayer, de Marta', 120000, 1], ['Domicilios', 'Martes 29, a Nequi', 45000], ['Vendí una bicicleta', 'Lunes 28, de Julián', 60000, 1]] }),
+  antes: () => semana({ t: 'Del 21 al 27', dias: [21, 22, 23, 24, 25, 26, 27], pagos: { 21: 80000, 22: 50000, 23: 120000, 26: 60000 }, fin: false, lista: [['Arreglé una estufa', 'Sábado 26, en efectivo', 60000], ['Domicilios', 'Miércoles 23, a Nequi', 120000], ['Domicilios', 'Martes 22, a Nequi', 50000], ['Pinté una reja', 'Lunes 21, de Doña Rosa', 80000, 1]] }),
+  undia: () => semana({ t: 'Del 7 al 13', dias: [7, 8, 9, 10, 11, 12, 13], pagos: { 7: 35000, 9: 45000, 10: 110000, 12: 50000 }, ya: 10, fin: false, lista: [['Instalé una lavadora', 'Jueves 10, de Andrés', 75000, 1], ['Domicilios', 'Jueves 10, a Nequi', 35000]] }),
+  mes: () => mesDe('Diciembre', 1240000, 1, 31, PAGOS, true),
+  agosto: () => mesDe('Agosto', 910000, 5, 31, { 1: 60, 3: 45, 6: 120, 8: 80, 11: 35, 14: 90, 17: 50, 20: 110, 22: 70, 25: 100, 29: 90, 31: 60 }, false),
+  busca: () => halla('Marta', 'Te pagó 3 veces', 290000, [['Arreglé una nevera', '30 de diciembre', 120000, 1], ['Arreglé una lavadora', '14 de noviembre', 90000, 1], ['Arreglé una estufa', '3 de octubre', 80000]]),
+  nada: () => halla('Marcos', 'No hay nada con "Marcos"', 0, []),
+  sueldo: () => semana({ dias: ESTA, pagos: { 30: 2800000 }, ya: 31, lista: [['Tu sueldo', 'Ayer, a Bancolombia', 2600000], ['Clases de inglés', 'Ayer, a Nequi', 200000, 1]] }),
+  quieta: () => `${semana({ dias: ESTA, pagos: {}, ya: 31, dice: 'No te ha llegado nada', lista: [] })}<p class="ca-u">Lo último que te llegó</p>${papelito(['Vendí una bicicleta', 'Martes 15, de Julián', 150000, 1])}`,
+  primero: () => semana({ dias: ESTA, pagos: { 31: 35000 }, ya: 31, primero: true, lista: [['Domicilios', 'Hoy, a Nequi', 35000]] }),
+  largo: () => semana({ dias: ESTA, pagos: { 30: 3750000, 31: 125000000 }, ya: 31, lista: [['Diseño de la fachada y los planos de la casa de Santa Elena', 'Hoy, de María del Pilar Rodríguez Santamaría', 125000000, 1], ['Sin nombre', 'Ayer, en efectivo', 3750000]] }),
 };
 
-/* Tres maneras de ver lo de adentro (Esteban, 2026-12-31: el recibo largo parecía una sola factura y obligaba a deslizar). */
-const busca = '<div class="rc-busca"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>Quién te pagó o por qué</span></div>';
-const papelito = ([a, b, v, f]) => `<button type="button" class="pl"><span><b>${a}</b><small>${b}</small></span>${f ? FOTO : ''}<strong>${pesos(v)}</strong></button>`;
-const IZQ = '<svg class="icon iz" aria-hidden="true"><use href="#i-chevron-right"/></svg>';
-const mes = (t, v, flechas = true) => `<div class="ml-m">${flechas ? `<button type="button" aria-label="Mes anterior">${IZQ}</button>` : ''}<b>${t}</b><strong>${pesos(v)}</strong>${flechas ? `<button type="button" class="no" aria-label="Mes siguiente">${FLECHA}</button>` : ''}</div>`;
-/* El calendario del mes (Esteban, 2026-12-31). Descartados: en una caja blanca con verde, de cuero con monedas, de pared y cosido en el jean. */
-const PAGOS = { 2: 20, 3: 90, 5: 30, 7: 35, 9: 45, 10: 110, 12: 50, 14: 40, 15: 60, 16: 70, 18: 20, 19: 100, 21: 80, 22: 50, 23: 120, 26: 60, 28: 60, 29: 45, 30: 120, 31: 35 };
-const billetico = (d) => (PAGOS[d] ? `<svg class="bi" viewBox="0 0 88 46" aria-hidden="true">${mini(cualVa(PAGOS[d] * 1000), 0, 0)}</svg>` : '');
-const cabeza = (t, v) => `<div class="ca-m"><button type="button" aria-label="Anterior">${IZQ}</button><p><b>${t}</b>Te llegaron <strong>${pesos(v)}</strong></p><button type="button" class="no" aria-label="Siguiente">${FLECHA}</button></div>`;
-const mesEn = (clase) => () => `${busca}${cabeza('Diciembre', 1240000)}<div class="ca ${clase}">${[...'LMMJVSD'].map((d) => `<i>${d}</i>`).join('')}<span></span>${Array.from({ length: 31 }, (_, k) => `<button type="button" class="${PAGOS[k + 1] ? 'con' : ''}${k === 29 ? ' ya' : ''}"><b>${k + 1}</b>${clase === 'ca-b' ? billetico(k + 1) : ''}</button>`).join('')}</div><p class="ml-t">Ayer, miércoles 30</p>${papelito(['Arreglé una nevera', 'De Marta, a Nequi', 120000, 1])}`;
-const MANERAS = {
-  billetes: mesEn('ca-b'),
-  semana: () => `${busca}${cabeza('Esta semana', 260000)}<div class="ca ca-s">${[['lun', 28], ['mar', 29], ['mié', 30], ['hoy', 31], ['vie', 1], ['sáb', 2], ['dom', 3]].map(([n, d]) => `<button type="button" class="${d > 27 ? 'con' : ''}${n === 'hoy' ? ' ya' : ''}"><small>${n}</small><b>${d}</b>${d > 27 ? billetico(d) : ''}</button>`).join('')}</div>${[['Domicilios', 'Hoy, a Nequi', 35000], ['Arreglé una nevera', 'Ayer, de Marta', 120000, 1], ['Domicilios', 'Martes 29, a Nequi', 45000], ['Vendí una bicicleta', 'Lunes 28, de Julián', 60000, 1]].map(papelito).join('')}`,
-  limpio: mesEn('ca-l'),
+/* Lo de abajo y los billetes, en tres maneras (Esteban, 2026-12-31: sin las fichas blancas ni el billete pequeño con el signo). */
+const COSAS = [['31', 'hoy', 'Domicilios', 'A Nequi', 35000], ['30', 'mié', 'Arreglé una nevera', 'De Marta, a Nequi', 120000, 1], ['29', 'mar', 'Domicilios', 'A Nequi', 45000], ['28', 'lun', 'Vendí una bicicleta', 'De Julián, en efectivo', 60000, 1]];
+const real = (v, d, w = 44, n = 1) => `<svg class="br" style="width:${w}px" viewBox="-6 -${10 * n} ${340 + 8 * n} ${170 + 12 * n}" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<g transform="translate(${(n - 1 - k) * 9} ${-(n - 1 - k) * 17}) rotate(${(n - 1 - k) * -3})" style="filter:drop-shadow(0 4px 4px rgb(0 0 0/.4))">${papel(cualVa(v), `d${d}${k}`)}</g>`).join('')}</svg>`;
+const tira7 = (pinta, clase = '') => `<div class="ca ca-s ${clase}">${ESTA.map((d, k) => { const c = COSAS.find((x) => Number(x[0]) === d); return `<button type="button" class="${c ? 'con' : ''}${d === 31 ? ' ya' : ''}"><small>${d === 31 ? 'hoy' : NOMBRES[k]}</small>${pinta(d, c?.[4])}</button>`; }).join('')}</div>`;
+const conReal = (d, v) => `<b>${d}</b>${v ? real(v, d) : ''}`;
+const abajo = {
+  linea: () => `<div class="ab-l">${COSAS.map(([d, n, a, b, v, f]) => `<button type="button"><i><b>${d}</b>${n}</i><span><b>${a}</b><small>${b}</small></span>${f ? FOTO : ''}<strong>${pesos(v)}</strong></button>`).join('')}</div>`,
+  dia: () => `<div class="ab-d"><p>Ayer, miércoles 30</p><strong>$120.000</strong><p><b>Arreglé una nevera</b></p><p>Te pagó Marta, en Nequi</p><button type="button">${FOTO}Ver la foto</button></div>`,
+  papeles: () => `<div class="ab-p">${COSAS.map(([d, n, a, b, v, f], k) => `<button type="button" style="--g:${[-1.2, 0.9, 0.8, -0.9][k]}deg"><small>${n === 'hoy' ? 'Hoy' : `${{ mié: 'Miércoles', mar: 'Martes', lun: 'Lunes' }[n]} ${d}`}${f ? FOTO : ''}</small><strong>${pesos(v)}</strong><b>${a}</b><small>${b.replace(/, .*/, '')}</small></button>`).join('')}</div>`,
+};
+const PRUEBA = {
+  linea: () => `${buscar()}${cabeza('Esta semana', 260000, true)}${tira7(conReal)}${abajo.linea()}`,
+  undiaz: () => `${buscar()}${cabeza('Esta semana', 260000, true)}${tira7(conReal).replace('con ya', 'con').replace(/"con"(?=><small>mié)/, '"con ya"')}${abajo.dia()}`,
+  papeles: () => `${buscar()}${cabeza('Esta semana', 260000, true)}${tira7(conReal)}${abajo.papeles()}`,
+  b1: () => `${buscar()}${cabeza('Esta semana', 260000, true)}${tira7(conReal)}`,
+  b2: () => `${buscar()}${cabeza('Esta semana', 260000, true)}${tira7((d, v) => `<b>${d}</b>${v ? real(v, d, 46, v > 99000 ? 3 : v > 49000 ? 2 : 1) : ''}`)}`,
+  b3: () => `${buscar()}${cabeza('Esta semana', 260000, true)}${tira7((d, v) => (v ? `<span class="pa" style="--t:${BILLETES[cualVa(v)].f[0]};--m:${BILLETES[cualVa(v)].m}"><b>${d}</b><em>$</em></span>` : `<b>${d}</b>`), 'pas')}`,
 };
 
 /** Acomoda la sección. `vista`: 'cuentas', 'credito' o 'ingresos'. `ingresos`: el caso de LLEGO, o null si nunca le ha llegado nada. Sin efectivo se ve el forro de la billetera, vacío. */
-export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, vacia = false, avanzado = false, ingresos = 'sueldo' } = {}) {
+export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, vacia = false, avanzado = false, ingresos = 'dia' } = {}) {
   const s = document.getElementById('sec-tesoreria'), hero = document.getElementById('tesoreria-hero');
   const caja = (k) => s.querySelector(`.tj.${k}`)?.closest('.zz-caja');
   const cu = caja('cuenta'), ta = caja('credito'), cuentas = S.cuentas.filter((c) => c.activa), tarjetas = [...s.querySelectorAll('.tj.credito')];
@@ -194,7 +214,7 @@ export function ordenar(S, { vista = 'cuentas', corriente = false, efectivo = 80
   if (bolsillos.length < 2) { s.classList.add('liso'); portada.style.setProperty('padding-bottom', '26px', 'important'); cuadros.className = 'or-nada'; cuadros.textContent = ''; }
   (cu ?? ta).before(cuadros);
   vestir((vista === 'credito' ? ta : cu).querySelector('.zz'));
-  if (vista === 'ingresos') { cuadros.after(nodo(`<div>${(MANERAS[ingresos] ?? tiquete)(ingresos)}</div>`)); cu?.remove(); ta?.remove(); return; }
+  if (vista === 'ingresos') { cuadros.after(nodo(`<div>${(LLEGO[ingresos] ?? PRUEBA[ingresos])()}</div>`)); cu?.remove(); ta?.remove(); return; }
   if (vista === 'credito') {
     cuadros.after(nodo(`<p class="or-l">Debes <b>${pesos(tarjetas.reduce((t, x) => t + Number(x.dataset.debe), 0))}</b><br>Es dinero prestado: no suma arriba</p>`));
     cu?.remove();

@@ -108,21 +108,29 @@ const FILAS = [
     ['I-dia', 'Responde "Cada mes"', 'Pregunta el día. El que se usó va de primero.', { v: 'cuentas', pago: null }],
     ['mis', 'Queda su sueldo fijo', 'Aparece la correa con el próximo.', { v: 'cuentas', pago: { faltan: 30 }, ahorros: 3950000 }],
     ['I-cada', 'Celular muy pequeño', 'Las cinco respuestas caben.', { v: 'cuentas', pago: null, w: 320, h: 568 }]]],
-  ['historial', 'Consultar lo que le ha llegado', [
-    ['mis', 'Toca "Me llegó"', 'El bolsillo se abre con su recibo largo: todo lo que le llegó, por mes y por día. La cámara dice cuáles tienen foto.', { v: 'ingresos' }],
-    ['mis', 'Busca "Marta"', 'Todas las veces que le pagó, y cuánto suman.', { v: 'ingresos', ingresos: 'busca' }],
-    ['H-sin', 'Toca un ingreso', 'Su factura. Puede agregar la foto de la consignación, ese día o después.', { v: 'ingresos', ingresos: 'dia' }],
-    ['H-recibo', 'Ya tiene la foto', 'Queda pegada a su factura.', { v: 'ingresos', ingresos: 'dia' }],
-    ['H-foto', 'Toca la foto', 'Se ve completa. Se puede descargar o quitar.', { v: 'ingresos', ingresos: 'dia' }],
+  ['historial', 'Buscar cuándo le pagaron', [
+    ['mis', 'Toca "Me llegó"', 'Ve la semana: cada día de pago lleva su billete, y debajo sale quién le pagó. La cámara dice cuáles tienen foto.', { v: 'ingresos' }],
+    ['mis', 'Toca la flecha', 'Pasa a la semana anterior. Deslizar hace lo mismo.', { v: 'ingresos', ingresos: 'antes' }],
+    ['mis', 'Toca "Esta semana"', 'Se abre el mes completo. Las flechas cambian de mes.', { v: 'ingresos', ingresos: 'mes' }],
+    ['mis', 'Toca el 10', 'Vuelve a esa semana y deja solo lo de ese día. Si lo toca otra vez, sale todo.', { v: 'ingresos', ingresos: 'undia' }],
+    ['mis', 'Busca "Marta"', 'Todas las veces que le pagó, de cualquier mes, y cuánto suman.', { v: 'ingresos', ingresos: 'busca' }],
     ['mis', 'Busca algo que no está', 'Lo dice y propone otra palabra.', { v: 'ingresos', ingresos: 'nada' }]]],
-  ['historial2', 'Lo que le ha llegado, a cada persona', [
-    ['mis', 'Vive de lo que hace cada día', 'No tiene sueldo fijo ni tarjetas: quedan dos bolsillos.', { v: 'ingresos', ingresos: 'dia', sinTarjetas: true }],
-    ['mis', 'Vuelve a sus cuentas', 'Sin sueldo fijo no sale la correa. Lo que le llega está en su bolsillo.', { v: 'cuentas', ingresos: 'dia', sinTarjetas: true, pago: null }],
-    ['mis', 'Su primer ingreso', 'Ahí aparece el bolsillo. Con uno solo, el buscador no sale.', { v: 'ingresos', ingresos: 'primero', sinTarjetas: true }],
+  ['historial2', 'Abrir un pago y guardar su foto', [
+    ['H-sin', 'Toca un pago', 'Su factura. Puede agregar la foto de la consignación, ese día o después.', { v: 'ingresos' }],
+    ['H-recibo', 'Ya tiene la foto', 'Queda pegada a su factura.', { v: 'ingresos' }],
+    ['H-foto', 'Toca la foto', 'Se ve completa. Se puede descargar o quitar.', { v: 'ingresos' }],
+    ['mis', 'Tiene sueldo y un extra', 'Los dos quedan en su día. La correa del sueldo sigue en Cuentas.', { v: 'ingresos', ingresos: 'sueldo' }],
+    ['mis', 'Una semana sin pagos', 'Lo dice y muestra lo último que llegó.', { v: 'ingresos', ingresos: 'quieta' }],
+    ['mis', 'Su primer ingreso', 'Ahí aparece el bolsillo. Con un solo pago, el buscador no sale.', { v: 'ingresos', ingresos: 'primero', sinTarjetas: true }]]],
+  ['historial3', 'Otras personas y otros celulares', [
+    ['mis', 'No tiene sueldo ni tarjetas', 'Quedan dos bolsillos. Lo que le llega está en el suyo.', { v: 'cuentas', sinTarjetas: true, pago: null }],
     ['mis', 'Nombres largos y valores altos', 'El nombre baja de renglón y el valor sale completo.', { v: 'ingresos', ingresos: 'largo' }],
-    ['mis', 'Celular muy pequeño', 'Los tres bolsillos caben sin cortarse.', { v: 'ingresos', w: 320, h: 640 }],
+    ['mis', 'Un mes de seis semanas', 'También cabe sin deslizar.', { v: 'ingresos', ingresos: 'agosto' }],
+    ['mis', 'Celular muy pequeño', 'Los tres bolsillos y los siete días caben.', { v: 'ingresos', w: 320, h: 640 }],
+    ['mis', 'Celular muy pequeño, el mes', 'Los días siguen fáciles de tocar.', { v: 'ingresos', ingresos: 'mes', w: 320, h: 700 }],
     ['mis', 'Letra al 130 %', 'Nada se corta.', { v: 'ingresos', letra: 130 }]]],
-  ['prueba', 'Tres maneras', ['billetes', 'semana', 'limpio'].map((ingresos) => ['mis', '', '', { v: 'ingresos', ingresos, h: 873 }])],
+  ['prueba', 'Abajo', ['linea', 'undiaz', 'papeles'].map((ingresos) => ['mis', '', '', { v: 'ingresos', ingresos, h: 873 }])],
+  ['prueba2', 'Billetes', ['b1', 'b2', 'b3'].map((ingresos) => ['mis', '', '', { v: 'ingresos', ingresos, h: 760 }])],
   ['dos', 'Tiene dos ingresos fijos', [
     ['mis', 'Da clases y tiene un sueldo', 'La correa muestra el que llega primero. El otro, en una línea.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
     ['D', 'Toca la correa', 'Ve los dos y cuánto suman al mes. Toca uno para cambiarlo.', { v: 'cuentas', pago: { faltan: 5, fecha: [2027, 0, 5], valor: 700000, cada: 'Cada mes, el día 5', nombre: 'Tus clases', otro: 'También tu sueldo, el 30' } }],
@@ -230,9 +238,10 @@ const TABLEROS = [
     ['Hoy Finko no deja gastar más de lo que hay.', 'Esto solo cambia en una cuenta corriente con sobregiro. Las demás siguen igual.'],
     ['El botón verde es la otra cuenta.', 'Usar el sobregiro endeuda, así que va de segundo.'],
     ['Finko no dice cuánto cobra.', 'Cada banco pone sus intereses. La persona los anota si se los cobran.']] },
-  { archivo: 'Q-ingreso.dc.html', orden: ['oscuro', 'claro'], titulo: 'Cuando te llega dinero', filas: ['historial', 'historial2', 'llega', 'nuevo', 'dos'], encontre: [
+  { archivo: 'Q-llego.dc.html', orden: ['oscuro', 'claro'], titulo: 'El bolsillo "Me llegó"', filas: ['historial', 'historial2', 'historial3'], encontre: [
     ['"Me llegó" solo guarda lo que entra.', 'Lo que entra y lo que sale, junto, sigue en Movimientos. Los dos leen lo mismo: nada se anota dos veces.'],
-    ['La foto queda solo en ese celular.', 'No va a la nube ni a la copia de seguridad. Si cambia de celular, no la tendrá.'],
+    ['La foto queda solo en ese celular.', 'No va a la nube ni a la copia de seguridad. Si cambia de celular, no la tendrá.']] },
+  { archivo: 'Q-ingreso.dc.html', orden: ['oscuro', 'claro'], titulo: 'Cuando te llega dinero', filas: ['llega', 'nuevo', 'dos'], encontre: [
     ['Finko nunca suma el sueldo solo.', 'Pregunta si llegó. Si lo sumara sin preguntar, el total podría ser mentira.'],
     ['Cuánto y a dónde se escriben en Registrar.', 'Ese dibujo lo lleva la cuenta de Carlos Mario. Aquí solo va lo que falta: cada cuánto y qué día.'],
     ['Repartir va en el cuadro que sigue.', 'Se ofrece en el aviso, al confirmar que el sueldo llegó.']] },
@@ -255,7 +264,7 @@ const NOCHE = process.env.FK_NOCHE ? await readFile(process.env.FK_NOCHE, 'utf8'
 
 /* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
 const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregiro', 'manejo'];
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null, vacia = false, una = false, muchas = false, soloBanco = false, avanzado = false, fondo = false, ingresos = vacia || una ? null : 'sueldo' } = {}]) {
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null, vacia = false, una = false, muchas = false, soloBanco = false, avanzado = false, fondo = false, ingresos = vacia || una ? null : 'dia' } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const S = id[0] === 'S' && id !== 'S-entra', deudaS = ['S-inicio', 'S-deudas', 'S-detalle'].includes(id);
