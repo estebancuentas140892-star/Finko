@@ -27,9 +27,9 @@ async function foto([rotulo, tema, vista, pago], k) {
 }
 const CASOS = QUE === 'dias' ? [['Falta un mes', 'light', 'cuentas', { faltan: 30 }], ['Faltan 3 días', 'light', 'cuentas', { faltan: 3 }], ['Es hoy', 'light', 'cuentas', { faltan: 0 }], ['De noche', 'dark', 'cuentas', { faltan: 30 }]] : [['Cuentas', 'light', 'cuentas'], ['Crédito', 'light', 'credito'], ['Cuentas, de noche', 'dark', 'cuentas'], ['Crédito, de noche', 'dark', 'credito']];
 const OPC = QUE === 'dias' ? [
-  ['1. Los días, en la correa', 'Todo es una sola pieza de cuero: cada día es un ojal, y el sueldo, el broche dorado', true],
-  ['2. La tira del almanaque', 'Una sola tira de papel sale de la correa, y el día del sueldo va en azul'],
-  ['3. El hilo hasta el sobre', 'El hilo de la costura cuelga con los días y termina en el sobre de tu sueldo'],
+  ['1. Todo en la correa, con sus taches', 'Los días son monedas de plata y tu sueldo, la de oro. Lo que falta también va grabado', true],
+  ['2. La correa delgada y las monedas sueltas', 'La correa queda como la escogiste, y las monedas van sobre el fondo'],
+  ['3. Dos correas', 'Las monedas van montadas en una correa café, del cuero de la billetera'],
 ] : [
   ['1. La correa bajo el azul', 'Cuentas y Crédito van en la correa. Un pasador café marca lo que estás viendo'],
   ['2. Sin bloque azul', 'El valor va sobre el fondo, y las dos correas enmarcan la billetera', true],

@@ -52,24 +52,21 @@ export const CSS = `
 .ho strong{display:block;font-size:2.25rem;line-height:53px;font-weight:800;letter-spacing:-.03em}
 .ho::before,.ho::after{content:"";position:absolute;z-index:1;top:-5px;width:6px;height:13px;border-radius:4px;background:linear-gradient(90deg,#8f9aac,#f4f7fb 50%,#7e899c);box-shadow:0 1px 2px rgb(0 0 0/.45)}.ho::before{left:18px}.ho::after{right:18px}
 .or-arch{display:flex;align-items:center;justify-content:space-between;margin:6px 6px 0;font-size:.9375rem;color:var(--fk-text-primary)}
-/* Tres aspectos de la fila de días, por escoger. 1: ojales en la correa. */
-.su.d1 .correa{height:144px;padding-bottom:98px}.d1 .correa::before,.d1 .correa::after{display:none}
-.d1 .dias{position:relative;margin:-97px 0 24px;padding:0 6px;color:#ffe9c4;text-shadow:0 -1px 0 rgb(0 0 0/.75)}
-.d1 .dsu{gap:4px}.d1 .dsu b{order:3;font-size:1.25rem}.d1 .dsu::before{content:"";order:2;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#070c1b 6px,#4b5563 6.500px 7.500px,#0000 8px),linear-gradient(135deg,#fff,#aeb8c4 45%,#eef2f6 70%,#7d8896);box-shadow:0 0 0 1px rgb(0 0 0/.5),0 2px 3px rgb(0 0 0/.5)}
-.d1 .dsu.hoy::after{display:none}.d1 .dsu.hoy::before{background:radial-gradient(circle at 38% 30%,#fff6cf,#f3c445 45%,#a86f0c)}
-.d1 .pts{align-self:center;margin:0;background-image:radial-gradient(circle,#ffe9c4 2px,#0000 2.500px)}
-.d1 .ho{width:78px;height:78px;margin:0 2px 0 6px;border-radius:50%;color:#3f2b03;text-shadow:0 1px 0 rgb(255 255 255/.55);background:radial-gradient(circle,#0000 31px,#8f5f0a 31.500px 32.500px,#0000 33px),linear-gradient(135deg,#fff2b8,#eebf3f 45%,#ffe38a 65%,#b67a12);box-shadow:0 0 0 1px rgb(0 0 0/.5),0 4px 6px rgb(0 0 0/.55)}
-.d1 .ho::before,.d1 .ho::after,.d2 .ho::before,.d2 .ho::after,.d3 .ho::before,.d3 .ho::after{display:none}.d1 .ho i{height:27px;padding-top:9px;color:inherit;line-height:20px;background:none!important}.d1 .ho strong{font-size:1.875rem;line-height:34px}
-/* 2: una sola tira de papel que sale de la correa, con sus cortes punteados. */
-.d2 .dias{align-items:stretch;margin:0 -16px 12px;padding:0 16px;color:#1b2a4d;background:linear-gradient(rgb(0 0 0/.3),#0000 12px),linear-gradient(#fbf6e8,#efe6cf);mask:linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/12px 6.500px repeat-x}
-.d2 .dsu{align-content:center;padding:16px 0 20px;border-right:2px dotted #a99b78}.d2 .dsu.hoy::after{inset:auto;top:38px;bottom:auto;width:44px;height:33px;border:2.500px solid #c98a08;border-radius:50% 46% 52% 44%;background:none;box-shadow:none;transform:rotate(-7deg)}
-.d2 .pts{align-self:center;margin:14px 8px 0;background-image:radial-gradient(circle,#1b2a4d 2px,#0000 2.500px)}
-.d2 .ho{width:88px;height:auto;margin:0;padding:12px 0 18px;border-radius:0;color:#fff;background:linear-gradient(rgb(0 0 0/.3),#0000 12px),linear-gradient(#2f58b5,#1f418f);box-shadow:none}.d2 .ho.esh{color:#3f2b03;background:linear-gradient(rgb(0 0 0/.3),#0000 12px),linear-gradient(#ffdf7a,#e9b233)}.d2 .ho i{height:24px;color:inherit;line-height:26px;background:none!important}.d2 .ho strong{line-height:44px;font-size:2.5rem}
-.d2 .dsu:last-child{border:0}
-/* 3: el hilo de la correa cuelga hasta el sobre del sueldo. */
-.d3 .dias{position:relative;display:block;height:122px;margin:0;padding:0}.d3 .dias>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.d3 .dsu{position:absolute;width:44px;margin-left:-22px;gap:4px}.d3 .dsu::before{content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fb0ff,#34549f 55%,#142350);box-shadow:0 2px 3px rgb(0 0 0/.45)}.d3 .dsu.hoy::before{width:22px;height:22px;margin:-3px 0;background:radial-gradient(circle at 35% 30%,#fff6cf,#f3c445 50%,#a86f0c)}.d3 .dsu.hoy::after{display:none}.d3 .dsu b{font-size:1.375rem}
-.d3 .ho{position:absolute;width:92px;height:auto;margin:0 0 0 -46px;border-radius:0;background:none;box-shadow:none;color:var(--fk-text-primary)}.d3 .ho svg{display:block;width:92px;filter:drop-shadow(0 4px 4px rgb(0 0 0/.4))}.d3 .ho i{display:inline;color:inherit;font-size:1rem;letter-spacing:0;background:none!important}.d3 .ho strong{display:inline;font-size:1.5rem;line-height:28px}
+/* Los días son monedas de plata y el sueldo, la de oro. Tres formas de ponerlas, por escoger. */
+:is(.d1,.d2,.d3) .dias{position:relative;margin:4px 0 8px;padding:4px 0 6px}
+:is(.d1,.d2,.d3) .dsu{gap:5px;font-size:.9375rem}:is(.d1,.d2,.d3) .dsu b{width:38px;height:38px;border-radius:50%;color:#1c2433;font-size:1.125rem;line-height:38px;text-align:center;text-shadow:0 1px 0 rgb(255 255 255/.7);background:radial-gradient(circle,#0000 15px,#78828f 15.500px 16px,#0000 16.500px),linear-gradient(135deg,#fff,#c3cbd5 45%,#f1f4f7 65%,#8f9aa8);box-shadow:0 0 0 1px rgb(0 0 0/.35),0 3px 4px rgb(0 0 0/.4)}
+:is(.d1,.d2,.d3) .dsu.hoy b{box-shadow:0 0 0 3px #f0bd35,0 0 0 4px rgb(0 0 0/.4),0 4px 5px rgb(0 0 0/.45)}:is(.d1,.d2,.d3) .dsu.hoy::after{display:none}
+:is(.d1,.d2,.d3) .pts{align-self:flex-end;height:38px;margin:0}
+:is(.d1,.d2,.d3) .tr.tr.tr{opacity:1}:is(.d1,.d2,.d3) .tr b{width:30px;height:30px;margin:4px 0;font-size:1rem;line-height:30px;background:linear-gradient(135deg,#e3e8ee,#b4bdc9)}
+:is(.d1,.d2,.d3) .ho{width:80px;height:80px;margin:0 2px 0 8px;border-radius:50%;color:#3f2b03;text-shadow:0 1px 0 rgb(255 255 255/.55);background:radial-gradient(circle,#0000 32px,#8f5f0a 32.500px 33.500px,#0000 34px),linear-gradient(135deg,#fff2b8,#eebf3f 45%,#ffe38a 65%,#b67a12);box-shadow:0 0 0 1px rgb(0 0 0/.45),0 5px 7px rgb(0 0 0/.45)}
+:is(.d1,.d2,.d3) .ho::before,:is(.d1,.d2,.d3) .ho::after{display:none}:is(.d1,.d2,.d3) .ho i{height:28px;padding-top:9px;color:inherit;line-height:20px;background:none!important}:is(.d1,.d2,.d3) .ho strong{font-size:2rem;line-height:35px}
+/* 1: todo grabado en la correa, con taches en las cuatro puntas. */
+.su.d1 .correa{height:182px;padding-bottom:136px}.d1 .dias{margin:-134px 0 8px;color:#ffe9c4}.d1 .dias+.ren{position:relative;margin-bottom:26px;padding:0 14px;color:#ffe9c4}
+.d1 .pts{background-image:radial-gradient(circle,#ffe9c4 2px,#0000 2.500px)}
+.d1 .dias+.ren::before,.d1 .dias+.ren::after{content:"";position:absolute;top:5px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#0000 2.500px,#5b6673 3px 3.500px,#0000 4px),linear-gradient(135deg,#fff,#aeb8c4 45%,#eef2f6 70%,#7d8896);box-shadow:0 0 0 1px rgb(0 0 0/.45)}.d1 .dias+.ren::before{left:-10px}.d1 .dias+.ren::after{right:-10px}
+/* 3: las monedas van montadas en una segunda correa, café. */
+.d3 .dias::before{content:"";position:absolute;z-index:0;inset:auto -16px 16px;height:30px;background:radial-gradient(circle,#5b6673 2px,#eef2f6 2.500px 5px,#0000 5.500px) 6px 50%/12px 12px no-repeat,radial-gradient(circle,#5b6673 2px,#eef2f6 2.500px 5px,#0000 5.500px) calc(100% - 6px) 50%/12px 12px no-repeat,repeating-linear-gradient(90deg,#e7c08a 0 6px,#0000 6px 10px) 0 4px/100% 1.500px no-repeat,repeating-linear-gradient(90deg,#e7c08a 0 6px,#0000 6px 10px) 0 calc(100% - 4px)/100% 1.500px no-repeat,linear-gradient(#8a5634,#4d2c16);box-shadow:inset 0 1px 0 rgb(255 255 255/.25),0 4px 5px rgb(0 0 0/.35)}
+.d3 .dias>*{z-index:1}.d3 .dias{padding-inline:6px}.d3 .pts{position:relative;background-image:radial-gradient(circle,#ffe3b3 2px,#0000 2.500px)}
 /* En 320 px, los días se juntan y la hoja baja un poco. */
 @media (max-width:359px){.dsu{flex-basis:36px}.dsu b{font-size:1.25rem}.ho{width:66px;margin:0 4px}.ho::before{left:14px}.ho::after{right:14px}.su .correa{padding:0 24px}.correa .t{font-size:1.0625rem}.correa .v{font-size:1.3125rem}.su .ren{font-size:.9375rem}.su .cu{font-size:1rem}.pts{flex-basis:26px}.or-tipos button{font-size:1.0625rem}}
 `;
@@ -84,15 +81,6 @@ const grano = (id) => `<filter id="${id}" x="0" y="0" width="1" height="1"><feTu
 const costura = (...ys) => ys.map((y) => `<line x1="0" x2="100%" y1="${y}" y2="${y}" stroke="#e7c08a" stroke-width="1.5" stroke-dasharray="6 4" opacity=".85"/>`).join('');
 const COSTURA = costura(5, 41);
 
-/* El sobre del sueldo, con un billete asomado, y el hilo del que cuelgan los días. */
-const SOBRE = '<svg viewBox="0 0 92 62" aria-hidden="true"><path d="M15 4h62v34H15z" fill="#2f8f63"/><path d="M19 8h54v28H19z" fill="none" stroke="#bfe8cf" stroke-width="1.5"/><circle cx="46" cy="18" r="8" fill="#bfe8cf"/><text x="46" y="22.500" text-anchor="middle" font-size="12" font-weight="800" fill="#1b6243">$</text><path d="M5 24h82a4 4 0 0 1 4 4v29a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V28a4 4 0 0 1 4-4z" fill="#e2bd80"/><path d="M1 28l39 20q6 3 12 0l39-20v29a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5z" fill="#f1d5a1"/><path d="M1 28l39 20q6 3 12 0l39-20" fill="none" stroke="#b98d49" stroke-width="1.5"/></svg>';
-function colgar(partes) {
-  const n = partes.length - 1, y = (t) => 8 + 4 * 30 * t * (1 - t);
-  const pone = (h, k) => { const t = n ? k / n : 1, x = n ? 7 + t * 77 : 50; return h.includes('class="ho') ? h.replace('<span', `<span style="left:${x}%;top:2px"`).replace('<i>', `${SOBRE}<i>`).replace('</i><strong>', '</i> <strong>') : h.replace('<span', `<span style="left:${x}%;top:${y(t)}px"`); };
-  const hilo = n ? `<svg viewBox="0 0 100 122" preserveAspectRatio="none" aria-hidden="true"><path d="M7 16Q45.500 76 84 16" fill="none" stroke="#c58f3f" stroke-width="2.500" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/></svg>` : '';
-  return hilo + partes.map(pone).join('');
-}
-
 /* La fila empieza en hoy. Si falta poco, la hoja del sueldo se corre un puesto cada día; si falta mucho, unos puntos resumen los del medio. */
 function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'Cada mes, el día 30', dias = 0 } = {}) {
   const dia = (n) => new Date(fecha[0], fecha[1], fecha[2] + n);
@@ -102,9 +90,9 @@ function sueldo({ faltan = 30, fecha = [2027, 0, 30], valor = 2600000, cada = 'C
   const partes = faltan > 5
     ? [...[0, 1, 2].map((k) => suelto(k - faltan)), punto, suelto(-1), hoja]
     : [...rango(-faltan, -1).map((n) => suelto(n)), hoja, ...rango(1, 5 - faltan).map((n) => suelto(n, 'tr'))];
-  const fila = dias === 3 ? colgar(partes.filter((x) => x !== punto && !x.includes(' tr"'))) : partes.join('');
+  const fila = partes.join('');
   const cuanto = faltan > 1 ? `Te llega en ${faltan} días` : faltan ? 'Te llega mañana' : 'Te llega hoy';
-  return `<button type="button" class="su d${dias}"><span class="ren correa"><svg aria-hidden="true">${grano('grc')}${dias === 1 ? costura(5, 41, 139) : COSTURA}</svg><span class="t">Tu sueldo fijo</span><b class="v">${pesos(valor)}</b>${FLECHA}</span><span class="dias">${fila}</span><span class="ren"><span class="cu">${cuanto}</span><span>${cada}</span></span></button>`;
+  return `<button type="button" class="su d${dias}"><span class="ren correa"><svg aria-hidden="true">${grano('grc')}${dias === 1 ? costura(5, 41, 177) : COSTURA}</svg><span class="t">Tu sueldo fijo</span><b class="v">${pesos(valor)}</b>${FLECHA}</span><span class="dias">${fila}</span><span class="ren"><span class="cu">${cuanto}</span><span>${cada}</span></span></button>`;
 }
 
 /** Acomoda la sección. `vista`: 'cuentas' o 'credito'. Sin efectivo se ve el forro de la billetera, vacío. */
