@@ -1,9 +1,42 @@
-# "Dime cuánto hay" mientras se escribe
+# "¿Cuánto tienes?", con las teclas
 
-> Astrid escogió **sin Tino**, 2026-12-29. Montado en el PR 276 (`saludo.css`, "Con el teclado"). Con su visto, en la app (SW v1182).
+> La ventana del valor mientras se escribe. La escogió Esteban el 2026-12-31. **En el lienzo; falta en la app.** Reemplaza la de sin Tino, que escogió Astrid el 2026-12-29.
+> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D12 a D14. Imagen: [de día y de noche](../../aprobado/dime-cuanto-hay.jpg). Sin teclas: [en franjas](../franjas/README.md).
+> Se borra cuando esté en la app.
 
-- El verde baja y abarca el lugar, el valor y "Ver mi dinero". Su línea dorada queda junto a la calculadora, que pierde la suya: así no compiten.
-- Arriba queda el saludo. En los celulares bajitos no cabe y no sale. Tino vuelve al bajar las teclas.
-- En 320 x 568, "Ver mi dinero" también espera a que bajen.
-- [Las opciones que vio](opciones.webp).
-- **Descartado:** Tino apoyado en la barra del lugar.
+## Quién toma qué
+
+| Cuenta | Qué |
+|---|---|
+| Carlos Mario, PR 308 | **las teclas y la franja de abajo, en toda la app.** Reemplazan las teclas con caja |
+| Astrid, PR 309 | la pregunta, Tino, la casilla y cuándo sale "Ver mi dinero" |
+
+## Cómo es cada parte
+
+| Parte | De día | De noche |
+|---|---|---|
+| Números, sueltos, sin caja, 33 px | letra verde noche | blanca |
+| Signos, sueltos | `#17694b` | `#8fdcb6` |
+| Borrar y %, franja hundida de borde a borde | `#dcc096` a `#e3caa3`, letra `#0f3a2c` | `#0c1627` a `#111e33`, blanca |
+| "Listo", en la misma franja | `#83c58a` a `#a9db98`, letra `#0c3a29` | `#62bd90` a `#8bdcb0`, letra `#08281d` |
+| Casilla del valor, un hueco verde claro | `#cfe6bd` a `#e8f5d8` | `#1a4a37` a `#245f47` |
+| Caneca, en la esquina hundida de la casilla | `#aecfae` a `#c3dfbd` | `#0f3024` a `#174634` |
+| Casilla con aviso | `#f0c26b` a `#f6d38c`, letra `#3d2300` | `#4a3615` a `#5d4620`, letra `#ffe9bd` |
+
+- **Arriba:** el saludo, pequeño, entre volver y el sol; la pregunta, en grande, con el nombre del lugar.
+- **Tino escribe detrás de la casilla.** Solo la libreta pasa por delante. Con un aviso o el total arriba, se apoya en el borde y no tapa el texto.
+- **"Ver mi dinero" y "Agregar otro lugar"** salen al tocar "Listo".
+- **Si la cuenta no da** (dividir entre cero), "Listo" se apaga: queda en el tono de la franja.
+- **Celular bajito** (menos de 700 px): sin Tino. El logo va grande y suelto.
+- **Acostado:** la casilla a la izquierda, con la pregunta adentro; las teclas a la derecha, en cuatro columnas.
+- **Al bajar las teclas** la casilla cambia a tostado de día y azul de noche, como dice la ventana sin teclas.
+
+Estilos: [`con-teclas.css`](con-teclas.css). Cómo se armó sobre la app: [`montaje.js`](montaje.js). Los dibujos de día y de noche salen de `tino-escribe` y `tino-escribe-f`, con [`luz-suave.py`](../tino/luz-suave.py).
+
+## Qué se miró
+
+Solo dibujado, de día y de noche: 320x568 con letra al 130 %, 360x640, 393x873, 430x932, 780x360 y 568x320. Con una cuenta, dividir entre cero, sin valor, cero, un valor muy alto y el total arriba. Todo cabe sin deslizar.
+
+**Falta:** las pruebas, un celular de verdad, medir el contraste, y que cada número suelto muestre que se tocó y dónde está el foco, sin achicar el espacio para tocarlo (44 px o más).
+
+**Descartado** (Esteban): teclas con caja, con curvas y puntas, "Listo" en verde oscuro, "Listo" como botón aparte, y la casilla tostada con las teclas arriba.

@@ -21,16 +21,20 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **D9. De día, la casilla donde se escribe va en tostado,** para que no se pierda con el fondo crema.
 - **D10. La mano de Tino señala dentro de la casilla de los términos.** Cambia el tamaño del 392 D12. Nunca la marca por la persona.
 - **D11. "¿Cómo te llamas?" va sin el sol ni la luna:** ahí no hace falta (Esteban, 2026-12-31). Finko abre como el celular ([399](399-finko-abre-como-el-celular.md)) y se cambia en "Tu perfil".
+- **D12. Las teclas de los valores van sueltas, sin caja,** en toda la app, de día y de noche. Abajo, una sola franja recta de borde a borde: Borrar y %, hundidas, y "Listo" en el verde del paisaje ([cómo](../relevo/dime-cuanto-hay/README.md), Esteban, 2026-12-31). Cambia de D1 la piedra en las teclas, y las teclas de marfil del [406](406-el-fondo-de-dia.md).
+- **D13. Con las teclas arriba, Tino también anota,** detrás de la casilla y con la libreta por delante. En un celular bajito va el logo. Reemplaza el [390](390-tino-escribe-y-el-codigo-con-numeros.md) D2. "Ver mi dinero" sale al tocar "Listo".
+- **D14. Con las teclas arriba, la casilla del valor es un hueco verde claro,** con la caneca en su esquina hundida. Sin teclas rige D9.
 
 ## Alternativas rechazadas
 
 - **Todo azul:** las tarjetas se perdían con el fondo.
 - **Verde de noche o todo gris:** no eran el azul que pidió.
 - **Botones ovalados en la primera vez:** no le gusta esa forma.
+- **Teclas con caja, con curvas y puntas o con "Listo" en verde oscuro:** no combinaban con el resto.
 - **Separación clara, verde monte o casi negra, de noche:** la clara brillaba demasiado y las otras no se notaban.
 - **"Lo hago después" en verde oscuro o más vivo:** el oscuro competía con lo principal; el vivo no le gustó. El verde suave se vio primero y parecía un botón.
 
 ## Consecuencias
 
-- En la app: D1 y D2, desde el SW v1195. **D3 a D11 están en el lienzo:** entran con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
+- En la app: D1 y D2, desde el SW v1195. **D3 a D14 están en el lienzo:** entran con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
 - Un color nuevo se prueba en `portadas.test.js` sobre el azul y sobre la piedra.

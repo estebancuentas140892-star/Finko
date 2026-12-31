@@ -59,18 +59,18 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
+- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md), Esteban).
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Decir tu nombre"** y **"Entrar con tu familia"** (394), en la app: SW v1190. **Falta** probarla en dos teléfonos.
-- **Lienzo:** [una ventana por sección, sin 1.1](relevo/lienzo-al-dia.md).
-- **Cambian** el nombre, el valor y la lista: [franjas](relevo/franjas/README.md).
+- **Cambian** el nombre, el valor y la lista: [franjas](relevo/franjas/README.md) y [con teclas](relevo/dime-cuanto-hay/README.md).
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 - **Tino** (PR 335): el de "¿Dónde tienes tu dinero?", [ponerlo](relevo/dibujos-de-tino.md). **Todos, con [luz suave](relevo/tino/luz-suave.py),** también en el PR 281.
 
 ### Lo publicado (cuenta de Carlos Mario)
-- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales, y que pruebe el teclado.
+- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242).
@@ -93,13 +93,13 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.
 
 ### Las ventanas de consejos (cuenta de Linay)
-- En la app: las siete (ADR 374) y Registrar sin deslizar (ADR 375).
+- En la app: las siete (374) y Registrar sin deslizar (375).
 - **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
 
 ### Fijos, los bancos y el dato para pagar (cuenta de Esteban)
 - **El dato para pagar,** PR 323: llave, referencia o contrato en Fijos y Deudas. **En pausa,** en el lienzo.
 - **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago.
-- **Siguiente paso, en su turno:** ajustarlo a lo del 27, probarlo todo y publicarlo.
+- **Sigue, en su turno:** ajustarlo a lo del 27, probarlo todo y publicarlo.
 
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
