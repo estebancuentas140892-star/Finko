@@ -1469,7 +1469,7 @@ Si algo falla, corrígelo antes de entregar.
 
 La otra versión del 46, idea de Esteban, 2026-12-31, **por probar:** la misma escena del carriel vacío, con la billetera en la cabeza en lugar del billete en la oreja. Se escoge una, nunca las dos.
 
-**Medido en el original:** entre las dos orejas no cabe (el espacio es cerca del 6 % del largo de la cabeza). Cabe delante de la oreja café, sin subir más que las orejas, y Tino no pierde tamaño. En un celular mide cerca de 65 px de largo. Va más clara que el pelo para que no se pierda.
+**Medido en el original:** entre las dos orejas no cabe (el espacio es cerca del 6 % del largo de la cabeza). Cabe delante de la oreja café, sin subir más que las orejas, y Tino no pierde tamaño. En un celular mide cerca de 60 px de largo, a ojo. Va más clara que el pelo para que no se pierda.
 
 Se adjuntan cuatro archivos: el [original](../../assets/tino/tino-saluda.svg), la imagen de la idea (solo la tiene él), la [billetera](tino/donde/billetera.webp), que es la de "Efectivo" en esa misma pantalla, y [la pantalla con su espacio](tino/donde/espacio.webp).
 
