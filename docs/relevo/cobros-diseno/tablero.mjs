@@ -14,6 +14,27 @@ const ANCHO = 393, HUECO = 56, LADO = 6 * ANCHO + 5 * HUECO + 96;
 
 /* [pantalla, título, qué hace la persona y qué responde Finko, extras] */
 const FILAS = [
+  ['orden', 'Abrir Mis cuentas', [
+    ['mis', 'Tiene cuentas de ahorros y corrientes', 'Arriba escoge Cuentas o Crédito. Las pestañas separan sus cuentas. Efectivo sale en las dos.', { v: 'cuentas', cerrada: true, corriente: {}, archivadas: 1 }],
+    ['mis', 'Toca "Corrientes"', 'Ve solo las corrientes, y su efectivo.', { v: 'cuentas', cerrada: true, corriente: {}, aCorriente: true, archivadas: 1 }],
+    ['mis', 'Toca "Crédito"', 'Sus tarjetas y cuánto debe. Es prestado: no suma a su dinero.', { bancos: true, cerrada: true }],
+    ['mis', 'Solo tiene cuentas de ahorros', 'Las pestañas no salen: no hay nada que separar.', { v: 'cuentas', cerrada: true }],
+    ['mis', 'Toca su efectivo', 'El billete sale completo de la billetera.', { v: 'cuentas', cerrada: true, afuera: true }],
+    ['mis', 'Celular muy pequeño', 'Nada se corta.', { v: 'cuentas', cerrada: true, corriente: {}, w: 320 }]]],
+  ['sueldo', 'Saber cuándo le llega el sueldo', [
+    ['mis', 'Falta un mes', 'La fila empieza en hoy. Unos puntos resumen los días de en medio.', { v: 'cuentas', cerrada: true, pago: { faltan: 30 } }],
+    ['mis', 'Faltan 3 días', 'En la última semana, la hoja se corre un puesto cada día.', { v: 'cuentas', cerrada: true, pago: { faltan: 3 } }],
+    ['mis', 'Es mañana', 'Queda al lado de hoy.', { v: 'cuentas', cerrada: true, pago: { faltan: 1 } }],
+    ['mis', 'Es hoy', 'La hoja llega a hoy.', { v: 'cuentas', cerrada: true, pago: { faltan: 0 } }],
+    ['mis', 'Le pagan cada quincena', 'Muestra el pago más cercano.', { v: 'cuentas', cerrada: true, pago: { faltan: 15, fecha: [2027, 0, 15], valor: 1300000, cada: 'El 15 y el 30' } }],
+    ['mis', 'No tiene sueldo fijo', 'Ese espacio no sale.', { v: 'cuentas', cerrada: true, pago: null }]]],
+  ['billetes', 'El billete, según su efectivo', [
+    ['mis', 'Menos de $10.000', 'La ballena del Pacífico.', { v: 'cuentas', cerrada: true, efectivo: 7000 }],
+    ['mis', 'De $10.000 a $19.999', 'La rama de café.', { v: 'cuentas', cerrada: true, efectivo: 18000 }],
+    ['mis', 'De $20.000 a $49.999', 'El sombrero vueltiao.', { v: 'cuentas', cerrada: true, efectivo: 46000 }],
+    ['mis', 'De $50.000 a $99.999', 'La orquídea.', { v: 'cuentas', cerrada: true, efectivo: 80000 }],
+    ['mis', '$100.000 o más', 'Las palmas del Cocora. Desde ahí ya no cambia.', { v: 'cuentas', cerrada: true, efectivo: 350000 }],
+    ['mis', 'No lleva efectivo', 'Se ve la billetera por dentro, vacía.', { v: 'cuentas', cerrada: true, efectivo: 0 }]]],
   ['fechas', 'Abrir la tarjeta', [
     ['mis', 'Abre su tarjeta', 'Lo que se mira seguido: cuánto pagar, hasta cuándo, cuánto debe y cuánto cupo le queda.'],
     ['mis', 'Toca "Mi tarjeta"', 'Todo lo demás de esa tarjeta y, al final, qué le cobran.', { cara: 1 }],
@@ -97,6 +118,10 @@ const FILAS = [
 ];
 /* Tres cuadros: el lienzo no dibuja más de 8.000 px de alto. */
 const TABLEROS = [
+  { archivo: 'Q-orden.dc.html', orden: ['oscuro', 'claro'], titulo: 'Mis cuentas', filas: ['orden', 'sueldo', 'billetes'], encontre: [
+    ['Agregar una cuenta sale de aquí.', 'Se crea desde el +, como lo demás. Falta que el + pida el cupo de una tarjeta y el sueldo.'],
+    ['El color del billete no avisa nada.', 'Cambia según cuánto efectivo hay. No dice qué billetes lleva.'],
+    ['Falta escoger la parte de arriba y las pestañas.', 'Aquí van las que recomiendo: un solo bolsillo azul y los nombres sin ícono.']] },
   /* Oscuro primero: alguien lo dejó así a mano en el lienzo el 2026-12-30. */
   { archivo: 'Q-tarjeta.dc.html', orden: ['oscuro', 'claro'], titulo: 'La tarjeta de crédito', filas: ['fechas', 'billetera', 'aviso', 'signos'], encontre: [
     ['La privacidad debe decirlo.', 'Con cuenta de Finko, la llave y cuándo vence la tarjeta también quedan en la nube. Falta escribirlo en Privacidad.'],
@@ -114,7 +139,9 @@ const servidor = await levantarServidor();
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio' } = {}]) {
+/* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
+const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregiro', 'manejo'];
+async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0 } = {}]) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.5, locale: 'es-CO', colorScheme: tema, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await c.newPage();
   const conLlave = (i) => (i === cuenta && llaves ? { datosTransferencia: { llaves: [{ tipo: 'Celular', valor: '3001234567' }, { tipo: 'Correo', valor: 'laura@ejemplo.com' }, { tipo: 'Alfanumérica', valor: '@laura123' }].slice(0, llaves) } } : {});
@@ -132,7 +159,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
   else if (!cerrada) await p.evaluate((i) => document.querySelectorAll('.cuenta-card--tarjeta .list-item__detalle')[i].click(), abre);
   await p.waitForTimeout(600);
   if (!vence) await p.evaluate(() => { document.documentElement.dataset.sinVence = '1'; });
-  if (!ini) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(i), id === 'otro' ? 'mis' : id);
+  if (!ini) await p.evaluate(async (i) => (await import('/docs/relevo/cobros-diseno/pantallas.js')).pintar(...i), [id === 'otro' ? 'mis' : id, { vista: v || (cuenta >= 0 || CUENTAS.includes(id) ? 'cuentas' : 'credito'), corriente: aCorriente || Boolean(corriente && cuenta === 1), efectivo, afuera, pago, archivadas }]);
   if (baja) await p.evaluate(() => { const b = [...document.querySelectorAll('.bols')].at(-1); b.style.scrollMarginBottom = '130px'; b.scrollIntoView({ block: 'end', behavior: 'instant' }); });
   if (cara) await p.evaluate(() => document.querySelector('.tj-bot button:last-child').click());
   if (id === 'otro') await p.evaluate(() => document.querySelector('.tj .cuenta-card__pide').click());

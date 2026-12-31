@@ -2,6 +2,7 @@
    Los textos son los aprobados el 2026-12-30 (docs/relevo/cobros-de-la-tarjeta.md). */
 import { resolverMarca } from '/modules/infra/marcas.js';
 import { CSS as TARJETA, CHIP, logo, bolsillo, tonos, copiar } from '../tarjetas-ideas/ideas.js';
+import { CSS as ORDEN, ordenar } from '../mis-cuentas-orden/orden.js';
 
 export const COBROS = [
   { id: 'manejo', n: 'Cuota de manejo', si: 'No uso la tarjeta', ico: 'i-deudas',
@@ -159,9 +160,9 @@ const pesos = (n) => `$${n.toLocaleString('es-CO')}`;
 const faltanEn = (filas) => filas.filter(([, v]) => v.includes('cuenta-card__pide')).length;
 const dosCaras = (una, otra, n) => `<div class="tj-bot"><button type="button" class="si" aria-pressed="true">${una}</button><button type="button" class="no" aria-pressed="false">${otra}${n ? `<small>${n === 1 ? 'Falta 1 dato' : `Faltan ${n} datos`}</small>` : ''}</button></div>`;
 
-function marco({ marca, nombre, que, abierta, credito, fin, dentro = '', botones = '' }) {
+function marco({ debe = '', marca, nombre, que, abierta, credito, fin, dentro = '', botones = '' }) {
   const cab = `<div class="tj-cab"><span class="tj-logo">${logo(marca)}</span><div><h3>${nombre}</h3><p>${que}</p></div>${fin}</div>`;
-  return `<article class="tj ${credito ? 'credito' : 'cuenta'}${abierta ? ' ab' : ''}" style="${tonos(marca)}">${abierta ? `<div class="tj-frente">${cab}${dentro}</div>${botones}` : cab}</article>`;
+  return `<article data-debe="${debe.replace(/\D/g, '')}" class="tj ${credito ? 'credito' : 'cuenta'}${abierta ? ' ab' : ''}" style="${tonos(marca)}">${abierta ? `<div class="tj-frente">${cab}${dentro}</div>${botones}` : cab}</article>`;
 }
 
 /** Una tarjeta de crédito, con lo que la app ya calcula. */
@@ -169,7 +170,7 @@ function credito(a, S) {
   const t = S.compromisos.find((x) => x.id === a.dataset.id), abierta = a.classList.contains('cuenta-card--abierta');
   const datos = leer(a), de = (re) => datos.find(([k]) => re.test(k)) ?? ['', ''];
   const debe = a.querySelector('.cuenta-card__cifra').textContent;
-  const comun = { marca: resolverMarca(t.acreedor), nombre: t.descripcion.replace(/^Tarjeta /, ''), que: 'Tarjeta de crédito', abierta, credito: true };
+  const comun = { debe, marca: resolverMarca(t.acreedor), nombre: t.descripcion.replace(/^Tarjeta /, ''), que: 'Tarjeta de crédito', abierta, credito: true };
   if (!abierta) return marco({ ...comun, fin: `<b><small>Debes</small>${debe}</b>` });
   const [cuando, pago] = de(/^(Paga|Venció)/), queda = de(/Cupo/)[1], sinVence = document.documentElement.dataset.sinVence;
   const total = [debe, queda].reduce((s, v) => s + Number(v.replace(/\D/g, '')), 0).toLocaleString('es-CO');
@@ -216,13 +217,13 @@ function montar(S) {
 }
 
 /** Pinta una pantalla sobre Mis cuentas. `mis` es la sección, con la fila nueva. */
-export async function pintar(id) {
+export async function pintar(id, orden) {
   const { htmlMiniHoja } = await import('/modules/ui/mini-hoja.js');
-  if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = TARJETA + CSS; document.head.append(s); document.body.insertAdjacentHTML('beforeend', SOMBRILLA); }
+  if (!document.getElementById('zz-css')) { const s = document.createElement('style'); s.id = 'zz-css'; s.textContent = TARJETA + CSS + ORDEN; document.head.append(s); document.body.insertAdjacentHTML('beforeend', SOMBRILLA); }
   document.getElementById('zz')?.remove();
   const { S } = await import('/modules/core/state.js');
   nivel = S.config?.nivel ?? nivel;
-  if (!document.querySelector('.zz')) montar(S);
+  if (!document.querySelector('.zz')) { montar(S); ordenar(S, orden); }
   if (id === 'mis' || id === 'hoy') return;
   const x = pantalla(id);
   const o = document.createElement('div'); o.id = 'zz'; o.className = `modal-overlay${x.atras ? ' con-atras' : ''}`; o.setAttribute('data-open', '');
