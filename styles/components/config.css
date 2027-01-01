@@ -135,14 +135,6 @@
   margin: 0;
 }
 
-.config-section__desc--warn {
-  background: var(--fk-warning-bg);
-  border: 1px solid color-mix(in srgb, var(--fk-warning) 30%, transparent);
-  border-radius: var(--fk-radius-md);
-  padding: var(--fk-space-3) var(--fk-space-4);
-  color: var(--fk-warning-text);
-}
-
 .config-section__desc .link {
   color: var(--fk-text-accent);
   text-decoration: underline;
@@ -499,34 +491,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--fk-space-2);
-}
-
-/* B6: los cuatro botones medían entre 197 y 207px, todos iguales, y dos
-   mueven TODA la app mientras que los otros dos solo tocan los gastos.
-   Cada par va ahora bajo su rótulo de ámbito (`.form-hint`) y a ancho
-   completo, para que el par se lea como una unidad. */
-.config-actions--ambito {
-  flex-direction: column;
-  flex-wrap: nowrap;
-}
-
-.config-actions--ambito .btn {
-  width: 100%;
-}
-
-/* Desde tablet el par cabe en una fila sin estirarse: el rótulo de ámbito ya
-   hace la agrupación y un botón de 900px deja de leerse como botón. La
-   auditoría midió solo móvil 390px; esto evita llevar el ancho completo a un
-   ancho donde nunca hizo falta. */
-@media (min-width: 768px) {
-  .config-actions--ambito {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .config-actions--ambito .btn {
-    width: auto;
-  }
 }
 
 /* Zona de peligro: reset app */
@@ -951,31 +915,12 @@
   overflow: hidden;
 }
 
-.hero-agenda__barra-fill {
-  height: 100%;
-  border-radius: var(--fk-radius-sm);
-  background: linear-gradient(90deg, var(--fk-accent), var(--fk-accent-hover));
-}
-
 .hero-agenda__meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--fk-space-2);
   margin-top: var(--fk-space-3);
-}
-
-.hero-agenda__pagado {
-  font-size: var(--fk-text-xs);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-agenda__falta {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-secondary);
-  font-variant-numeric: tabular-nums;
 }
 
 /* Variante "sin pagos programados" (mes sin compromisos con monto):
@@ -1642,58 +1587,6 @@
   min-height: 44px;
 }
 
-/* CTA principal del item con la identidad de su tipo (CAL.4c, ADR 037
-   D4). Botón propio (no .btn-primary): el verde del accent diría
-   "ingreso" y esto es un pago; mismo criterio y anatomía que
-   .deuda-card__abonar (ADR 036 D5). */
-.cal-detail__cta {
-  flex: 0 1 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--fk-space-1);
-  min-height: 44px;       /* DIS.11 C7: piso táctil del sistema (medía 38,6px) */
-  padding: var(--fk-space-2) var(--fk-space-4);
-  white-space: nowrap;
-  border-radius: var(--fk-radius-md);
-  border: 1.5px solid transparent;
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-semibold);
-  cursor: pointer;
-  transition: background-color var(--fk-transition-fast), border-color var(--fk-transition-fast);
-}
-
-.cal-detail__cta--fijo {
-  background: var(--fk-dom-agenda-bg);
-  border-color: color-mix(in srgb, var(--fk-dom-agenda) 40%, transparent);
-  color: var(--fk-dom-agenda-text);
-}
-.cal-detail__cta--fijo:hover {
-  background: color-mix(in srgb, var(--fk-dom-agenda) 20%, transparent);
-  border-color: color-mix(in srgb, var(--fk-dom-agenda) 60%, transparent);
-}
-
-.cal-detail__cta--deuda-entidad {
-  background: var(--fk-dom-compromisos-bg);
-  border-color: color-mix(in srgb, var(--fk-dom-compromisos) 40%, transparent);
-  color: var(--fk-dom-compromisos-text);
-}
-.cal-detail__cta--deuda-entidad:hover {
-  background: color-mix(in srgb, var(--fk-dom-compromisos) 20%, transparent);
-  border-color: color-mix(in srgb, var(--fk-dom-compromisos) 60%, transparent);
-}
-
-.cal-detail__cta--deuda-personal {
-  background: var(--fk-dom-personales-bg);
-  border-color: color-mix(in srgb, var(--fk-dom-personales) 40%, transparent);
-  color: var(--fk-dom-personales-text);
-}
-.cal-detail__cta--deuda-personal:hover {
-  background: color-mix(in srgb, var(--fk-dom-personales) 20%, transparent);
-  border-color: color-mix(in srgb, var(--fk-dom-personales) 60%, transparent);
-}
-
 /* Empty state del mes (CAL.4b, ADR 037 D6): mes visible sin ningún
    evento. Borde punteado (es una invitación, no una card de contenido),
    teja índigo de la sección y CTA de gasto fijo. */
@@ -1907,11 +1800,6 @@
   font-weight: 750;
   font-variant-numeric: tabular-nums;
   color: var(--fk-text-primary);
-}
-.lote-pie__total--vacio {
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-regular);
-  color: var(--fk-text-secondary);
 }
 
 .lote-row__amount {

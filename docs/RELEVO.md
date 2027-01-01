@@ -4,7 +4,7 @@
 > Se trabaja desde cuatro cuentas de Claude: Esteban, Astrid, Carlos Mario y Linay. **Lo que no queda acá, las demás no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-01.
 
 ---
 
@@ -47,24 +47,24 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
-**Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
+**Vamos en:** Primera impresión. Las cuatro cuentas ([METODO](METODO.md), 3). Sigue Inicio.
 
 ### Cómo va todo (2026-12-31)
 
 | | Qué |
 |---|---|
-| **Publicado** | "Decir tu nombre" (SW v1198, [407](DECISIONS/407-decir-tu-nombre-en-la-app.md)), el tema oscuro y el fondo de día |
+| **Publicado** | "Decir tu nombre" (407), "¿Cuánto tienes?" (408), el tema oscuro y el fondo de día |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
-| **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
+| **Falta que Esteban responda** | si los traslados propios suman para la renta |
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
-- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md), Esteban). Cambió Borrar y %.
+- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md)). Ahora van en relieve: el código está en `valor.css` (408).
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
-- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. Cambian el valor y la lista: [franjas](relevo/franjas/README.md) y [con teclas](relevo/dime-cuanto-hay/README.md).
+- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): queda `valor.css` de `main`; la lista cambia: [franjas](relevo/franjas/README.md).
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
@@ -100,8 +100,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Fijos, los bancos y el dato para pagar (cuenta de Esteban)
 - **El dato para pagar,** PR 323: llave, referencia o contrato en Fijos y Deudas. **En pausa,** en el lienzo.
-- **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago.
-- **Sigue, en su turno:** ajustarlo a lo del 27, probarlo todo y publicarlo.
+- **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago. Después, ajustarlo a lo del 27.
 
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
@@ -117,13 +116,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los temas de toda la app (cuenta de Esteban)
-- **Fondo de día,** en la app ([406](DECISIONS/406-el-fondo-de-dia.md), SW v1196). **Al traer `main`,** se queda su `styles/claro.css`.
-- Oscuro, en la app ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
+- En la app: día ([406](DECISIONS/406-el-fondo-de-dia.md)) y oscuro ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Al traer `main`,** se queda su `styles/claro.css`. **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### Mis cuentas (cuenta de Esteban)
-- **En pausa** hasta terminar Primera impresión. Dibujada completa: ocho cuadros en el lienzo, "Otras ventanas". Sin programar. **Para seguir:** [qué se escogió y qué falta](relevo/mis-cuentas-orden/README.md). **Error de hoy:** BUG-071.
+- **En pausa.** Dibujada completa en el lienzo, "Otras ventanas". Sin programar. **Para seguir:** [qué se escogió y qué falta](relevo/mis-cuentas-orden/README.md). **Error de hoy:** BUG-071.
 - **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube.
-- **La renta:** pasar dinero entre cuentas propias no suma como consignación (ADR 404, D4). **Se espera** si está de acuerdo.
+- **La renta:** pasar dinero entre cuentas propias no suma como consignación (ADR 404, D4).
 
 ---
 
@@ -141,5 +139,4 @@ El pedido de cada ventana está en su "Sigue:", en [APROBADO](APROBADO.md).
 
 Lo que el usuario aprobó, por ventana: [APROBADO](APROBADO.md). Lo que cambia cómo trabajamos: [METODO](METODO.md).
 
-- **2026-12-25.** Se publica antes de abrir el siguiente. No quiere copia de prueba: lo mira en el lienzo.
-- **2026-12-25.** Si la app queda distinta, el lienzo se corrige.
+- **2026-12-25.** Se publica antes de abrir el siguiente, y el lienzo se corrige si la app queda distinta. Sin copia de prueba.

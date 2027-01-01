@@ -999,7 +999,6 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
   /* El dibujo y el nombre van juntos en el centro. Sin caja propia, el metal del
      logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
   body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
-  body:not(.kid) .pu-abierto__cabeza > .bank-avatar { position: static; isolation: auto; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
   /* Un solo lugar lleno: el renglón es su cuadro alargado, con el logo sin caja. El velo
      oscurece el metal hasta que la letra blanca se lee (ADR 383 D7). */
   body:not(.kid) .pu-listo--solo { position: relative; isolation: isolate; background: none; box-shadow: none; color: var(--marca-tinta); }
