@@ -541,7 +541,8 @@
   --fk-nom-falta: linear-gradient(#e2a63c, #f2c05c 45%, #f8d17a);
   --fk-nom-falta-filo: 0 2px 0 rgba(165, 198, 228, 0.38);
   --fk-nom-falta-honda: inset 0 8px 9px -4px rgba(70, 34, 0, 0.85), inset 5px 0 6px -4px rgba(92, 48, 0, 0.5), inset -5px 0 6px -4px rgba(92, 48, 0, 0.5), inset 0 0 0 1px rgba(110, 62, 0, 0.2);
-  --fk-nom-falta-apretada: inset 0 12px 12px -4px rgba(60, 28, 0, 0.9), inset 6px 0 7px -4px rgba(80, 40, 0, 0.6), inset -6px 0 7px -4px rgba(80, 40, 0, 0.6), inset 0 0 0 40px rgba(150, 86, 0, 0.2);
+  --fk-nom-falta-fondo: rgba(128, 66, 0, 0.3);
+  --fk-nom-falta-apretada: inset 0 14px 13px -4px rgba(56, 24, 0, 0.95), inset 7px 0 8px -4px rgba(74, 34, 0, 0.7), inset -7px 0 8px -4px rgba(74, 34, 0, 0.7), inset 0 0 0 1px rgba(90, 46, 0, 0.4);
   --fk-nom-documento: #9fdcbd;
   --fk-nom-linea: rgba(165, 198, 228, 0.26);
   --fk-nom-seguir: linear-gradient(100deg, #48a07a, #66bb92);

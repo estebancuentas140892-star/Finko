@@ -20,7 +20,7 @@
  *   gasto al que está unido y el documento que no está en el teléfono.
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, onTestFinished } from 'vitest';
 import {
   avisosDeLectura, AVISO_LECTOR_PROPIO, textoDeProgreso, porcentajeDeProgreso, htmlInicioEscaner, htmlAntesDeElegir, htmlLeyendo,
   htmlResultado, htmlErrorEscaner, MENSAJES_ERROR, CONSEJOS_CALIDAD, CONFIANZA_DUDOSA,
@@ -30,6 +30,9 @@ import {
   htmlCasillaGuardar, htmlDocumentoAusente, valorParaEditar,
 } from '../../modules/dominio/documentos/view.js';
 import { interpretarDocumento, propuestaDeGasto } from '../../modules/dominio/documentos/logic.js';
+
+// Las pruebas con fechas de 2026 dejan el reloj en ese año.
+const en2026 = () => { vi.setSystemTime(new Date(2026, 11, 20, 12)); onTestFinished(() => { vi.useRealTimers(); }); };
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 /** El `<details>` del texto leído (el que trae el `<pre>`). */
@@ -407,6 +410,7 @@ describe('guardar en el teléfono (LEC.5a)', () => {
   });
 
   it('nombreDelDocumento() y detalleDelDocumento(): título o tipo; fecha o cuándo se guardó, y el total', () => {
+    en2026();
     expect(nombreDelDocumento({ titulo: 'Éxito', tipo: 'recibo' })).toBe('Éxito');
     expect(nombreDelDocumento({ titulo: '', tipo: 'contrato' })).toBe(TIPOS_DOCUMENTO.contrato);
     expect(nombreDelDocumento({})).toBe(TIPOS_DOCUMENTO.desconocido);
@@ -454,6 +458,7 @@ describe('guardar en el teléfono (LEC.5a)', () => {
   });
 
   it('la lista: una fila por documento; vacía, lo dice', () => {
+    en2026();
     const d = div(htmlDocumentos({ fichas: [FICHA, { ...FICHA, id: 'a2', titulo: '', tipo: 'contrato', fecha: null, total: null }] }));
     const filas = [...d.querySelectorAll('[data-action="escanear-ver-documento"]')];
     expect(filas.map(b => b.dataset.id)).toEqual(['a1', 'a2']);
@@ -465,6 +470,7 @@ describe('guardar en el teléfono (LEC.5a)', () => {
   });
 
   it('un documento: la primera página de un PDF, sus datos, descargar con su nombre y borrar', () => {
+    en2026();
     const d = div(htmlDocumento({ ficha: FICHA, imagen: 'data:image/jpeg;base64,AAAA', descarga: 'blob:http://x/1' }));
     expect(d.querySelector('img').getAttribute('alt')).toBe('Primera página del documento');
     const datos = [...d.querySelectorAll('.escaner__campo')].map(x => [x.querySelector('dt').textContent, x.querySelector('dd').textContent]);

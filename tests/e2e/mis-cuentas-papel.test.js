@@ -13,6 +13,10 @@ import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase } from './helpers/estado.js';
 import { hacer } from './helpers/registrar.js';
 import { abrirFicha } from './helpers/mis-cuentas.js';
+import { legalVigente } from '../../modules/core/constants.js';
+
+// 350 UVT del año en curso.
+const TOPE_GMF = `$${String(legalVigente().uvt * 350).replace(/\B(?=(\d{3})+$)/g, '.')}`;
 
 const CREADA = '2026-01-01T00:00:00.000Z';
 const hoyIso = () => {
@@ -179,7 +183,7 @@ test.describe('MCD.1b - la ficha de una cuenta es su papel (ADR 210 D6)', () => 
     const hoja = page.locator('#modal-detalle-fila[data-open]');
     await expect(hoja.locator('.ficha-fijo__titulo')).toHaveText('Bancolombia');
     await expect(hoja.locator('.papel__cifra .papel__monto')).toHaveText('$2.400.000');
-    await expect(hoja.locator('[data-paso="gmf"] .papel__v-fila')).toHaveText('Exenta hasta $18.330.900 al mes');
+    await expect(hoja.locator('[data-paso="gmf"] .papel__v-fila')).toHaveText(`Exenta hasta ${TOPE_GMF} al mes`);
     await expect(hoja.locator('[data-paso="Cuota de manejo"] .papel__v-fila')).toHaveText('$18.000 el día 5');
     await expect(hoja.locator('.papel__fila--copia .papel__copiar')).toHaveText('Copiar');
     await expect(hoja.locator('.papel__mas')).toHaveText([/^Número de cuenta/]);
@@ -264,7 +268,7 @@ test.describe('MCD.1c - agregar una cuenta en papel (ADR 210 D3 a D5)', () => {
     await form.locator('[data-preguntas-seguir]:visible').click();
 
     await expect(form.locator('[data-preguntas-t]')).toHaveText('¿Esta cuenta está exenta del 4x1000 (GMF)?');
-    await expect(form.locator('#form-group-4x1000 .cuenta-op__sub')).toHaveText(['No paga 4x1000 hasta $18.330.900 al mes', 'Paga 4x1000 en cada retiro']);
+    await expect(form.locator('#form-group-4x1000 .cuenta-op__sub')).toHaveText([`No paga 4x1000 hasta ${TOPE_GMF} al mes`, 'Paga 4x1000 en cada retiro']);
     await form.locator('#form-group-4x1000 .cuenta-op', { hasText: 'Paga 4x1000 en cada retiro' }).click();
     await expect(form.locator('#cuenta-papel-gmf .papel__v-fila')).toHaveText('Paga 4x1000 en cada retiro');
     await expect(form.locator('.papel__mas')).toHaveText([/^Cuota de manejo/, /^Datos para que te consignen/]);

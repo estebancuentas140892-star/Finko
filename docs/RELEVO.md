@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | "Decir tu nombre" (SW v1197, [407](DECISIONS/407-decir-tu-nombre-en-la-app.md)), el tema oscuro y el fondo de día |
+| **Publicado** | "Decir tu nombre" (SW v1198, [407](DECISIONS/407-decir-tu-nombre-en-la-app.md)), el tema oscuro y el fondo de día |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
 

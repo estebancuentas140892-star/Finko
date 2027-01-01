@@ -14,7 +14,7 @@
  *
  * Todos los datos son inventados.
  */
-import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi, onTestFinished } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import {
   REPETICIONES, ANTICIPACIONES, diasDelRecordatorio, recordatoriosDelMes, proximaFecha,
@@ -31,6 +31,9 @@ import { htmlHojaRecordatorio, htmlTusRecordatorios, initRecordatorios } from '.
 import { renderPanelAvisos } from '../../modules/dominio/resumen/view.js';
 import { dispatch } from '../../modules/ui/actions.js';
 import { mostrarToast } from '../../modules/ui/toast.js';
+
+// Las pruebas con fechas de 2026 dejan el reloj en ese año.
+const en2026 = () => { vi.setSystemTime(new Date(2026, 11, 20, 12)); onTestFinished(() => { vi.useRealTimers(); }); };
 
 // El aviso de abajo se encola y espera su turno: acá basta con saber qué dijo.
 vi.mock('../../modules/ui/toast.js', () => ({ mostrarToast: vi.fn() }));
@@ -308,6 +311,7 @@ describe('el Calendario del teléfono', () => {
   });
 
   it('el mes lo nombra y lo pone en la leyenda; "Tus recordatorios" cierra la pantalla', () => {
+    en2026();
     const r = rec();
     const html = htmlCalendarioTelefono({
       eventos: {}, year: 2026, month: 11, hoyISO: '2026-12-18', diaSel: null, vencidosPorDia: {}, lote: [], pendientes: [],

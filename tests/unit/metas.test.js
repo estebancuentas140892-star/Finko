@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi, onTestFinished } from 'vitest';
 import {
   metasActivas,
   metasCumplidas,
@@ -21,6 +21,9 @@ import { planMeta, htmlDetalleMeta, htmlFechaMeta, planFechaMeta, htmlPlanFechaM
 import { CATEGORIAS_META_USUARIO } from '../../modules/core/constants.js';
 import { SILUETAS } from '../../modules/infra/svg.js';
 import { S } from '../../modules/core/state.js';
+
+// Las pruebas con fechas de 2026 dejan el reloj en ese año.
+const en2026 = () => { vi.setSystemTime(new Date(2026, 11, 20, 12)); onTestFinished(() => { vi.useRealTimers(); }); };
 
 // ── FIXTURES ─────────────────────────────────────────────────────
 
@@ -1637,6 +1640,7 @@ describe('renderListaMetas() en el teléfono (ADR 133 D5)', () => {
   });
 
   it('las filas: porcentaje con lo reunido, la fecha con el plan, "Ponle fecha" y "Lograda" (AHO.1b)', () => {
+    en2026();
     S.metas.push(metaBase({ id: 'moto', nombre: 'Moto', montoActual: 1_000_000, montoObjetivo: 4_000_000, fechaLimite: isoEnDias(200) }));
     S.metas[2].aportes = [{ fecha: '2026-11-30', monto: 500_000 }, { fecha: '2026-10-02', monto: 500_000 }];
     renderListaMetas();

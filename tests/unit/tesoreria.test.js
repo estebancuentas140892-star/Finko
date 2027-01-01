@@ -76,6 +76,8 @@ import { initAccionesCuentas, inyectarFormCuenta } from '../../modules/dominio/t
 import { initAccionesTransferencias } from '../../modules/dominio/tesoreria/acciones/transferencias.js';
 import { dispatch } from '../../modules/ui/actions.js';
 import { S, EventBus, createInitialState } from '../../modules/core/state.js';
+import { TOPE_GMF_MARCADA } from '../../modules/infra/gmf.js';
+import { f } from '../../modules/infra/utils.js';
 
 // ── FIXTURES ─────────────────────────────────────────────────────
 
@@ -5783,7 +5785,7 @@ describe('htmlDetalleCuenta() (MCD.1b, ADR 210 D6)', () => {
     }));
     const gmf = document.querySelector('[data-paso="gmf"]');
     expect(gmf.querySelector('.papel__k-chico').textContent).toBe('4x1000 · tu cuenta exenta');
-    expect(gmf.querySelector('.papel__v-fila').textContent).toBe('Exenta hasta $18.330.900 al mes');
+    expect(gmf.querySelector('.papel__v-fila').textContent).toBe(`Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes`);
     const mas = [...document.querySelectorAll('.papel__mas')].map(b => [b.querySelector('.papel__mas-t').firstChild.textContent, b.dataset.paso]);
     expect(mas).toEqual([['Cuota de manejo', 'Cuota de manejo'], ['Número de cuenta', 'Datos para que te consignen']]);
   });

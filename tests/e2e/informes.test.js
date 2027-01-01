@@ -78,7 +78,7 @@ test.describe('Tu informe (ADR 233)', () => {
     await page.selectOption('#informe-periodo', 'fechas');
     await expect(page.locator('#informe-desde')).toBeVisible();
     await page.fill('#informe-desde', hoyISO);
-    await page.fill('#informe-hasta', `${hoyISO.slice(0, 8)}01`);
+    await page.fill('#informe-hasta', '2026-01-01');
     await page.locator('#informe-hasta').dispatchEvent('change');
     await expect(page.locator('#modal-informe [data-informe-cuenta]')).toContainText('la primera fecha no puede ser después');
   });
