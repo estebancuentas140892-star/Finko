@@ -122,6 +122,7 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El 
 - Todo dibujo nuevo pasa por [`mismo-color.py`](tino/mismo-color.py), después de la luz suave: lo mide y lo iguala, sin tocar el dibujo, la expresión, los ojos ni las cosas que lleva.
 - El de "¿Dónde tienes tu dinero?" era el más lejano: rojizo, con 22,8 de más en la fuerza del pelo. "¿Cuánto tienes?" tenía 7,2, y el de la libreta, 2,9. Quedaron en menos de 1,5. En el lienzo.
 - **Los mismos acabados en todos** (Esteban, 2026-12-31): **lo que se mejora en un Tino va en todos, con sus objetos.** Oreja canela, ojos marfil con brillo, nariz y lengua con volumen, carriel de cuero como la billetera, lápiz y libreta con textura. Lo hace [`acabados.py`](tino/acabados.py) sin cambiar ninguna forma, al final: `luz-suave.py`, `mismo-color.py`, [`adelante.py`](tino/adelante.py) (la capa que va por delante) y `acabados.py`. Un dibujo nuevo se le agrega ahí, con sus medidas.
+- **Nada a medias** (Esteban, 2026-12-31). Un objeto de Tino se ve casi completo o no sale: nunca un pedazo que no se entienda. El sol y la luna se ven al lado de él, no asomados por detrás. Se revisa en cada ventana y en cada tamaño (405 D21).
 - **Una correa siempre va hacia alguna parte** (Esteban, 2026-12-31). En "¿Dónde tienes tu dinero?", la que sale del aro derecho del carriel quedaba suelta detrás de la tapa. [`correa.py`](tino/correa.py) la sigue por detrás de la tapa y de la barriga, y acorta las dos rayitas de abajo para que no la crucen. La otra, la que sale de debajo del brazo, estaba bien y no se toca. El [original](tino/tino-donde.svg) sigue como llegó: valen los [terminados](tino/finales/). Se revisa en todo dibujo que llegue, y va en el prompt.
 - **La nariz** (Esteban, 2026-12-31; para todos los Tinos, los de ahora y los que lleguen): café como su pelo, con su fosa, el labio partido y casi sin brillo. Discreta: no llama la atención ni parece pegada. La pone [`nariz.py`](tino/nariz.py), de última, sin cambiar la silueta. Descartadas: la de un solo color ("parece una mancha"), la de anillo grueso y la grande y brillante.
 - **Los cuatro terminados,** de día y de noche: [`finales/`](tino/finales/). Son los que se ponen en la app.
@@ -177,8 +178,11 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 
 **El de la libreta, en "Anota dónde está tu dinero"** (Esteban, 2026-12-31):
 
-- **El corte:** parado, el borde de las casillas pasa a 708 de sus 1129 de alto, y la libreta va por delante: una segunda capa del mismo dibujo, recortada con `polygon(76.58% 48.27%, 96.32% 47.83%, 95.26% 62.18%, 86.32% 64.30%, 68.42% 66.52%, 65.13% 64.13%)`. Acostado, a 752 y sin esa capa.
-- **El tamaño:** hasta el 88 % del ancho, sin subir del final de la frase. Acostado, hasta el 90 % de su lado.
+- **El corte:** parado, el borde de las casillas pasa a 650 de sus 1129 de alto, donde todavía no empieza el carriel (Esteban, 2026-12-31; antes, 708), y la libreta va por delante: una segunda capa del mismo dibujo, recortada con `polygon(76.58% 48.27%, 96.32% 47.83%, 95.26% 62.18%, 86.32% 64.30%, 68.42% 66.52%, 65.13% 64.13%)`. Acostado, a 875, con el carriel casi completo y sin esa capa.
+- **El tamaño:** hasta el 93 % del ancho, sin subir del final de la frase; con menos de 600 px de alto, hasta el 70 %, para que la libreta no toque la frase. Acostado, hasta el 90 % de su lado.
+- **El sol y la luna:** el paisaje va con `background-size: max(115 % del ancho, 86 % del alto)` y `background-position: 50% 100%`, medido sobre la parte de arriba completa (`.pu-llegada`, con los 34 px que siguen por detrás). Acostado, `max(100 %, 86 % del alto)`.
+- **Los lugares** bajan 8 px (5 en el pequeño), y la frase del celular pequeño, 7, para dejarle aire a la libreta.
+- **En "¿Dónde más tienes?"** Tino no se mueve: el que sube es el borde del cuadro, 58 de esas medidas, y tapa el carriel. Lo demás, igual.
 - **Sin las rayitas del habla.** La frase va en un renglón de 320 a 430 px; acostado, en dos: "Anota dónde" y "está tu dinero".
 
 **El del carriel vacío, en Inicio** (Esteban, 2026-12-31). Va tras "Lo hago después", con "¡Hola, Laura!" y "¿Dónde tienes tu dinero?". Hasta el 86 % del ancho, y el borde pasa a 820 de sus 839. Acostado no sale. Reemplaza al del billete en la oreja. **No se redibuja ni se ajusta.**

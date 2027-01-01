@@ -33,9 +33,11 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **D18. "¿Cómo te llamas?", acostado, muestra los tres documentos en un renglón** en lugar de "Leer" (Esteban, 2026-12-31): llenan el vacío y se abren de un toque. Parado sigue "Leer". [Cómo](../relevo/franjas/README.md).
 - **D19. En "¿Dónde más tienes?", lo hundido es lo que ya anotó y lo suelto es para escoger** ([cómo](../relevo/franjas/README.md), Esteban, 2026-12-31). Lo anotado va en un cuadro del color del fondo, sin líneas; los que faltan, sueltos debajo, y "Otro lugar" es uno más de ellos. Al pie, solo "Continuar". Cambia el 383 D2. Tino apoya la libreta, también acostado.
 - **D20. Primero, Tino anota; si la persona lo deja para después, se preocupa** (Esteban, 2026-12-31). La primera vez sale con la libreta y dice "Anota dónde está tu dinero". Tras "Lo hago después", en Inicio sacude el carriel vacío y pregunta "¿Dónde tienes tu dinero?". Así cada dibujo tiene su razón. El + sin cuentas ([364](364-un-lugar-antes-de-registrar.md) D1) usa la misma pantalla de la primera vez, y cambia con ella. Acostado, Inicio sigue sin Tino. [Cómo](../relevo/dibujos-de-tino.md).
+- **D21. Detrás de Tino no asoma nada a medias, ni él sale con un objeto cortado que no se entienda** (Esteban, 2026-12-31). En "Anota dónde está tu dinero" y "¿Dónde más tienes?" tapaba el sol y la luna, y abajo salía solo la tapa de su carriel. Ahora el paisaje sube para que se vean. Parado, el cuadro tapa el carriel y la libreta se apoya más; acostado, se ve casi completo. [Medidas](../relevo/dibujos-de-tino.md).
 
 ## Alternativas rechazadas
 
+- **"Toca uno para empezar", encima de los lugares:** los logos ya invitan a tocar, y en el celular pequeño le quitaba espacio a Tino.
 - **"Mi carriel está vacío", "Agrega tu primera cuenta" y "Agrega tu cuenta o tu efectivo":** la primera no decía qué hacer; las otras suenan a trámite.
 - **Todo azul:** las tarjetas se perdían con el fondo.
 - **Verde de noche o todo gris:** no eran el azul que pidió.
@@ -47,5 +49,5 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 
 ## Consecuencias
 
-- En la app: D1 y D2, desde el SW v1195. **En "¿Cómo te llamas?"**, D3, D8 a D11, D15, D16 y D18, desde el v1197 ([407](407-decir-tu-nombre-en-la-app.md)). **Lo demás de D3 a D20 está en el lienzo:** entra con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
+- En la app: D1 y D2, desde el SW v1195. **En "¿Cómo te llamas?"**, D3, D8 a D11, D15, D16 y D18, desde el v1197 ([407](407-decir-tu-nombre-en-la-app.md)). **Lo demás de D3 a D21 está en el lienzo:** entra con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
 - Un color nuevo se prueba en `portadas.test.js` sobre el azul y sobre la piedra.
