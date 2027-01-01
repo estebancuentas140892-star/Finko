@@ -1,6 +1,6 @@
 # Los lugares que se acomodan a cada celular
 
-> **Desde el 2026-12-31** la primera dice "Anota dónde está tu dinero", con la libreta, e Inicio, "¿Dónde tienes tu dinero?", con el carriel vacío (405 D20).
+> **Desde el 2026-12-31** la primera dice "Anota dónde está tu dinero", con la libreta, e Inicio, "¿Dónde tienes tu dinero?", con el carriel vacío. **Las dos ya están en la app** ([409](../../DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md) y [410](../../DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md)). Esto queda para la lista de "Otro lugar" y los que faltan por poner.
 > Lo pidió Carlos Mario el 2026-12-30, sobre "Dime dónde está tu dinero" y sobre Inicio después de "Lo hago después". **Dibujado en el lienzo, sin aprobar y sin poner en la app.** Lo programa la cuenta de Astrid, que lleva la ventana 1.
 > Se borra cuando esté en la app.
 
@@ -16,11 +16,11 @@
 | Inicio acostado: la barra cortaba a Tino (Carlos Mario) | Sin Tino, con el saludo en el centro de su lado |
 | Mucho espacio encima de "¡Mucho gusto, Laura!" (Astrid) | El saludo, a la altura de la flecha. **Cambió el 2026-12-31:** en "Anota dónde está tu dinero" baja junto a la frase ([cómo](../../DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)) |
 
-Imágenes: [los cuatro tamaños](lugares-cuatro-tamanos.webp), [Inicio en los demás celulares](inicio-otros-tamanos.webp).
+Imágenes: [los cuatro tamaños](lugares-cuatro-tamanos.webp).
 
 ## Los lugares, solo con el logo (Esteban, 2026-12-31)
 
-Escogido entre tres. Reemplaza las casillas claras. **En la app, los seis de la primera vez (409); falta en los demás.** Imagen: [la referencia](../../aprobado/la-referencia.jpg).
+Escogido entre tres. Reemplaza las casillas claras. **En la app, los seis de la primera vez (409) y los de Inicio (410); falta en los demás.** Imagen: [la referencia](../../aprobado/la-referencia.jpg).
 
 **Acostado, de día** (Esteban, 2026-12-31): entre el paisaje y el fondo crema van los 9 px de separación (405 D3), nunca una línea suelta. Parado va sin separación, con sombra suave ([cómo](../franjas/README.md)). El fondo de día (`claro.css`, PR 322) pinta el `.pu-cuadro` completo y la tapa: acostado, el cuadro va sin fondo y `var(--fondo)` pasa a su `::before`, que es la mitad curva.
 
@@ -58,9 +58,7 @@ Escogió "Más suave" entre tres franjas rectas. Reemplaza al botón verde. **En
 Los estilos son un parche sobre la rama de PR 302 (`ca3e17c2`). Se reparten en sus archivos, no se copian como archivo aparte. Tienen medidas escritas a mano: pasan a `--fk-*` donde exista la medida.
 
 1. [`donde-esta-tu-dinero.css`](donde-esta-tu-dinero.css).
-2. [`inicio-con-paisaje.css`](inicio-con-paisaje.css).
-3. **La letra que no crece:** en estas dos pantallas, los tamaños van en px o topados, no en `rem`. Se descartaron la lista y las casillas de a dos.
-4. En `modules/ui/primeros-pasos.js`, `htmlPreguntaLugares` de Inicio: `llenas: true` pasa a `false`. Después, revisar si `llenas` queda sin uso.
+2. **La letra que no crece:** en estas dos pantallas, los tamaños van en px o topados, no en `rem`. Se descartaron la lista y las casillas de a dos.
 
 ## Qué se miró
 

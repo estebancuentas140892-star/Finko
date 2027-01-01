@@ -58,6 +58,7 @@
 
 **Cambios realizados**
 
+- 2027-01-01 PI.10 (ADR 410): "¿Dónde tienes tu dinero?" en Inicio, con Tino y el carriel vacío.
 - 2027-01-01 PI.9 (ADR 409): "Anota dónde está tu dinero", con la frase en dos líneas y los lugares sin casilla.
 - 2027-01-01 PI.8 (ADR 408): "¿Cuánto tienes?" con las teclas en relieve, y el logo sin cuadro.
 - 2026-12-31 PI.7 (ADR 407): "Decir tu nombre" en franjas, con el sol y la luna.

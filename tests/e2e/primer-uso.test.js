@@ -525,7 +525,7 @@ test.describe('primer uso (ADR 271)', () => {
           const caja = (q) => ver(q).getBoundingClientRect();
           const o = ver('#onboarding');
           const teclas = [...document.querySelectorAll('.bandeja--flotante .kp > button')].map(b => b.getBoundingClientRect());
-          const [valor, cifra, t] = [caja('.pu-valor'), ver('#lugar-monto'), ver('.pu__tino > i:last-child')];
+          const [valor, cifra, t] = [caja('.pu-valor'), ver('#lugar-monto'), ver('#onboarding .pu__tino > i:last-child')];
           const libreta = getComputedStyle(t, '::before');
           const baja = parseFloat(libreta.top) + parseFloat(libreta.height) - t.getBoundingClientRect().height;
           return {

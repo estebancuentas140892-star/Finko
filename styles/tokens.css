@@ -518,6 +518,7 @@
   --fk-hoja-luz: inset 0 16px 20px -16px rgba(255, 255, 255, 0.42), 0 -10px 30px rgba(0, 0, 0, 0.42);
   /* "¿Cómo te llamas?", en el teléfono (ADR 405 y 407). */
   --fk-nom-suelo: #142f21;
+  --fk-nom-cielo: #1f2e42;
   --fk-nom-saludo: #f6cf62;
   --fk-nom-tinta: #ffffff;
   --fk-nom-rayitas: var(--fk-pz-girasol);

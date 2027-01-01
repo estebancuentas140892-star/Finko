@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2027-01-01. Última tarea cerrada: "¿Cuánto tienes?". En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2027-01-01. Última tarea cerrada: "¿Dónde tienes tu dinero?" en Inicio. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**"¿Dónde tienes tu dinero?" en Inicio, nueva - 2027-01-01**
+Tino con el carriel vacío y los lugares con su logo ([ADR 410](DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md)). SW v1202.
+
 **"Anota dónde está tu dinero", nueva - 2027-01-01**
 La frase en dos líneas y los lugares sin casilla ([ADR 409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)). SW v1200.
 
@@ -40,9 +43,6 @@ La primera ventana, en claro y oscuro ([ADR 407](DECISIONS/407-decir-tu-nombre-e
 
 **El fondo de día, crema con durazno - 2026-12-31**
 En todo el teléfono, con tarjetas de marfil ([ADR 406](DECISIONS/406-el-fondo-de-dia.md)). SW v1196.
-
-**El tema oscuro "Azul y piedra" - 2026-12-31**
-En todo el teléfono ([ADR 405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). SW v1195.
 
 ---
 

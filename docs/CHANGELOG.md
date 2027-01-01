@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2027-01)
 
+### feat(primera-impresion): PI.10, "¿Dónde tienes tu dinero?" en Inicio, nueva · 2027-01-01
+
+SW v1202. [ADR 410](DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `styles/carriel.css`: el paisaje, Tino con el carriel vacío y los seis lugares con su logo. En un celular bajito, la pregunta baja al cuadro; acostado, dos mitades sin Tino.
+- La franja de la hora va del color del cielo, acá y en la primera vez: había quedado verde.
+- `ui/lugares.js`: `htmlLugaresDeInicio()`. La pregunta que sale al registrar sin cuentas sigue como estaba.
+- Salieron los estilos viejos de esta ventana y dos piezas de las calculadoras que nadie usaba.
+
 ### fix(primera-impresion): el triángulo de los avisos salía gris · 2027-01-01
 
 SW v1201. En "¿Cuánto tienes?", "Escribe cómo lo llamas", "¿Son $50 o $50.000?" y "Es un valor muy alto" usaban el triángulo de líneas, que se veía gris. Ahora llevan el naranja con sombrero, como "¿Cómo te llamas?" ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D8).

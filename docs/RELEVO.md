@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | "Decir tu nombre" (407), "¿Cuánto tienes?" (408), "Anota dónde está tu dinero" (409), el tema oscuro y el fondo de día |
+| **Publicado** | "Decir tu nombre" (407), "¿Cuánto tienes?" (408), "Anota dónde está tu dinero" (409), "¿Dónde tienes tu dinero?" en Inicio (410), el tema oscuro y el fondo de día |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados propios suman para la renta |
 

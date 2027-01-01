@@ -168,3 +168,29 @@ for (const [con, extra] of [['una cuenta', { cuentas: [cuenta()] }], ['una tarje
     await expect(mano(page)).toHaveCount(1);
   });
 }
+
+for (const nivel of NIVELES) {
+  test(`${nivel}: Inicio pregunta dónde está el dinero, aguanta toques al azar y se va al anotar un lugar (ADR 410)`, async ({ page }) => {
+    const errores = [];
+    page.on('pageerror', e => errores.push(e.message));
+    await abrir(page, { config: { nivel } });
+    const ventana = page.locator('#hero-lugares');
+    await expect(ventana.locator('.pu-globo')).toHaveText('¡Hola, Laura!');
+    await expect(ventana.locator('.pu-sitio')).toHaveCount(6);
+    for (const [x, y] of [[30, 130], [200, 300], [196, 420], [380, 500], [196, 745]]) { await page.mouse.click(x, y); await page.mouse.click(x, y); }
+    await page.keyboard.press('Escape');
+    await page.goto('/#dash');
+    await page.reload();
+    await ventana.locator('.pu-sitio').nth(1).dblclick();
+    await expect(onb(page)).toHaveCount(1);
+    await page.goBack();
+    await page.reload();
+    await ventana.locator('[data-lugar="nequi"]').click();
+    await page.fill('#lugar-monto', '0');
+    await seguir(page);
+    await expect(onb(page)).toHaveCount(0);
+    await expect(ventana).toBeHidden();
+    expect((await guardado(page)).cuentas).toEqual([['Nequi', 0]]);
+    expect(errores).toEqual([]);
+  });
+}

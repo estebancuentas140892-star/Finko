@@ -9,6 +9,9 @@
 .light-theme #hero-lugares { --tino-cuerpo: url("../assets/tino/tino-donde-dia.webp"); --tino-mano: url("../assets/tino/tino-donde-f-dia.webp"); }
 
 @media (max-width: 1023px) {
+  /* La franja de la hora, del color del cielo: acá y en la primera vez (ADR 342). */
+  body:not(.kid) :is(#sec-dash[data-llegada="lugares"], #onboarding:has(.pu--paisaje)) { --franja: var(--fk-nom-cielo); }
+
   /* El logo y la inicial van encima del paisaje. */
   body:not(.kid) #sec-dash[data-llegada="lugares"].active { padding: 0; }
   body:not(.kid) #sec-dash[data-llegada="lugares"] :is(.bento--dash, .hero-inicio) { margin: 0; padding: 0; }
