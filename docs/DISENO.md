@@ -67,7 +67,7 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 **Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). Un dibujo puede tener otro color de noche.
 
-**En común** ([301](DECISIONS/301-el-estilo-nuevo.md)): Onest ([factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), [barra](DECISIONS/318-la-barra-con-los-iconos-llenos.md) verde noche y lo que significa cada color.
+**En común** ([301](DECISIONS/301-el-estilo-nuevo.md)): Onest ([factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), [barra](relevo/barra-de-abajo/README.md) de arena y lo que significa cada color.
 
 - **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo: su línea dorada sube a los lados; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
 - **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre.

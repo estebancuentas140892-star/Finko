@@ -23,14 +23,15 @@
 
 - **Estado:** en la app
 - **Aprobado:**
-  - 2026-12-29. [62 íconos](aprobado/iconos.jpg), en la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). Casillas en cuadrícula, con [curvas y puntas](aprobado/forma-de-casillas.jpg) ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); falta en la app.
+  - 2026-12-29. [62 íconos](aprobado/iconos.jpg), en la app (396). Casillas, con [curvas y puntas](aprobado/forma-de-casillas.jpg) ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); falta en la app.
+  - 2027-01-01. [Barra de abajo](aprobado/barra-de-abajo.jpg): arena de día, azul de noche, + dorado y lo abierto en verde ([cómo](relevo/barra-de-abajo/README.md)). Falta su visto.
   - Principiante: consejos. Intermedio: otra moneda. Avanzado: estadísticas e inversión.
-  - 2026-12-29. Volver, arriba a la izquierda, solo en ventanas y formularios; cerrar, a la derecha ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
+  - 2026-12-29. Volver, arriba a la izquierda, solo en ventanas y formularios; cerrar, a la derecha (385).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
   - El teclado hace cuentas (387), sin el de letras. 2026-12-31: [teclas en relieve](relevo/dime-cuanto-hay/README.md); faltan fuera de "¿Cuánto tienes?".
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
-  - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). Claro, [crema con durazno](DECISIONS/406-el-fondo-de-dia.md), en la app
+  - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación (405). Claro, crema con durazno (406), en la app
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). Hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una a la vez
 
