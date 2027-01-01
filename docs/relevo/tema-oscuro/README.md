@@ -9,7 +9,7 @@
 
 | PR | Qué | De dónde |
 |---|---|---|
-| 309, primera vez | letra, "Lo hago después", los lugares en Inicio y acostado | [`primera-impresion.css`](primera-impresion.css). La frase es "¿Dónde tienes tu dinero?" (`_PREGUNTA`, en `lugares.js`) |
+| 309, primera vez | letra, "Lo hago después", los lugares en Inicio y acostado | [`primera-impresion.css`](primera-impresion.css). La frase es "Anota dónde está tu dinero" (`_PREGUNTA`, en `lugares.js`), y en Inicio, "¿Dónde tienes tu dinero?" (405 D20) |
 | 308, teclado | sin separación ni línea dorada: [borde con sombra](../franjas/README.md) | la tabla de abajo |
 | 281, Registrar | [borde con sombra](../franjas/README.md) en vez de la línea dorada, y piedra de noche | [`registrar-dia.css`](registrar-dia.css) y [`registrar-noche.css`](registrar-noche.css), sobre `factura-al-final/muestra.html` |
 

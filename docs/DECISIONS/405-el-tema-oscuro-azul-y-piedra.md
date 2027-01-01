@@ -16,7 +16,7 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
   - **Parado,** sin espacio: el paisaje sigue por detrás y lo de abajo empieza curvo encima, 28 px, con una **sombra suave** que marca su borde. Las esquinas, de un solo color. Escogió "Suave" entre tres.
   - **Acostado,** 9 px entre las dos mitades: verde `#8cc08f` de día y petróleo `#1f6b6e` de noche, lisos, sin sombra.
   - Nunca línea dorada, filo claro ni resplandor. Vale para la primera vez, Inicio, Registrar y el teclado. En las demás secciones, la portada conserva su línea. Reemplaza la separación de 9 px que también iba parado: "casi no se nota" y dejaba dos colores en las esquinas.
-- **D4. La pregunta manda y el saludo acompaña.** "¡Mucho gusto, Laura!" va pequeño y "¿Dónde tienes tu dinero?", grande. La misma pregunta va en Inicio.
+- **D4. La pregunta manda y el saludo acompaña.** "¡Mucho gusto, Laura!" va pequeño y la frase, grande (cuál: D20).
 - **D5. Ningún título deja una palabra suelta en un renglón,** en ningún celular ni con un nombre largo.
 - **D6. Lo que se puede dejar para después pesa menos que lo principal.** "Lo hago después" no es un botón: es una franja recta hundida al pie, de borde a borde, en el tono del fondo y sin línea arriba, solo con su sombra ([cómo](../relevo/lugares-que-se-acomodan/README.md), Esteban, 2026-12-31; reemplaza al verde suave de ese mismo día). El verde oscuro es para avanzar.
 - **D7. Acostado, las dos mitades terminan curvas arriba y abajo,** con la misma separación. Lo de la derecha lleva igual margen por los cuatro lados. Nada cruza la separación ni hay un corte recto: las franjas y los botones se recortan con la curva de su mitad (Esteban, 2026-12-31).
@@ -32,9 +32,11 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **D17. No hay caneca para quitar un lugar:** se borra el valor y se toca Volver, sin preguntar, y se puede deshacer (Esteban, 2026-12-31). Ese mismo día había escogido una caneca hundida en la esquina; con el valor abajo sobraba. Y lo que sigue se llama **"Continuar"**, no "Ver mi dinero". [Cómo](../relevo/dime-cuanto-hay/README.md).
 - **D18. "¿Cómo te llamas?", acostado, muestra los tres documentos en un renglón** en lugar de "Leer" (Esteban, 2026-12-31): llenan el vacío y se abren de un toque. Parado sigue "Leer". [Cómo](../relevo/franjas/README.md).
 - **D19. En "¿Dónde más tienes?", lo hundido es lo que ya anotó y lo suelto es para escoger** ([cómo](../relevo/franjas/README.md), Esteban, 2026-12-31). Lo anotado va en un cuadro del color del fondo, sin líneas; los que faltan, sueltos debajo, y "Otro lugar" es uno más de ellos. Al pie, solo "Continuar". Cambia el 383 D2. Tino apoya la libreta, también acostado.
+- **D20. Primero, Tino anota; si la persona lo deja para después, se preocupa** (Esteban, 2026-12-31). La primera vez sale con la libreta y dice "Anota dónde está tu dinero". Tras "Lo hago después", en Inicio sacude el carriel vacío y pregunta "¿Dónde tienes tu dinero?". Así cada dibujo tiene su razón. El + sin cuentas ([364](364-un-lugar-antes-de-registrar.md) D1) usa la misma pantalla de la primera vez, y cambia con ella. Acostado, Inicio sigue sin Tino. [Cómo](../relevo/dibujos-de-tino.md).
 
 ## Alternativas rechazadas
 
+- **"Mi carriel está vacío", "Agrega tu primera cuenta" y "Agrega tu cuenta o tu efectivo":** la primera no decía qué hacer; las otras suenan a trámite.
 - **Todo azul:** las tarjetas se perdían con el fondo.
 - **Verde de noche o todo gris:** no eran el azul que pidió.
 - **Botones ovalados en la primera vez:** no le gusta esa forma.
@@ -45,5 +47,5 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 
 ## Consecuencias
 
-- En la app: D1 y D2, desde el SW v1195. **En "¿Cómo te llamas?"**, D3, D8 a D11, D15, D16 y D18, desde el v1197 ([407](407-decir-tu-nombre-en-la-app.md)). **Lo demás de D3 a D19 está en el lienzo:** entra con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
+- En la app: D1 y D2, desde el SW v1195. **En "¿Cómo te llamas?"**, D3, D8 a D11, D15, D16 y D18, desde el v1197 ([407](407-decir-tu-nombre-en-la-app.md)). **Lo demás de D3 a D20 está en el lienzo:** entra con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
 - Un color nuevo se prueba en `portadas.test.js` sobre el azul y sobre la piedra.

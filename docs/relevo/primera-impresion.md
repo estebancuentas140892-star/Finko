@@ -8,7 +8,7 @@
 | Pantalla | Hoy | Falta |
 |---|---|---|
 | ¿Cómo te llamas? | completa en la app desde el SW v1197 (ADR 407), aprobada en claro y oscuro | que la pruebe en su celular. La letra crece con la del celular, el mensaje pegado se avisa y Tino abre sin internet |
-| ¿Dónde tienes tu dinero? | por publicar: es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app (394 D14) | nada. En Inicio sin cuentas sigue la de antes, hasta su turno |
+| Anota dónde está tu dinero (antes, "¿Dónde tienes tu dinero?") | por publicar: es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app (394 D14) | programarla, junto con [Inicio sin cuentas](../aprobado/inicio-carriel-vacio.jpg) (405 D20) |
 | ¿Cuánto tienes? | en la app como antes (ADR 390). Cambia [con teclas](dime-cuanto-hay/README.md) y [sin ellas](franjas/README.md) (Esteban, 2026-12-31), en el lienzo | programar las dos |
 | ¿Dónde más tienes? | en la app como antes. El diseño nuevo lo escogió Esteban el 2026-12-31: [cómo](franjas/README.md), en el lienzo | programarla |
 | Entra con tu familia | completa en la app (ADR 390 y 394), aprobada en claro y oscuro el 2026-12-30 | que la pruebe con dos teléfonos |
@@ -34,7 +34,7 @@
 **Otros textos que se repiten,** por decidir (Astrid, 2026-12-29: cada pregunta, una vez):
 
 - "Agregar otro lugar" y "Otro lugar" son el mismo botón. Propuesta: "Otro lugar" en los dos.
-- En Inicio sin cuentas, "Toca un lugar y dime cuánto hay" y "¿Dónde tienes tu dinero?". En el turno de Inicio.
+- En Inicio sin cuentas, queda solo "¿Dónde tienes tu dinero?" (405 D20).
 
 **Dos reglas que chocan, para escoger en el turno de Inicio:** Astrid quitó la línea dorada bajo el verde en Privacidad y términos (PR 303, 398 D9), y [DISENO](../DISENO.md) la mantiene en la portada. Se muestran las dos en el lienzo, una al lado de la otra. Mientras tanto, cada una queda como está.
 

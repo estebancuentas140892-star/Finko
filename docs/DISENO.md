@@ -63,7 +63,7 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 ## 5. Cómo se ve
 
-**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["¿Dónde tienes tu dinero?"](aprobado/la-referencia.jpg). Tino grande, paisaje, lugares solo con su logo; pocas palabras.
+**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg). Tino grande, paisaje, solo con su logo; pocas palabras.
 
 **Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). Un dibujo puede tener otro color de noche.
 
