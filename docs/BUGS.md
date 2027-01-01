@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-30 (seis abiertos: dos de anotar, uno del plan de deudas, uno del computador y dos de Mis cuentas).
+> Revisado: 2027-01-01 (el último: la barra de abajo en alto contraste).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-071`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-073`.
 
 ---
 
@@ -109,3 +109,13 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `.preg-rejilla--cuentas small`
 - Líneas    : 84
 - Secciones : Registrar
+
+### BUG-073 - En alto contraste, la barra de abajo queda transparente
+- Estado    : pendiente, se corrige con la barra nueva
+- Prioridad : media
+- Problema  : con los colores de alto contraste del celular, los botones de la barra quedan escritos encima de lo que hay detrás y no se leen.
+- Causa     : el fondo de la barra es solo un degradado, y ese modo lo quita. Arreglo: `background: Canvas` y un borde, ya en `docs/relevo/barra-de-abajo/barra.css`.
+- Archivo   : `styles/aspecto.css`
+- Función   : `.sidebar`, en el teléfono
+- Líneas    : 436-449
+- Secciones : todas
