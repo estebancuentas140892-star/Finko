@@ -47,7 +47,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ## 2. Frentes abiertos
 
-**Vamos en:** Primera impresión. Las cuatro cuentas, hasta que el usuario quede satisfecho ([METODO](METODO.md), 3). Sigue Inicio.
+**Vamos en:** Primera impresión. Las cuatro cuentas ([METODO](METODO.md), 3). Sigue Inicio.
 
 ### Cómo va todo (2026-12-31)
 
@@ -55,7 +55,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 |---|---|
 | **Publicado** | "Decir tu nombre" ([407](DECISIONS/407-decir-tu-nombre-en-la-app.md)), el tema oscuro y el fondo de día |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
-| **Falta que Esteban responda** | si los traslados entre cuentas propias suman para la renta |
+| **Falta que Esteban responda** | si los traslados propios suman para la renta |
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
@@ -63,7 +63,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
 
 ### Publicar "¿Cuánto tienes?" (cuenta de Esteban, 2026-12-31, 10:05 p. m.)
-- PR 383, rama `claude/project-thread-72r1uv`, [ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md). Programada, solo esa ventana; las demás teclas, en el PR 308. **Se espera** que escoja "Borrar" y el Tino con carriel. **Siguiente paso:** ponerlos en `styles/valor.css` y `assets/tino/`, y publicar.
+- PR 383, rama `claude/project-thread-72r1uv`, [ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md). Programada, solo esa ventana; las demás teclas, en el PR 308. **Se espera** que escoja "Borrar". **Siguiente paso:** ponerlo en `styles/valor.css` y publicar.
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.

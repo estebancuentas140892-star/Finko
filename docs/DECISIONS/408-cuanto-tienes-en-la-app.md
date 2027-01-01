@@ -37,4 +37,4 @@ El dibujo aprobado traía Nequi, Bancolombia y Otro. En la app la misma ventana 
 
 - De esta ventana se vuelve a "¿Dónde tienes tu dinero?" con el verde de antes. Se nota el cambio hasta que llegue la suya.
 - Los colores nuevos son `--fk-val-*`, en `tokens.css` y `themes.css`. Las teclas del resto de la app pueden tomarlos.
-- Tino sale con el dibujo de hoy. El que lleva carriel reemplaza los cuatro archivos `tino-escribe-*`, del mismo tamaño, sin tocar el código.
+- Tino va sin carriel: en esta pose no se alcanza a ver, y no se fuerza (Esteban, 2026-12-31).
