@@ -1,0 +1,24 @@
+/* "¿Donde mas tienes?", escogida por Esteban el 2026-12-31. Va despues de ventanas.css. Como: README.md */
+
+.z .m .ya{border-radius:28px;background:linear-gradient(#0f1b2c,#17273d);box-shadow:inset 0 6px 10px -2px rgb(0 4 12/.8),inset 0 -1px 0 rgb(150 184 226/.16),0 1px 0 rgb(150 184 226/.14);padding:10px 16px}
+.light-theme .z .m .ya{background:linear-gradient(#d3b48c,#e2c7a2);box-shadow:inset 0 6px 10px -2px rgb(74 46 13/.4),inset 0 -1px 0 rgb(255 246 226/.6),0 1px 0 rgb(255 246 226/.7)}
+.z .m.m .fila.fila{border:0!important;padding:0!important;min-height:56px}
+.z .m.va .fila.fila{min-height:min(46px,6.6vh)}
+.z .m.m .tot.tot{border:0!important;padding:6px 0 4px!important}
+.z .m.m .lgs.lgs{display:flex;flex-wrap:wrap;justify-content:center;gap:min(14px,1.6vh) 0;padding:min(18px,2vh) 0 min(18px,2vh)}
+.z .m.m .lgs.lgs>span{flex:0 0 33.33%;display:grid;grid-auto-flow:row;justify-items:center;gap:5px;font-size:min(1rem,4.1vw);font-weight:600}
+.z .m.m .lgs.lgs.o4>span{flex-basis:25%;font-size:min(.9375rem,3.75vw)}
+.z .m.m .lgs.lgs.o2>span{flex-basis:38%}
+.z .m.m .lgs.lgs svg{width:min(54px,7.4vh);height:min(54px,7.4vh)}
+.z .m.m .lgs.lgs.o1>span{flex-basis:auto;grid-auto-flow:column;align-items:center;gap:10px;min-height:44px}.z .m.m .lgs.lgs.o1 svg{width:38px;height:38px}
+.z .m.v1+.ok{height:max(76px,env(safe-area-inset-bottom))}
+.zac .z .m.m{display:flex!important;flex-direction:column;justify-content:center;padding:0!important}
+.zac .z .m.v1+.ok{height:64px}
+.zac .z .m.m .lgs.lgs{flex-wrap:nowrap;padding:14px 0 0}.zac .z .m.m .lgs.lgs>span{flex:1 1 0;font-size:min(.9375rem,2.5vw)}.zac .z .m.m .lgs.lgs svg{width:46px;height:46px}
+.zac .z .m.va .ya{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}.zac .z .m.va .tot{grid-column:1/3}.zac .z .m.va .fila.fila{min-height:38px}
+@media (max-width:340px){.z .m.m .ya{padding-inline:12px}.z .m.m .fila.fila{gap:8px}.z .m.m .fila.fila svg{width:32px;height:32px}}
+.zac .z .m.m .lgs.lgs.o1>span{flex:0 0 auto}
+@media (max-width:640px) and (orientation:landscape){.zac .z .m.m .ya{padding-inline:12px;column-gap:14px}}
+.zac .z .m.m .lgs:not(.o1)>span{flex:0 1 auto!important}.zac .z .m.m .lgs:not(.o1){justify-content:space-between!important}
+/* sin Tino (cinco lugares en un celular pequeno): el paisaje baja y la pregunta queda en el cielo */
+@media (orientation:portrait){html body #onboarding#onboarding#onboarding#onboarding .pu.zsin.zsin .pu-llegada.zl.zl.zl.zl{background-position:50% calc(100% + 138px)!important}}
