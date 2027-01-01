@@ -69,7 +69,7 @@ Ficha: [`inicio`](contexto/inicio.md), [`por-resolver`](contexto/por-resolver.md
 | La tarjeta de una cosa | Franja, valor y botones | `ui/inicio-grupos.js`, `htmlCosa()` |
 | "No se guardó el pago" | Al celular le falta espacio: el pago no quedó y se intenta otra vez | `ui/pago-sin-guardar.js`, `quedoElPago()` |
 | Quien reúne todo | Junta los avisos y repinta | `ui/atencion-hoy.js`, `renderAtencionHoy()` |
-| Recién llegado | Lo que se ve con casi nada anotado | `ui/primeros-pasos.js`, `renderPrimerosPasos()` |
+| Recién llegado | Lo que se ve con casi nada anotado. Sin cuentas: "¿Dónde tienes tu dinero?" | `ui/primeros-pasos.js`, `renderPrimerosPasos()`; `ui/lugares.js`, `htmlLugaresDeInicio()`; `carriel.css` |
 
 **Se abre desde aquí:** "Ver opciones" (`ui/inicio-plan.js`), el perfil, el nivel y el tema (`ui/hoja-perfil.js`), "Qué bueno verte" y "Ponte al día" (`ui/regreso.js`), pagar un fijo (`ui/recibo-fijo.js`) o una deuda (`ui/recibo-deuda.js`).
 

@@ -33,4 +33,4 @@ El saludo compartía fila con la flecha, la frase quedaba pegada arriba y sobrab
 ## Consecuencias
 
 - Estilos en `styles/anota.css`; el marco, en `nombre.css`, y la esquina de volver y el cielo, en `valor.css`.
-- Al tocar "Lo hago después", Inicio sigue con las casillas de antes hasta que llegue la suya (405 D20).
+- Al tocar "Lo hago después", sigue la ventana de Inicio ([410](410-donde-tienes-tu-dinero-en-inicio.md)).

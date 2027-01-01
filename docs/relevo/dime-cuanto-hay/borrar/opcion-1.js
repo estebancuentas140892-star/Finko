@@ -1,0 +1,4 @@
+(()=>{const D=document.querySelector('.pu--abierto .pu-dato'),i=D.querySelector('input'),k=document.querySelector('[data-tecla="borrar"]');k.style.setProperty('display','none','important');
+const a=document.querySelector('.kp__accion');a.classList.add('ancha');document.body.classList.add('op-a');
+if(!/[0-9]/.test(i.value))return;const b=document.createElement('button');b.type='button';b.className='quita';b.setAttribute('aria-label','Borrar el último número');
+b.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.6 7h13.2A3.2 3.2 0 0 1 28 10.200v11.600A3.200 3.200 0 0 1 24.800 25H11.600a3.200 3.200 0 0 1-2.400-1.100L3.600 17.300a2 2 0 0 1 0-2.600l5.600-6.600A3.200 3.200 0 0 1 11.600 7Z"/><path d="m14.400 12.300 7.400 7.400m0-7.400-7.400 7.400"/></svg>';D.append(b)})()

@@ -15,7 +15,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { htmlPasoNombre, htmlLeer } from '../../modules/ui/onboarding.js';
 import {
-  LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlPasoLugares, preguntaDelLugar, leerBorrador, quitarLugar, textoSuma,
+  LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlLugaresDeInicio, htmlPasoLugares, preguntaDelLugar, leerBorrador, quitarLugar, textoSuma,
 } from '../../modules/ui/lugares.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
@@ -109,6 +109,14 @@ describe('htmlPasoLugares()', () => {
     expect(d.querySelector('#lugares-titulo').textContent).toBe('Anota dónde está tu dinero');
     expect(d.querySelector('[type="submit"]')).toBeNull();
     expect(d.querySelector('[data-action="onboarding-despues"]').textContent.trim()).toBe('Lo hago después');
+  });
+
+  it('en Inicio sin cuentas, la pregunta y los seis lugares; un nombre que no cabe no va en el saludo (ADR 410)', () => {
+    const d = div(htmlLugaresDeInicio('<i>Ana</i> Ruiz'));
+    expect(d.querySelector('.pu-globo').textContent).toBe('¡Hola, <i>Ana</i>!');
+    expect(d.querySelector('#hero-lugares-titulo').textContent).toBe('¿Dónde tienes tu dinero?');
+    expect(d.querySelectorAll('.pu-sitio > .logo-suelto')).toHaveLength(6);
+    for (const nombre of ['W'.repeat(40), '', undefined]) expect(div(htmlLugaresDeInicio(nombre)).querySelector('.pu-globo').textContent).toBe('¡Hola!');
   });
 
   it('al registrar sin cuentas sigue la pregunta que dice para qué, sin "Lo hago después" (ADR 364 y 409)', () => {

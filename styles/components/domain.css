@@ -1,12 +1,10 @@
 /* ============================================================
-   FINKO - CALCULADORAS + HERRAMIENTA-INLINE + SIM-GATE + TESORERIA + GASTOS + COMPROMISOS UI
+   FINKO - CALCULADORAS + SIM-GATE + TESORERIA + GASTOS + COMPROMISOS UI
    Sub-modulo de styles/components.css
    ============================================================ */
 
 /* ════════════════════════════════════════════════════════════
    CALCULADORAS - panel con 7 calculadoras financieras CO.
-   Cada .calc-card replica el lenguaje visual de .bento__cell:
-   surface card + radius-xl + padding generoso + header destacado.
    ════════════════════════════════════════════════════════════ */
 
 .calc-panel {
@@ -15,117 +13,10 @@
   gap: var(--fk-space-4);
 }
 
-.calc-card {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-xl);
-  padding: var(--fk-space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-4);
-  transition:
-    border-color var(--fk-transition-base),
-    box-shadow var(--fk-transition-base);
-}
-
-.calc-card:focus-within {
-  border-color: var(--fk-border-default);
-  box-shadow: var(--fk-shadow-sm);
-}
-
-.calc-card__title {
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-2);
-  font-size: var(--fk-text-lg);
-  font-weight: var(--fk-font-bold);
-  color: var(--fk-text-primary);
-  line-height: var(--fk-leading-snug);
-  margin: 0;
-}
-
-/* Form */
-.calc-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-4);
-}
-
-.calc-form__fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--fk-space-3);
-}
-
-.calc-form > .btn {
-  align-self: flex-start;
-  min-width: 140px;
-}
-
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
-/* ════════════════════════════════════════════════════════════
-   HERRAMIENTA-INLINE - bloque colapsable (<details>) embebido en
-   cualquier sección de dominio. Reutiliza .calc-form y .calc-result.
-   ════════════════════════════════════════════════════════════ */
-
-.herramienta-inline {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-xl);
-  overflow: hidden;
-  margin-top: var(--fk-space-4);
-}
-
-.herramienta-inline__titulo {
-  padding: var(--fk-space-4) var(--fk-space-6);
-  font-size: var(--fk-text-base);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-primary);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-2);
-  user-select: none;
-  transition: background var(--fk-transition-base);
-}
-
-.herramienta-inline__titulo::-webkit-details-marker { display: none; }
-
-.herramienta-inline__titulo::after {
-  content: '▸';
-  margin-left: auto;
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-muted);
-  transition: transform 0.2s ease;
-}
-
-details[open] > .herramienta-inline__titulo::after {
-  transform: rotate(90deg);
-}
-
-.herramienta-inline__titulo:hover {
-  background: var(--fk-bg-hover);
-}
-
-.herramienta-inline__cuerpo {
-  padding: var(--fk-space-4) var(--fk-space-6) var(--fk-space-6);
-  border-top: 1px solid var(--fk-border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-4);
-}
-
-.herramienta-inline__desc {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-muted);
-  margin: 0;
-}
-
 
 /* ════════════════════════════════════════════════════════════
    INGRESOS-CARD - card compacta de ingresos dentro de Tesorería.

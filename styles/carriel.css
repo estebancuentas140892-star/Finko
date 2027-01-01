@@ -1,0 +1,77 @@
+/* ============================================================
+   FINKO - INICIO SIN CUENTAS: "¿DÓNDE TIENES TU DINERO?" (ADR 410)
+   Sale tras "Lo hago después", en el teléfono. Arriba, el paisaje con el saludo, la
+   pregunta y Tino, que sacude el carriel vacío; abajo, los seis lugares, solo con su
+   logo (.pu-sitios, en anota.css). La letra va en px y vw: no crece, como allá.
+   ============================================================ */
+
+#hero-lugares { --tino-cuerpo: url("../assets/tino/tino-donde-noche.webp"); --tino-mano: url("../assets/tino/tino-donde-f-noche.webp"); }
+.light-theme #hero-lugares { --tino-cuerpo: url("../assets/tino/tino-donde-dia.webp"); --tino-mano: url("../assets/tino/tino-donde-f-dia.webp"); }
+
+@media (max-width: 1023px) {
+  /* La franja de la hora, del color del cielo: acá y en la primera vez (ADR 342). */
+  body:not(.kid) :is(#sec-dash[data-llegada="lugares"], #onboarding:has(.pu--paisaje)) { --franja: var(--fk-nom-cielo); }
+
+  /* El logo y la inicial van encima del paisaje. */
+  body:not(.kid) #sec-dash[data-llegada="lugares"].active { padding: 0; }
+  body:not(.kid) #sec-dash[data-llegada="lugares"] :is(.bento--dash, .hero-inicio) { margin: 0; padding: 0; }
+  body:not(.kid) #sec-dash[data-llegada="lugares"] > .perfil-inicio { position: absolute; top: 0; right: max(14px, env(safe-area-inset-right, 0px)); left: max(14px, env(safe-area-inset-left, 0px)); z-index: 3; }
+  #sec-dash #hero-lugares { isolation: isolate; align-items: stretch; gap: 0; max-width: none; text-align: center; }
+
+  /* ── EL PAISAJE ─────────────────────────────────────────────── */
+  #hero-lugares .pu-llegada { position: relative; flex: 1 0 auto; margin: 0 0 -34px; padding: env(safe-area-inset-top, 0px) 0 34px; overflow: visible; background: var(--fk-nom-suelo) url("../assets/paisaje/sin-astro-noche.webp") 50% max(100%, 100px - 72vw) / auto max(100%, 156vw) no-repeat; color: var(--fk-nom-tinta); }
+  .light-theme #hero-lugares .pu-llegada { background-image: url("../assets/paisaje/sin-astro-dia.webp"); }
+  #hero-lugares .pu-globo { display: block; width: 100%; min-height: 0; margin-top: 73px; padding: 0; }
+  #hero-lugares .pu-globo > b { display: block; margin: 0 24px; background: none; color: var(--fk-nom-saludo); font-size: max(14px, min(20px, 5.5vw, 135vw / var(--letras))); line-height: 25px; font-weight: var(--fk-font-semibold); text-align: center; text-wrap: balance; filter: none; }
+  #hero-lugares .pu__titulo { margin: 11px 0 0; padding: 0; color: inherit; font-size: min(36px, 8.4vw); line-height: 1.14; font-weight: var(--fk-font-extrabold); letter-spacing: -0.015em; text-align: center; }
+  #hero-lugares .pu__titulo > span { display: block; white-space: nowrap; }
+
+  /* ── TINO ─────────────────────────────────────────────────────
+     El cuerpo queda detrás del cuadro; la tapa del carriel y el polvo pasan por delante. */
+  #hero-lugares .pu__tino { position: relative; display: block; flex: 1 1 0; container-type: normal; width: 100%; min-height: 0; margin-top: min(22px, 2.5vh); overflow: visible; pointer-events: none; }
+  #hero-lugares .pu__tino::after { content: none; }
+  #hero-lugares .pu__tino > i { --tino-ancho: min(390px, 86cqw, 100cqh / 1.079); position: absolute; inset: 0; container-type: size; }
+  #hero-lugares .pu__tino > i:last-child { z-index: 2; }
+  #hero-lugares .pu__tino > i::before { position: absolute; top: calc(100% - 1.079 * var(--tino-ancho)); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); aspect-ratio: 760 / 839; background: var(--tino-cuerpo) center / contain no-repeat; content: ''; }
+  #hero-lugares .pu__tino > i:last-child::before { background-image: var(--tino-mano); }
+  @container (max-height: 110px) { #hero-lugares .pu__tino > i::before { content: none; } }
+
+  /* ── LOS LUGARES ────────────────────────────────────────────── */
+  #hero-lugares .pu-cuadro { z-index: 1; margin: 0; padding: min(24px, 2.7vh) 14px calc(var(--tras-barra, 0px) + min(14px, 1.6vh)); border-radius: 28px 28px 0 0; background: var(--fondo); box-shadow: var(--fk-nom-sombra); clip-path: inset(-60px 0 0); color: var(--fk-nom-letra); }
+  #hero-lugares .pu-sitios { --logo: min(74px, 8.6vh, 19.4vw); padding: 0 max(0px, 50% - 17rem); }
+  #hero-lugares .pu-sitio { min-height: min(118px, 14.1vh); gap: min(7px, 0.8vh); font-size: min(16px, 4.1vw); }
+  #hero-lugares .pu-sitio:active { box-shadow: var(--fk-nom-apretada); }
+  #hero-lugares .pu-sitio:focus-visible { outline: 3px solid var(--fk-nom-raya); outline-offset: -4px; }
+}
+
+/* En un celular bajito la pregunta baja al cuadro, en un renglón, y el saludo queda entre el
+   logo y la inicial: Tino ocupa todo lo de arriba. */
+@media (max-height: 699px) and (max-width: 1023px) and (orientation: portrait) {
+  #hero-lugares { --letra: min(27px, 6.9vw); }
+  #hero-lugares .pu-globo { margin-top: 42px; }
+  #hero-lugares .pu-globo > b { margin: 0 66px; font-size: max(14px, min(20px, 5.2vw, 104vw / var(--letras))); line-height: 23px; }
+  #hero-lugares .pu__titulo { position: absolute; top: 100%; right: 0; left: 0; z-index: 2; margin: -16px 0 0; font-size: var(--letra); line-height: 1.2; }
+  #hero-lugares .pu__titulo > span { display: inline; }
+  #hero-lugares .pu__tino { margin-top: 10px; }
+  #hero-lugares .pu-cuadro { padding-top: calc(24px + 1.2 * var(--letra)); }
+}
+
+/* ── ACOSTADO ─────────────────────────────────────────────────────
+   Dos piezas curvas con 9 px entre las dos, y sin Tino: la barra lo cortaría. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  body:not(.kid) #sec-dash[data-llegada="lugares"] > .perfil-inicio { right: auto; box-sizing: border-box; width: calc(36vw - 28px); padding-top: 10px; }
+  body:not(.kid) #sec-dash #hero-lugares.ini-lugares { flex-direction: row; background: var(--fk-nom-separa); }
+  #hero-lugares .pu-llegada { flex: 0 0 36%; justify-content: center; margin: 0 0 var(--tras-barra, 0px); padding: 34px 0 0 env(safe-area-inset-left, 0px); border-radius: 0 28px 28px 0; overflow: hidden; background-position: 50% 100%; background-size: 140% auto; }
+  #hero-lugares .pu-globo { margin-top: 0; }
+  #hero-lugares .pu-globo > b { margin: 0 12px; font-size: max(14px, min(20px, 2.25vw, 50vw / var(--letras))); }
+  #hero-lugares .pu__titulo { margin-top: 4px; font-size: min(28px, 3.3vw); }
+  #hero-lugares .pu__tino { display: none; }
+  #hero-lugares .pu-cuadro { display: flex; flex: 1; flex-direction: column; min-width: 0; margin-left: 9px; padding: 14px 14px calc(var(--tras-barra, 0px) + 10px); border-radius: 28px 0 0; box-shadow: none; clip-path: none; }
+  #hero-lugares .pu-sitios { --logo: min(74px, 17vh); flex: 1; }
+  #hero-lugares .pu-sitio { min-height: 0; gap: 4px; padding: 4px 0; font-size: min(16px, 2.3vw); }
+}
+
+@media (forced-colors: active) {
+  #hero-lugares .pu-llegada.pu-llegada { background-image: none; }
+  #hero-lugares .pu-cuadro { border-top: 1px solid CanvasText; }
+}

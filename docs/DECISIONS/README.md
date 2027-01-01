@@ -400,3 +400,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 407 | ["Decir tu nombre", como llegó a la app](407-decir-tu-nombre-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza D4 del 399) |
 | 408 | ["¿Cuánto tienes?", como llegó a la app](408-cuanto-tienes-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza D12 del 405, la caneca del 363 y D3 del 390) |
 | 409 | ["Anota dónde está tu dinero", como llegó a la app](409-anota-donde-esta-tu-dinero-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza en ella las casillas del 324 D8) |
+| 410 | ["¿Dónde tienes tu dinero?" en Inicio, como llegó a la app](410-donde-tienes-tu-dinero-en-inicio.md) | Vigente (lleva a la app el 405 D20; reemplaza en Inicio el 324 D8 y D10 y el 348 D1) |

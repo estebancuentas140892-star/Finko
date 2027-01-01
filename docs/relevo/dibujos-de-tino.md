@@ -173,7 +173,7 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/primera-impresion-franjas.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36), con la luz suave, y uno por tema ([407](../DECISIONS/407-decir-tu-nombre-en-la-app.md)). La del niño sigue con `saluda` |
 | Anota dónde está tu dinero | Apoya la libreta en el borde de las casillas y anota (`libreta`) | **En la app** ([409](../DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md), [imagen](../aprobado/la-referencia.jpg)) |
-| Inicio, tras "Lo hago después": ¿Dónde tienes tu dinero? | Sacude el carriel vacío, boca abajo, y no cae nada: "¡ay, no, mi dinero!". Tiene la billetera en la cabeza y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/inicio-carriel-vacio.jpg)) y puesto en el lienzo. Falta en la app. [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, cómo se pone en la app |
+| Inicio, tras "Lo hago después": ¿Dónde tienes tu dinero? | Sacude el carriel vacío, boca abajo, y no cae nada: "¡ay, no, mi dinero!". Tiene la billetera en la cabeza y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/inicio-carriel-vacio.jpg)) y **en la app** ([410](../DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md)). [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, sus medidas |
 | Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **[dibujado](tino/tino-escribe.svg)** con los prompts 38 y 39 (las cejas, 2026-12-29), medido (se aleja 1 a 2 %) y **en la app** (`escribe`). `anota` no se borra: sale en otras |
 | ¿Dónde más tienes? | Anota cuánto hay (`libreta`), con cualquier cantidad de lugares. Con cinco en un celular pequeño no cabe | **En el lienzo** (Esteban, 2026-12-31). En la app de hoy, solo con uno o dos |
 
@@ -193,7 +193,8 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 - **La billetera** (Esteban, 2026-12-31): de día, suela; de noche, suela apagada, más oscura y sin brillo. Descartó la miel, que parecía de oro, y los tonos claros de noche. [`billetera.py`](tino/donde/billetera.py) saca el dibujo de día y una capa de noche, que va encima y solo en oscuro. El original no se toca.
 - **Los bigotes y las rayas que sacuden el carriel** (Esteban, 2026-12-31): de noche, los bigotes en cobre, como su pelo, y las rayas en arena suave, porque el trazo oscuro se perdía con el fondo. El polvo baja un tono. Descartó el crema: se veían blancos. Los saca el mismo archivo.
 - **La luz** (Esteban, 2026-12-31): escogió "Luz suave" entre la de hoy y una más integrada, que de noche lo dejaba opaco. De día, el contorno pasa a café y el naranja se suaviza; de noche bajan el naranja y los blancos, sin apagar los ojos. [`luz.py`](tino/donde/luz.py), después de `billetera.py`, deja los cuatro dibujos finales: atrás y adelante, de día y de noche (150 KB en total; cada tema carga solo los suyos). En el lienzo, los dos temas.
-- **Para la app** (rama del PR 309): los cuatro dibujos de `luz.py` en `assets/tino/`, y cada tema usa sus dos; `donde: { ancho: 760, alto: 839 }` en `ilustraciones.js`; en `saludo.css`, `--tino-ancho` pasa de `min(322px, 82vw, ...)` a `min(350px, 89vw, ...)`, `1.2306` a `1.0512` y el recorte de abajo a `inset(0 0 4.79%)`. Esas medidas eran para la primera ventana: en Inicio se ajustan al llevarlo.
+- **El billete y las franjas** (Esteban, 2027-01-01): de la billetera sale un billete verde hacia arriba, y la tapa del carriel lleva las franjas de la bandera. Los pone [`billete-y-franjas.py`](tino/donde/billete-y-franjas.py), sobre los de [`finales/`](tino/finales/) del commit `5044bd73`: los de hoy ya los traen.
+- **En la app:** los cuatro de `finales/`, en `assets/tino/`. Medidas y corte, en `styles/carriel.css`.
 - **Visto en claro y oscuro:** 320, 360, 393 y 430 px, acostado, bajito y con contraste alto. En 390 x 410 no sale, como manda la regla 2. Sin probar: en un celular de verdad.
 
 **Las demás ventanas** usan los de la sección 5, y se revisan con estas reglas cuando llegue su turno.
@@ -227,7 +228,8 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | Pantalla vacía o momento | Dibujo |
 |---|---|
 | Primera vez | `saluda` |
-| Inicio sin cuentas (cambia por `donde`), Día a día | `anota` |
+| Inicio sin cuentas | `donde` |
+| Día a día | `anota` |
 | Movimientos | `con-lupa` |
 | Fondo | `reserva` |
 | Reservas, Inversión, Mis cuentas, Me deben, Calendario | `frasco`, `sembrar`, `cuenta`, `compartir`, `con-calendario`: enteros, porque lo importante está en el piso |

@@ -77,6 +77,7 @@ const abrirMas = (page) => page.locator('.nav-item--registrar').click();
  * Una sección pasa acá el día en que su diseño aprobado llega a la app.
  */
 export const APROBADAS = [
+  { nombre: 'inicio-sin-cuentas', titulo: 'Inicio, sin cuentas', ruta: '#dash', listo: '#hero-lugares .pu-sitio', estado: () => estadoBase({ perfil: { nombre: 'Laura' }, cuentas: [] }), oscuro: true },
   { nombre: 'inicio-principiante', titulo: 'Inicio, Principiante', ruta: '#dash', listo: '#sec-dash.active', estado: conNivel('principiante'), entera: true },
   { nombre: 'inicio-intermedio', titulo: 'Inicio, Intermedio', ruta: '#dash', listo: '#sec-dash.active', entera: true, oscuro: true },
   { nombre: 'inicio-avanzado', titulo: 'Inicio, Avanzado', ruta: '#dash', listo: '#sec-dash.active', estado: conNivel('avanzado'), entera: true },

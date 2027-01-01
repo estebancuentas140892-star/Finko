@@ -9,7 +9,7 @@
 | Parte | De día | De noche |
 |---|---|---|
 | Lo principal ("Continuar", "Intentar otra vez") | franja recta de borde a borde, `#83c58a` a `#a9db98`, letra `#0c3a29` | `#48a07a` a `#66bb92`, letra `#08281d` |
-| Lo secundario, debajo ("Agregar otro lugar") | franja hundida, la misma de "Lo hago después" | igual |
+| Lo secundario, debajo ("Otro lugar", debajo del valor) | franja hundida, la misma de "Lo hago después" | igual |
 | Casilla para escribir | tostado, `#cda775` a `#dabb8e`; ejemplo `#54401f`, letra `#0f3d2b` | `#0c1829` a `#16263c`; ejemplo `#8fa2b5` |
 | Casilla por corregir | ámbar, `#f0c26b` a `#f6d38c` | `#4a3615` a `#5d4620` |
 
@@ -65,6 +65,6 @@ Solo dibujado, de día y de noche: 320x568, 360x640, 360x780, 393x873, 430x932, 
 ## Qué no cambia
 
 - **La ventana del valor con las teclas** va aparte: [cómo](../dime-cuanto-hay/README.md).
-- "Agregar otro lugar" y "Otro lugar" siguen con sus dos nombres, por decidir.
+- Lo que hace cada botón. El que va debajo del valor ahora dice "Otro lugar", no "Agregar otro lugar" (propuesta de Claude, falta su visto): lleva a "¿Dónde más tienes?". Ahí, "Otro lugar" abre la lista de los demás bancos.
 
 **Descartado** (Esteban): botones ovalados, la franja en verde oscuro, casillas de día claras (se perdían con el fondo) y la mano grande por fuera de la casilla o la casilla sin mano.

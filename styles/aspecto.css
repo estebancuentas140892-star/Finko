@@ -902,7 +902,7 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
      llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
      los de en medio, redondos los cuatro; toda punta redonda lleva la misma curva; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
-  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares,
+  body:not(.kid) :is(.pu, .pu-hoja) .pu-lugares,
   body:not(.kid) .para-empezar { --logo: 84px; --curva: 28px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(50% - 3px, max(5.3rem, 30%)), 1fr)); }
   /* `:where()` deja el mismo peso a todos: manda el orden, y el de a tres va después. */
   body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: var(--curva); }
@@ -1011,7 +1011,7 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
   body:not(.kid) .pu-lugar > .bank-avatar > .icon:not(.bank-avatar__glifo--logo) { height: 110%; max-height: calc(0.62 * var(--logo)); }
   /* El de Efectivo es un círculo lleno: un poco menos, y queda como los logos de al lado (ADR 356). */
   body:not(.kid) .pu-lugar[data-lugar="efectivo"] > .bank-avatar > .icon { max-height: calc(0.54 * var(--logo)); }
-  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: min(84px, 21vw); }
+  body:not(.kid) :is(.pu, .pu-hoja) .pu-lugares { --logo: min(84px, 21vw); }
   /* En un celular bajito, más bajos: caben todos sin mover la pantalla (ADR 329). */
   @media (max-height: 760px) {
     body:not(.kid) .para-empezar { --logo: 62px; }

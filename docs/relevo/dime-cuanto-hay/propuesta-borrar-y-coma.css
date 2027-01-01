@@ -1,0 +1,4 @@
+/* Borrar, como Listo; la coma, mas grande, sin mover las filas */
+html[data-teclado] body:not(.kid) .bandeja--flotante.bandeja--flotante.bandeja--flotante .kp.kp.kp.kp.kp [data-tecla="borrar"].kp__k.kp__k.kp__k{font-size:20px!important}
+html[data-teclado] body:not(.kid) .bandeja--flotante.bandeja--flotante.bandeja--flotante .kp.kp.kp.kp.kp [data-tecla=","].kp__k.kp__k.kp__k{font-size:48px!important;line-height:.4!important;padding-block:0 14px!important}
+@media (orientation:landscape){html[data-teclado] body:not(.kid) .bandeja--flotante.bandeja--flotante.bandeja--flotante .kp.kp.kp.kp.kp [data-tecla=","].kp__k.kp__k.kp__k{font-size:42px!important;padding-block:0 12px!important}}

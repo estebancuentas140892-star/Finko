@@ -525,7 +525,7 @@ test.describe('primer uso (ADR 271)', () => {
           const caja = (q) => ver(q).getBoundingClientRect();
           const o = ver('#onboarding');
           const teclas = [...document.querySelectorAll('.bandeja--flotante .kp > button')].map(b => b.getBoundingClientRect());
-          const [valor, cifra, t] = [caja('.pu-valor'), ver('#lugar-monto'), ver('.pu__tino > i:last-child')];
+          const [valor, cifra, t] = [caja('.pu-valor'), ver('#lugar-monto'), ver('#onboarding .pu__tino > i:last-child')];
           const libreta = getComputedStyle(t, '::before');
           const baja = parseFloat(libreta.top) + parseFloat(libreta.height) - t.getBoundingClientRect().height;
           return {
@@ -675,11 +675,13 @@ test.describe('primer uso (ADR 271)', () => {
   });
 
   test('las puntas de los bancos siguen su lugar, haya los que haya: los de en medio son iguales entre sí', async ({ page }) => {
-    await pasarNombre(page);
-    await onb(page).locator('[data-action="onboarding-despues"]').click();
-    await expect(page.locator('.ini-lugares .pu-lugar')).toHaveCount(6);
+    await sembrar(page, estadoBase({ perfil: { nombre: 'Laura' }, cuentas: [] }));
+    await page.goto('/');
+    // Al registrar sin cuentas: la pregunta que sigue con los cuadros de los bancos.
+    const abrir = async () => { await page.locator('.nav-item--registrar').click(); await expect(page.locator('.pu--pide .pu-lugar')).toHaveCount(6); };
+    await abrir();
     /** Cada cuadro, por sus puntas: "C" curva arriba a la izquierda, "D" a la derecha, "-" las cuatro, "U" redondo abajo; en la última fila, "I" en punta por la izquierda y "E" por la derecha. */
-    const formas = () => page.locator('.ini-lugares .pu-lugares').evaluate((caja) => {
+    const formas = () => page.locator('.pu--pide .pu-lugares').evaluate((caja) => {
       const modelo = caja.querySelector('.pu-lugar');
       return Array.from({ length: 9 }, (_, n) => {
         caja.replaceChildren(...Array.from({ length: n + 1 }, () => modelo.cloneNode(true)));
@@ -694,7 +696,7 @@ test.describe('primer uso (ADR 271)', () => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.reload();
     await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
-    await expect(page.locator('.ini-lugares .pu-lugar')).toHaveCount(6);
+    await abrir();
     expect(await formas(), 'de a dos').toEqual(['-', 'CD', 'CDU', 'CDDC', 'CD--U', 'CD--DC', 'CD----U', 'CD----DC', 'CD------U']);
   });
 
@@ -765,6 +767,12 @@ for (const tema of ['light', 'dark']) {
       await page.locator('[data-action="lugar-seguro"]').click();
       await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'empezar');
       await revisar('#panel-primeros-pasos');
+      // Lo mismo para quien lo dejó para después (ADR 410).
+      await page.evaluate(() => localStorage.removeItem('fk_v1'));
+      await page.goto('/');
+      await pasarNombre(page, 'María Fernanda de los Ángeles');
+      await page.locator('#onboarding [data-action="onboarding-despues"]').click();
+      await revisar('#hero-lugares');
     });
   });
 }
@@ -876,32 +884,23 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
   for (const [ancho, alto, letra] of [[393, 787, 100], [393, 787, 115], [393, 787, 130], [360, 640, 100], [360, 720, 115]]) {
     test(`${ancho} x ${alto}, con la letra al ${letra} %`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });
-      const seVe = async (donde) => {
-        await expect.poll(() => page.locator(`${donde} .pu__tino img`).first().evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-        // Las manos llegan al 64 % del dibujo; el globo no le pisa las orejas.
-        await expect.poll(() => page.locator(donde).evaluate((raiz) => {
-          const caja = (q) => raiz.querySelector(q).getBoundingClientRect();
-          const tino = caja('.pu__tino img');
-          return caja('.pu-cuadro').top - tino.top >= 0.64 * tino.height && tino.top >= caja('.pu-globo').bottom && tino.width >= 130;
-        }), donde).toBe(true);
-      };
-      // En el nombre va de fondo: el cuerpo llega al borde de lo de abajo y no toca la pregunta.
-      const deCerca = () => page.locator('#onboarding').evaluate((raiz) => {
+      // Va de fondo: el cuerpo llega al borde de lo de abajo y no toca las letras de arriba.
+      const deCerca = (donde = '#onboarding', pose = 'tino-balcon-', alto = 0.947) => page.locator(donde).evaluate((raiz, [pose, alto]) => {
         const caja = (q) => raiz.querySelector(q).getBoundingClientRect();
         const capa = raiz.querySelector('.pu__tino > i'), e = getComputedStyle(capa, '::before');
         const arriba = capa.getBoundingClientRect().top + parseFloat(e.top);
-        return e.backgroundImage.includes('tino-balcon-') && parseFloat(e.width) >= 0.45 * window.innerWidth && arriba >= caja('.pu__titulo').bottom && Math.abs(arriba + 0.947 * parseFloat(e.width) - caja('.pu-cuadro').top) <= 3;
-      });
+        return e.backgroundImage.includes(pose) && parseFloat(e.width) >= 0.45 * window.innerWidth && ['.pu-globo', '.pu__titulo'].every((q) => caja(q).top > caja('.pu-cuadro').top || arriba >= caja(q).bottom - 1) && Math.abs(arriba + alto * parseFloat(e.width) - caja('.pu-cuadro').top) <= 3;
+      }, [pose, alto]);
       await page.goto('/');
       await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
-      await expect.poll(deCerca).toBe(true);
+      await expect.poll(() => deCerca()).toBe(true);
       await page.locator('#onboarding-nombre').fill('Camila');
       await onb(page).locator('.pu-casilla__marca').click();
       await page.locator('#form-onboarding [type="submit"]').click();
       await expect(page.locator('#lugares-titulo')).toBeVisible();
       await page.locator('#onboarding [data-action="onboarding-despues"]').click();
       await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
-      await seVe('.ini-lugares');
+      await expect.poll(() => deCerca('#hero-lugares', 'tino-donde-', 1.079)).toBe(true);
     });
   }
 });
@@ -964,26 +963,32 @@ for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [32
 
 // Inicio sin cuentas y lo primero que se anota (ADR 359): todo cabe sobre la barra, nada
 // se desliza y al recargar mide igual.
-for (const [ancho, alto, letra] of [[393, 787, 115], [360, 640, 100], [320, 568, 100]]) {
+for (const [ancho, alto, letra] of [[393, 787, 130], [360, 640, 100], [320, 568, 100], [780, 360, 100], [568, 320, 100]]) {
   test(`Inicio sin cuentas queda fijo y completo sobre la barra, ${ancho} x ${alto}`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: alto });
     await page.addInitScript((l) => document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = `${l * 0.16}px`; }), letra);
-    await pasarNombre(page);
+    await pasarNombre(page, 'Bartolomeoignacio');
     await page.locator('#onboarding [data-action="onboarding-despues"]').click();
     const medir = async () => {
-      await expect(page.locator('.ini-lugares .pu-lugar').last()).toBeVisible();
+      await expect(page.locator('.ini-lugares .pu-sitio')).toHaveCount(6);
       return page.evaluate(() => {
         const s = document.getElementById('sec-dash'), caja = (q) => document.querySelector(q).getBoundingClientRect();
         return {
           desliza: Math.max(s.scrollHeight - s.clientHeight, document.documentElement.scrollHeight - window.innerHeight),
-          aire: caja('.sidebar').top - caja('.ini-lugares .pu-lugar:last-child').bottom,
+          aire: caja('.sidebar').top - caja('.ini-lugares .pu-sitio:last-child').bottom,
           sinFranja: caja('.ini-lugares .pu-cuadro').bottom > caja('.sidebar').top,
           tino: Math.round(caja('.ini-lugares .pu__tino').height),
+          // Nada cortado: el saludo no toca el logo ni la inicial, y cada nombre cabe en su sitio.
+          libre: (() => {
+            const r = document.createRange(); r.selectNodeContents(document.querySelector('.ini-lugares .pu-globo > b'));
+            const t = r.getBoundingClientRect(), pisa = (q) => { const c = caja(q); return t.left < c.right && t.right > c.left && t.top < c.bottom && t.bottom > c.top; };
+            return !pisa('.perfil-inicio__marca') && !pisa('.perfil-inicio__avatar-btn') && [...document.querySelectorAll('.ini-lugares .pu-sitio')].every((s) => s.scrollWidth <= s.clientWidth && s.getBoundingClientRect().height >= 44);
+          })(),
         };
       });
     };
     const primera = await medir();
-    expect(primera).toMatchObject({ desliza: 0, sinFranja: true });
+    expect(primera).toMatchObject({ desliza: 0, sinFranja: true, libre: true });
     expect(primera.aire).toBeGreaterThanOrEqual(8);
     for (let i = 0; i < 3; i++) { await page.reload(); expect(await medir()).toEqual(primera); }
 

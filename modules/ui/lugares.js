@@ -283,19 +283,19 @@ export const largoDelSaludo = (nombre) => {
 };
 
 /**
- * La pregunta, igual al registrar sin cuentas y en Inicio: Tino, con la
- * libreta, y debajo un cuadro con los lugares.
- * @param {{ nombre?: string, pedido?: Pedido|null, arriba?: string, clase?: string, id?: string }} [d]
+ * La pregunta al registrar sin cuentas: Tino, con la libreta, y debajo un
+ * cuadro con los lugares.
+ * @param {{ nombre: string, pedido: Pedido, arriba: string }} d
  */
-export function htmlPreguntaLugares({ nombre = '', pedido = null, arriba = '', clase = '', id = 'lugares-titulo' } = {}) {
+function _htmlPide({ nombre, pedido, arriba }) {
   return `
-      <div class="pu-llegada${clase}">
+      <div class="pu-llegada">
         ${arriba}
-        <p class="pu-globo">${pedido ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre)}">${saludo(nombre)}</b>`}<span>${pedido?.dice ?? 'Toca un lugar y dime cuánto hay.'}</span></p>
+        <p class="pu-globo">${_htmlTitulo(pedido.titulo, nombre)}<span>${pedido.dice}</span></p>
         ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
-        <h2 class="pu__titulo" id="${id}" tabindex="-1">¿Dónde tienes tu dinero?</h2>
+        <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1">¿Dónde tienes tu dinero?</h2>
         ${htmlTejasLugares()}
       </div>`;
 }
@@ -303,6 +303,23 @@ export function htmlPreguntaLugares({ nombre = '', pedido = null, arriba = '', c
 /** Un lugar sin casilla: su logo y, debajo, su nombre (ADR 409). */
 const _htmlSitio = ({ id, nombre, banco }) =>
   `<button type="button" class="pu-sitio" ${id === 'otro' ? 'data-action="lugar-otros"' : `data-action="lugar-abrir" data-lugar="${id}"`}>${logoSuelto(banco)}<span>${nombre}</span></button>`;
+
+/**
+ * La misma pregunta en Inicio, para quien la dejó para después (ADR 410): Tino
+ * sacude el carriel vacío y la billetera la tiene en la cabeza.
+ * Un nombre muy largo no cabe en el saludo: va sin él.
+ */
+export function htmlLugaresDeInicio(nombre = '') {
+  const primero = (nombre ?? '').trim().split(/\s+/)[0];
+  const saluda = primero.length > 20 ? saludo('') : saludo(primero);
+  return `
+      <div class="pu-llegada">
+        <p class="pu-globo"><b style="--letras:${primero.length > 20 ? 6 : primero.length + 8}">${saluda}</b></p>
+        <h2 class="pu__titulo" id="hero-lugares-titulo" tabindex="-1"><span>¿Dónde tienes</span> <span>tu dinero?</span></h2>
+        <span class="pu__tino" data-pose="donde" aria-hidden="true"><i></i><i></i></span>
+      </div>
+      <div class="pu-cuadro"><div class="pu-sitios">${LUGARES.map(_htmlSitio).join('')}</div></div>`;
+}
 
 /** La primera vez, sin nada anotado (ADR 409): la frase en dos renglones, Tino y los seis lugares. */
 const _htmlAnota = (nombre, atras) => `<form class="pu pu--nombre pu--lugares pu--anota pu--paisaje" id="form-lugares" novalidate>
@@ -400,7 +417,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
   if (!b.lugares.length) {
     // Al registrar, sin un lugar no se sigue: solo se vuelve, y la frase dice para qué se pide (ADR 364).
     return `
-    ${pedido ? `<form class="pu pu--nombre pu--lugares pu--pide" id="form-lugares" novalidate>${htmlPreguntaLugares({ nombre, pedido, arriba: atras })}
+    ${pedido ? `<form class="pu pu--nombre pu--lugares pu--pide" id="form-lugares" novalidate>${_htmlPide({ nombre, pedido, arriba: atras })}
     </form>` : _htmlAnota(nombre, atras)}
     <div id="onboarding-hoja"></div>`;
   }
