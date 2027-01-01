@@ -69,8 +69,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
 
+### El texto de arriba en "Anota dónde está tu dinero" (Esteban)
+- Rama `claude/project-thread-5gucx5`. **Se espera** que escoja [una](relevo/anota-donde/README.md).
+
 ### Lo publicado (cuenta de Carlos Mario)
-- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales.
+- **Se espera:** responsable y correo de los textos legales.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
 - En la app: salario y auxilio (PR 242).
