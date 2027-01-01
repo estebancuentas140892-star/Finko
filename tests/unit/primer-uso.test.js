@@ -104,9 +104,18 @@ describe('el borrador de los lugares (D3)', () => {
 describe('htmlPasoLugares()', () => {
   it('al empezar ofrece los seis lugares y la salida, sin botón principal', () => {
     const d = div(htmlPasoLugares(VACIO));
-    expect([...d.querySelectorAll('.pu-lugar')].map(b => b.textContent.trim())).toEqual(LUGARES.map(l => l.nombre));
+    expect([...d.querySelectorAll('.pu-sitio')].map(b => b.textContent.trim())).toEqual(LUGARES.map(l => l.nombre));
+    expect(d.querySelectorAll('.pu-sitio > .logo-suelto')).toHaveLength(6);
+    expect(d.querySelector('#lugares-titulo').textContent).toBe('Anota dónde está tu dinero');
     expect(d.querySelector('[type="submit"]')).toBeNull();
-    expect(d.querySelector('[data-action="onboarding-despues"]').textContent).toBe('Lo hago después');
+    expect(d.querySelector('[data-action="onboarding-despues"]').textContent.trim()).toBe('Lo hago después');
+  });
+
+  it('al registrar sin cuentas sigue la pregunta que dice para qué, sin "Lo hago después" (ADR 364 y 409)', () => {
+    const d = div(htmlPasoLugares(VACIO, { nombre: 'Ana', pedido: { titulo: 'Ya casi', dice: 'Dime de dónde salió', boton: 'Listo', volver: 'Volver' } }));
+    expect(d.querySelector('.pu-globo span').textContent).toBe('Dime de dónde salió');
+    expect(d.querySelectorAll('.pu--pide .pu-lugar')).toHaveLength(6);
+    expect(d.querySelector('.pu-despues')).toBeNull();
   });
 
   it('el abierto va solo y suma con el listo, que se cambia al volver a la lista (ADR 363)', () => {

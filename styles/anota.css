@@ -23,7 +23,7 @@
 
 @media (max-width: 1023px) {
   /* El aviso de "Quitaste Nequi" baja sobre la frase: mientras dura, no se ven a medias. */
-  body:has(> .fk-toast) #form-lugares.pu--anota :is(.pu-globo, .pu__titulo) { opacity: 0; }
+  #onboarding[data-avisa] #form-lugares.pu--anota :is(.pu-globo, .pu__titulo) { opacity: 0; }
   #form-lugares.pu--anota .pu-globo { margin-top: calc(67px + env(safe-area-inset-top, 0px)); }
   #form-lugares.pu--anota .pu-globo > b { height: auto; margin: 0 24px; font-size: min(20px, 5.5vw); line-height: 25px; }
   #form-lugares.pu--anota .pu__titulo { margin-top: 5px; padding: 0; font-size: min(36px, 8.4vw); line-height: 1.14; font-weight: var(--fk-font-extrabold); }
@@ -54,6 +54,7 @@
    y Tino ocupa todo lo de arriba. */
 @media (max-height: 699px) and (max-width: 1023px) and (orientation: portrait) {
   #form-lugares.pu--anota { --letra: min(27px, 6.9vw); }
+  #onboarding[data-avisa] #form-lugares.pu--anota :is(.pu-globo, .pu__titulo) { opacity: 1; }
   #form-lugares.pu--anota :is(.pu-globo, .pu__titulo) { position: absolute; top: 100%; right: 0; left: 0; z-index: 2; width: auto; margin: -20px 0 0; }
   #form-lugares.pu--anota .pu-globo > b { font-size: min(20px, 5.2vw); line-height: 23px; }
   #form-lugares.pu--anota .pu__titulo { margin-top: 6px; font-size: var(--letra); line-height: 1.2; }
@@ -92,6 +93,6 @@
 }
 
 @media (forced-colors: active) {
-  #form-lugares.pu--anota :is(.pu-globo, .pu__titulo) { background: Canvas; }
+  #form-lugares.pu--anota.pu--anota > .pu-llegada.pu-llegada.pu-llegada { background-image: none; }
   #form-lugares.pu--anota .pu-despues { border-top: 1px solid CanvasText; }
 }

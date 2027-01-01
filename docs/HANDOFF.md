@@ -29,6 +29,9 @@
 
 ## 2. Últimas 5 tareas cerradas
 
+**"Anota dónde está tu dinero", nueva - 2027-01-01**
+La frase en dos líneas y los lugares sin casilla ([ADR 409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)). SW v1200.
+
 **"¿Cuánto tienes?", nueva - 2027-01-01**
 El valor y las teclas en una sola pieza ([ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md)). SW v1199.
 
@@ -40,9 +43,6 @@ En todo el teléfono, con tarjetas de marfil ([ADR 406](DECISIONS/406-el-fondo-d
 
 **El tema oscuro "Azul y piedra" - 2026-12-31**
 En todo el teléfono ([ADR 405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). SW v1195.
-
-**El tope de renta desde 2027 - 2026-12-30**
-Ingresos de 1.040 UVT ([ADR 404](DECISIONS/404-el-tope-de-renta-desde-2027.md)). SW v1194.
 
 ---
 

@@ -529,7 +529,11 @@ function _tocarLugar(id) {
 
 /** Quitar un lugar se deshace (ADR 385 D3). */
 function _ofrecerDeshacer(l) {
+  // Mientras dura, el saludo y la frase que quedan debajo no se ven a medias (ADR 409 D8).
+  const avisa = (si) => _overlay()?.toggleAttribute('data-avisa', si);
+  avisa(true);
   mostrarToast({
+    alCerrar: () => avisa(false),
     titulo: `Quitaste ${nombreDelLugar(l)}`, lugar: { banco: bancoDelLugar(l) }, detalle: `Tenía ${f(l.monto)}`,
     accion: { texto: 'Deshacer', alTocar: () => {
       const b = _borrador();

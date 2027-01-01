@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | "Decir tu nombre" (407), "¿Cuánto tienes?" (408), el tema oscuro y el fondo de día |
+| **Publicado** | "Decir tu nombre" (407), "¿Cuánto tienes?" (408), "Anota dónde está tu dinero" (409), el tema oscuro y el fondo de día |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados propios suman para la renta |
 
@@ -64,13 +64,10 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
-- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): queda `valor.css` de `main`; la lista cambia: [franjas](relevo/franjas/README.md).
+- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; la lista cambia: [franjas](relevo/franjas/README.md).
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
-
-### El texto de arriba en "Anota dónde está tu dinero" (Esteban)
-- PR 388: [dos líneas](relevo/anota-donde/README.md), ya en el lienzo. **Se espera** su visto.
 
 ### Lo publicado (cuenta de Carlos Mario)
 - **Se espera:** responsable y correo de los textos legales.

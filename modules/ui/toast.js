@@ -62,6 +62,7 @@ let _cederLugar = null;
  *   enlace?:  { texto: string, metal?: string, alTocar: () => void }|null,
  *   cede?:    boolean,
  *   escena?:  string,
+ *   alCerrar?: () => void,
  * }} opciones - `detalle`: con una lista, cada dato va en su línea. Una frase
  *   sola pierde el punto final (regla del 2026-12-24, docs/DISENO.md). `cifras`:
  *   cómo quedó cada lugar, con su logo (HTML ya seguro), qué es y cuánto (ADR 349). `tino`: una pose de Tino (ADR 127 D9) en lugar del ícono.
@@ -71,9 +72,10 @@ let _cederLugar = null;
  *   lado de la acción ("Me cobraron más", ADR 283 y 301). `cede`: se va
  *   apenas llega otro ("Queda para después" no puede tapar "Pagaste la luz").
  *   `escena`: HTML ya seguro que muestra lo que pasó, encima de las cifras (ADR 368).
+ *   `alCerrar`: al irse, por su tiempo o con la X (ADR 409 D8).
  */
-export function mostrarToast({ titulo, detalle = '', cifras = [], tono = 'ok', icono, tino, lugar = null, accion = null, enlace = null, cede = false, escena = '' }) {
-  _cola.push({ titulo, detalle, cifras, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, lugar, accion, enlace, cede, escena });
+export function mostrarToast({ titulo, detalle = '', cifras = [], tono = 'ok', icono, tino, lugar = null, accion = null, enlace = null, cede = false, escena = '', alCerrar = null }) {
+  _cola.push({ titulo, detalle, cifras, tono, icono: icono ?? _ICONO_POR_TONO[tono], tino, lugar, accion, enlace, cede, escena, alCerrar });
   if (_activo) _cederLugar?.();
   else _siguiente();
 }
@@ -92,7 +94,7 @@ const _sinPuntoSiEsUnDato = (t) => (/[.?!] /.test(t) ? t : t.replace(/\.$/, ''))
 const _htmlCifra = ({ logo, texto, valor, debe = false }) => `<div class="fk-toast__cifra cifra-pieza${debe ? ' cifra-pieza--debe' : ''}">${logo}<p><span>${_esc(texto)}</span> <b>${_esc(valor)}</b></p></div>`;
 const _htmlBoton = (clase, { texto, metal }) => `<button type="button" class="fk-toast__${clase}"${metal ? ` data-metal="${metal}"` : ''}>${texto === 'Deshacer' ? icon('refresh') : ''}${_esc(texto)}</button>`;
 
-function _crear({ titulo, detalle, cifras, tono, icono, tino, lugar: cuenta, accion, enlace, cede, escena }) {
+function _crear({ titulo, detalle, cifras, tono, icono, tino, lugar: cuenta, accion, enlace, cede, escena, alCerrar }) {
   // Un "Otro lugar" sin dibujo propio no tiene logo que mostrar: va en verde, con su chulo.
   const lugar = !tino && cuenta && (cuenta.banco !== 'Otro' || cuenta.icono) ? cuenta : null;
   const toast = document.createElement('div');
@@ -134,6 +136,7 @@ function _crear({ titulo, detalle, cifras, tono, icono, tino, lugar: cuenta, acc
     cerrado = true;
     _cederLugar = null;
     toast.classList.add('fade');
+    alCerrar?.();
     const onFin = () => {
       if (removido) return; // animationend + fallback no deben avanzar la cola 2 veces
       removido = true;
