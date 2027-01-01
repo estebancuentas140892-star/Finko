@@ -63,7 +63,7 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 
 ## 5. Cómo se ve
 
-**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg). Tino grande, paisaje, solo con su logo; pocas palabras.
+**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg). Tino acompaña, paisaje, solo con su logo; pocas palabras.
 
 **Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). Un dibujo puede tener otro color de noche.
 
@@ -72,9 +72,9 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo: su línea dorada sube a los lados; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
 - **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre.
 - **Íconos:** [una sola familia](DECISIONS/396-una-sola-familia-de-iconos.md), **siempre sueltos, nunca en un cuadro,** sin líneas negras, en el color que se lea sobre su fondo. Claro en pequeño, de Colombia y distinto. Uno nuevo, [entre varios](relevo/iconos-una-familia/README.md).
-- **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md).** El dorado nunca avisa. **Rojo,** vencido (o un logo); **naranja o ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar. **Cada apartado, lo suyo:** un color, ícono o botón no se lleva a otro si ahí significa otra cosa.
+- **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md).** El dorado nunca avisa. **Rojo,** vencido (o un logo); **naranja o ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar. **Cada apartado, lo suyo:** nada se lleva a otro si ahí significa otra cosa.
 - **Las puntas se acomodan al lugar:** juntas, redondas afuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia.** Sola, redonda; con opciones, punta abajo. [En cuadrícula](DECISIONS/397-las-puntas-en-cuadricula.md): esquina, curva afuera y en la contraria; lados, dos puntas afuera; el medio, curva. En una lista, el primer ícono, como el logo; el último, espejo.
-- **Avisos:** sello solo en el grande. Una casilla se hunde al escribir y va en ámbar suave al corregir.
+- **Avisos:** sello solo en el grande. **Lo hundido es solo para escribir** (Esteban, 2026-12-31). En ámbar al corregir.
 - **Detalle,** por celular ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones:** solo, redondo; dos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; el de "¿Cómo te llamas?", deshacer; oro, el +; luz dorada, dónde estás; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** de su banco.
@@ -85,7 +85,7 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Sin línea arriba de lo de abajo** (405 D3): parado, curvo sobre el paisaje, con sombra suave; acostado, 9 px.
 - **Todo flota:** relieve, brillo, sombra; contorno, solo foco.
 - **Logos** en su metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
-- **Tino:** lo último de cada ventana. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. **Mejorar uno es mejorarlos todos:** color, cara y objetos. [Lo dibuja el usuario](relevo/dibujos-de-tino.md), no Claude.
+- **Tino:** lo último de cada ventana. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. Acompaña: la información manda. Lo que mejora en uno va en todos. [Lo dibuja el usuario](relevo/dibujos-de-tino.md), no Claude.
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
 
 ---
