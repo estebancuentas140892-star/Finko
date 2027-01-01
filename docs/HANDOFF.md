@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9310/9310 de unidad (2026-12-31, SW v1197) |
-| Tests E2E | 1.597/1.597 y 3 omitidas (SW v1197). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9309/9309 y 2 omitidas (2027-01-01, SW v1198) |
+| Tests E2E | 1.597/1.597 y 3 omitidas (SW v1198). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -30,7 +30,7 @@
 ## 2. Últimas 5 tareas cerradas
 
 **"Decir tu nombre", nueva - 2026-12-31**
-La primera ventana, en claro y oscuro ([ADR 407](DECISIONS/407-decir-tu-nombre-en-la-app.md)). SW v1197.
+La primera ventana, en claro y oscuro ([ADR 407](DECISIONS/407-decir-tu-nombre-en-la-app.md)). SW v1198.
 
 **El fondo de día, crema con durazno - 2026-12-31**
 En todo el teléfono, con tarjetas de marfil ([ADR 406](DECISIONS/406-el-fondo-de-dia.md)). SW v1196.

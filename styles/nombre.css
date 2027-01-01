@@ -103,12 +103,16 @@
 }
 
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  #form-onboarding.pu--saludo .pu-casilla--falta :not(:checked) + .pu-casilla__marca::before { animation: nom-mano 1.1s ease-in-out 0.4s 2 backwards; }
-  #form-onboarding.pu--saludo .pu-casilla--falta :not(:checked) + .pu-casilla__marca::after { animation: nom-hunde 1.1s ease-in-out 0.4s 2; }
+  #form-onboarding.pu--saludo .pu-casilla--falta :not(:checked) + .pu-casilla__marca { animation: nom-cede 1.3s ease-in-out 0.4s 2; }
+  #form-onboarding.pu--saludo .pu-casilla--falta :not(:checked) + .pu-casilla__marca::before { animation: nom-mano 1.3s ease-in-out 0.4s 2 backwards; }
+  #form-onboarding.pu--saludo .pu-casilla--falta :not(:checked) + .pu-casilla__marca::after { animation: nom-hunde 1.3s ease-in-out 0.4s 2; }
   #form-onboarding.pu--saludo .pu-nombre > textarea:focus ~ .pu-nombre__ejemplo::before { animation: nom-raya 1.1s steps(1) infinite; }
 }
-@keyframes nom-mano { 0%, 30%, 100% { transform: translate(1px, -7px); } 45%, 75% { transform: translate(1px, 2px) scale(1.05, 0.93); } }
-@keyframes nom-hunde { 45%, 75% { box-shadow: var(--fk-nom-falta-apretada); } }
+/* La mano baja, toca (38 %) y ahí se hunde la casilla; se levantan juntas. El fondo
+   se oscurece parejo: una sombra que crece hacia adentro deja la luz en un cuadro. */
+@keyframes nom-mano { 0%, 20%, 100% { transform: translate(1px, -9px); } 38%, 82% { transform: translate(1px, 0); } 50%, 70% { transform: translate(1px, 4px) scale(1.07, 0.9); } }
+@keyframes nom-hunde { 0%, 38%, 82%, 100% { box-shadow: var(--fk-nom-falta-honda); } 50%, 70% { box-shadow: var(--fk-nom-falta-apretada); } }
+@keyframes nom-cede { 0%, 38%, 82%, 100% { box-shadow: var(--fk-nom-falta-filo), inset 0 0 0 40px transparent; transform: none; } 50%, 70% { box-shadow: var(--fk-nom-falta-filo), inset 0 0 0 40px var(--fk-nom-falta-fondo); transform: scale(0.92); } }
 @keyframes nom-raya { 50% { opacity: 0; } }
 
 /* Un celular bajito no tiene dónde mostrar a Tino. */

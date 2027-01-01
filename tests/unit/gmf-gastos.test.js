@@ -2,10 +2,11 @@
  * gmf-gastos.test.js - GMF.1b (ADR 165 D4): un gasto o un pago que sale de
  * una cuenta que paga 4x1000 lo descuenta del saldo y lo guarda; editar,
  * borrar y deshacer lo devuelven; Movimientos lo cuenta. Nunca deja la cuenta
- * bajo $0. Valores de 2026. Todos los datos son inventados.
+ * bajo $0. El tope sale de la UVT del año. Todos los datos son inventados.
  */
 import { describe, it, expect, beforeEach } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
+import { TOPE_GMF_MARCADA } from '../../modules/infra/gmf.js';
 import { guardar } from '../../modules/infra/crud.js';
 import { gmfDeRetiro, aplicarPagosCompromisos } from '../../modules/infra/pago-compromiso.js';
 import { deltasPorEdicionDeGasto, planSiNoAlcanza } from '../../modules/dominio/gastos/logic.js';
@@ -50,7 +51,7 @@ describe('GMF.1b - con el estado', () => {
     guardar('cuentas', { ...PAGA, id: 'm', exenta4x1000: true, aplica4x1000: false, saldo: 30_000_000 });
     guardar('cuentas', { id: 's', nombre: 'Davivienda', banco: 'Davivienda', tipo: 'Ahorros', saldo: 1_000_000, activa: true });
     expect(gmfDeRetiro('m', 1_000_000, '2026-11-10')).toBe(0);
-    guardar('gastos', { id: 'g0', cuentaId: 'm', monto: 18_000_000, fecha: '2026-11-02', categoria: 'Hogar' });
+    guardar('gastos', { id: 'g0', cuentaId: 'm', monto: TOPE_GMF_MARCADA - 330_900, fecha: '2026-11-02', categoria: 'Hogar' });
     expect(gmfDeRetiro('m', 1_000_000, '2026-11-10')).toBe(2_676); // 669.100 sobre el tope
     expect(gmfDeRetiro('s', 100_000, '2026-11-10')).toBe(0);
   });
