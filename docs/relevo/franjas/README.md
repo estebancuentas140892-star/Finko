@@ -21,7 +21,7 @@
 
 ## "¿Dónde más tienes?" (Esteban, 2026-12-31)
 
-- **Los seis lugares no se mueven:** Nequi, Daviplata, Bancolombia, Davivienda, Efectivo y Otro lugar, tres por renglón. Sin cuadro hundido, que es solo para escribir, y sin líneas. El logo, de 80 px; 62 acostado. Con más de seis lugares, 56.
+- **Los seis lugares no se mueven:** Nequi, Daviplata, Bancolombia, Davivienda, Efectivo y Otro lugar, tres por renglón. Sin cuadro hundido, que es solo para escribir, y sin líneas. El logo, de 80 px; 62 acostado. **Del borde del cuadro al primer logo, lo mismo que en Inicio:** unos 39 px en 393 (Esteban, 2026-12-31). Con más de seis lugares, 56.
 - **Al anotar uno,** el valor en negrita reemplaza al nombre, y queda un visto con trazo de lápiz, sin círculo, en la esquina del logo: `#0a8a58` de día, `#5fe0a6` de noche, con un filo del color del fondo. Un lugar sin logo propio (cooperativa, alcancía) conserva su nombre, con el valor debajo. **Se toca para corregirlo.**
 - **"En total tienes" va debajo de los lugares,** centrado y grande, como en una suma, desde dos lugares. Si el valor es muy largo, baja la letra: nunca se corta.
 - **"Otro lugar" es uno más,** con su ícono, como en la ventana anterior. Al pie queda solo "Continuar", de 76 px o más.

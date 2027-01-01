@@ -27,3 +27,4 @@
 @media (max-height:340px){.zac .z .rej svg{width:48px!important;height:48px!important}.zac .z .rej{padding:4px 0 2px!important;gap:6px 0}.zac .z .rej .tra svg{width:26px!important;height:22px!important}}
 @media (orientation:portrait){.z .rej:first-child{padding-top:min(22px,2.6vh)!important}.z .rej.rej{gap:min(20px,2.2vh) 0;padding-bottom:min(18px,2vh)!important}.z .rej span{gap:3px}.z .m.m .tot.fin.fin{padding-bottom:min(18px,2vh)!important}}
 @media (orientation:portrait){.z .rej.mu .tra{left:calc(50% + min(12px,1.5vh))}.z .rej.mu .tra svg{width:28px!important;height:24px!important}}
+@media (orientation:portrait){.z .rej:first-child{padding-top:min(5px,.6vh)!important}}
