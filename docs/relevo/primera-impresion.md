@@ -33,7 +33,7 @@
 
 **Otros textos que se repiten,** por decidir (Astrid, 2026-12-29: cada pregunta, una vez):
 
-- "Agregar otro lugar" y "Otro lugar" son el mismo botón. Propuesta: "Otro lugar" en los dos.
+- "Agregar otro lugar" pasa a "Otro lugar", en el lienzo. Falta su visto y programarlo.
 - En Inicio sin cuentas, "Toca un lugar y dime cuánto hay" y "¿Dónde tienes tu dinero?". En el turno de Inicio.
 
 **Dos reglas que chocan, para escoger en el turno de Inicio:** Astrid quitó la línea dorada bajo el verde en Privacidad y términos (PR 303, 398 D9), y [DISENO](../DISENO.md) la mantiene en la portada. Se muestran las dos en el lienzo, una al lado de la otra. Mientras tanto, cada una queda como está.

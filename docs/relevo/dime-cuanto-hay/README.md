@@ -31,7 +31,7 @@
 - **Borrar y % se separan por el tono,** sin raya. "Borrar" es palabra, no ícono: quita el último número, y apretado, todo.
 - **Sin caneca,** con las teclas y sin ellas. Para quitar un lugar se borra el valor y se toca Volver. No se pregunta "¿Estás seguro?", porque volver a escogerlo es un toque. Si tenía un valor guardado, se dice qué se quitó y sale "Deshacer".
 - **"Listo" acepta $0** (Esteban, 2026-12-31): no tener nada es normal. No se pide escribir el 0; dice "Está bien empezar en cero". Hoy la app sí lo pide: se cambia.
-- **"Continuar"** (antes, "Ver mi dinero") **y "Agregar otro lugar"** salen al tocar "Listo".
+- **"Continuar"** (antes, "Ver mi dinero") **y "Otro lugar"** (antes, "Agregar otro lugar") salen al tocar "Listo".
 - **Si la cuenta no da** (dividir entre cero), "Listo" se apaga: queda en el tono de la franja.
 - **Celular bajito** (menos de 700 px): sin Tino. El logo va dentro del cuadro, junto al valor.
 - **Acostado:** el cuadro a la izquierda, con el logo y la pregunta adentro; las teclas a la derecha, en cuatro columnas. Los dos paneles, redondos. En el más pequeño, el logo va arriba y al centro.
