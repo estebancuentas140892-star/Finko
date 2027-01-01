@@ -62,6 +62,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md), Esteban). Cambió Borrar y %.
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
 
+### Publicar "¿Cuánto tienes?" (cuenta de Esteban, 2026-12-31, 9:45 p. m.)
+- Rama `claude/project-thread-72r1uv`, ADR 408. Aprobada en claro y oscuro. Solo esa ventana, con teclas y sin ellas. **Siguiente paso:** `styles/valor.css` y `htmlPasoLugares`. Las teclas del resto de la app siguen en el PR 308.
+
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
 - **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. Cambian el valor y la lista: [franjas](relevo/franjas/README.md) y [con teclas](relevo/dime-cuanto-hay/README.md).
