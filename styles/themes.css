@@ -129,16 +129,13 @@ body.light-theme {
   --fk-nom-franja-honda: inset 0 6px 9px -4px rgba(92, 54, 18, 0.42);
   --fk-nom-apretada: inset 0 6px 12px -2px rgba(92, 54, 18, 0.6), inset 0 0 0 40px rgba(92, 54, 18, 0.12);
   --fk-nom-volver: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.6 5.4 8.4 12l6.2 6.6' fill='none' stroke='%230f4a3b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  /* "¿Cuánto tienes?": el valor y las teclas sueltas (ADR 405 D12 y 408). */
+  /* "¿Cuánto tienes?": el valor y las teclas en relieve (ADR 408). */
   --fk-val-casilla: linear-gradient(#d3b48c, #e2c7a2);
   --fk-val-casilla-honda: inset 0 6px 10px -2px rgba(74, 46, 13, 0.4), inset 0 -1px 0 rgba(255, 246, 226, 0.6), 0 1px 0 rgba(255, 246, 226, 0.7);
-  --fk-val-numero: 0 1.5px 0 rgba(255, 255, 255, 0.7);
+  --fk-val-tecla: -4px -4px 6px rgba(255, 251, 240, 0.95), 4px 4px 7px rgba(146, 100, 44, 0.5);
+  --fk-val-tecla-honda: inset 3px 3px 6px rgba(146, 100, 44, 0.45), inset -3px -3px 5px rgba(255, 251, 240, 0.9);
   --fk-val-signo: #17694b;
   --fk-val-toque: rgba(74, 46, 13, 0.16);
-  --fk-val-borrar: linear-gradient(#cfa877, #d8b487);
-  --fk-val-borrar-hondo: inset 0 6px 9px -5px rgba(74, 46, 13, 0.42), inset -9px 0 9px -6px rgba(74, 46, 13, 0.34);
-  --fk-val-por: linear-gradient(#e3c79f, #ecd4b0);
-  --fk-val-por-hondo: inset 0 6px 9px -5px rgba(74, 46, 13, 0.42);
   --fk-val-apagado: #6b5433;
   --fk-selva: radial-gradient(70% 120% at 80% 0, #2b6657, transparent), linear-gradient(180deg, #17473b, #0c2c25);
   /* Las teclas van sobre el verde de los botones, con su luz (ADR 394 D24). */

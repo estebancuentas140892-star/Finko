@@ -16,7 +16,7 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 SW v1199. [ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
 
-- `styles/valor.css`: el valor y las teclas sueltas en una sola pieza, con Tino apoyando la libreta. Parado y acostado, en claro y oscuro.
+- `styles/valor.css`: el valor y las teclas en relieve, en una sola pieza, con Tino apoyando la libreta. Parado y acostado, en claro y oscuro.
 - La pregunta nombra el lugar. "Listo" en blanco vale $0. Sin caneca: se borra el valor y se toca Volver, con "Deshacer".
 - `infra/logo-suelto.js`: el logo sin cuadro, de la cuenta de Astrid (PR 309).
 - Salieron estilos sin uso de tres hojas, los mismos que quita su rama de limpieza.

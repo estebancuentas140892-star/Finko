@@ -58,7 +58,7 @@
 
 **Cambios realizados**
 
-- 2027-01-01 PI.8 (ADR 408): "¿Cuánto tienes?" con las teclas sueltas, y el logo sin cuadro.
+- 2027-01-01 PI.8 (ADR 408): "¿Cuánto tienes?" con las teclas en relieve, y el logo sin cuadro.
 - 2026-12-31 PI.7 (ADR 407): "Decir tu nombre" en franjas, con el sol y la luna.
 - 2026-12-31 ASP.21 (ADR 406): el fondo de día pasa de verde claro a crema con durazno, y lo blanco a marfil.
 - 2026-12-31 OSC.1 (ADR 405): el tema oscuro "Azul y piedra".

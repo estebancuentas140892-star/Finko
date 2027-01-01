@@ -81,7 +81,7 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 - **Pocas cajas,** por color. La cifra manda.
 - **Claro:** [crema con durazno, y tarjetas de marfil](DECISIONS/406-el-fondo-de-dia.md), sin gris ni negro. El papel, solo la factura.
 - **Oscuro:** [fondo azul, tarjetas piedra](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
-- **Teclas** sueltas, sin caja (405 D12).
+- **Teclas** en relieve, sin relleno (408).
 - **Sin línea arriba de lo de abajo** (405 D3): parado, curvo sobre el paisaje, con sombra suave; acostado, 9 px.
 - **Todo flota:** relieve, brillo, sombra; contorno, solo foco.
 - **Logos** en su metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.

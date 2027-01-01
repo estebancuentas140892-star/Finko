@@ -53,17 +53,17 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | "Decir tu nombre" ([407](DECISIONS/407-decir-tu-nombre-en-la-app.md)), el tema oscuro y el fondo de día |
+| **Publicado** | "Decir tu nombre" (407), el tema oscuro y el fondo de día |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados propios suman para la renta |
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
-- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md), Esteban). Cambió Borrar y %.
+- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md)). Ahora van en relieve: el código está en `valor.css` (408).
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
 
 ### Publicar "¿Cuánto tienes?" (cuenta de Esteban, 2026-12-31, 10:05 p. m.)
-- PR 383, rama `claude/project-thread-72r1uv`, [ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md). Programada, solo esa ventana; las demás teclas, en el PR 308. **Se espera** que escoja [la calculadora, como su foto](relevo/dime-cuanto-hay/calculadoras/LEEME.md); el PR 308 también. **Siguiente paso:** programarla y publicar.
+- PR 383, rama `claude/project-thread-72r1uv`, [ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md). Programada, solo esa ventana; las demás teclas, en el PR 308. **Se espera** que escoja cómo se ve Borrar. **Siguiente paso:** ponerlo, todas las pruebas y publicar.
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
