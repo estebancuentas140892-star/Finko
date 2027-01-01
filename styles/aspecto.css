@@ -961,15 +961,6 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
     body:not(.kid) .pu-otros > .pu-lugares:has(> .pu-despues:nth-child(3n + 2)) { grid-template-columns: repeat(6, 1fr); }
   }
   @media (max-height: 520px) { body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar { aspect-ratio: auto; min-height: 72px; max-height: 84px; padding-block: 4px; } body:not(.kid) .pu-otros .pu-despues { min-height: 44px; padding-block: 4px; } }
-  /* Sobre "Lo hago después", la última fila cierra en punta por fuera (ADR 385). */
-  @container not (min-width: calc(15.9rem + 12px)) {
-    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:nth-last-child(2):nth-child(2n + 3) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
-    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:last-child:nth-child(2n + 4) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
-  }
-  @container (min-width: calc(15.9rem + 12px)) {
-    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:nth-last-child(3):nth-child(3n + 4) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
-    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 6) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
-  }
   body:not(.kid) .pu-lugares > .pu-lugar { position: relative; isolation: isolate; flex-direction: column; justify-content: center; gap: 8px; min-height: 92px; padding: 10px 6px; border-radius: var(--cuadro); background: color-mix(in srgb, var(--marca-fondo), black 12%); box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
   body:not(.kid) .pu-lugares > .pu-lugar > span:last-child { position: relative; }
   /* Debajo de la lista, los que faltan miden igual entre sí. Cuatro van en una fila,

@@ -276,30 +276,49 @@ const _htmlTitulo = (titulo, nombre) => {
 };
 
 /** Cuánto ocupa el saludo, para que con el nombre siga en un renglón (ADR 348). */
-export const largoDelSaludo = (nombre, palabra = 'Hola') => {
+export const largoDelSaludo = (nombre) => {
   const primero = (nombre ?? '').trim().split(/\s+/)[0];
-  const n = palabra.length + (primero ? primero.length + 4 : 2);
+  const n = 4 + (primero ? primero.length + 4 : 2);
   return n > 21 ? 'largo' : n > 9 ? 'medio' : 'corto';
 };
 
 /**
- * La pregunta, igual en la primera vez y en Inicio sin cuentas: Tino, con la
+ * La pregunta, igual al registrar sin cuentas y en Inicio: Tino, con la
  * libreta, y debajo un cuadro con los lugares.
- * @param {{ nombre?: string, palabra?: string, pedido?: Pedido|null, arriba?: string, pie?: string, clase?: string, id?: string }} [d]
+ * @param {{ nombre?: string, pedido?: Pedido|null, arriba?: string, clase?: string, id?: string }} [d]
  */
-export function htmlPreguntaLugares({ nombre = '', palabra = 'Hola', pedido = null, arriba = '', pie = '', clase = '', id = 'lugares-titulo' } = {}) {
+export function htmlPreguntaLugares({ nombre = '', pedido = null, arriba = '', clase = '', id = 'lugares-titulo' } = {}) {
   return `
       <div class="pu-llegada${clase}">
         ${arriba}
-        <p class="pu-globo">${pedido ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, palabra)}">${saludo(nombre, palabra)}</b>`}<span>${pedido?.dice ?? 'Toca un lugar y dime cuánto hay.'}</span></p>
+        <p class="pu-globo">${pedido ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre)}">${saludo(nombre)}</b>`}<span>${pedido?.dice ?? 'Toca un lugar y dime cuánto hay.'}</span></p>
         ${htmlTinoSol('anota', { tamano: 240, clase: 'pu__tino' })}
       </div>
       <div class="pu-cuadro">
         <h2 class="pu__titulo" id="${id}" tabindex="-1">¿Dónde tienes tu dinero?</h2>
         ${htmlTejasLugares()}
-        ${pie}
       </div>`;
 }
+
+/** Un lugar sin casilla: su logo y, debajo, su nombre (ADR 409). */
+const _htmlSitio = ({ id, nombre, banco }) =>
+  `<button type="button" class="pu-sitio" ${id === 'otro' ? 'data-action="lugar-otros"' : `data-action="lugar-abrir" data-lugar="${id}"`}>${logoSuelto(banco)}<span>${nombre}</span></button>`;
+
+/** La primera vez, sin nada anotado (ADR 409): la frase en dos renglones, Tino y los seis lugares. */
+const _htmlAnota = (nombre, atras) => `<form class="pu pu--nombre pu--lugares pu--anota pu--paisaje" id="form-lugares" novalidate>
+      <div class="pu-llegada">
+        ${atras}
+        <p class="pu-globo"><b>${saludo(nombre, 'Mucho gusto')}</b></p>
+        <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1"><span>Anota dónde</span> <span>está tu dinero</span></h2>
+        <span class="pu__tino" data-pose="libreta" aria-hidden="true"><i></i><i></i></span>
+      </div>
+      <div class="pu-cuadro">
+        <div class="pu-sitios">${LUGARES.map(_htmlSitio).join('')}</div>
+        <div class="pu__salidas">
+          <button type="button" class="pu-enlace pu-despues" data-action="onboarding-despues">${icon('suelto-tinto')}<span>Lo hago después</span></button>
+        </div>
+      </div>
+    </form>`;
 
 /** La hoja de "Otro lugar": más bancos y, al final, el que se escribe. */
 export function htmlOtrosLugares(usados = []) {
@@ -378,14 +397,11 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
   const suma = textoSuma(b);
   const aria = volver === 'Volver' ? volver : `Volver a ${volver === 'Inicio' ? volver : volver[0].toLowerCase() + volver.slice(1)}`;
   const atras = `<button type="button" class="pu__volver" data-action="onboarding-volver" aria-label="${aria}">${icon('arrow-left')}<span>${volver}</span></button>`;
-  // Al registrar, sin un lugar no se sigue: solo se vuelve (ADR 364).
-  const despues = pedido ? '' : `<div class="pu__salidas">
-        <button type="button" class="pu-enlace pu-despues" data-action="onboarding-despues">Lo hago después</button>
-      </div>`;
   if (!b.lugares.length) {
+    // Al registrar, sin un lugar no se sigue: solo se vuelve, y la frase dice para qué se pide (ADR 364).
     return `
-    <form class="pu pu--nombre pu--lugares${pedido ? ' pu--pide' : ''}" id="form-lugares" novalidate>${htmlPreguntaLugares({ nombre, palabra: 'Mucho gusto', pedido, arriba: atras, pie: despues })}
-    </form>
+    ${pedido ? `<form class="pu pu--nombre pu--lugares pu--pide" id="form-lugares" novalidate>${htmlPreguntaLugares({ nombre, pedido, arriba: atras })}
+    </form>` : _htmlAnota(nombre, atras)}
     <div id="onboarding-hoja"></div>`;
   }
   const seguir = (texto) => `<button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : pedido?.boton ?? texto}</button>`;

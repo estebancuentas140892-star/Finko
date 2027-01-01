@@ -104,7 +104,7 @@ export function initOnboarding() {
 
   window.addEventListener('storage', _enOtraVentana);
   // Al girar el celular, y al llegar la letra de Finko, el nombre vuelve a buscar su tamaño.
-  const acomodar = () => _acomodarNombre(document.getElementById('onboarding-nombre'));
+  const acomodar = () => { _acomodarNombre(document.getElementById('onboarding-nombre')); _acomodarGusto(); };
   window.addEventListener('resize', acomodar);
   document.fonts?.ready.then(acomodar);
 
@@ -235,6 +235,7 @@ function _pintar(html, foco) {
   _cambioLaPantalla();
   permitirAtras();
   _acomodarNombre(cuerpo.querySelector('#onboarding-nombre'));
+  _acomodarGusto();
   const el = cuerpo.querySelector(foco);
   el?.focus({ preventScroll: el.tabIndex < 0 });
   if (el?.tabIndex < 0) _overlay().scrollTop = 0;
@@ -389,12 +390,20 @@ function _acomodarNombre(campo) {
 }
 
 /** El saludo no toca el logo ni la esquina, y un nombre no se parte: si ni pequeño cabe, saluda sin él. */
-function _acomodarSaludo(b) {
+function _acomodarSaludo(b, corto = '¡Hola!') {
   const cabe = () => b.scrollWidth <= b.clientWidth + 1 && b.scrollHeight <= b.clientHeight + 1;
   _achicar(b, 14, cabe);
   if (cabe()) return;
-  b.textContent = '¡Hola!';
+  b.textContent = corto;
   b.style.fontSize = '';
+}
+
+/** El de los lugares, igual; al girar el celular vuelve a probar con el nombre (ADR 409 D3). */
+function _acomodarGusto() {
+  const b = document.querySelector('#onboarding .pu--anota .pu-globo > b');
+  if (!b) return;
+  b.textContent = b.dataset.completo ??= b.textContent;
+  _acomodarSaludo(b, '¡Mucho gusto!');
 }
 
 /** El campo crece con el nombre, hasta cuatro renglones, y la letra baja si es largo. */

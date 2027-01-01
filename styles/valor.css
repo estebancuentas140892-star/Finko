@@ -59,17 +59,17 @@ symbol[id^="i-suelto-"] path { fill: var(--fk-logo-plata, currentColor); }
 
 @media (max-width: 1023px) {
   /* Volver, la esquina hundida, como la del sol en la primera pantalla. */
-  #form-lugares.pu--abierto .pu__volver { position: absolute; top: 0; left: 0; z-index: 3; width: calc(66px + env(safe-area-inset-left, 0px)); height: calc(59px + env(safe-area-inset-top, 0px)); margin: 0; padding: env(safe-area-inset-top, 0px) 0 0 env(safe-area-inset-left, 0px); border: 0; border-radius: 0 0 34px; background: var(--fk-nom-esquina); box-shadow: var(--fk-nom-esquina-honda); color: inherit; }
-  #form-lugares.pu--abierto .pu__volver:active { box-shadow: var(--fk-nom-apretada); filter: none; }
-  .light-theme #form-lugares.pu--abierto .pu__volver { --fk-glifo-volver: var(--fk-nom-volver); }
+  #form-lugares:is(.pu--abierto, .pu--anota) .pu__volver { position: absolute; top: 0; left: 0; z-index: 3; width: calc(66px + env(safe-area-inset-left, 0px)); height: calc(59px + env(safe-area-inset-top, 0px)); margin: 0; padding: env(safe-area-inset-top, 0px) 0 0 env(safe-area-inset-left, 0px); border: 0; border-radius: 0 0 34px; background: var(--fk-nom-esquina); box-shadow: var(--fk-nom-esquina-honda); color: inherit; }
+  #form-lugares:is(.pu--abierto, .pu--anota) .pu__volver:active { box-shadow: var(--fk-nom-apretada); filter: none; }
+  .light-theme #form-lugares:is(.pu--abierto, .pu--anota) .pu__volver { --fk-glifo-volver: var(--fk-nom-volver); }
   /* La flecha va sola en su fila; el saludo, pegado a la pregunta. */
   #form-lugares.pu--abierto .pu-globo { margin-top: clamp(40px, 5.5vh, 48px); }
   #form-lugares.pu--abierto .pu-globo > b { height: auto; margin: 0 12px; font-size: min(1.25rem, 5vw); }
   /* El paisaje crece hasta llenar, y si hay poco alto baja: las palmas nunca quedan detrás de la pregunta. */
   /* Sin sol ni luna: distraían detrás de Tino. */
-  html #form-lugares.pu--abierto > .pu-llegada.pu-llegada { background-image: url("../assets/paisaje/sin-astro-noche.webp"); background-position: 5% max(100%, 100px - 72vw); background-size: auto max(100%, 156vw); }
-  html.light-theme #form-lugares.pu--abierto > .pu-llegada.pu-llegada,
-  html .light-theme #form-lugares.pu--abierto > .pu-llegada.pu-llegada { background-image: url("../assets/paisaje/sin-astro-dia.webp"); }
+  html #form-lugares:is(.pu--abierto, .pu--anota) > .pu-llegada.pu-llegada { background-image: url("../assets/paisaje/sin-astro-noche.webp"); background-position: 5% max(100%, 100px - 72vw); background-size: auto max(100%, 156vw); }
+  html.light-theme #form-lugares:is(.pu--abierto, .pu--anota) > .pu-llegada.pu-llegada,
+  html .light-theme #form-lugares:is(.pu--abierto, .pu--anota) > .pu-llegada.pu-llegada { background-image: url("../assets/paisaje/sin-astro-dia.webp"); }
   /* En un renglón mientras quepa; un nombre largo usa dos. */
   #form-lugares.pu--abierto .pu__titulo { margin-top: 1px; font-size: min(1.75rem, 172vw / var(--letras)); }
 
@@ -142,7 +142,7 @@ symbol[id^="i-suelto-"] path { fill: var(--fk-logo-plata, currentColor); }
    Sin teclas, dos mitades, como en "¿Cómo te llamas?". Con ellas, tres piezas redondas:
    volver, el valor con su pregunta adentro y las teclas. */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
-  html #form-lugares.pu--abierto > .pu-llegada.pu-llegada { background-position: 50% 100%; background-size: cover; }
+  html #form-lugares:is(.pu--abierto, .pu--anota) > .pu-llegada.pu-llegada { background-position: 50% 100%; background-size: cover; }
   #form-lugares.pu--abierto > .pu-cuadro.pu-cuadro { justify-content: center; }
   #form-lugares.pu--abierto .pu-globo { margin-top: 0; }
   #form-lugares.pu--abierto .pu-globo > b { height: 59px; margin: 0 12px 0 66px; }
