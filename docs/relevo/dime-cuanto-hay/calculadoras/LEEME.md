@@ -1,13 +1,14 @@
-# La calculadora de "¿Cuánto tienes?": teclas levantadas
+# La calculadora de "¿Cuánto tienes?": como la foto de Esteban
 
-**Falta que Esteban escoja** (2026-12-31). Cinco órdenes con los números sueltos no le gustaron; mandó la foto de un teclado con botones en relieve y pidió probar ese estilo. Imágenes: [de día](teclas-levantadas-dia.jpg) y [de noche](teclas-levantadas-noche.jpg).
+**Falta que diga si le gusta** (2026-12-31). Ningún orden con los números sueltos lo convenció. Mandó la foto de un teclado en relieve; la primera versión, con teclas marfil, "no se parece en nada". Esta copia la foto: [imagen](como-la-foto-normal.jpg).
 
-- **Tres columnas,** cada tecla levantada, separada y de esquinas redondeadas: marfil sobre la arena de día, azul sobre el azul de noche. Al oprimirla, baja y se oscurece.
-- **Borrar,** después del 0, en cobre (corrige). Rojo no: en Finko es una alerta.
-- **"Calcular"** muestra encima los signos, el % y la coma. Comparte fila con "Listo".
-- El valor sigue hundido: lo hundido es solo para escribir.
-- El saludo, junto a la pregunta, y la flecha sola en su fila. Falta su visto para esta ventana.
+- **La tecla es del mismo color del fondo,** sin relleno. La forman una luz arriba a la izquierda y una sombra abajo a la derecha. Oprimida, se invierten.
+- Tres columnas, 60 px de alto (48 en un celular bajito), separadas 24 y 15 px, 30 px a los lados, esquinas de 11 px.
+- Números delgados de 34 px. Solo borrar lleva color, plano, con la flecha.
+- "Listo", igual a las teclas, de lado a lado y separado.
 
-**Si la escoge:** cambia el 405 D12 (teclas sueltas) y la espera el PR 308 (las teclas de toda la app, cuenta de Carlos Mario). Convendría el mismo relieve en "Continuar" y "Lo hago después": se le dijo, no se ha tocado.
+**Falta decidir, después de que le guste:** borrar en rojo (en Finko es lo vencido) y con la misma flecha de Volver; y dónde van los signos, el % y la coma.
 
-Son dibujos sobre la app del PR 383: `dibujar.mjs` (opciones 5, 6 y 7) y `hoja.mjs`, con el servidor en el 8081. No está programada.
+**Si la escoge:** cambia el 405 D12 (teclas sueltas) y la espera el PR 308. Más contraste para quien ve poco: con el ajuste de contraste del celular, no en el diseño normal.
+
+Dibujos sobre la app del PR 383: `dibujar.mjs` (opciones 8 y 10) y `hoja.mjs`, con el servidor en el 8081. No está programada.
