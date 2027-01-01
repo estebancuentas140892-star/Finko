@@ -64,7 +64,7 @@
   - 2026-12-31. "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo, sin casilla.
   - 2026-12-31. "¿Cuánto tienes?" ([imagen](aprobado/dime-cuanto-hay.jpg)): el valor junto a las teclas, Tino apoya la libreta, sin caneca, y vale $0 ([cómo](relevo/dime-cuanto-hay/README.md)). Falta en la app.
   - 2026-12-31. ["¿Dónde más tienes?"](relevo/franjas/README.md): cada lugar en su sitio; al anotarlo, un visto de lápiz y su valor. El total, abajo. Falta en la app.
-  - 2026-12-31. ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg), con la libreta; en Inicio, ["¿Dónde tienes tu dinero?"](aprobado/inicio-carriel-vacio.jpg), con el carriel vacío (405 D20). Falta en la app.
+  - 2026-12-31. ["Anota dónde está tu dinero"](relevo/anota-donde/opciones.webp), opción 1: flecha sola, y saludo y frase juntos, en [dos líneas](relevo/anota-donde/README.md); en Inicio, ["¿Dónde tienes tu dinero?"](aprobado/inicio-carriel-vacio.jpg), con el carriel vacío (405 D20). Falta en la app.
 - **Descartado:** Volver en barra, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).
 - **Falta su visto:** lo demás del lienzo, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.

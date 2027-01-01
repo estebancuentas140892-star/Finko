@@ -1,6 +1,6 @@
 # El texto de arriba en "Anota dónde está tu dinero"
 
-> Lo pidió Esteban el 2026-12-31: el texto de arriba no está bien distribuido. **Propuesta: falta que escoja.** El lienzo sigue como estaba.
+> Lo pidió Esteban el 2026-12-31: el texto de arriba no está bien distribuido. **Escogió la 1, "Dos líneas"**, ese día. Falta su visto en el lienzo y ponerla en la app.
 > Se borra cuando esté en la app.
 
 ## Qué se encontró
@@ -20,7 +20,7 @@ En todas, la flecha va sola en su fila, y el saludo y la frase forman un solo bl
 
 | Opción | Frase | Márgenes | Tino |
 |---|---|---|---|
-| **1. Dos líneas (recomendada)** | 33 px, "Anota dónde / está tu dinero" | 92 px | 8 % más pequeño |
+| **1. Dos líneas (escogida)** | 33 px, "Anota dónde / está tu dinero" | 92 px | 8 % más pequeño |
 | 2. Una línea | 26,5 px | 29 px | igual |
 | 3. A la izquierda | 32 px, dos líneas | 24 px a la izquierda | 6 % más pequeño. Cambia el ADR 400 D1 |
 
@@ -32,9 +32,24 @@ En todas, la flecha va sola en su fila, y el saludo y la frase forman un solo bl
 - El 2026-12-30 Astrid pidió subir el saludo a la altura de la flecha, porque sobraba espacio encima ([cuándo](../lugares-que-se-acomodan/README.md)). Las tres opciones lo bajan otra vez.
 - "¿Cuánto tienes?" (PR 383) y "¿Dónde más tienes?" llevan el mismo encabezado. No se tocan acá.
 
+## Las medidas de la escogida
+
+En 393x873, desde arriba. La letra y Tino crecen con el ancho.
+
+| Qué | Medida |
+|---|---|
+| Flecha | 66x58, sola en su fila |
+| Saludo | 20 px, desde y=67 |
+| Frase | 33 px, interlínea 1,14, 5 px debajo del saludo; "Anota dónde" y "está tu dinero" |
+| De la frase a Tino | 22 px |
+| Tino | `tino-libreta` (PR 335), 760x833; el borde del cuadro lo corta en 785. Ancho hasta 77,5 % |
+
+- **Menos de 700 px de alto:** saludo y frase dentro del cuadro, en una línea cada uno. En 320, 17 y 22 px; en 360, 18,5 y 25. El cuadro sube 20 y 24 px.
+- **Acostado:** el bloque empieza en y=62; en el pequeño, 60.
+
 ## Para seguir
 
-1. Con la opción escogida, ponerla en el lienzo, "Ve los lugares", en todos los tamaños y de día y de noche, con el Tino que apruebe Esteban (PR 335).
-2. Las imágenes salen de `preparar.py` y `hojas.cjs`, con las capturas del lienzo, el paisaje y el Tino del PR 335 (`libreta/hacer.py sin` y `solo-correa.py`), en `/tmp/a`.
+1. En el lienzo: `lugares/saludo-*`, `lugares/arreglo-*`, `tema/esquina-*`, `tema/mejoras-*` y los recuadros de esta ventana en `p9/cuadro3-*-1` y `p9/cuadro4-*-0`. Las imágenes las arman `lienzo.cjs` y `pegar.py`.
+2. Con su visto, programarla con el resto de la ventana 1.
 
-**Sin probar:** es una muestra armada, no la app. Falta un nombre largo, contraste alto y un celular de verdad.
+**Sin probar:** es un dibujo, no la app. Falta un nombre muy largo y un celular de verdad.

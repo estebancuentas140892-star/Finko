@@ -22,3 +22,5 @@ for t,(a,b) in S.items():
     T=Image.open(f'/tmp/li/tino-libreta-{t}.png');print(T.size,T.getbbox())
     T.save(f'tino-{t}.png')
 for t,(a,b) in S.items(): sv(panel(op(b),2180,360,780,417),f'p360m-{t}.png')
+for t,(a,b) in S.items():
+    A=op(a);sv(panel(A,823,393,873,486),f'p393c-{t}.png');A.crop((X(823),0,X(823)+X(66),X(58))).save(f'flechac-{t}.png')
