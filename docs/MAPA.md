@@ -293,12 +293,12 @@ Ficha: [`configuracion`](contexto/configuracion.md), [`niveles`](contexto/nivele
 
 | Pieza | Qué hace | Dónde |
 |---|---|---|
-| Las dos primeras pantallas | El nombre y dónde está el dinero | `ui/onboarding.js`, `ui/lugares.js`, `infra/nombre-persona.js` |
+| Las dos primeras pantallas | El nombre, dónde está el dinero y cuánto hay | `ui/onboarding.js`, `ui/lugares.js`, `infra/nombre-persona.js` |
 | Aceptar lo legal | Cada vez que cambian los términos | `ui/aceptacion-legal.js` |
 | Candado | Pide el PIN al abrir | `ui/bloqueo-acceso.js` |
 | La app del niño | Su primera vez, quién la usa y el teléfono de un adulto | `ui/onboarding-nino.js`, `ui/quien-usa.js`, `ui/telefono-adulto.js`; ficha [`nino`](contexto/nino.md) |
 
-Estilos: `primer-uso.css`, `components/nino.css`, `components/aprende.css`.
+Estilos: `primer-uso.css`, `nombre.css` (el nombre y lo que comparte con el valor), `valor.css` (cuánto hay), `components/nino.css`, `components/aprende.css`.
 
 ---
 
@@ -316,7 +316,7 @@ Estilos: `primer-uso.css`, `components/nino.css`, `components/aprende.css`.
 | decir cómo quedó un pago | `ui/cifras-del-pago.js`, `ui/barra-del-fondo.js`, `ui/cobro-moneda.js` |
 | comparar varias bolsas | `ui/comparador.js` |
 | mostrar algo según el nivel | `infra/nivel.js`, con `ve()`; en la barra, `ui/piezas.js` |
-| íconos, logos y colores | `infra/icons.js`, `infra/marcas.js`, `infra/bancos.js`, `infra/tonos.js` |
+| íconos, logos y colores | `infra/icons.js`, `infra/marcas.js`, `infra/bancos.js`, `infra/tonos.js`, `infra/logo-suelto.js` |
 | escribir un valor o una fecha | `infra/utils.js`, `f()` |
 | explicar una sección | `ui/orientacion.js`; en el computador, `ui/proposito.js` |
 | avisar versión nueva o instalar | `ui/sw-aviso.js`, `ui/novedades.js`, `ui/install-prompt.js` |

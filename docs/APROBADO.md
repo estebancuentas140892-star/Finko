@@ -3,7 +3,7 @@
 > **Qué aprobó el usuario en cada ventana, en qué va y qué sigue.**
 > Va **cuando lo dice** ([METODO](METODO.md), 6).
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), lo descartado para toda la app ([OBJETIVO](OBJETIVO.md), sección 4), quién trabaja en qué ([RELEVO](RELEVO.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 14 KB.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-01.
 
 **Cómo se lee.** El estado, en orden:
 
@@ -28,7 +28,7 @@
   - 2026-12-29. Volver, arriba a la izquierda, solo en ventanas y formularios; cerrar, a la derecha ([385](DECISIONS/385-la-primera-vez-para-todos.md)).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
-  - El teclado hace cuentas (387), sin el de letras. 2026-12-31: [teclas sueltas](aprobado/dime-cuanto-hay.jpg) (405 D12); falta en la app.
+  - El teclado hace cuentas (387), sin el de letras. 2026-12-31: [teclas en relieve](relevo/dime-cuanto-hay/README.md); faltan fuera de "¿Cuánto tienes?".
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
   - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). Claro, [crema con durazno](DECISIONS/406-el-fondo-de-dia.md), en la app
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). Hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
@@ -62,7 +62,7 @@
   - **2026-12-31. "Decir tu nombre", claro y oscuro** ([imagen](aprobado/primera-impresion-franjas.jpg)), en la app ([407](DECISIONS/407-decir-tu-nombre-en-la-app.md)).
   - 2026-12-30. El triángulo de los avisos, como la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
   - 2026-12-31. "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo, sin casilla.
-  - 2026-12-31. "¿Cuánto tienes?" ([imagen](aprobado/dime-cuanto-hay.jpg)): el valor junto a las teclas, Tino apoya la libreta, y vale $0 ([cómo](relevo/dime-cuanto-hay/README.md)). Falta en la app.
+  - 2026-12-31. "¿Cuánto tienes?", con las teclas en relieve ([imagen](aprobado/dime-cuanto-hay.jpg)), en la app ([408](DECISIONS/408-cuanto-tienes-en-la-app.md)).
   - 2026-12-31. ["¿Dónde más tienes?"](relevo/franjas/README.md): cada lugar en su sitio; al anotarlo, un visto de lápiz y su valor. El total, abajo. Falta en la app.
   - 2026-12-31. ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg), con [Tino y su correa](relevo/dibujos-de-tino.md); en Inicio, ["¿Dónde tienes tu dinero?"](aprobado/inicio-carriel-vacio.jpg), carriel vacío (405 D20). Falta en la app.
 - **Descartado:** Volver en barra, el total sobre el verde, los lugares de a dos.

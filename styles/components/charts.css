@@ -187,202 +187,6 @@ button.cmp__col {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────
-   IMPORT CSV - Modal de importación (D.2)
-   ───────────────────────────────────────────────────────────────── */
-
-/* Picker (paso 1) */
-.import-picker {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-4);
-}
-.import-intro {
-  color: var(--fk-text-secondary);
-  line-height: var(--fk-leading-relaxed);
-}
-.import-format {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-md);
-  padding: var(--fk-space-3);
-}
-.import-format__title {
-  font-weight: var(--fk-font-semibold);
-  cursor: pointer;
-  color: var(--fk-text-primary);
-}
-.import-format__body {
-  margin-top: var(--fk-space-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-2);
-  color: var(--fk-text-secondary);
-  font-size: var(--fk-text-sm);
-}
-.import-format__body code {
-  background: var(--fk-bg-surface);
-  padding: 0 var(--fk-space-1);
-  border-radius: var(--fk-radius-sm);
-  font-family: var(--fk-font-mono);
-  font-size: 0.9em;
-}
-.import-format__example {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-sm);
-  padding: var(--fk-space-2);
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-text-xs);
-  overflow-x: auto;
-  color: var(--fk-text-primary);
-  white-space: pre;
-}
-.import-format__notas {
-  margin: 0;
-  padding-left: var(--fk-space-4);
-}
-.import-file-label {
-  align-self: flex-start;
-  cursor: pointer;
-}
-
-/* Preview (paso 2) */
-.import-preview {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fk-space-3);
-}
-.import-preview--error {
-  align-items: flex-start;
-}
-.import-error {
-  background: var(--fk-danger-bg);
-  color: var(--fk-danger);
-  padding: var(--fk-space-3);
-  border-radius: var(--fk-radius-md);
-  /* ADR 122 D4 (V1): borde completo e ícono, sin filete lateral. */
-  border: 1px solid color-mix(in srgb, var(--fk-danger) 40%, transparent);
-  line-height: var(--fk-leading-relaxed);
-}
-.import-warn {
-  background: var(--fk-amber-bg);
-  color: var(--fk-text-primary);
-  padding: var(--fk-space-2) var(--fk-space-3);
-  border-radius: var(--fk-radius-md);
-  border: 1px solid color-mix(in srgb, var(--fk-amber) 40%, transparent);
-  font-size: var(--fk-text-sm);
-}
-.import-error,
-.import-warn {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--fk-space-2);
-}
-.import-error > .icon,
-.import-warn > .icon { flex: none; margin-top: 2px; }
-.import-warn code {
-  background: var(--fk-bg-surface);
-  padding: 0 var(--fk-space-1);
-  border-radius: var(--fk-radius-sm);
-  font-family: var(--fk-font-mono);
-}
-
-/* Resumen con 4 contadores */
-.import-resumen {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: var(--fk-space-2);
-}
-.import-stat {
-  background: var(--fk-bg-surface);
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-md);
-  padding: var(--fk-space-3);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--fk-space-1);
-  text-align: center;
-}
-.import-stat__num {
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-text-xl);
-  font-weight: var(--fk-font-bold);
-  color: var(--fk-text-primary);
-}
-.import-stat__label {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.import-stat--ok  .import-stat__num { color: var(--fk-text-accent); }
-.import-stat--dup .import-stat__num { color: var(--fk-amber); }
-.import-stat--err .import-stat__num { color: var(--fk-danger); }
-
-/* Tabla scrollable de preview */
-.import-tabla-wrap {
-  max-height: 360px;
-  overflow: auto;
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-md);
-}
-.import-tabla {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--fk-text-sm);
-}
-.import-tabla thead th {
-  position: sticky;
-  top: 0;
-  background: var(--fk-bg-elevated);
-  text-align: left;
-  padding: var(--fk-space-2) var(--fk-space-3);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-muted);
-  border-bottom: 1px solid var(--fk-border-subtle);
-  font-size: var(--fk-text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.import-tabla tbody td {
-  padding: var(--fk-space-2) var(--fk-space-3);
-  border-bottom: 1px solid var(--fk-border-subtle);
-  vertical-align: top;
-}
-/* ADR 122 D4: el estado de la fila lo dice su columna (✓, ↻, ❌), no un
-   filete lateral. */
-.import-row--dup {
-  opacity: 0.7;
-}
-.import-row--error {
-  background: color-mix(in srgb, var(--fk-danger) 4%, transparent);
-}
-.import-row__monto {
-  font-family: var(--fk-font-mono);
-  white-space: nowrap;
-}
-.import-row__estado {
-  text-align: center;
-  font-size: var(--fk-text-base);
-  width: 2.5rem;
-}
-
-/* Acciones del footer */
-.import-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--fk-space-2);
-  margin-top: var(--fk-space-2);
-}
-@media (max-width: 480px) {
-  .import-actions {
-    flex-direction: column-reverse;
-  }
-  .import-actions .btn { width: 100%; }
-}
-
 /* ── F.4: Estrategia de pago de deudas ─────────────────────────── */
 /* D.16b (ADR 036 D2): la card pasa a superficie con sombra en reposo
    (familia visual del hero); los paneles interiores usan bg-base como
@@ -394,10 +198,6 @@ button.cmp__col {
   border: 1px solid var(--fk-border-subtle);
   border-radius: var(--fk-radius-xl);
   box-shadow: var(--fk-shadow-sm);
-}
-.estrategia-card--hint {
-  background: transparent;
-  border-style: dashed;
 }
 /* Con eyebrow arriba (D.16b), el margen del eyebrow ya separa: la card
    no suma el suyo. */
@@ -756,53 +556,9 @@ button.cmp__col {
   font-style: italic;
 }
 
-.estrategia-card__razon {
-  margin: 0;
-  padding: var(--fk-space-3);
-  background: color-mix(in srgb, var(--fk-success) 10%, transparent);
-  border-radius: var(--fk-radius-md);
-  font-size: var(--fk-text-sm);
-  line-height: 1.4;
-}
-
 /* D.2a (ADR 011 rev): acelerador plegable de pago extra.
    D.16c (ADR 036 D3): sub-card "inset" (bg-base) con el ícono del summary
    en verde (invita a explorar; el impacto es la recompensa). */
-.estrategia-card__acelerador {
-  border: 1px solid var(--fk-border-subtle);
-  border-radius: var(--fk-radius-lg);
-  margin-top: var(--fk-space-4);
-  overflow: hidden;
-  background: var(--fk-bg-base);
-}
-.estrategia-card__acelerador-summary .icon {
-  color: var(--fk-success-text);
-}
-.estrategia-card__acelerador-summary {
-  padding: var(--fk-space-3) var(--fk-space-4);
-  font-size: var(--fk-text-base);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-primary);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-2);
-}
-.estrategia-card__acelerador-summary::-webkit-details-marker { display: none; }
-.estrategia-card__acelerador-summary::after {
-  content: '▾';
-  margin-left: auto;
-  color: var(--fk-text-muted);
-  font-size: var(--fk-text-sm);
-  transition: transform 0.15s ease;
-}
-.estrategia-card__acelerador[open] > .estrategia-card__acelerador-summary::after {
-  transform: rotate(180deg);
-}
-.estrategia-card__acelerador-body {
-  padding: 0 var(--fk-space-4) var(--fk-space-4);
-}
 .estrategia-card__resumen-extra {
   padding: var(--fk-space-3) var(--fk-space-4);
   border-radius: var(--fk-radius-md);
@@ -872,14 +628,6 @@ button.cmp__col {
   cursor: not-allowed;
 }
 
-/* v6: input + select para tasa con unidad (% EA vs % mensual). */
-.tasa-input-group {
-  display: flex;
-  gap: var(--fk-space-2);
-}
-.tasa-input-group .input:first-child { flex: 2; }
-.tasa-input-group .input:last-child  { flex: 1; min-width: 0; }
-
 /* v6: badge con la posición de la deuda dentro de la estrategia activa. */
 .orden-badge {
   display: inline-flex;
@@ -892,49 +640,6 @@ button.cmp__col {
   color: var(--fk-text-on-accent);
   font-weight: 700;
   font-size: var(--fk-text-sm);
-}
-.estrategia-card__hint {
-  margin: 0;
-  color: var(--fk-text-muted);
-  font-size: var(--fk-text-sm);
-  font-style: italic;
-}
-.estrategia-card__orden {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--fk-space-3) 0;
-  display: grid;
-  gap: var(--fk-space-2);
-}
-.estrategia-card__paso {
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-3);
-  padding: var(--fk-space-2) var(--fk-space-3);
-  background: var(--fk-bg-surface);
-  border-radius: var(--fk-radius-md);
-}
-.estrategia-card__num {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  background: var(--fk-accent);
-  color: var(--fk-text-on-accent);
-  border-radius: 50%;
-  font-weight: 700;
-  font-size: var(--fk-text-sm);
-  flex-shrink: 0;
-}
-.estrategia-card__paso-body { flex: 1; min-width: 0; }
-.estrategia-card__paso-desc {
-  margin: 0;
-  font-weight: 500;
-}
-.estrategia-card__paso-meta {
-  margin: 0;
-  color: var(--fk-text-muted);
-  font-size: var(--fk-text-xs);
 }
 /* D.16b (ADR 036 D2): la comparativa pasa de banner con borde lateral a
    callout tintado con borde completo + ícono de sprite (verde = ahorro de

@@ -9,7 +9,7 @@
 |---|---|---|
 | ¿Cómo te llamas? | completa en la app desde el SW v1197 (ADR 407), aprobada en claro y oscuro | que la pruebe en su celular. La letra crece con la del celular, el mensaje pegado se avisa y Tino abre sin internet |
 | Anota dónde está tu dinero (antes, "¿Dónde tienes tu dinero?") | por publicar: es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app (394 D14) | programarla, junto con [Inicio sin cuentas](../aprobado/inicio-carriel-vacio.jpg) (405 D20) |
-| ¿Cuánto tienes? | en la app como antes (ADR 390). Cambia [con teclas](dime-cuanto-hay/README.md) y [sin ellas](franjas/README.md) (Esteban, 2026-12-31), en el lienzo | programar las dos |
+| ¿Cuánto tienes? | en la app ([ADR 408](../DECISIONS/408-cuanto-tienes-en-la-app.md)) | que quede satisfecho |
 | ¿Dónde más tienes? | en la app como antes. El diseño nuevo lo escogió Esteban el 2026-12-31: [cómo](franjas/README.md), en el lienzo | programarla |
 | Entra con tu familia | completa en la app (ADR 390 y 394), aprobada en claro y oscuro el 2026-12-30 | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |

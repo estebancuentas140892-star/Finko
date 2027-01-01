@@ -1,6 +1,6 @@
 # El fondo de la calculadora, de día
 
-> **Las teclas cambiaron el 2026-12-31:** van sueltas, sin caja, con una franja abajo ([cómo](../dime-cuanto-hay/README.md)). De acá siguen el fondo y la separación.
+> **Las teclas cambiaron el 2026-12-31:** van en relieve, del color del fondo ([cómo](../dime-cuanto-hay/README.md)). De acá siguen el fondo y la separación.
 
 > Revisado: 2026-12-31.
 

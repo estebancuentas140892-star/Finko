@@ -71,6 +71,13 @@ export function tonosDeMarca(color) {
   };
 }
 
+/** El de una marca sobre una casilla oscura (ADR 394 D9): sube hasta que se ve, y uno casi negro queda en plata. @param {string} hex */
+export function colorDeNoche(hex) {
+  const [L, C, h] = _aOklch(hex);
+  if (L < 0.3 && C < 0.08) return '#e6eaf0';
+  return L > 0.55 ? hex : _aHex(0.7, C, h);
+}
+
 /** Contraste de lo blanco sobre ese color. @param {string} hex */
 function _contraste(hex) {
   const [r, g, b] = [1, 3, 5].map(i => _lineal(parseInt(hex.slice(i, i + 2), 16) / 255));

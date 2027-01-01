@@ -8,17 +8,17 @@
    ============================================================ */
 
 @media (max-width: 1023px) {
-  .primer-uso .modal--onboarding:has(#form-onboarding.pu--saludo) { max-width: none; }
-  .primer-uso .modal__body:has(> #form-onboarding.pu--saludo) { gap: 0; padding: 0; }
+  #onboarding .modal--onboarding:has(.pu--paisaje) { max-width: none; }
+  #onboarding .modal__body:has(> .pu--paisaje) { gap: 0; padding: 0; }
   /* --lado: el aire a los lados. En una tableta el contenido queda al centro. */
   #form-onboarding.pu--saludo { --lado: max(18px, 50% - 17rem); position: relative; gap: 0; }
 
   /* ── EL PAISAJE ───────────────────────────────────────────────
      Sigue 34 px por detrás de las curvas de lo de abajo. Sin z-index: el cuerpo de
      Tino va detrás del cuadro y su mano, por delante. */
-  #form-onboarding.pu--saludo > .pu-llegada { z-index: auto; flex: 1 0 auto; justify-content: flex-start; margin: 0 0 -34px; padding: env(safe-area-inset-top, 0px) 0 34px; border-radius: 0; overflow: visible; background: var(--fk-nom-suelo) url("../assets/paisaje/noche.webp") 5% 100% / max(112vw, 51vh) auto no-repeat; box-shadow: none; color: var(--fk-nom-tinta); }
-  .light-theme #form-onboarding.pu--saludo > .pu-llegada { background-image: url("../assets/paisaje/dia.webp"); }
-  #form-onboarding.pu--saludo > .pu-llegada::after { content: none; }
+  #onboarding .pu--paisaje > .pu-llegada { z-index: auto; flex: 1 0 auto; justify-content: flex-start; margin: 0 0 -34px; padding: env(safe-area-inset-top, 0px) 0 34px; border-radius: 0; overflow: visible; background: var(--fk-nom-suelo) url("../assets/paisaje/noche.webp") 5% 100% / max(112vw, 51vh) auto no-repeat; box-shadow: none; color: var(--fk-nom-tinta); }
+  .light-theme #onboarding .pu--paisaje > .pu-llegada { background-image: url("../assets/paisaje/dia.webp"); }
+  #onboarding .pu--paisaje > .pu-llegada::after { content: none; }
   #form-onboarding.pu--saludo .pu-llegada__marca { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); left: calc(14px + env(safe-area-inset-left, 0px)); display: flex; margin: 0; }
   #form-onboarding.pu--saludo .pu-llegada__marca > b { display: none; }
 
@@ -32,27 +32,27 @@
   #form-onboarding.pu--saludo .pu__tema:focus-visible { outline-offset: -5px; }
 
   /* La pregunta manda; el saludo acompaña. */
-  #form-onboarding.pu--saludo .pu-globo { display: block; box-sizing: border-box; width: 100%; min-height: 0; padding: 0; font-weight: var(--fk-font-medium); }
-  #form-onboarding.pu--saludo .pu-globo > b { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 59px; margin: 0 72px 0 60px; padding: 0; background: none; color: var(--fk-nom-saludo); font-size: min(1.375rem, 5.4vw); line-height: 1.2; font-weight: var(--fk-font-semibold); text-align: center; text-wrap: balance; overflow-wrap: normal; filter: none; }
+  #onboarding .pu--paisaje .pu-globo { display: block; box-sizing: border-box; width: 100%; min-height: 0; padding: 0; font-weight: var(--fk-font-medium); }
+  #onboarding .pu--paisaje .pu-globo > b { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 59px; margin: 0 72px 0 60px; padding: 0; background: none; color: var(--fk-nom-saludo); font-size: min(1.375rem, 5.4vw); line-height: 1.2; font-weight: var(--fk-font-semibold); text-align: center; text-wrap: balance; overflow-wrap: normal; filter: none; }
   #form-onboarding.pu--saludo .pu-globo > span { position: static; display: block; width: auto; height: auto; margin-top: -8px; overflow: visible; clip-path: none; font-size: min(1rem, 4.1vw); line-height: 1.35; letter-spacing: 0; }
-  #form-onboarding.pu--saludo .pu__titulo { margin: min(8px, 1vh) 0 0; padding: 0 12px; color: inherit; font-size: min(1.75rem, 7.1vw); line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.015em; text-align: center; }
+  #onboarding .pu--paisaje .pu__titulo { margin: min(8px, 1vh) 0 0; padding: 0 12px; color: inherit; font-size: min(1.75rem, 7.1vw); line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.015em; text-align: center; }
 
   /* ── TINO ─────────────────────────────────────────────────────
      Dos dibujos iguales: el cuerpo termina en el borde de abajo y la mano pasa por
      delante. El borde queda al 94,7 % del ancho. Grande o no sale. */
-  #form-onboarding.pu--saludo .pu__tino { position: relative; z-index: auto; display: block; flex: 1 1 0; container-type: normal; width: 100%; min-height: 0; margin: 4px 0 0; overflow: visible; pointer-events: none; }
-  #form-onboarding.pu--saludo .pu__tino::after { content: none; }
-  #form-onboarding.pu--saludo .pu__tino > i { position: absolute; inset: 0; container-type: size; --tino-ancho: min(322px, 82cqw, 100cqh / 0.947); }
-  #form-onboarding.pu--saludo .pu__tino > i:last-child { z-index: 2; }
-  #form-onboarding.pu--saludo .pu__tino > i::before { position: absolute; top: calc(100% - 0.947 * var(--tino-ancho) + 1.5px); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); aspect-ratio: 760 / 753; background: var(--tino-cuerpo) center / contain no-repeat; content: ''; }
-  #form-onboarding.pu--saludo .pu__tino > i:last-child::before { background-image: var(--tino-mano); }
+  #onboarding .pu--paisaje .pu__tino { position: relative; z-index: auto; display: block; flex: 1 1 0; container-type: normal; width: 100%; min-height: 0; margin: 4px 0 0; overflow: visible; pointer-events: none; }
+  #onboarding .pu--paisaje .pu__tino::after { content: none; }
+  #onboarding .pu--paisaje .pu__tino > i { position: absolute; inset: 0; container-type: size; --tino-ancho: min(322px, 82cqw, 100cqh / 0.947); }
+  #onboarding .pu--paisaje .pu__tino > i:last-child { z-index: 2; }
+  #onboarding .pu--paisaje .pu__tino > i::before { position: absolute; top: calc(100% - 0.947 * var(--tino-ancho) + 1.5px); left: calc(50% - var(--tino-ancho) / 2); width: var(--tino-ancho); aspect-ratio: 760 / 753; background: var(--tino-cuerpo) center / contain no-repeat; content: ''; }
+  #onboarding .pu--paisaje .pu__tino > i:last-child::before { background-image: var(--tino-mano); }
   /* Las rayitas de la voz. */
   #form-onboarding.pu--saludo .pu__tino > i:first-child::after { position: absolute; top: calc(100% - 0.567 * var(--tino-ancho) - 4px); left: calc(min(50% + 0.37 * var(--tino-ancho), 100% - 0.21 * var(--tino-ancho)) - 9px); width: calc(0.171 * var(--tino-ancho)); aspect-ratio: 170 / 150; background: var(--fk-nom-rayitas); -webkit-mask: var(--fk-rayitas) center / contain no-repeat; mask: var(--fk-rayitas) center / contain no-repeat; content: ''; }
   .light-theme #form-onboarding.pu--saludo .pu__tino > i:first-child::after { -webkit-mask-image: var(--fk-rayitas-gruesas); mask-image: var(--fk-rayitas-gruesas); }
   @container (max-height: 141px) { #form-onboarding.pu--saludo .pu__tino > i:is(:first-child, :last-child)::before, #form-onboarding.pu--saludo .pu__tino > i:first-child::after { content: none; } }
 
   /* ── LO QUE SE LLENA ──────────────────────────────────────────── */
-  #form-onboarding.pu--saludo > .pu-cuadro.pu-cuadro { z-index: 1; gap: 0; margin: 0; padding: min(24px, 2.7vh) 0 0; border-radius: 28px 28px 0 0; background: var(--fondo); box-shadow: var(--fk-nom-sombra); clip-path: inset(-60px 0 0); color: var(--fk-nom-letra); }
+  #onboarding .pu--paisaje > .pu-cuadro.pu-cuadro { z-index: 1; gap: 0; margin: 0; padding: min(24px, 2.7vh) 0 0; border-radius: 28px 28px 0 0; background: var(--fondo); box-shadow: var(--fk-nom-sombra); clip-path: inset(-60px 0 0); color: var(--fk-nom-letra); }
   /* La pregunta de arriba es el rótulo de la casilla. */
   #form-onboarding.pu--saludo .pu-nombre > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #form-onboarding.pu--saludo .pu-nombre { position: relative; display: grid; align-items: center; box-sizing: border-box; min-height: min(84px, 10.6vh); margin: 0 var(--lado); padding: 6px 22px; border-radius: 28px; background: var(--fk-nom-casilla); box-shadow: var(--fk-nom-casilla-honda); color: var(--fk-nom-letra); }
@@ -86,9 +86,9 @@
   #form-onboarding.pu--saludo .pu-casilla--falta :not(:checked) + .pu-casilla__marca::after { inset: 0; z-index: 2; width: auto; height: auto; border-radius: inherit; background: none; box-shadow: var(--fk-nom-falta-honda); opacity: 1; }
 
   /* ── LAS FRANJAS ──────────────────────────────────────────────── */
-  #form-onboarding.pu--saludo > .pu-cuadro > .pu__pie { position: static; margin: min(20px, 2.4vh) 0 0; padding: 0; background: none; }
-  #form-onboarding.pu--saludo > .pu-cuadro > .pu__pie > .pu-boton { display: block; min-height: min(68px, 9.4vh); padding: 6px 16px; border-radius: 0; background: var(--fk-nom-seguir); box-shadow: var(--fk-nom-seguir-luz); color: var(--fk-nom-seguir-letra); font-size: min(1.375rem, 6vw); font-weight: var(--fk-font-extrabold); text-shadow: none; transform: none; }
-  #form-onboarding.pu--saludo > .pu-cuadro > .pu__pie > .pu-boton:active { box-shadow: var(--fk-nom-seguir-honda); }
+  #onboarding .pu--paisaje > .pu-cuadro > .pu__pie { position: static; margin: min(20px, 2.4vh) 0 0; padding: 0; background: none; }
+  #onboarding .pu--paisaje > .pu-cuadro > .pu__pie > .pu-boton { display: block; min-height: min(68px, 9.4vh); padding: 6px 16px; border-radius: 0; background: var(--fk-nom-seguir); box-shadow: var(--fk-nom-seguir-luz); color: var(--fk-nom-seguir-letra); font-size: min(1.375rem, 6vw); font-weight: var(--fk-font-extrabold); text-shadow: none; transform: none; }
+  #onboarding .pu--paisaje > .pu-cuadro > .pu__pie > .pu-boton:active { box-shadow: var(--fk-nom-seguir-honda); }
   /* Quien ya aceptó y volvió a corregir su nombre no tiene salidas: "Continuar" queda sobre la barra del celular. */
   #form-onboarding.pu--saludo .pu__pie:last-child > .pu-boton { padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)); }
   #form-onboarding.pu--saludo > .pu-cuadro > .pu__salidas { gap: 0; margin: 0; background: var(--fk-nom-franja); box-shadow: var(--fk-nom-franja-honda); }
@@ -117,10 +117,10 @@
 
 /* Un celular bajito no tiene dónde mostrar a Tino. */
 @media (max-height: 610px) and (max-width: 1023px) and (orientation: portrait) {
-  #form-onboarding.pu--saludo .pu__tino { visibility: hidden; }
+  #onboarding .pu--paisaje .pu__tino { visibility: hidden; }
 }
 
-@media (min-aspect-ratio: 1 / 1) and (max-width: 1023px) { #form-onboarding.pu--saludo > .pu-llegada { background-position: 5% 45%; } }
+@media (min-aspect-ratio: 1 / 1) and (max-width: 1023px) { #onboarding .pu--paisaje > .pu-llegada { background-position: 5% 45%; } }
 
 /* ── MIENTRAS SE ESCRIBE ──────────────────────────────────────────
    Encima de las teclas quedan la pregunta, la casilla y "Continuar". La casilla de los
@@ -128,7 +128,7 @@
 @media (max-width: 1023px) {
   html[data-teclado] #form-onboarding.pu--saludo :is(.pu__tino, .pu__salidas, .pu-docs, .pu-leer-uno) { display: none; }
   /* El cielo queda detrás de las letras, no las montañas. */
-  html[data-teclado] #form-onboarding.pu--saludo > .pu-llegada { background-position: 5% 45%; }
+  html[data-teclado] #onboarding .pu--paisaje > .pu-llegada { background-position: 5% 45%; }
   html[data-teclado] #form-onboarding.pu--saludo .pu-casilla { position: absolute; min-height: 0; opacity: 0; pointer-events: none; }
   html[data-teclado] #form-onboarding.pu--saludo > .pu-cuadro > .pu__pie { margin-top: min(18px, 2.4vh); }
   html[data-teclado] #form-onboarding.pu--saludo .pu__pie > .pu-boton { padding-bottom: 6px; }
@@ -137,16 +137,16 @@
 /* ── ACOSTADO ─────────────────────────────────────────────────────
    Dos piezas enteras, curvas hacia el centro, con 9 px parejos entre las dos. */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
-  #form-onboarding.pu--saludo { --lado: 24px; min-height: 100dvh; background: var(--fk-nom-separa); }
-  #form-onboarding.pu--saludo > .pu-llegada { z-index: 0; flex: 0 0 38%; align-self: flex-start; height: 100dvh; margin: 0; padding: 0 0 0 env(safe-area-inset-left, 0px); border-radius: 0 28px 28px 0; overflow: hidden; background-position: 50% 100%; background-size: cover; }
-  #form-onboarding.pu--saludo > .pu-cuadro.pu-cuadro { flex: 1 1 0; margin: 0 0 0 9px; padding: 0; border-radius: 28px 0 0 28px; box-shadow: none; clip-path: inset(0 round 28px 0 0 28px); }
+  #onboarding .pu--paisaje { --lado: 24px; min-height: 100dvh; background: var(--fk-nom-separa); }
+  #onboarding .pu--paisaje > .pu-llegada { z-index: 0; flex: 0 0 38%; align-self: flex-start; height: 100dvh; margin: 0; padding: 0 0 0 env(safe-area-inset-left, 0px); border-radius: 0 28px 28px 0; overflow: hidden; background-position: 50% 100%; background-size: cover; }
+  #onboarding .pu--paisaje > .pu-cuadro.pu-cuadro { flex: 1 1 0; margin: 0 0 0 9px; padding: 0; border-radius: 28px 0 0 28px; box-shadow: none; clip-path: inset(0 round 28px 0 0 28px); }
   /* El mismo aire arriba, entre lo que se llena y antes de "Continuar". */
   #form-onboarding.pu--saludo > .pu-cuadro > :is(.pu-nombre, .pu-casilla, .pu-docs, .pu__pie) { margin-top: auto; }
   #form-onboarding.pu--saludo > .pu-cuadro:has(.pu-falta) { padding-top: 30px; }
   #form-onboarding.pu--saludo .pu__tema { border-radius: 0 28px 0 34px; }
-  #form-onboarding.pu--saludo .pu-globo > b { margin: 0 70px 0 54px; font-size: min(1.0625rem, 2.3vw); }
+  #onboarding .pu--paisaje .pu-globo > b { margin: 0 70px 0 54px; font-size: min(1.0625rem, 2.3vw); }
   #form-onboarding.pu--saludo .pu-globo > span { font-size: min(0.9375rem, 2.1vw); }
-  #form-onboarding.pu--saludo .pu__titulo { padding: 0 6px; font-size: min(1.25rem, 3.2vw); }
+  #onboarding .pu--paisaje .pu__titulo { padding: 0 6px; font-size: min(1.25rem, 3.2vw); }
   #form-onboarding.pu--saludo .pu__tino > i { --tino-ancho: min(322px, 100cqw, 100cqh / 0.9); }
   #form-onboarding.pu--saludo .pu__tino > i::before { top: calc(100% - 0.9 * var(--tino-ancho)); }
   #form-onboarding.pu--saludo .pu__tino > i:first-child::after { top: calc(100% - 0.52 * var(--tino-ancho)); left: calc(100% - 0.21 * var(--tino-ancho) - (100% - var(--tino-ancho)) / 2); }
@@ -166,13 +166,13 @@
   #form-onboarding.pu--saludo .pu-docs > button { min-width: 0; min-height: 48px; padding: 2px 4px; border: 0; background: none; color: var(--fk-nom-documento); font: var(--fk-font-semibold) min(0.9375rem, 2.25vw)/1.25 var(--fk-font-display); text-align: center; text-wrap: balance; cursor: pointer; }
   #form-onboarding.pu--saludo .pu-docs > button + button { border-left: 1.5px solid var(--fk-nom-linea); }
   #form-onboarding.pu--saludo .pu-docs > button:active { background: var(--fk-nom-linea); }
-  #form-onboarding.pu--saludo > .pu-cuadro > .pu__pie > .pu-boton { min-height: 52px; font-size: min(1.25rem, 3.4vw); }
+  #onboarding .pu--paisaje > .pu-cuadro > .pu__pie > .pu-boton { min-height: 52px; font-size: min(1.25rem, 3.4vw); }
   #form-onboarding.pu--saludo .pu__salidas > .pu-enlace { min-height: 52px; padding: 0 6px; font-size: min(1.0625rem, 2.65vw); white-space: nowrap; }
 }
 /* El más pequeño, acostado: queda el saludo y la pregunta. */
 @media (orientation: landscape) and (max-width: 640px) {
   #form-onboarding.pu--saludo .pu__tema { width: 56px; height: 50px; }
-  #form-onboarding.pu--saludo .pu-globo > b { height: 52px; margin: 0 58px 0 46px; font-size: min(1rem, 2.4vw); }
+  #onboarding .pu--paisaje .pu-globo > b { height: 52px; margin: 0 58px 0 46px; font-size: min(1rem, 2.4vw); }
   #form-onboarding.pu--saludo .pu-globo > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #form-onboarding.pu--saludo .pu-nombre { min-height: 56px; }
   #form-onboarding.pu--saludo .pu-docs > button { font-size: min(0.875rem, 2.46vw); }
@@ -181,7 +181,7 @@
 /* ── ALTO CONTRASTE ───────────────────────────────────────────────
    El sistema quita sombras y fondos: el borde lo marca una línea. */
 @media (forced-colors: active) and (max-width: 1023px) {
-  #form-onboarding.pu--saludo > .pu-cuadro { border-top: 1px solid CanvasText; }
-  :is(.light-theme, body) #form-onboarding.pu--saludo > .pu-llegada { background-image: none; }
+  #onboarding .pu--paisaje > .pu-cuadro { border-top: 1px solid CanvasText; }
+  #onboarding .pu--nombre.pu--paisaje > .pu-llegada { background-image: none; }
   #form-onboarding.pu--saludo .pu-nombre:focus-within { outline: 3px solid Highlight; }
 }
