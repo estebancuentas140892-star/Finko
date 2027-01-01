@@ -43,6 +43,8 @@ Estilos: [`con-teclas.css`](con-teclas.css) y, encima, [`valor-abajo.css`](valor
 
 Solo dibujado, de día y de noche: 320x568 con letra al 130 %, 360x640, 393x873, 430x932, 780x360 y 568x320. Con una cuenta, dividir entre cero, sin valor, cero, otro banco, nombre propio, un valor muy alto y el total arriba. Todo cabe sin deslizar.
 
+**Propuesta, falta su visto** (2026-12-31): "Borrar" a 20 px, como "Listo", y la coma a 48 px (42 acostado), sin mover ninguna fila: [`propuesta-borrar-y-coma.css`](propuesta-borrar-y-coma.css). Las teclas son de toda la app: también iría en el PR 308.
+
 **Falta:** las pruebas, un celular de verdad, medir el contraste, y que cada número suelto muestre que se tocó y dónde está el foco, sin achicar el espacio para tocarlo (44 px o más).
 
 **Descartado** (Esteban): teclas con caja, con curvas y puntas, "Listo" en verde oscuro o como botón aparte, los 9 px de separación con el celular parado y, desde hoy, el cuadro verde o lejos de las teclas, la caneca, "Borrar" con ícono y las rayas entre Borrar y %.
