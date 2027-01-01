@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1198';
+const CACHE_NAME = 'finko-v1201';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -90,6 +90,8 @@ const CORE_ASSETS = [
   './styles/oscuro.css',
   './styles/saludo.css',
   './styles/nombre.css',
+  './styles/valor.css',
+  './styles/anota.css',
   './styles/fijos.css',
   './styles/deudas.css',
   './styles/limites.css',
@@ -169,6 +171,7 @@ const CORE_ASSETS = [
   './modules/infra/notificaciones.js',
   './modules/infra/sw-register.js',
   './modules/infra/llegada.js',
+  './modules/infra/logo-suelto.js',
   './modules/infra/actualizacion.js',
   './modules/infra/form-errors.js',
   './modules/infra/gmf.js',
@@ -495,6 +498,8 @@ const OPTIONAL_ASSETS = [
   // se precachean para que el vacío de una sección se vea sin red.
   './assets/paisaje/dia.webp',
   './assets/paisaje/noche.webp',
+  './assets/paisaje/sin-astro-dia.webp',
+  './assets/paisaje/sin-astro-noche.webp',
   './assets/tino/tino.webp',
   './assets/tino/tino-saluda.webp',
   './assets/tino/tino-explica.webp',
@@ -537,8 +542,12 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-balcon-f-dia.webp',
   './assets/tino/tino-balcon-noche.webp',
   './assets/tino/tino-balcon-f-noche.webp',
-  './assets/tino/tino-escribe.webp',
-  './assets/tino/tino-escribe-f.webp',
+  './assets/tino/tino-escribe-dia.webp',
+  './assets/tino/tino-escribe-f-dia.webp',
+  './assets/tino/tino-escribe-noche.webp',
+  './assets/tino/tino-escribe-f-noche.webp',
+  './assets/tino/tino-libreta-dia.webp',
+  './assets/tino/tino-libreta-noche.webp',
   './assets/tino/tino-retire.webp',
   './assets/tino/tino-retire-f.webp',
   './assets/tino/tino-ataja.webp',

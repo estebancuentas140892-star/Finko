@@ -84,7 +84,6 @@ html[data-teclado] .pu__pie { padding-bottom: 8px; }
 html[data-teclado] :is(.pu-llegada__marca, .pu__tino) { display: none; }
 html[data-teclado] .pu-llegada { flex: none; padding-bottom: 40px; }
 /* Escribiendo, arriba queda solo a dónde se vuelve. */
-html[data-teclado] .pu--abierto .pu-globo { display: none; }
 
 .pu-nombre { padding: 8px 16px 5px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); text-align: center; }
 .pu--nombre .pu-nombre { box-shadow: var(--fk-metal-plata-borde), var(--fk-nombre-halo); }
@@ -171,8 +170,6 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
   .pu-aceptar { padding-block: 5px; }
   .pu-leer button,
   .pu--nombre .pu__salidas > .pu-enlace { min-height: 44px; }
-  .pu--abierto .pu-globo,
-  .pu--abierto:has(.pu-total:not([hidden])):has(.pu-duda) .pu__tino { display: none; }
 }
 
 /* Tino, grande o no sale (ADR 386). En un celular pequeño el saludo sube junto al
@@ -249,23 +246,6 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-listo__nombre { flex: 1 1 6rem; min-width: min-content; font-size: 1.0625rem; line-height: 1.3; font-weight: var(--fk-font-bold); }
 .pu-listo__monto { margin-left: auto; font-family: var(--fk-font-display); font-size: 1.25rem; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
 
-/* El lugar abierto (ADR 363): el metal de su logo arriba y, encajados debajo, los
-   datos que se escriben. Los demás lugares esperan en "Agregar otro lugar". */
-.pu-abierto { display: flex; flex-direction: column; gap: 5px; }
-.pu-abierto__cabeza { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 8px 72px 8px 16px; border-radius: var(--pu-curva) var(--pu-curva) var(--pu-punta) var(--pu-punta); background: color-mix(in srgb, var(--marca-fondo), black 12%); color: var(--marca-tinta); }
-.pu-abierto__cabeza > .bank-avatar { flex: none; width: 46px; height: 46px; }
-.pu-abierto__cabeza > h2 { position: relative; flex: 1; min-width: 0; margin: 0; color: inherit; font-family: var(--fk-font-display); font-size: min(1.375rem, 6.2vw); line-height: 1.15; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; outline: none; }
-/* Quitar es la esquina de la pieza, como Volver es la de la pantalla (ADR 385 D17). */
-.pu-abierto__quitar { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: var(--fk-esquina-ancho); height: 100%; padding: 0; border: 0; border-radius: 0 var(--pu-curva) var(--pu-punta) var(--fk-esquina-curva); background: var(--fk-esquina-fondo); box-shadow: inset 1.5px -1.5px 0 color-mix(in srgb, var(--marca-tinta), transparent 62%); color: var(--marca-tinta); cursor: pointer; }
-.pu-abierto__quitar > .icon { --fk-icon-size: 25px; stroke-width: 2.4; }
-.pu-total:not([hidden]) + .pu-abierto .pu-abierto__quitar { border-radius: 0 var(--pu-punta) var(--pu-punta) var(--fk-esquina-curva); }
-.pu-dato { border-radius: var(--pu-punta); }
-.pu-dato__texto { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0; border: 0; outline: none; background: none; color: inherit; font-family: var(--fk-font-display); font-size: min(1.625rem, 6.6vw); font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; text-align: center; }
-.pu-dato__nota { margin: 0; font-size: 1rem; line-height: 1.35; }
-.pu .pu-dato input:focus-visible { outline: none; }
-/* Un valor raro se pregunta ahí mismo, con dos respuestas que encajan (ADR 382). */
-.pu-duda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; outline: none; }
-.pu-duda > button { text-align: center; min-height: 52px; padding: 6px 10px; border: 0; border-radius: var(--pu-punta); background: var(--fk-metal-plata); box-shadow: var(--fk-metal-plata-borde); color: var(--fk-metal-plata-tinta); font: inherit; font-size: min(1.0625rem, 4.6vw); font-weight: var(--fk-font-bold); cursor: pointer; }
 /* Con varios lugares listos: los que faltan van en su grupo, y el botón lo cierra. */
 .pu--lista > .pu-cuadro { gap: 8px; }
 /* El total es el primer renglón del cuadro, y "Otro lugar" va fijo con el botón,
@@ -274,12 +254,9 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu .pu-total > b { margin-left: auto; color: inherit; font-family: var(--fk-font-display); font-size: min(1.75rem, 7.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.02em; white-space: nowrap; }
 .pu .pu-total > b[data-largo="largo"] { font-size: min(1.5rem, 6.4vw); }
 .pu-total:not([hidden]) ~ .pu-listo { border-radius: var(--pu-punta); }
-.pu-total:not([hidden]) + .pu-abierto > .pu-abierto__cabeza { border-radius: var(--pu-punta); }
 /* Todo es un solo conjunto: "Otro lugar" va en medio y el botón principal lo cierra (ADR 385 D16). */
-:is(.pu--lista, .pu--abierto) .pu__pie { display: flex; flex-direction: column; gap: 5px; }
-.pu--lista .pu__pie { gap: 8px; }
-.pu--nombre:is(.pu--lista, .pu--abierto) .pu__pie > .pu-boton--otro { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: var(--pu-punta); background: var(--fk-metal-acero); color: var(--fk-metal-tinta); }
-html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display: none; }
+.pu--lista .pu__pie { display: flex; flex-direction: column; gap: 8px; }
+.pu--nombre.pu--lista .pu__pie > .pu-boton--otro { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: var(--pu-punta); background: var(--fk-metal-acero); color: var(--fk-metal-tinta); }
 .pu-boton--otro > .icon { --fk-icon-size: 22px; flex: none; }
 .pu--lista .pu-listo { min-height: 52px; padding-block: 6px; }
 /* El ícono de cada lugar sigue la lista: el primero, como el logo; el último, su
@@ -288,10 +265,7 @@ html[data-teclado] .pu--nombre.pu--abierto .pu__pie > .pu-boton--otro { display:
 .pu--lista .pu-listo:nth-child(1 of .pu-listo) { --ficha: 38% 13% 38% 13%; }
 .pu--lista .pu-listo:nth-last-child(1 of .pu-listo) { --ficha: 13% 38% 13% 38%; }
 .pu-llegada:not(:has(.pu__tino)) { flex: none; padding-bottom: 40px; }
-.pu-despues > .icon { --fk-icon-size: 20px; }
 .pu-monto { display: flex; align-items: baseline; justify-content: center; font-family: var(--fk-font-display); font-size: min(3rem, 12.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; }
-.pu-monto[data-largo="medio"] { font-size: min(2.75rem, 11.6vw); }
-.pu-monto[data-largo="largo"] { font-size: min(2.25rem, 9.4vw); }
 .pu-monto input { box-sizing: content-box; field-sizing: content; flex: 0 1 auto; min-width: 1ch; max-width: 100%; padding: 0 0.08em 0 0; border: 0; outline: none; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
 @supports not (field-sizing: content) { .pu-monto { padding-left: 30%; } .pu-monto input { flex: 1; width: 0; min-width: 0; } }
 
@@ -406,6 +380,6 @@ html[data-primer-uso] body .fk-toast { top: calc(10px + env(safe-area-inset-top,
   .pu-casilla__marca .icon { visibility: hidden; }
   :checked + .pu-casilla__marca .icon { visibility: visible; }
   .pu-globo > b { filter: none; }
-  :is(.pu-lugar, .pu-listo > .pu-teja, .pu-abierto__cabeza) { forced-color-adjust: none; }
+  :is(.pu-lugar, .pu-listo > .pu-teja) { forced-color-adjust: none; }
   body :is(.pu__volver, .pu-hoja__cerrar)::after { content: none !important; }
 }

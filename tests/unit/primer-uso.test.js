@@ -15,7 +15,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { htmlPasoNombre, htmlLeer } from '../../modules/ui/onboarding.js';
 import {
-  LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlPasoLugares, largoDelTotal, leerBorrador, quitarLugar, textoSuma,
+  LUGARES, OTROS_LUGARES, abrirLugar, cuentaDelLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlOtrosLugares, htmlPasoLugares, preguntaDelLugar, leerBorrador, quitarLugar, textoSuma,
 } from '../../modules/ui/lugares.js';
 
 const div = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
@@ -104,9 +104,18 @@ describe('el borrador de los lugares (D3)', () => {
 describe('htmlPasoLugares()', () => {
   it('al empezar ofrece los seis lugares y la salida, sin botón principal', () => {
     const d = div(htmlPasoLugares(VACIO));
-    expect([...d.querySelectorAll('.pu-lugar')].map(b => b.textContent.trim())).toEqual(LUGARES.map(l => l.nombre));
+    expect([...d.querySelectorAll('.pu-sitio')].map(b => b.textContent.trim())).toEqual(LUGARES.map(l => l.nombre));
+    expect(d.querySelectorAll('.pu-sitio > .logo-suelto')).toHaveLength(6);
+    expect(d.querySelector('#lugares-titulo').textContent).toBe('Anota dónde está tu dinero');
     expect(d.querySelector('[type="submit"]')).toBeNull();
-    expect(d.querySelector('[data-action="onboarding-despues"]').textContent).toBe('Lo hago después');
+    expect(d.querySelector('[data-action="onboarding-despues"]').textContent.trim()).toBe('Lo hago después');
+  });
+
+  it('al registrar sin cuentas sigue la pregunta que dice para qué, sin "Lo hago después" (ADR 364 y 409)', () => {
+    const d = div(htmlPasoLugares(VACIO, { nombre: 'Ana', pedido: { titulo: 'Ya casi', dice: 'Dime de dónde salió', boton: 'Listo', volver: 'Volver' } }));
+    expect(d.querySelector('.pu-globo span').textContent).toBe('Dime de dónde salió');
+    expect(d.querySelectorAll('.pu--pide .pu-lugar')).toHaveLength(6);
+    expect(d.querySelector('.pu-despues')).toBeNull();
   });
 
   it('el abierto va solo y suma con el listo, que se cambia al volver a la lista (ADR 363)', () => {
@@ -116,7 +125,7 @@ describe('htmlPasoLugares()', () => {
     expect(d.querySelector('#lugar-nombre')).toBeNull();
     expect(d.querySelectorAll('.pu-lugar, .pu-listo')).toHaveLength(0);
     expect(d.querySelector('[data-action="lugar-agregar"]')).not.toBeNull();
-    expect(d.querySelector('#lugares-suma').textContent).toBe('$480.000');
+    expect(d.querySelector('#lugar-nota').textContent).toBe('En total tienes $480.000');
     const lista = div(htmlPasoLugares({ ...b, abierto: null }));
     expect(lista.querySelector('.pu-listo').textContent.replace(/\s+/g, ' ').trim()).toBe('Cambiar Nequi $420.000');
     expect(lista.querySelectorAll('.pu-lugar')).toHaveLength(3);
@@ -136,7 +145,24 @@ describe('htmlPasoLugares()', () => {
   });
 
   it('un total larguísimo baja de tamaño', () => {
-    expect(['$1.500.000', '$75.000.000', '$750.000.000.000'].map(largoDelTotal)).toEqual(['corto', 'medio', 'largo']);
+    const largo = (monto) => div(htmlPasoLugares({ lugares: [lugar('nequi', monto), lugar('efectivo', 0)], abierto: null })).querySelector('#lugares-suma').dataset.largo;
+    expect([1_500_000, 75_000_000, 750_000_000_000].map(largo)).toEqual(['corto', 'medio', 'largo']);
+  });
+
+  it('la pregunta nombra el lugar, y uno largo no la parte (ADR 408)', () => {
+    const con = (l) => preguntaDelLugar({ lugares: [l], abierto: l.id }, l.id);
+    expect(con(lugar('nequi'))).toBe('¿Cuánto tienes en Nequi?');
+    expect(con(lugar('efectivo'))).toBe('¿Cuánto tienes en efectivo?');
+    expect(con({ ...lugar('otro'), nombre: 'Alcancía' })).toBe('¿Cuánto tienes en Alcancía?');
+    expect(con({ ...lugar('otro'), nombre: '' })).toBe('¿Cuánto tienes en otro lugar?');
+    expect(con({ ...lugar('otro'), nombre: 'Cooperativa de mi pueblo' })).toBe('¿Cuánto tienes ahí?');
+  });
+
+  it('el valor lleva su logo, y debajo una sola línea', () => {
+    const d = div(htmlPasoLugares({ lugares: [lugar('nequi', 420_000)], abierto: 'nequi' }));
+    expect(d.querySelector('.pu-valor > .logo-suelto')).not.toBeNull();
+    expect(d.querySelector('#lugar-nota').hidden).toBe(true);
+    expect([...d.querySelectorAll('.pu__pie button')].map(b => b.textContent.trim())).toEqual(['Continuar', 'Otro lugar']);
   });
 
   it('con un solo monto no hay suma; en cero lo dice con calma', () => {
@@ -146,8 +172,8 @@ describe('htmlPasoLugares()', () => {
   });
 
   it('dice qué falta y qué pasó si no se guardó', () => {
-    const b = { lugares: [lugar('nequi')], abierto: 'nequi' };
-    expect(div(htmlPasoLugares(b, { falta: 'monto' })).querySelector('.pu-falta').textContent).toBe('Escribe cuánto tienes. Si no hay nada, escribe 0.');
+    const b = { lugares: [lugar('otro')], abierto: 'otro' };
+    expect(div(htmlPasoLugares(b, { falta: 'nombre' })).querySelector('.pu-falta').textContent).toBe('Escribe cómo lo llamas');
     const d = div(htmlPasoLugares({ ...b, abierto: null, lugares: [lugar('nequi', 5)] }, { fallo: true }));
     expect(d.querySelector('.pu-fallo b').textContent).toBe('No se guardó tu dinero');
     expect(d.querySelector('[type="submit"]').textContent).toBe('Intentar otra vez');
@@ -222,8 +248,8 @@ describe('El lugar que se pide al registrar (ADR 364)', () => {
   it('pregunta cuánto queda solo en el que paga', () => {
     const b = { lugares: [lugar('nequi'), lugar('bancolombia', 2)], abierto: 'nequi' };
     const pregunta = abierto => div(htmlPasoLugares({ ...b, abierto }, { pedido: PEDIDO })).querySelector('label[for="lugar-monto"]').textContent;
-    expect(pregunta('nequi')).toBe('¿Cuánto tienes ahí?');
-    expect(pregunta('bancolombia')).toBe('¿Cuánto te queda ahí hoy?');
+    expect(pregunta('nequi')).toBe('¿Cuánto tienes en Nequi?');
+    expect(pregunta('bancolombia')).toBe('¿Cuánto te queda en Bancolombia?');
   });
 
   it('suma lo que salió a su cuenta y no toca las demás', () => {
