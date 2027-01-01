@@ -188,7 +188,6 @@ export const POSE_TINO_INTERINA = Object.freeze({
 export const TINO_EN_CAPAS = Object.freeze({
   gaste:  { ancho: 760, alto: 880 },
   retire: { ancho: 760, alto: 833 },
-  escribe: { ancho: 760, alto: 823 }, // "Dime cuánto hay" (ADR 390)
 });
 
 /** @param {string} pose clave de TINO_EN_CAPAS */

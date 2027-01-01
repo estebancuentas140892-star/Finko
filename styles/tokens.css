@@ -552,6 +552,18 @@
   --fk-nom-franja: linear-gradient(#0d1828, #121f33);
   --fk-nom-franja-honda: inset 0 6px 9px -4px rgba(0, 4, 12, 0.85);
   --fk-nom-apretada: inset 0 6px 12px -2px rgba(0, 2, 8, 0.9), inset 0 0 0 40px rgba(0, 2, 8, 0.3);
+  /* "¿Cuánto tienes?": el valor y las teclas sueltas (ADR 405 D12 y 408). */
+  --fk-val-casilla: linear-gradient(#0f1b2c, #17273d);
+  --fk-val-casilla-honda: inset 0 6px 10px -2px rgba(0, 4, 12, 0.8), inset 0 -1px 0 rgba(150, 184, 226, 0.16), 0 1px 0 rgba(150, 184, 226, 0.14);
+  --fk-val-numero: 0 2px 3px rgba(0, 4, 12, 0.6);
+  --fk-val-signo: #8fdcb6;
+  --fk-val-toque: rgba(0, 4, 12, 0.34);
+  --fk-val-borrar: linear-gradient(#0a1220, #0e1829);
+  --fk-val-borrar-hondo: inset 0 6px 9px -5px rgba(0, 4, 12, 0.85), inset -9px 0 9px -6px rgba(0, 4, 12, 0.75);
+  --fk-val-por: linear-gradient(#1f3350, #26405f);
+  --fk-val-por-hondo: inset 0 6px 9px -5px rgba(0, 4, 12, 0.85);
+  --fk-val-listo-hondo: inset 0 6px 9px -5px rgba(10, 60, 36, 0.38);
+  --fk-val-apagado: #9fb1c4;
   /* El cielo que se ve mientras Finko abre por primera vez (ADR 392 D15). */
   --fk-llegada-dia: linear-gradient(180deg, #d8ecf3, #eff5ee 45%, #cce7d9);
   --fk-llegada-noche: linear-gradient(180deg, #152436, #233447 45%, #142f21);

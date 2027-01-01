@@ -22,7 +22,8 @@ import { bancoAvatar } from '../infra/bancos.js';
 import { ACERO, htmlCuadroOtro } from '../infra/cuadros.js';
 import { tejaMarca } from '../infra/marcas.js';
 import { icon } from '../infra/icons.js';
-import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
+import { htmlTinoSol } from '../infra/ilustraciones.js';
+import { logoSuelto } from '../infra/logo-suelto.js';
 import { miles } from '../infra/miles.js';
 import { esc, f } from '../infra/utils.js';
 import { ejemploQueToca } from '../infra/ejemplos.js';
@@ -185,9 +186,8 @@ function _htmlDuda(duda, monto) {
 }
 
 const _FALTA = {
-  mucho: 'Es un valor muy alto. Revísalo.',
-  nombre: 'Escribe cómo lo llamas.',
-  monto: 'Escribe cuánto tienes. Si no hay nada, escribe 0.',
+  mucho: 'Es un valor muy alto. Revísalo',
+  nombre: 'Escribe cómo lo llamas',
 };
 
 /** El ejemplo del nombre, uno por lugar: repintar no lo cambia (ADR 273 D6). */
@@ -240,13 +240,29 @@ export const lugarDelBanco = banco => [...LUGARES, ...OTROS_LUGARES].find(l => l
 /** ¿Aquí se pregunta cuánto queda, en vez de cuánto hay? */
 const _preguntaLoQueQueda = (b, id, pedido) => pedido?.sale > 0 && elQuePaga(b, pedido) === id;
 
-/** La línea debajo del monto, o ''. */
+/** La única línea debajo del monto (ADR 408 D4), en HTML, o ''. */
 export function notaDelMonto(b, id, pedido = null) {
   const { monto } = b.lugares.find(l => l.id === id);
-  if (!pedido) return monto === 0 ? 'Está bien empezar en cero.' : '';
-  if (_preguntaLoQueQueda(b, id, pedido)) return BANCOS_CO.find(x => x.id === _base(id).banco)?.clase === 'efectivo' || _esOtro(id) ? 'Sin contar lo que ya gastaste.' : 'Lo que ves hoy en tu banco.';
-  return (monto === 0 && pedido.conCero) || 'Un valor aproximado sirve.';
+  if (pedido && _preguntaLoQueQueda(b, id, pedido)) return BANCOS_CO.find(x => x.id === _base(id).banco)?.clase === 'efectivo' || _esOtro(id) ? 'Sin contar lo que ya gastaste' : 'Lo que ves hoy en tu banco';
+  if (monto === 0) return pedido?.conCero ?? 'Está bien empezar en cero';
+  const suma = textoSuma(b);
+  if (suma) return `En total tienes <b>${suma}</b>`;
+  return pedido ? 'Un valor aproximado sirve' : '';
 }
+
+/** Un nombre más largo que esto no cabe en la pregunta. */
+const _NOMBRE_EN_LA_PREGUNTA = 18;
+
+/** La pregunta, con el nombre del lugar: "¿Cuánto tienes en Nequi?". */
+export function preguntaDelLugar(b, id, pedido = null) {
+  const l = b.lugares.find(x => x.id === id);
+  const propio = _esOtro(id) ? l.nombre.trim() : '';
+  const donde = propio.length > _NOMBRE_EN_LA_PREGUNTA ? 'ahí' : `en ${propio || (id === 'efectivo' || _esOtro(id) ? nombreDelLugar(l).toLowerCase() : nombreDelLugar(l))}`;
+  return `¿Cuánto ${_preguntaLoQueQueda(b, id, pedido) ? 'te queda' : 'tienes'} ${donde}?`;
+}
+
+/** Cuántas letras lleva su renglón más largo, para que la pregunta quepa en uno o en dos. */
+export const letrasDeLaPregunta = (texto) => (texto.length > 36 ? 26 : Math.max(texto.length, 25));
 
 /** Con el nombre solo si cabe en un renglón. */
 const _tituloCon = (titulo, nombre) => {
@@ -312,41 +328,32 @@ function _htmlListo(l, i, { length }) {
 /** Cuántas letras tiene el monto, para que la cifra larga baje de tamaño. */
 export const largoDelMonto = (monto) => {
   const n = miles(monto ?? '').length;
-  return n > 10 ? 'largo' : n > 7 ? 'medio' : 'corto';
+  return n > 15 ? 'enorme' : n > 10 ? 'largo' : n > 7 ? 'medio' : 'corto';
 };
 
 /**
- * El lugar que se está llenando, en piezas que encajan (ADR 363): arriba, el metal de
- * su logo; debajo, lo que se escribe. Lo que falta toma el lugar del rótulo.
+ * Lo que se llena del lugar abierto (ADR 408): el valor, con el logo al lado. En "Otro", antes
+ * va su nombre, y el logo con él. Lo que hay que corregir se dice encima de su casilla.
  */
 function _htmlAbierto(l, falta, b, pedido) {
   const nota = notaDelMonto(b, l.id, pedido);
-  const base = _base(l.id);
-  const { color, texto } = _marca(l.id);
-  const nombre = esc(base.nombre);
-  const aviso = (campo) => (falta === campo ? htmlFalta('lugar-falta', _FALTA[campo]) : '');
+  const logo = logoSuelto(bancoDelLugar(l));
   const duda = falta === 'poco' || falta === 'mucho' ? falta : null;
-  const invalido = (campo) => (falta === campo ? ' aria-invalid="true" aria-describedby="lugar-falta"' : '');
+  const invalido = (si) => (si ? ' aria-invalid="true" aria-describedby="lugar-falta"' : '');
   return `
-        <div class="pu-abierto">
-          <div class="pu-abierto__cabeza" style="--marca-fondo:${color};--marca-tinta:${texto}">
-            ${_logo(l.id)}<h2 id="lugares-titulo" tabindex="-1">${nombre}</h2>
-            <button type="button" class="pu-abierto__quitar" data-action="lugar-quitar" data-lugar="${l.id}" aria-label="Quitar ${nombre}">${icon('trash')}</button>
-          </div>
-          ${_esOtro(l.id) ? `
-          <div class="pu-nombre pu-dato">
-            <label for="lugar-nombre">¿Cómo lo llamas?</label>
-            ${aviso('nombre')}
-            <input class="pu-dato__texto" id="lugar-nombre" name="lugar-nombre" type="text" maxlength="${NOMBRE_LUGAR_MAX}" value="${esc(l.nombre)}" placeholder="${_ejemplo(l.id)}" autocomplete="off"${invalido('nombre')} />
-          </div>` : ''}
-          <div class="pu-nombre pu-dato">
-            <label for="lugar-monto">${_preguntaLoQueQueda(b, l.id, pedido) ? '¿Cuánto te queda ahí hoy?' : '¿Cuánto tienes ahí?'}</label>
-            ${duda ? htmlFalta('lugar-falta', duda === 'poco' ? `¿Son ${f(l.monto)} o ${f(l.monto * 1_000)}?` : _FALTA.mucho) : aviso('monto')}
-            <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles data-con-cero value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido('monto')} /></span>
-            <p class="pu-dato__nota" id="lugar-nota"${nota ? '' : ' hidden'}>${nota}</p>
-          </div>
-          ${duda ? _htmlDuda(duda, l.monto) : ''}
-        </div>`;
+        ${_esOtro(l.id) ? `
+        ${falta === 'nombre' ? htmlFalta('lugar-falta', _FALTA.nombre) : ''}
+        <div class="pu-dato pu-dato--nombre">
+          ${logo}<label class="sr-only" for="lugar-nombre">¿Cómo lo llamas?</label>
+          <input class="pu-dato__texto" id="lugar-nombre" name="lugar-nombre" type="text" maxlength="${NOMBRE_LUGAR_MAX}" value="${esc(l.nombre)}" placeholder="${_ejemplo(l.id)}" autocomplete="off"${invalido(falta === 'nombre')} />
+        </div>` : ''}
+        ${duda ? htmlFalta('lugar-falta', duda === 'poco' ? `¿Son ${f(l.monto)} o ${f(l.monto * 1_000)}?` : _FALTA.mucho) : ''}
+        <div class="pu-dato pu-valor">
+          ${_esOtro(l.id) ? '' : logo}<label class="pu-valor__pregunta" for="lugar-monto">${esc(preguntaDelLugar(b, l.id, pedido))}</label>
+          <span class="pu-monto" data-largo="${largoDelMonto(l.monto)}"><span aria-hidden="true">$</span><input id="lugar-monto" name="lugar-monto" type="text" inputmode="numeric" data-miles data-con-cero value="${miles(l.monto ?? '')}" placeholder="0" autocomplete="off"${invalido(duda)} /></span>
+          <p class="pu-valor__nota" id="lugar-nota"${nota ? '' : ' hidden'}>${nota}</p>
+        </div>
+        ${duda ? _htmlDuda(duda, l.monto) : ''}`;
 }
 
 /** Cuánto suman, desde dos lugares. Cuenta el que se está llenando, para que el total no aparezca a mitad de lo escrito. */
@@ -359,7 +366,7 @@ export function textoSuma(b) {
 const _htmlTotal = (suma) => `<p class="pu-total"${suma ? '' : ' hidden'}><span>En total tienes</span> <b id="lugares-suma" data-largo="${largoDelTotal(suma)}">${suma}</b></p>`;
 
 /** Cuánto ocupa el total, para que quepa junto a su rótulo. */
-export const largoDelTotal = (suma) => (suma.length > 13 ? 'largo' : suma.length > 10 ? 'medio' : 'corto');
+const largoDelTotal = (suma) => (suma.length > 13 ? 'largo' : suma.length > 10 ? 'medio' : 'corto');
 
 /**
  * La pantalla completa.
@@ -381,23 +388,24 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
     </form>
     <div id="onboarding-hoja"></div>`;
   }
-  const seguir = `<button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : pedido?.boton ?? 'Ver mi dinero'}</button>`;
+  const seguir = (texto) => `<button type="submit" class="pu-boton">${fallo ? 'Intentar otra vez' : pedido?.boton ?? texto}</button>`;
   const abierto = b.lugares.find(l => l.id === b.abierto);
-  // Con un lugar abierto solo se ve ese lugar: los demás vuelven con "Agregar otro lugar".
+  // Con un lugar abierto solo se ve ese lugar: los demás vuelven con "Otro lugar".
   if (abierto) {
+    const pregunta = preguntaDelLugar(b, abierto.id, pedido);
     return `
     <form class="pu pu--nombre pu--lugares pu--abierto" id="form-lugares" novalidate>
       <div class="pu-llegada">
         ${atras}
-        <p class="pu-globo">${pedido?.sale > 0 ? _htmlTitulo(pedido.titulo, nombre) : `<b data-largo="${largoDelSaludo(nombre, 'Muy bien')}">${saludo(nombre, 'Muy bien')}</b>`}<span>${pedido?.sale > 0 ? pedido.dice : 'Dime cuánto hay y yo lo anoto.'}</span></p>
-        ${htmlTinoEnCapas('escribe', 'pu__tino')}
+        <p class="pu-globo"><b>${pedido?.sale > 0 ? esc(_tituloCon(pedido.titulo, nombre)) : saludo(nombre, 'Muy bien')}</b></p>
+        <h2 class="pu__titulo" id="lugares-titulo" tabindex="-1" style="--letras:${letrasDeLaPregunta(pregunta)}">${esc(pregunta)}</h2>
+        <span class="pu__tino" data-pose="escribe" aria-hidden="true"><i></i><i></i></span>
       </div>
       <div class="pu-cuadro">
-        ${_htmlTotal(suma)}
         ${_htmlAbierto(abierto, falta, b, pedido)}
         <div class="pu__pie">
-          <button type="button" class="pu-boton pu-boton--otro" data-action="lugar-agregar">${icon('plus')}<span>Agregar otro lugar</span></button>
-          ${seguir}
+          ${seguir('Continuar')}
+          <button type="button" class="pu-boton pu-boton--otro" data-action="lugar-agregar">${icon('plus')}<span>Otro lugar</span></button>
         </div>
       </div>
     </form>
@@ -420,7 +428,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
         ${_htmlLosQueFaltan(b.lugares)}
         <div class="pu__pie">
           <button type="button" class="pu-boton pu-boton--otro" data-action="lugar-otros">${icon('plus')}<span>Otro lugar</span></button>
-          ${seguir}
+          ${seguir('Ver mi dinero')}
         </div>
       </div>
     </form>
