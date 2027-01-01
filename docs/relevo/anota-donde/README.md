@@ -54,4 +54,6 @@ En 393x873, desde arriba. La letra y Tino crecen con el ancho.
 
 **Con un aviso arriba** ("Quitaste Nequi"), el saludo y la frase se esconden mientras dura: el aviso tapaba solo la primera línea y la otra quedaba cortada. Lo propuso Claude; falta el visto.
 
-**Sin probar:** es un dibujo, no la app. Falta un nombre muy largo y un celular de verdad.
+**Con un nombre muy largo** (dibujado en 320x568, 360x640, 360x780, 393x873, 430x932, 780x360 y 568x320, de día y de noche, con 11, 17 y 27 letras): el saludo va en un renglón y baja hasta 14 px, con 24 px libres a cada lado (12 en la mitad de 568x320). Si ni así cabe, dice solo "¡Mucho gusto!", como en el [ADR 407](../../DECISIONS/407-decir-tu-nombre-en-la-app.md), D3. **Su renglón conserva el alto: la frase no se mueve.** Antes de corregirlo, 17 letras se cortaban en 568x320.
+
+**Sin probar:** es un dibujo, no la app. Falta un celular de verdad.
