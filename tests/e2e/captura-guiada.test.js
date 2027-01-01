@@ -818,7 +818,7 @@ test.describe('GUI.6a (ADR 219 D8): el ingreso fijo con su papel', () => {
     await expect(form.locator('#ingreso-monto')).toHaveValue(conPuntos((smmlv + auxilioTransporte) / 2));
     await form.locator('button[type="submit"]').click();
     await expect.poll(async () => (await leerEstado(page)).ingresos?.length ?? 0).toBe(1);
-    expect((await leerEstado(page)).ingresos.at(-1)).toMatchObject({ categoria: 'Salario mínimo', monto: 1_000_000, frecuencia: 'Quincenal' });
+    expect((await leerEstado(page)).ingresos.at(-1)).toMatchObject({ categoria: 'Salario mínimo', monto: (smmlv + auxilioTransporte) / 2, frecuencia: 'Quincenal' });
   });
 
   test('editar: el papel completo primero; "Actualizar" sin tocar nada guarda lo mismo', async ({ page }) => {
