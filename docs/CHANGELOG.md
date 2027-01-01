@@ -19,6 +19,7 @@ SW v1197. [ADR 407](DECISIONS/407-decir-tu-nombre-en-la-app.md). Ficha: [aspecto
 - `styles/nombre.css`: franjas, sol o luna y acostado. El niño y los lugares no cambian.
 - Un nombre larguísimo se ve completo, y un mensaje pegado se avisa.
 - Salieron clases sin uso de seis hojas.
+- SW v1198: Tino con la nariz que aprobó Esteban ese día, y la mano hunde la casilla cuando la toca.
 
 ### style(aspecto): ASP.21, el fondo de día crema con durazno · 2026-12-31
 

@@ -15,6 +15,7 @@ El dibujo aprobado traía el celular parado y acostado, en claro y oscuro. Al us
 - **D3. El nombre se ve completo.** En un renglón hasta los 20 px; si no cabe, en varios, desde 22 y nunca por debajo de 16. En el saludo, si ni a 14 px cabe, dice solo "¡Hola!".
 - **D4. Un mensaje pegado no es un nombre.** Con un valor en pesos, un enlace, "algo: algo" o varias palabras y un número largo, avisa "Es un mensaje. Escribe solo tu nombre". Lo dice `infra/nombre-persona.js`.
 - **D5. Tino va de fondo, en dos capas,** no como imagen: sin internet no sale el ícono de imagen rota. Cada tema carga solo los suyos, y los cuatro quedan guardados para abrir sin red.
+- **D6. La mano toca y ahí se hunde la casilla** (Esteban, 2026-12-31). Bajan y suben juntas, y el fondo se oscurece parejo. Antes la sombra crecía hacia adentro: la luz quedaba en un cuadro y la casilla se oscurecía sin que la mano la tocara.
 
 ## Lo que se apartó del lienzo
 
