@@ -24,7 +24,7 @@
 - **Lo que ya anotó, en un cuadro hundido** del color del fondo, el mismo del valor: `#d3b48c` a `#e2c7a2` de día, `#0f1b2c` a `#17273d` de noche. "En total tienes" es el primer renglón, desde dos lugares. **Sin líneas** entre filas ni bajo el total.
 - **Lo que falta, suelto debajo:** el logo arriba y el nombre abajo, del mismo tamaño. Tres por renglón; si son cuatro, los cuatro en uno. Si solo queda "Otro lugar", va con el nombre al lado.
 - **"Otro lugar" es uno más,** con su ícono, como en la ventana anterior. Al pie queda solo "Continuar", de 76 px o más.
-- **Tino** va grande, de la barriga hacia arriba, y apoya la libreta completa en el borde: pasa por delante, y el cuerpo por detrás. Su dibujo se corta en y=708 de 1129.
+- **Tino** va grande, de la barriga hacia arriba, y apoya la libreta completa en el borde: pasa por delante, y el cuerpo por detrás. Su dibujo se corta en y=650 de 1129, donde empieza el carriel, y el sol y la luna se ven (405 D21). Acostado, en y=875.
 - **Con cinco lugares en un celular pequeño** no cabe y no sale. El paisaje baja para que el sol, la luna y las palmeras no queden detrás de la pregunta (clase `zsin`).
 - **Acostado,** Tino también sale, hasta el borde de abajo. Lo anotado va en dos columnas y lo que falta, en un renglón.
 - **"No se guardó tu dinero"** va encima del cuadro, y "Continuar" pasa a "Intentar otra vez".
