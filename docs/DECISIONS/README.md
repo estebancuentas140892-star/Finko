@@ -398,4 +398,4 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 405 | [El tema oscuro, "Azul y piedra"](405-el-tema-oscuro-azul-y-piedra.md) | Aceptado, falta en la app D3 a D11 (cambia D22 del 381; completa el 360 y el 392) |
 | 406 | [El fondo de día, crema con durazno](406-el-fondo-de-dia.md) | Vigente (cambia D1 del 360) |
 | 407 | ["Decir tu nombre", como llegó a la app](407-decir-tu-nombre-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza D4 del 399) |
-| 408 | ["¿Cuánto tienes?", como llegó a la app](408-cuanto-tienes-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza la caneca del 363 y D3 del 390) |
+| 408 | ["¿Cuánto tienes?", como llegó a la app](408-cuanto-tienes-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza D12 del 405, la caneca del 363 y D3 del 390) |

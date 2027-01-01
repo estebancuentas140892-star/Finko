@@ -136,6 +136,8 @@ body.light-theme {
   --fk-val-tecla-honda: inset 3px 3px 6px rgba(146, 100, 44, 0.45), inset -3px -3px 5px rgba(255, 251, 240, 0.9);
   --fk-val-signo: #17694b;
   --fk-val-toque: rgba(74, 46, 13, 0.16);
+  --fk-val-borrar: linear-gradient(135deg, #1c6049, #0f4232);
+  --fk-val-borrar-letra: #f4fbf5;
   --fk-val-apagado: #6b5433;
   --fk-selva: radial-gradient(70% 120% at 80% 0, #2b6657, transparent), linear-gradient(180deg, #17473b, #0c2c25);
   /* Las teclas van sobre el verde de los botones, con su luz (ADR 394 D24). */

@@ -18,9 +18,9 @@ El dibujo aprobado traía Nequi, Bancolombia y Otro. En la app la misma ventana 
 - **D6. Sin caneca.** Borrar el valor y tocar Volver quita el lugar. Si tenía uno guardado, se dice cuál y sale "Deshacer".
 - **D7. "Continuar" y "Otro lugar" salen al tocar "Listo".** En la lista sigue "Ver mi dinero" hasta que llegue su diseño.
 - **D8. El logo va suelto, en el metal de su marca.** La pieza, `infra/logo-suelto.js`, es de la cuenta de Astrid (PR 309, [394](394-la-primera-vez-con-paisaje.md) D9).
-- **D9. Las teclas van en relieve, del mismo color del fondo.** Solo las forman una luz arriba a la izquierda y una sombra abajo a la derecha; al tocarlas se hunden. Solo "Listo" lleva color.
+- **D9. Las teclas van en relieve, del mismo color del fondo.** Solo las forman una luz arriba a la izquierda y una sombra abajo a la derecha; al tocarlas se hunden. Solo "Listo" y Borrar llevan relleno.
 - **D10. El orden:** la coma, que casi no se usa, arriba a la izquierda con ÷, % y ×; los números; abajo, 000, 0 y Borrar. "Listo" ocupa dos filas a la derecha, al lado de Borrar.
-- **D11. Borrar: @@BORRAR@@**
+- **D11. Borrar lleva la palabra, sobre una tecla rellena:** verde noche de día y azul de noche, los colores de lo secundario. Se encuentra de una y no compite con "Listo".
 - **D12. El saludo va pegado a la pregunta,** y la flecha de volver, sola en su fila. El paisaje no lleva sol ni luna (405 D11).
 
 ## Lo que se apartó del lienzo
@@ -39,6 +39,7 @@ El dibujo aprobado traía Nequi, Bancolombia y Otro. En la app la misma ventana 
 - **Números sueltos sobre el fondo, con una franja abajo** (405 D12): no lo convenció en ningún orden.
 - **Teclas marfil encima del fondo:** no se parecían al ejemplo que mandó.
 - **Solo números, sin signos:** hacen falta para sumar lo que se cuenta.
+- **Borrar con una flecha o con un borrador dibujado,** suelto o sobre la tecla rellena: la palabra se entiende sin adivinar.
 - **"Listo" del tamaño de un número, o de lado a lado,** y borrar en naranja, que no es de Finko.
 
 ## Consecuencias
