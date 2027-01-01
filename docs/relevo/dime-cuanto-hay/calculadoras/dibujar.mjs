@@ -1,5 +1,6 @@
 import {createRequire} from 'module'; const {chromium}=createRequire('/home/user/Finko/')('playwright');
 const [,,salida,lista]=process.argv; const b=await chromium.launch();
+const CIELO=`body #form-lugares.pu--abierto.pu--paisaje>.pu-llegada.pu-llegada{background-image:url(/docs/relevo/tino/paisaje/sin-astro-noche.webp)!important} body.light-theme #form-lugares.pu--abierto.pu--paisaje>.pu-llegada.pu-llegada{background-image:url(/docs/relevo/tino/paisaje/sin-astro-dia.webp)!important}`;
 const CSS=`
 /* saludo junto a la pregunta, la flecha sola en su fila */
 .X #form-lugares .pu-globo{margin-top:48px!important}
@@ -21,6 +22,18 @@ const CSS=`
 .M3{grid-template-columns:repeat(3,1fr)} .M3 u{grid-column:span 2} .M3 .k{min-height:var(--l);margin-top:10px;background:var(--fk-val-por);box-shadow:var(--fk-val-por-hondo)}
 .M3 .k.on{background:var(--fk-val-casilla);box-shadow:var(--fk-val-casilla-honda)}
 .M3 .g{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr)} .M3 .g>*{min-height:48px} .M3 .g s{font-size:27px} .M3 .g s svg{width:25px;height:25px}
+
+/* teclas levantadas */
+.X,.L{--t:linear-gradient(#2f4a6c,#233954);--tb:rgba(168,200,238,.34);--ts:0 5px 9px rgba(0,4,12,.6),0 1px 2px rgba(0,4,12,.6);--tl:-3px -3px 7px rgba(140,178,226,.13);--tc:linear-gradient(#c98a4e,#a4672f);--tcl:#231102;--ta:#1b2c44}
+.light-theme{--t:linear-gradient(#fffaf0,#f8ead0);--tb:#fff;--ts:3px 5px 9px rgba(104,66,20,.34),0 1px 2px rgba(104,66,20,.3);--tl:-3px -3px 7px rgba(255,252,242,.85);--tc:linear-gradient(#a8632c,#8f4f1f);--tcl:#fff8ec;--ta:#e6cfa6}
+.M5{grid-template-columns:repeat(3,1fr);gap:var(--g);padding:var(--p);box-sizing:border-box}
+.M5 b,.M5 s,.M5 i,.M5 u{min-height:var(--f);margin:0!important;border-radius:14px;background:var(--t);box-shadow:inset 0 1.5px 0 var(--tb),var(--tl),var(--ts);text-shadow:none;font-size:min(29px,7.6vw)}
+.M5 b.z{font-size:min(23px,6.2vw)} .M5 i{font-size:min(17px,4.6vw)}
+.M5 u{grid-column:span 2;background:var(--fk-nom-seguir);font-size:min(21px,5.6vw)}
+.M5 .del{background:var(--tc);color:var(--tcl)} .M5 .del svg{width:31px;height:31px}
+.M5 .ap{transform:translateY(2px) scale(.97);background:var(--ta);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.M5 .on{outline:2px solid var(--fk-val-signo);outline-offset:-2px;color:var(--fk-val-signo)}
+.M5 .g{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--g)} .M5 .g s{min-height:44px;font-size:24px;border-radius:12px} .M5 .g s svg{width:22px;height:22px}
 `;
 const ic=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const DIV=`<s>${ic('<path d="M5 12h14"/><circle cx="12" cy="6.4" r=".8" fill="currentColor"/><circle cx="12" cy="17.6" r=".8" fill="currentColor"/>')}</s>`,POR=`<s>${ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>')}</s>`,MEN=`<s>${ic('<path d="M5 12h14"/>')}</s>`,MAS=`<s>${ic('<path d="M5 12h14M12 5v14"/>')}</s>`;
@@ -31,15 +44,18 @@ const H={
  2:`<div class="M M2">${B(1)+B(2)+B(3)+DIV+POR+B(4)+B(5)+B(6)+MEN+MAS+B(7)+B(8)+B(9)}<s class="d">%</s><b class="c">,</b><b>0</b><b class="z">000</b><i class="d">Borrar</i><u>${OK}Listo</u></div>`,
  3:`<div class="M M3">${[1,2,3,4,5,6,7,8,9].map(B).join('')}<b class="z">000</b><b>0</b><b class="del">${DEL}</b><i class="k">Calcular</i><u>${OK}Listo</u></div>`,
  4:`<div class="M M3"><div class="g">${DIV}${POR}${MEN}${MAS}<s>%</s><s style="font-size:38px;line-height:.5;padding-bottom:12px;min-height:36px">,</s></div>${[1,2,3,4,5,6,7,8,9].map(B).join('')}<b class="z">000</b><b>0</b><b class="del">${DEL}</b><i class="k on">Calcular</i><u>${OK}Listo</u></div>`};
+const five=(g,ap)=>`<div class="M M5">${g?`<div class="g">${DIV}${POR}${MEN}${MAS}<s>%</s><s style="font-size:34px;line-height:.5;padding-bottom:10px;min-height:34px">,</s></div>`:''}${[1,2,3,4,5,6,7,8,9].map(n=>`<b class="${n===ap?'ap':''}">${n}</b>`).join('')}<b class="z">000</b><b>0</b><b class="del">${DEL}</b><i class="${g?'on':''}">Calcular</i><u>${OK}Listo</u></div>`;
+H[5]=five(0);H[6]=five(1);H[7]=five(0,5);
 const P=lista.split(';').map(async(c,i)=>{const [wh,tema,op,val='420#',letra='100']=c.split(',');const [w,h]=wh.split('x').map(Number);
  const x=await b.newContext({viewport:{width:w,height:h},colorScheme:tema,hasTouch:true,isMobile:true,deviceScaleFactor:2,serviceWorkers:'block'});const p=await x.newPage();
  await p.goto('http://localhost:8081/');if(letra!=='100')await p.addStyleTag({content:`html{font-size:${letra}%!important}`});
  await p.fill('#onboarding-nombre','Laura');await p.locator('.pu-casilla__marca').click();await p.evaluate(()=>{document.activeElement?.blur();document.querySelector('#form-onboarding [type=submit]').click()});await p.waitForTimeout(700);
  await p.evaluate(()=>document.querySelector('.pu-lugar[data-lugar=nequi]').click());await p.waitForTimeout(500);await p.locator('#lugar-monto').tap();await p.waitForTimeout(300);
  for(const k of val) if(k!=='_') await p.locator(`.bandeja--flotante [data-tecla="${{'#':'000'}[k]??k}"]`).first().click();
- if(op!=='0'){await p.addStyleTag({content:CSS});await p.evaluate(([html,op,w,h])=>{const land=w>h;if(!land)document.documentElement.classList.add('X');const ban=document.querySelector('.bandeja--flotante');const z=ban.querySelector('.kp-zona')||ban;const chico=h<700;
-  const f=land?Math.floor((h-58-(op==='1'||op==='4'?48:0))/4):(op==='2'?(chico?48:54):op==='3'?(chico?50:57):(chico?46:50)),l=land?58:(chico?58:66);
-  [...ban.children].forEach(e=>e.style.display='none');const d=document.createElement('div');d.innerHTML=html;d.style.cssText=`--f:${f}px;--l:${l}px;width:100%`;ban.append(d);if(land){d.querySelectorAll('u,.k').forEach(e=>e.style.marginTop='0')}
+ await p.addStyleTag({content:CIELO});
+ if(op!=='0'){await p.addStyleTag({content:CSS});await p.evaluate(([html,op,w,h])=>{const land=w>h;document.documentElement.classList.add(land?'L':'X');const ban=document.querySelector('.bandeja--flotante');const z=ban.querySelector('.kp-zona')||ban;const chico=h<700;
+  const V=+op>=5,S=op==='6';const gp=chico||land?8:11,pd=chico||land?8:14;const f=V?(land?Math.floor((h-2*pd-4*gp-(S?44+gp:0))/5):S?(chico?44:48):(chico?48:54)):land?Math.floor((h-58-(op==='1'||op==='4'?48:0))/4):(op==='2'?(chico?48:54):op==='3'?(chico?50:57):(chico?46:50)),l=land?58:(chico?58:66);
+  [...ban.children].forEach(e=>e.style.display='none');const d=document.createElement('div');d.innerHTML=html;d.style.cssText=`--f:${f}px;--l:${l}px;--g:${gp}px;--p:${land?pd:chico?6:8}px ${pd}px ${pd+(land?0:4)}px;width:100%`;ban.append(d);if(land){d.querySelectorAll('u,.k').forEach(e=>e.style.marginTop='0')}
   document.documentElement.style.setProperty('--fk-kp-flotante',ban.offsetHeight+'px');},[H[op],op,w,h]);}
  await p.waitForTimeout(400);await p.screenshot({path:`/tmp/s/${salida}-${i}.png`});await x.close();});
 await Promise.all(P);await b.close();

@@ -1,11 +1,13 @@
-# La calculadora de "¿Cuánto tienes?": tres opciones
+# La calculadora de "¿Cuánto tienes?": teclas levantadas
 
-**Falta que Esteban escoja** (2026-12-31). Ninguna de las de "Borrar" le gustó: ni la tecla dentro del cuadro ni la palabra sin fondo. Imágenes: [de día](calculadoras-dia.jpg) y [de noche](calculadoras-noche.jpg).
+**Falta que Esteban escoja** (2026-12-31). Cinco órdenes con los números sueltos no le gustaron; mandó la foto de un teclado con botones en relieve y pidió probar ese estilo. Imágenes: [de día](teclas-levantadas-dia.jpg) y [de noche](teclas-levantadas-noche.jpg).
 
-1. **Solo números** (recomendada). Tres columnas; borrar, junto al 0. "Calcular", abajo, muestra encima los signos, el % y la coma.
-2. **Signos arriba.** Una fila delgada de 48 px con los signos, % y borrar, y "Listo" a todo el ancho.
-3. **Todo en cuadrícula.** Cinco columnas iguales, "Borrar" con palabra, y "Listo" a todo el ancho.
+- **Tres columnas,** cada tecla levantada, separada y de esquinas redondeadas: marfil sobre la arena de día, azul sobre el azul de noche. Al oprimirla, baja y se oscurece.
+- **Borrar,** después del 0, en cobre (corrige). Rojo no: en Finko es una alerta.
+- **"Calcular"** muestra encima los signos, el % y la coma. Comparte fila con "Listo".
+- El valor sigue hundido: lo hundido es solo para escribir.
+- El saludo, junto a la pregunta, y la flecha sola en su fila. Falta su visto para esta ventana.
 
-- Las tres llevan el saludo junto a la pregunta y la flecha sola en su fila. Falta su visto para esta ventana.
-- Son dibujos sobre la app del PR 383: `dibujar.mjs`, con el servidor en el 8081. No están programadas.
-- **Se cruza con el PR 308** (las teclas de toda la app, cuenta de Carlos Mario): esas esperan a la que escoja.
+**Si la escoge:** cambia el 405 D12 (teclas sueltas) y la espera el PR 308 (las teclas de toda la app, cuenta de Carlos Mario). Convendría el mismo relieve en "Continuar" y "Lo hago después": se le dijo, no se ha tocado.
+
+Son dibujos sobre la app del PR 383: `dibujar.mjs` (opciones 5, 6 y 7) y `hoja.mjs`, con el servidor en el 8081. No está programada.
