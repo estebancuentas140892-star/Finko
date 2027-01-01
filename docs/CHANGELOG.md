@@ -12,6 +12,10 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2027-01)
 
+### fix(primera-impresion): el triángulo de los avisos salía gris · 2027-01-01
+
+SW v1201. En "¿Cuánto tienes?", "Escribe cómo lo llamas", "¿Son $50 o $50.000?" y "Es un valor muy alto" usaban el triángulo de líneas, que se veía gris. Ahora llevan el naranja con sombrero, como "¿Cómo te llamas?" ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D8).
+
 ### feat(primera-impresion): PI.9, "Anota dónde está tu dinero", nueva · 2027-01-01
 
 SW v1200. [ADR 409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
