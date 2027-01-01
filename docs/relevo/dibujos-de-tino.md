@@ -40,7 +40,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **1. Nunca está por estar.** En cada ventana tiene una razón que se dice en una línea: muestra, pregunta, escucha o señala algo de ahí. Si no la hay, no va. Un dibujo prestado que no cuenta de qué trata el lugar, tampoco ([339](../DECISIONS/339-un-tino-para-cada-categoria.md) D2).
 
-**2. Grande, pero acompaña** (Esteban, 2026-12-31). Hace parte de la composición y no roba la atención: **la información manda.** Lo que apoya apenas toca el borde del cuadro, sin montarse sobre lo que se lee ni dejar un espacio vacío. Si ella necesita más lugar, se achica él; si ni así le alcanza, esa ventana va sin él.
+**2. Grande, pero acompaña** (Esteban, 2026-12-31). Hace parte de la composición y no roba la atención: **la información manda.** Lo que apoya apenas toca el borde del cuadro, sin montarse sobre lo que se lee ni dejar un espacio vacío. Si ella necesita más lugar, se achica él; si ni así le alcanza, esa ventana va sin él. **Nunca pegado a la pregunta** (Esteban, 2026-12-31): entre el texto y su oreja, 22 px o el 2,5 % del alto si el celular es bajo; acostado, 14.
 
 - La medida es "¿Qué quieres anotar?" en 393 x 787: cerca del 80 % del ancho, sin tapar texto ([imagen](../aprobado/registrar-1.jpg)).
 - Si el alto que le queda es menos del 55 % del ancho de la pantalla, no sale. Las casillas crecen y la parte verde se acorta: nada queda vacío.
