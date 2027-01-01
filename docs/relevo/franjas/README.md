@@ -32,7 +32,7 @@
 
 ## La separación, "Tu nombre" y las rayitas (Esteban, 2026-12-31)
 
-- **Parado, sin separación en ninguna:** "¿Cómo te llamas?", "¿Dónde tienes tu dinero?", "¿Cuánto tienes?", "¿Dónde más tienes?" e Inicio. Lo de abajo empieza curvo, 28 px, encima del paisaje, que sigue 34 px por detrás. Sin línea.
+- **Parado, sin separación en ninguna:** "¿Cómo te llamas?", "Anota dónde está tu dinero", "¿Cuánto tienes?", "¿Dónde más tienes?" e Inicio. Lo de abajo empieza curvo, 28 px, encima del paisaje, que sigue 34 px por detrás. Sin línea.
 - **El borde, con sombra suave:** de día `0 -7px 16px -2px rgb(38 62 20/.42), 0 -2px 4px rgb(38 62 20/.28)`; de noche `0 -8px 20px -2px rgb(0 4 8/.85), 0 -2px 5px rgb(0 4 8/.6)`. Solo hacia arriba.
 - **Las capas:** paisaje, cuerpo de Tino, lo de abajo con su sombra y, por delante, la mano o el carriel (`finales/*-f-*.webp`).
 - **Acostado,** 9 px lisos entre las dos mitades, sin sombra: `#8cc08f` de día y `#1f6b6e` de noche.

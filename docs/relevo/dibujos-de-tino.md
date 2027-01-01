@@ -169,19 +169,26 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/primera-impresion-franjas.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36), con la luz suave, y uno por tema ([407](../DECISIONS/407-decir-tu-nombre-en-la-app.md)). La del niño sigue con `saluda` |
-| ¿Dónde tienes tu dinero? | Sacude el carriel vacío, boca abajo, y no cae nada: "¡ay, no, mi dinero!". Tiene la billetera en la cabeza y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/la-referencia.jpg)) y puesto en el lienzo. Falta en la app. [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, cómo se pone en la app |
+| Anota dónde está tu dinero | Apoya la libreta en el borde de las casillas y anota (`anota`), con la nariz y la luz nuevas | **En el lienzo** (Esteban, 2026-12-31, [imagen](../aprobado/la-referencia.jpg)). Falta en la app. Abajo, cómo se pone |
+| Inicio, tras "Lo hago después": ¿Dónde tienes tu dinero? | Sacude el carriel vacío, boca abajo, y no cae nada: "¡ay, no, mi dinero!". Tiene la billetera en la cabeza y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/inicio-carriel-vacio.jpg)) y puesto en el lienzo. Falta en la app. [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, cómo se pone en la app |
 | Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **[dibujado](tino/tino-escribe.svg)** con los prompts 38 y 39 (las cejas, 2026-12-29), medido (se aleja 1 a 2 %) y **en la app** (`escribe`). `anota` no se borra: sale en otras |
 | Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
 | Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
 
-**El de "¿Dónde tienes tu dinero?"** (Esteban, 2026-12-31). Reemplaza al del billete en la oreja. **No se redibuja ni se ajusta.**
+**El de la libreta, en "Anota dónde está tu dinero"** (Esteban, 2026-12-31):
+
+- **El corte:** parado, el borde de las casillas pasa a 708 de sus 1129 de alto, y la libreta va por delante: una segunda capa del mismo dibujo, recortada con `polygon(76.58% 48.27%, 96.32% 47.83%, 95.26% 62.18%, 86.32% 64.30%, 68.42% 66.52%, 65.13% 64.13%)`. Acostado, a 752 y sin esa capa.
+- **El tamaño:** hasta el 88 % del ancho, sin subir del final de la frase. Acostado, hasta el 90 % de su lado.
+- **Sin las rayitas del habla.** La frase va en un renglón de 320 a 430 px; acostado, en dos: "Anota dónde" y "está tu dinero".
+
+**El del carriel vacío, en Inicio** (Esteban, 2026-12-31). Va tras "Lo hago después", con "¡Hola, Laura!" y "¿Dónde tienes tu dinero?". Hasta el 86 % del ancho, y el borde pasa a 820 de sus 839. Acostado no sale. Reemplaza al del billete en la oreja. **No se redibuja ni se ajusta.**
 
 - **Es el mismo Tino,** comparado a ojo con el original. No se midió con la tabla de la regla 6.
 - **El corte:** trae cuerpo de sobra. La línea pasa al 95,2 % del alto. Por delante solo van la punta de la tapa, unas rayas y el polvo, sin tocar las casillas.
 - **La billetera** (Esteban, 2026-12-31): de día, suela; de noche, suela apagada, más oscura y sin brillo. Descartó la miel, que parecía de oro, y los tonos claros de noche. [`billetera.py`](tino/donde/billetera.py) saca el dibujo de día y una capa de noche, que va encima y solo en oscuro. El original no se toca.
 - **Los bigotes y las rayas que sacuden el carriel** (Esteban, 2026-12-31): de noche, los bigotes en cobre, como su pelo, y las rayas en arena suave, porque el trazo oscuro se perdía con el fondo. El polvo baja un tono. Descartó el crema: se veían blancos. Los saca el mismo archivo.
 - **La luz** (Esteban, 2026-12-31): escogió "Luz suave" entre la de hoy y una más integrada, que de noche lo dejaba opaco. De día, el contorno pasa a café y el naranja se suaviza; de noche bajan el naranja y los blancos, sin apagar los ojos. [`luz.py`](tino/donde/luz.py), después de `billetera.py`, deja los cuatro dibujos finales: atrás y adelante, de día y de noche (150 KB en total; cada tema carga solo los suyos). En el lienzo, los dos temas.
-- **Para la app** (rama del PR 309): los cuatro dibujos de `luz.py` en `assets/tino/`, y cada tema usa sus dos; `donde: { ancho: 760, alto: 839 }` en `ilustraciones.js`; en `saludo.css`, `--tino-ancho` pasa de `min(322px, 82vw, ...)` a `min(350px, 89vw, ...)`, `1.2306` a `1.0512` y el recorte de abajo a `inset(0 0 4.79%)`.
+- **Para la app** (rama del PR 309): los cuatro dibujos de `luz.py` en `assets/tino/`, y cada tema usa sus dos; `donde: { ancho: 760, alto: 839 }` en `ilustraciones.js`; en `saludo.css`, `--tino-ancho` pasa de `min(322px, 82vw, ...)` a `min(350px, 89vw, ...)`, `1.2306` a `1.0512` y el recorte de abajo a `inset(0 0 4.79%)`. Esas medidas eran para la primera ventana: en Inicio se ajustan al llevarlo.
 - **Visto en claro y oscuro:** 320, 360, 393 y 430 px, acostado, bajito y con contraste alto. En 390 x 410 no sale, como manda la regla 2. Sin probar: en un celular de verdad.
 
 **Las demás ventanas** usan los de la sección 5, y se revisan con estas reglas cuando llegue su turno.
@@ -215,7 +222,7 @@ En la app desde el [ADR 328](../DECISIONS/328-tino-detras-del-cuadro.md): Movimi
 | Pantalla vacía o momento | Dibujo |
 |---|---|
 | Primera vez | `saluda` |
-| ¿Dónde tienes tu dinero?, Día a día | `anota` |
+| Inicio sin cuentas (cambia por `donde`), Día a día | `anota` |
 | Movimientos | `con-lupa` |
 | Fondo | `reserva` |
 | Reservas, Inversión, Mis cuentas, Me deben, Calendario | `frasco`, `sembrar`, `cuenta`, `compartir`, `con-calendario`: enteros, porque lo importante está en el piso |
