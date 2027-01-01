@@ -285,7 +285,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
         ${nino ? titulo : ''}
         <section class="pu-nombre">
           <label for="onboarding-nombre">${t.campo}</label>
-          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre, 'aviso-sombrero') : ''}
+          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre) : ''}
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
                     autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
                     aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>

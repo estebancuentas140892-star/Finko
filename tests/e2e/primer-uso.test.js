@@ -135,6 +135,7 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('#lugar-nombre').blur();
     await onb(page).locator('[data-action="lugar-agregar"]').click();
     await expect(onb(page).locator('.pu-falta')).toContainText('Escribe cómo lo llamas');
+    await expect(onb(page).locator('.pu-falta use')).toHaveAttribute('href', '#i-aviso-sombrero');
     await page.locator('#lugar-nombre').fill('Cooperativa');
     await page.locator('#lugar-monto').fill('250000');
     // Con el teclado abierto ese botón espera: "Listo" lo baja.
