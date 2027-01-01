@@ -44,7 +44,7 @@
 
 ## 4. Cada cosa en su lugar
 
-Ver ([298](DECISIONS/298-el-mas-solo-registra.md)):
+Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 | Lugar | Para qué |
 |---|---|
