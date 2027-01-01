@@ -298,7 +298,7 @@ Ficha: [`configuracion`](contexto/configuracion.md), [`niveles`](contexto/nivele
 | Candado | Pide el PIN al abrir | `ui/bloqueo-acceso.js` |
 | La app del niño | Su primera vez, quién la usa y el teléfono de un adulto | `ui/onboarding-nino.js`, `ui/quien-usa.js`, `ui/telefono-adulto.js`; ficha [`nino`](contexto/nino.md) |
 
-Estilos: `primer-uso.css`, `nombre.css` (el nombre y lo que comparte con el valor), `valor.css` (cuánto hay), `components/nino.css`, `components/aprende.css`.
+Estilos: `primer-uso.css`, `nombre.css` (el nombre y lo que comparte con el valor), `valor.css` (cuánto hay), `anota.css` (dónde está el dinero), `components/nino.css`, `components/aprende.css`.
 
 ---
 

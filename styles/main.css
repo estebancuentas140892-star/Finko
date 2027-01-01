@@ -64,6 +64,7 @@
 @import './saludo.css' layer(aspecto);
 @import './nombre.css' layer(aspecto);
 @import './valor.css' layer(aspecto);
+@import './anota.css' layer(aspecto);
 @import './utils.css'      layer(utils);
 
 /* ── FUENTES SELF-HOSTED ─────────────────────────────────────── */

@@ -53,7 +53,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | "Decir tu nombre" (407), "¿Cuánto tienes?" (408), el tema oscuro y el fondo de día |
+| **Publicado** | "Decir tu nombre" (407), "¿Cuánto tienes?" (408), "Anota dónde está tu dinero" (409), el tema oscuro y el fondo de día |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados propios suman para la renta |
 
@@ -64,19 +64,19 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
-- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): queda `valor.css` de `main`; la lista cambia: [franjas](relevo/franjas/README.md).
+- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; la lista cambia: [franjas](relevo/franjas/README.md).
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
 
 ### Lo publicado (cuenta de Carlos Mario)
-- Segunda ronda de Primera impresión (385), nivel en el perfil (384) y teclado (387). **Se espera:** responsable y correo de los textos legales.
+- **Se espera:** responsable y correo de los textos legales.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
-- En la app: salario y auxilio. **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, $55.673. El 8 de enero, el IPC.
+- **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, $55.673. El 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
-- En la app desde el PR 298 (SW v1188, [396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
+- En la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
 - **Para Astrid:** cambiaron los fondos suaves de las secciones (395, `--fk-parte-*`).
 - **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 

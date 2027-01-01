@@ -12,6 +12,15 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2027-01)
 
+### feat(primera-impresion): PI.9, "Anota dónde está tu dinero", nueva · 2027-01-01
+
+SW v1200. [ADR 409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `styles/anota.css`: la frase en dos líneas con su saludo, Tino con la libreta y los seis lugares sin casilla. En un celular bajito, la frase baja al cuadro.
+- "Lo hago después" es una franja, con el pocillo de la cuenta de Astrid (PR 309).
+- Salieron las puntas de los cuadros sobre "Lo hago después" y el arreglo de la flecha en celulares pequeños: ya no se usan.
+- La pregunta que sale al registrar sin cuentas e Inicio sin cuentas siguen como estaban.
+
 ### feat(primera-impresion): PI.8, "¿Cuánto tienes?", nueva · 2027-01-01
 
 SW v1199. [ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).

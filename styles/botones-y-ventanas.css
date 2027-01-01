@@ -39,11 +39,6 @@
   body:not(.kid) :is(.pu__volver, :is(.anotar__cab, .buscar__barra) > .boton-cab, .modal__atras, .plan-hoja__volver, .mov-barra__volver, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar) > .icon { opacity: 0; }
   body:not(.kid) :is(.anotar__cab > .boton-cab, .modal__close:not(.kmodal *), .pu-hoja__cerrar, .mini-hoja__cerrar):active { transform: translateY(1px) scale(0.94); }
   body:not(.kid) :is(.anotar[data-parte]:not([data-parte="registrar"]) .anotar__cab, .section) { --aro-centro: color-mix(in srgb, var(--portada-1, var(--fk-aro-centro)), white 9%); }
-  /* En un celular pequeño la punta y el saludo comparten renglón (ADR 386). */
-  @media (max-height: 740px) and (max-width: 1023px) and (orientation: portrait) {
-    body:not(.kid) .pu--lugares:not(.pu--abierto, .pu--lista, .pu--pide) .pu__volver { margin-bottom: -44px; }
-    body:not(.kid) .pu--lugares:not(.pu--abierto, .pu--lista, .pu--pide) .pu-globo { padding-left: 56px; }
-  }
   /* ── VOLVER ES LA PUNTA DE LA PANTALLA (ADR 385 D13) ─────────
      Llega hasta los dos bordes, con su curva dorada y el color de donde se está.
      `--orilla` es el aire del lugar que la contiene. La de la primera vez, que mide

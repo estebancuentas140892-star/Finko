@@ -107,6 +107,15 @@ export const APROBADAS = [
       await page.locator('#onboarding-nombre').fill('Laura');
       await page.locator('#onboarding .pu-casilla__marca').click();
       await page.locator('#form-onboarding [type="submit"]').click();
+    },
+    listo: '.pu--anota',
+  },
+  {
+    nombre: 'primer-uso-3', titulo: 'Primer uso: cuánto hay', ruta: '', estado: null,
+    antes: async (page) => {
+      await page.locator('#onboarding-nombre').fill('Laura');
+      await page.locator('#onboarding .pu-casilla__marca').click();
+      await page.locator('#form-onboarding [type="submit"]').click();
       await page.locator('#onboarding [data-action="lugar-abrir"][data-lugar="nequi"]').click();
       await page.locator('#lugar-monto').fill('420000');
     },
