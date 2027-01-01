@@ -65,7 +65,7 @@ symbol[id^="i-suelto-"] path { fill: var(--fk-logo-plata, currentColor); }
   #form-lugares.pu--abierto .pu__volver:active { box-shadow: var(--fk-nom-apretada); filter: none; }
   .light-theme #form-lugares.pu--abierto .pu__volver { --fk-glifo-volver: var(--fk-nom-volver); }
   #form-lugares.pu--abierto .pu-globo > b { margin-inline: 66px; }
-  /* El paisaje crece hasta llenar, y si hay poco alto baja: las palmas y la luna nunca quedan detrás de la pregunta. */
+  /* El paisaje crece hasta llenar, y si hay poco alto baja: las palmas nunca quedan detrás de la pregunta. */
   /* Sin sol ni luna: distraían detrás de Tino. */
   html #form-lugares.pu--abierto > .pu-llegada.pu-llegada { background-image: url("../assets/paisaje/sin-astro-noche.webp"); background-position: 5% max(100%, 100px - 72vw); background-size: auto max(100%, 156vw); }
   html.light-theme #form-lugares.pu--abierto > .pu-llegada.pu-llegada,

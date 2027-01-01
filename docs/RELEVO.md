@@ -63,7 +63,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
 
 ### Publicar "¿Cuánto tienes?" (cuenta de Esteban, 2026-12-31, 10:05 p. m.)
-- PR 383, rama `claude/project-thread-72r1uv`, [ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md). Programada, solo esa ventana; las demás teclas, en el PR 308. **Se espera** que escoja [la calculadora](relevo/dime-cuanto-hay/calculadoras/LEEME.md); el PR 308 también la espera. **Siguiente paso:** programarla y publicar.
+- PR 383, rama `claude/project-thread-72r1uv`, [ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md). Programada, solo esa ventana; las demás teclas, en el PR 308. **Se espera** que escoja [la calculadora, con teclas levantadas](relevo/dime-cuanto-hay/calculadoras/LEEME.md); el PR 308 también. **Siguiente paso:** programarla y publicar.
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.

@@ -26,7 +26,7 @@
 
 - **Los tres niveles** son la misma app ([ficha](contexto/niveles.md)). Más nivel es decidir algo más avanzado, no más datos. Nunca borra ni bloquea. Cada texto se entiende en su nivel.
 - **Ejemplos,** de su sección: Laura, Marta, Daniel, Camilo y Elena.
-- **Nada abruma:** a la vista, lo clave
+- **Nada abruma:** lo clave
 
 ---
 
@@ -44,7 +44,7 @@
 
 ## 4. Cada cosa en su lugar
 
-Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
+Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 | Lugar | Para qué |
 |---|---|
@@ -79,13 +79,13 @@ Mirar antes ([298](DECISIONS/298-el-mas-solo-registra.md)):
 - **Botones:** solo, redondo; dos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; el de "¿Cómo te llamas?", deshacer; oro, el +; luz dorada, dónde estás; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** de su banco.
 - **Pocas cajas,** por color. La cifra manda.
-- **Claro:** [crema con durazno, y tarjetas de marfil](DECISIONS/406-el-fondo-de-dia.md), sin gris ni negro. Papel, solo la factura.
-- **Oscuro:** [azul de fondo, piedra en tarjetas](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
+- **Claro:** [crema con durazno, y tarjetas de marfil](DECISIONS/406-el-fondo-de-dia.md), sin gris ni negro. El papel, solo la factura.
+- **Oscuro:** [fondo azul, tarjetas piedra](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
 - **Teclas** sueltas, sin caja (405 D12).
 - **Sin línea arriba de lo de abajo** (405 D3): parado, curvo sobre el paisaje, con sombra suave; acostado, 9 px.
 - **Todo flota:** relieve, brillo, sombra; contorno, solo foco.
 - **Logos** en su metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
-- **Tino:** al final. Siempre con carriel; el lápiz, en la oreja si no lo usa. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. La información manda. Lo mejorado, en todos. [Lo dibuja el usuario](relevo/dibujos-de-tino.md).
+- **Tino:** al final. Siempre con carriel, visible si cabe, sin forzar; lápiz en la oreja, si no lo usa. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. La información manda. Lo mejorado, en todos. [Lo dibuja el usuario](relevo/dibujos-de-tino.md).
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
 
 ---
