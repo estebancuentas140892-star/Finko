@@ -43,14 +43,6 @@
 .modal__atras[hidden] { display: none; }
 .modal__header:has(> .modal__atras:not([hidden])) .modal__teja { display: none; }
 .modal__header:has(> .modal__atras:not([hidden])) { padding-left: var(--fk-space-1); }
-.modal__titulo-sub {
-  display: block;
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-regular);
-  color: var(--fk-text-secondary);
-  font-variant-numeric: tabular-nums;
-}
 
 /* Orientación: las etapas con nombre (Monto · Categoría · Revisar). */
 .etapas {
@@ -426,16 +418,6 @@
   text-align: center;
   cursor: pointer;
 }
-.recibo__teja {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--fk-section-accent) 14%, transparent);
-  color: var(--fk-section-accent);
-}
-.recibo__teja .icon { width: var(--fk-icon-lg); height: var(--fk-icon-lg); }
 .recibo__monto {
   font-family: var(--fk-font-display);
   font-size: 2.75rem;
@@ -445,7 +427,6 @@
   font-variant-numeric: tabular-nums;
   color: var(--fk-text-primary);
 }
-.recibo__cat { font-size: 0.9375rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
 .recibo__fila {
   display: flex;
   align-items: center;
@@ -463,7 +444,6 @@
 .recibo__fila + .recibo__fila { border-top: 1px solid var(--fk-border-subtle); }
 .recibo__cab:focus-visible,
 .recibo__fila:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
-.recibo__figura { flex: none; display: grid; place-items: center; min-width: var(--fk-teja-lg); }
 .recibo__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .recibo__k {
   display: flex;
@@ -481,12 +461,6 @@
 .recibo__fila--alerta { background: color-mix(in srgb, var(--fk-warning) 7%, transparent); }
 .recibo__fila--alerta .recibo__s,
 .recibo__fila--alerta .recibo__s b { color: var(--fk-warning-text); }
-.recibo__ayuda {
-  margin: 0;
-  text-align: center;
-  font-size: 0.8125rem;
-  color: var(--fk-text-muted);
-}
 
 /* "Fue un avance": el sí o no del recibo es un interruptor (142 D2). */
 .recibo-extra { display: flex; flex-direction: column; gap: var(--fk-space-2); }
@@ -566,8 +540,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   color: var(--fk-text-secondary);
 }
 .mini-hoja__sub[hidden] { display: none; }
-.mini-hoja__cat { display: inline-flex; align-items: center; gap: 6px; }
-.mini-hoja__cat .icon { width: 16px; height: 16px; color: var(--fk-section-accent); }
 .mini-hoja__t {
   flex: 1;
   margin: 0;
@@ -612,7 +584,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .desplegable__f:has(:focus-visible) { outline: 2px solid var(--fk-border-focus); outline-offset: -2px; }
 .desplegable__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .desplegable__t { font-size: 0.9375rem; font-weight: var(--fk-font-semibold); color: var(--fk-text-primary); }
-.desplegable__s { font-size: 0.8125rem; color: var(--fk-text-secondary); font-variant-numeric: tabular-nums; }
 .desplegable__ok { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--fk-border-strong); }
 .desplegable__f:has(:checked) .desplegable__ok { border: 7px solid var(--fk-section-accent); }
 
@@ -770,36 +741,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 }
 /* Dos caminos: tarjetas grandes que avanzan al tocarlas (142 D2). */
 .tipo-segmented__sub { display: none; }
-.form-preguntas .tipo-segmented {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-.form-preguntas .tipo-segmented__btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 3px;
-  min-height: 92px;
-  padding: 14px var(--fk-space-4);
-  border-radius: var(--fk-radius-lg);
-  border: 1.5px solid var(--fk-border-subtle);
-  background: var(--fk-bg-elevated);
-  color: var(--fk-text-primary);
-  font-family: var(--fk-font-display);
-  font-size: 1.0625rem;
-  font-weight: var(--fk-font-bold);
-  text-align: left;
-  box-shadow: none;
-}
-.form-preguntas .tipo-segmented__btn[aria-pressed="true"] {
-  border-color: color-mix(in srgb, var(--fk-section-accent) 62%, transparent);
-  background: color-mix(in srgb, var(--fk-section-accent) 12%, var(--fk-bg-elevated));
-}
 .form-preguntas .tipo-segmented__sub {
   display: block;
   font-family: var(--fk-font-sans);
@@ -873,22 +814,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 .ficha__acciones .btn { min-height: 48px; justify-content: center; }
 /* GAS.13b (ADR 188 D2): "Repetir este gasto", secundario de 48 con borde, y
    la papelera a su lado. */
-.ficha__acciones--fila { flex-direction: row; align-items: center; }
-.ficha__acciones--fila .ficha__repetir { flex: 1; border: 1px solid var(--fk-border-default); border-radius: var(--fk-radius-full); }
-.ficha__papelera {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--fk-border-default);
-  border-radius: var(--fk-radius-full);
-  background: transparent;
-  color: var(--fk-danger-text, var(--fk-danger));
-  cursor: pointer;
-}
-.ficha__papelera .icon { width: 20px; height: 20px; }
-.ficha__papelera:focus-visible { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 .boton-peligro {
   display: flex;
   align-items: center;
@@ -1072,41 +997,12 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 }
 #form-gasto .recibo__cab::before { left: -10px; clip-path: inset(0 0 0 50%); }
 #form-gasto .recibo__cab::after { right: -10px; clip-path: inset(0 50% 0 0); }
-#form-gasto .recibo__chip {
-  grid-area: chip;
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--fk-space-2);
-  max-width: 100%;
-  padding: 4px 14px 4px 4px;
-  border-radius: var(--fk-radius-full);
-  background: color-mix(in srgb, var(--fk-section-accent) 14%, transparent);
-}
-#form-gasto .recibo__chip .recibo__teja { flex: none; width: 28px; height: 28px; border-radius: 50%; }
-#form-gasto .recibo__chip .recibo__teja .icon { width: 16px; height: 16px; }
-#form-gasto .recibo__cat { min-width: 0; font-size: 0.9375rem; font-weight: var(--fk-font-semibold); }
-#form-gasto .recibo__editar {
-  grid-area: editar;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--fk-bg-hover);
-  color: var(--fk-text-secondary);
-}
-#form-gasto .recibo__editar .icon { width: 18px; height: 18px; }
 #form-gasto .recibo__monto {
   grid-area: monto;
   display: flex;
   align-items: flex-start;
   margin: 0;
   font-size: 3rem;
-}
-#form-gasto .recibo__signo {
-  margin: 0.12em 2px 0 0;
-  font-size: 0.5em;
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-muted);
 }
 #form-gasto .recibo__fila {
   gap: 10px;
@@ -1123,20 +1019,10 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   font-size: 0.9375rem;
   color: var(--fk-text-secondary);
 }
-#form-gasto .recibo__figura { min-width: 0; }
-#form-gasto .recibo__figura:empty { display: none; }
-#form-gasto .recibo__figura .bank-avatar { width: 32px; height: 32px; border-radius: 9px; }
 #form-gasto .recibo__txt { flex: 0 1 auto; align-items: flex-end; text-align: right; }
 #form-gasto .recibo__v { font-size: 0.9375rem; font-weight: var(--fk-font-bold); }
 #form-gasto .recibo__s { font-size: 0.8125rem; }
 #form-gasto .recibo__fila--alerta { background: none; }
-/* El aviso de saldo (D6) queda pegado a "Sale de", dentro del recibo. */
-#form-gasto .recibo__fila:has(+ .recibo__aviso:not([hidden])) { border-bottom: 0; }
-#form-gasto .recibo__aviso {
-  padding: 0 var(--fk-space-3) var(--fk-space-3);
-  border-bottom: 1px solid var(--fk-border-subtle);
-}
-#form-gasto .recibo__aviso[hidden] { display: none; }
 /* "Guardar gasto" al pie de la hoja, en el mismo sitio que "Continuar". */
 #form-gasto .recibo__pie { margin-top: auto; }
 #form-gasto .recibo__pie .btn-primary:disabled { opacity: 1; background: var(--fk-bg-elevated); color: var(--fk-text-muted); box-shadow: none; }
@@ -1278,8 +1164,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 
 /* La cabecera de "Revisar": banda bosque con "Volver", el título y la ✕.
    El isotipo ya va en el sello de la factura: la banda no lo repite. */
-.modal__marca,
-.modal__hojas { display: none; }
 #modal-gasto .modal > .modal__header[data-etapa-cab="revisar"] {
   --fk-border-focus: var(--fk-brand-girasol);
   position: relative;
@@ -1413,16 +1297,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   color: var(--fk-factura-marco);
   background: radial-gradient(circle, var(--fk-factura-marco) 1.2px, transparent 1.6px) bottom left / 7px 3px repeat-x;
 }
-.factura__rayas {
-  flex: 1 1 0;
-  max-width: 68px;
-  height: 21px;
-  background:
-    linear-gradient(currentColor 0 0) right 0 top 0 / 72% 3px no-repeat,
-    linear-gradient(currentColor 0 0) right 0 top 9px / 100% 3px no-repeat,
-    linear-gradient(currentColor 0 0) right 0 top 18px / 72% 3px no-repeat;
-}
-.factura__rayas--der { scale: -1 1; }
 .factura__disco {
   flex: none;
   display: grid;
@@ -1480,9 +1354,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   overflow-wrap: anywhere;
 }
 :is(#form-gasto, .form-preguntas) .factura .recibo__monto::after { content: none; }
-:is(#form-gasto, .form-preguntas) .factura .recibo__signo { margin: 0; font-size: 1em; font-weight: inherit; color: inherit; }
-:is(#form-gasto, .form-preguntas) .factura .recibo__monto--largo { font-size: clamp(1.875rem, 11cqi, 2.625rem); }
-:is(#form-gasto, .form-preguntas) .factura .recibo__monto--enorme { font-size: clamp(1.5rem, 9cqi, 2.125rem); }
 .factura__moneda {
   font-family: var(--fk-font-display);
   font-size: 1.0625rem;
@@ -1560,8 +1431,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   font-weight: var(--fk-font-extrabold);
   overflow: visible;
 }
-:is(#form-gasto, .form-preguntas) .factura :is(.recibo__icono, .recibo__ico) > .icon,
-:is(#form-gasto, .form-preguntas) .factura .recibo__campo {
+:is(#form-gasto, .form-preguntas) .factura :is(.recibo__icono, .recibo__ico) > .icon {
   --fk-icon-size: 30px;
   --fk-icon-dot: var(--fk-factura-oro);
   width: 30px;
@@ -1614,14 +1484,9 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 /* El logo de la cuenta y la flecha no van en la factura: el ícono y el
    rótulo ya dicen qué es, y toda la fila se toca. */
 :is(#form-gasto, .form-preguntas) .factura :is(.recibo__figura, .recibo__chev, .form-optional) { display: none; }
-.recibo__tipo { display: block; }
-/* GMF.1b (ADR 165 D4): el 4x1000 del gasto, en su propia línea. */
-.recibo__gmf { display: block; }
 /* La cuenta que no alcanza (ADR 156 D6): la fila y su aviso, en ámbar. */
 :is(#form-gasto, .form-preguntas) .factura .recibo__fila--alerta { background: rgba(138, 90, 0, 0.07); }
 :is(#form-gasto, .form-preguntas) .factura .recibo__fila--alerta :is(.recibo__s, .recibo__s b) { color: var(--fk-papel-aviso); }
-#form-gasto .factura .recibo__aviso { padding: 2px 0 var(--fk-space-2) 61px; }
-#form-gasto .factura .recibo__aviso[hidden] { display: none; }
 
 /* El código de barras: solo adorna, a todo el ancho. */
 .factura__barras {
@@ -1649,16 +1514,11 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   font-size: 1.0625rem;
   font-weight: var(--fk-font-extrabold);
 }
-.recibo__pie-hojas,
-.recibo__pie-arbusto { position: absolute; z-index: -1; stroke: none; pointer-events: none; }
-.recibo__pie-hojas { left: -20px; bottom: -10px; width: 74px; height: 50px; scale: -1 1; rotate: -8deg; }
-.recibo__pie-arbusto { right: -22px; bottom: -12px; width: 96px; height: 43px; }
 
 /* El papel angosto (teléfono de 320 px): sello y rayas más chicos. */
 @container (max-width: 300px) {
   .factura__disco { width: 66px; height: 66px; }
   .factura__disco .marca-isotipo { width: 28px; }
-  .factura__rayas { max-width: 48px; }
 }
 
 /* Pantallas bajas: la factura se compacta (ADR 156 D12, sin desplazar),
@@ -1683,7 +1543,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   :is(#form-gasto, .form-preguntas) .factura .factura__papel { padding: 6px 12px 8px; }
   .factura__disco { width: 44px; height: 44px; border-width: 2.5px; box-shadow: inset 0 0 0 3px var(--fk-factura-papel), inset 0 0 0 5px currentColor; }
   .factura__disco .marca-isotipo { width: 19px; }
-  .factura__rayas { height: 14px; background-size: 72% 2px, 100% 2px, 72% 2px; background-position: right 0 top 0, right 0 top 6px, right 0 top 12px; }
   .factura__sello { padding-bottom: 5px; }
   .factura__titulo { margin-top: 3px; font-size: 1rem; }
   :is(#form-gasto, .form-preguntas) .factura .factura__cifra { padding-bottom: 6px; }
@@ -1692,8 +1551,7 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   :is(#form-gasto, .form-preguntas) .factura .factura__filas { padding: 5px 0 0; }
   :is(#form-gasto, .form-preguntas) .factura .recibo__fila { min-height: 44px; padding-block: 0; }
   :is(#form-gasto, .form-preguntas) .factura .recibo__fila::before { height: 26px; }
-  :is(#form-gasto, .form-preguntas) .factura :is(.recibo__icono, .recibo__ico) > .icon,
-  :is(#form-gasto, .form-preguntas) .factura .recibo__campo { --fk-icon-size: 24px; width: 24px; height: 24px; }
+  :is(#form-gasto, .form-preguntas) .factura :is(.recibo__icono, .recibo__ico) > .icon { --fk-icon-size: 24px; width: 24px; height: 24px; }
   :is(#form-gasto, .form-preguntas) .factura .recibo__k { font-size: 0.75rem; }
   :is(#form-gasto, .form-preguntas) .factura .recibo__v { font-size: 0.9375rem; }
   .factura__barras { height: 12px; margin-top: 4px; }
@@ -2097,8 +1955,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   letter-spacing: -0.02em;
   color: var(--fk-factura-tinta);
 }
-#form-gasto .factura .recibo__monto--largo { font-size: clamp(1.75rem, 10cqi, 2.125rem); }
-#form-gasto .factura .recibo__monto--enorme { font-size: clamp(1.5rem, 8.5cqi, 1.875rem); }
 #form-gasto .factura .factura__moneda {
   font-size: 0.8125rem;
   font-weight: var(--fk-font-bold);
@@ -2113,10 +1969,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   padding: 2px 2px 2px 4px;
 }
 #form-gasto .factura .recibo__fila::before { width: 2.5px; height: 26px; }
-#form-gasto .factura .recibo__icono { width: 24px; height: 24px; color: var(--fk-factura-tinta-2); }
-#form-gasto .factura .recibo__icono > .icon,
-#form-gasto .factura .recibo__campo { --fk-icon-size: 21px; width: 21px; height: 21px; }
-#form-gasto .factura #gasto-fila-categoria .recibo__icono { color: var(--recibo-tono, var(--fk-factura-tinta-2)); }
 #form-gasto .factura .recibo__k { font-size: 0.71875rem; font-weight: var(--fk-font-regular); line-height: 1.2; }
 #form-gasto .factura .recibo__txt {
   flex-direction: row;
@@ -2131,7 +1983,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   line-height: 1.25;
 }
 #form-gasto .factura .recibo__s { font-size: 0.75rem; font-weight: var(--fk-font-medium); line-height: 1.3; }
-#form-gasto .factura .recibo__s:has(.recibo__gmf) { flex-basis: 100%; }
 /* SIT.2a (ADR 203 D4): en la factura del gasto, lo que acompaña al dato va
    en su renglón: la subcategoría bajo la categoría, "Te queda" bajo la cuenta. */
 #form-gasto[data-ficha] .factura .recibo__s { flex-basis: 100%; }
@@ -2144,7 +1995,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   color: var(--fk-factura-tinta-2);
   opacity: 0.75;
 }
-#form-gasto .factura .recibo__aviso { padding-left: 40px; }
 
 /* La nota: un filete y una línea, "Nota" a la izquierda y "+ Agregar". */
 #form-gasto .factura .factura__filas--nota {
@@ -2152,23 +2002,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   padding-top: 4px;
   background: linear-gradient(rgba(18, 62, 44, 0.22) 0 0) top left / 100% 1px no-repeat;
 }
-#form-gasto .factura .recibo__fila--nota { grid-template-rows: auto; }
-#form-gasto .factura .recibo__fila--nota::before { grid-row: 1; height: 18px; opacity: 0.35; }
-#form-gasto .factura .recibo__fila--nota .recibo__icono { grid-row: 1; }
-#form-gasto .factura .recibo__fila--nota .recibo__v {
-  grid-column: 3;
-  grid-row: 1;
-  min-width: 0;
-  font-family: var(--fk-font-sans);
-  font-size: 0.875rem;
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-factura-tinta-2);
-  /* SIT.1d (ADR 202 D8): la nota larga baja de renglón; nada se corta. */
-  white-space: normal;
-  overflow-wrap: normal;
-  text-wrap: pretty;
-}
-#form-gasto .factura .recibo__fila--nota:not(.recibo__fila--vacia) .recibo__v { color: var(--fk-factura-tinta); }
 #form-gasto .factura .recibo__agregar {
   grid-column: 4;
   grid-row: 1;
@@ -2208,8 +2041,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 /* ── GAS.10e (ADR 185 D6): el gasto fijo, qué es, empresa y sin empresa ──
    Sin "Pagas $X", sin el título ni el aviso: la barra de pasos dice dónde
    estás y la cifra va bajo el título de la hoja. */
-#modal-gasto-fijo .modal__titulo-sub { display: none; }
-#modal-gasto-fijo:has(#form-gasto-fijo.form-preguntas:not(.form-papel):not([data-pregunta-actual="monto"]):not([data-pregunta-actual="resumen"])) .modal__titulo-sub { display: block; }
 #form-gasto-fijo.form-preguntas:not(.form-papel):is([data-pregunta-actual="que"], [data-pregunta-actual="empresa"], [data-pregunta-actual="servicio"], [data-pregunta-actual="cuando"]) .preguntas__cab > :not(.etapas) {
   position: absolute;
   width: 1px;
@@ -2301,8 +2132,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
 }
 #form-gasto-fijo .gfijo-servicio__teja .familia-ico { width: 40px; height: 40px; border-radius: 12px; }
 #form-gasto-fijo .gfijo-servicio__teja .familia-ico .icon { width: 22px; height: 22px; }
-#form-gasto-fijo .gfijo-servicio__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-#form-gasto-fijo .gfijo-servicio__k { font-size: 0.78125rem; color: var(--fk-text-secondary); }
 #form-gasto-fijo .gfijo-servicio__campo {
   width: 100%;
   min-width: 0;
@@ -2533,7 +2362,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   padding-bottom: 10px;
   color: var(--fk-factura-marco);
 }
-.factura .factura__rayas { display: none; }
 .factura .factura__disco {
   width: 22px;
   height: 22px;
@@ -2566,15 +2394,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
   white-space: nowrap;
 }
 .factura .factura__barras { display: none; }
-/* La cuenta de origen con el logo de su banco o el billete del efectivo. */
-#form-gasto .factura #gasto-fila-cuenta.recibo__fila--con-logo .recibo__icono { display: none; }
-#form-gasto .factura #gasto-fila-cuenta.recibo__fila--con-logo .recibo__figura {
-  display: grid;
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  align-self: center;
-}
-#form-gasto .factura #gasto-fila-cuenta .recibo__figura .bank-avatar { width: 24px; height: 24px; border-radius: 7px; }
 
 /* ════════════════════════════════════════════════════════════
    GAS.15b (ADR 191): las deudas del lienzo "Gastos · Rediseño
@@ -2893,28 +2712,10 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
     padding: 2px 0;
   }
   #form-gasto .factura .recibo__fila::before { display: none; }
-  #form-gasto .factura .recibo__icono { width: 28px; height: 28px; }
-  #form-gasto .factura .recibo__icono > .icon,
-  #form-gasto .factura .recibo__campo { --fk-icon-size: 22px; width: 22px; height: 22px; }
-  #form-gasto .factura #gasto-fila-categoria .recibo__icono {
-    border-radius: 9px;
-    background: color-mix(in srgb, var(--recibo-tono, var(--fk-factura-tinta-2)) 14%, transparent);
-  }
-  #form-gasto .factura #gasto-fila-categoria .recibo__icono > .icon { --fk-icon-size: 18px; width: 18px; height: 18px; }
   #form-gasto .factura #gasto-fila-categoria .recibo__v { color: var(--recibo-tono, var(--fk-factura-tinta)); }
   #form-gasto .factura .recibo__k { font-size: 0.71875rem; font-weight: var(--fk-font-semibold); letter-spacing: 0.02em; color: #5b6661; }
   #form-gasto .factura .recibo__s { font-size: 0.78125rem; font-weight: var(--fk-font-medium); color: #5b6661; }
-  #form-gasto .factura #gasto-fila-cuenta .recibo__figura .bank-avatar { width: 28px; height: 28px; border-radius: 8px; }
   /* La nota: "Nota" arriba, "Opcional" (o la nota) debajo y "+ Agregar". */
-  #form-gasto .factura .recibo__fila--nota { grid-template-rows: auto auto; }
-  #form-gasto .factura .recibo__fila--nota .recibo__icono { grid-row: 1 / 3; }
-  #form-gasto .factura .recibo__fila--nota .recibo__k { grid-column: 3; grid-row: 1; }
-  #form-gasto .factura .recibo__fila--nota .recibo__v {
-    grid-row: 2;
-    font-size: 0.9375rem;
-    font-weight: var(--fk-font-bold);
-  }
-  #form-gasto .factura .recibo__fila--nota.recibo__fila--vacia .recibo__v { font-weight: var(--fk-font-medium); color: #5b6661; }
   #form-gasto .factura .recibo__agregar { grid-row: 1 / 3; align-self: center; }
   /* Gasto hormiga: una línea en ámbar sobre el papel. */
   #form-gasto .factura .recibo__hormiga {
@@ -3236,7 +3037,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
    nombre con sus iniciales.
    ════════════════════════════════════════════════════════════ */
 #modal-gasto-fijo { --fk-section-accent: var(--fk-dom-agenda-text); }
-#modal-gasto-fijo .modal__titulo-sub { display: none; }
 #form-gasto-fijo.form-preguntas .chip-cat--sin {
   display: flex;
   grid-column: auto;
@@ -3644,7 +3444,6 @@ html[data-teclado] .mini-hoja__panel { padding-bottom: 0; }
     linear-gradient(#000 0 0) bottom / 100% 51% no-repeat;
 }
 .papel .factura__sello { justify-content: flex-start; gap: 8px; padding: 0; background: none; }
-.papel .factura__rayas { display: none; }
 .papel .factura__disco { width: 20px; height: 20px; border: 0; border-radius: 0; box-shadow: none; }
 .papel .factura__disco .marca-isotipo { width: 17px; }
 .papel .factura__marca { font-family: var(--fk-font-display); font-size: 0.9375rem; font-weight: var(--fk-font-extrabold); color: var(--fk-factura-tinta); }
@@ -5220,108 +5019,7 @@ button.calf__mes:focus-visible { outline: 2px solid var(--fk-border-focus); outl
    su saldo. La lograda: Tino, la silueta en verde y el sello.
    ════════════════════════════════════════════════════════════ */
 .form-papel[data-papel-color="morado"] { --fk-papel-ahora: var(--fk-papel-morado); --fk-papel-ahora-bg: var(--fk-papel-morado-bg); }
-.libreta { border-radius: 5px 5px 8px 8px; }
-.libreta > .papel__hoja {
-  padding: 14px 18px 16px;
-  border-radius: 0 0 8px 8px;
-  -webkit-mask: none;
-  mask: none;
-}
-.libreta__lomo { position: relative; height: 18px; border-radius: 5px 5px 0 0; background: var(--fk-papel-morado); }
-.libreta__lomo::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  right: 12px;
-  left: 12px;
-  border-top: 2px dashed rgba(255, 255, 255, 0.5); /* sin token: la costura del lienzo */
-}
-.libreta .papel__hoja { position: relative; }
-.libreta__hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
-.libreta__sil { display: grid; flex: none; place-items: center; width: 96px; height: 96px; color: var(--fk-papel-morado); }
-.libreta__sil svg { width: 96px; height: 96px; }
-.libreta__sil .icon { --fk-icon-size: 64px; }
-.libreta--lograda .libreta__sil { color: var(--fk-factura-acento); }
-.libreta__hero-tx { flex: 1 1 10em; min-width: 0; }
-.libreta__hero-tx > p { margin: 0; }
-.libreta__eyb {
-  margin: 0;
-  font-size: 0.75rem;
-  font-weight: var(--fk-font-bold);
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fk-factura-tinta-2);
-}
-.libreta__hero-tx > .libreta__cifra {
-  margin-top: 4px;
-  font-family: var(--fk-font-display);
-  font-size: min(2.0625rem, 12.5cqi); /* diez dígitos caben a 320 con la letra grande (D11) */
-  font-weight: var(--fk-font-extrabold);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  color: var(--fk-factura-tinta);
-  font-variant-numeric: tabular-nums;
-}
-.libreta__hero-tx > .libreta__lee { margin-top: 4px; font-size: 0.875rem; color: var(--fk-factura-tinta-2); }
-.libreta__lee b { color: var(--fk-factura-tinta); }
-.libreta__sellito {
-  position: absolute;
-  top: 4px;
-  right: 12px;
-  padding: 6px 10px 5px;
-  border: 3px double var(--fk-factura-acento);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--fk-papel) 86%, transparent);
-  color: var(--fk-factura-acento);
-  font-family: var(--fk-font-display);
-  font-size: 0.9375rem;
-  font-weight: var(--fk-font-extrabold);
-  line-height: 1.1;
-  letter-spacing: 0.14em;
-  text-align: center;
-  text-transform: uppercase;
-  rotate: -9deg;
-}
-.libreta__sellito small { display: block; font-family: var(--fk-font-sans); font-size: 0.75rem; font-weight: var(--fk-font-bold); line-height: 1.2; letter-spacing: 0.04em; }
-.libreta .papel__fila { min-height: 56px; }
-.libreta__ren--ok :is(.papel__v-fila, .papel__ico) { color: var(--fk-factura-acento); }
-.libreta .papel__fila--alerta .papel__sub { color: var(--fk-papel-rojo); }
 /* La perforación: una fila de agujeros a todo el ancho del papel. */
-.libreta__perfora {
-  height: 10px;
-  margin: 16px -18px;
-  background: radial-gradient(circle, var(--fk-bg-elevated) 3.2px, transparent 3.8px) 4px 0 / 14px 10px repeat-x;
-}
-.libreta__aportes { display: flex; flex-direction: column; margin: 6px 0 0; padding: 0; list-style: none; }
-.libreta__fila {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--fk-papel-linea);
-}
-.libreta__dia {
-  flex: none;
-  min-width: 44px;
-  padding: 5px;
-  border-radius: 10px;
-  background: rgba(24, 78, 64, 0.06); /* sin token: la casilla del lienzo */
-  text-align: center;
-}
-.libreta__dia b { display: block; font-family: var(--fk-font-display); font-size: 1.0625rem; font-weight: var(--fk-font-extrabold); line-height: 1; }
-.libreta__dia small { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: var(--fk-font-bold); line-height: 1.2; letter-spacing: 0.06em; color: var(--fk-factura-tinta-2); }
-.libreta__fila--antes .libreta__dia { border: 1.5px dashed var(--fk-papel-trazo); background: transparent; }
-.libreta__de { flex: 1 1 110px; min-width: 0; }
-.libreta__de b { font-family: var(--fk-font-display); font-size: 0.96875rem; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; }
-.libreta__de small { display: block; font-size: 0.78125rem; color: var(--fk-factura-tinta-2); overflow-wrap: break-word; }
-.libreta__saldo { margin-left: auto; padding-left: 10px; border-left: 1px solid rgba(24, 78, 64, 0.18); /* sin token: la del lienzo */ text-align: right; }
-.libreta__saldo b { display: block; font-family: var(--fk-font-display); font-size: 0.9375rem; font-weight: var(--fk-font-bold); font-variant-numeric: tabular-nums; }
-.libreta__saldo small { display: block; font-size: 0.75rem; color: var(--fk-factura-tinta-2); }
-.libreta__nada { margin: 6px 0 0; font-size: 0.875rem; color: var(--fk-factura-tinta-2); }
-.libreta__pista { margin: 0; font-size: 0.8125rem; text-align: center; color: var(--fk-text-secondary); }
 .libreta__logro { display: flex; align-items: center; gap: 14px; }
 .libreta__logro > div { min-width: 0; }
 .libreta__logro-t { margin: 0; font-family: var(--fk-font-display); font-size: 1.125rem; font-weight: var(--fk-font-extrabold); line-height: 1.25; color: var(--fk-text-primary); }

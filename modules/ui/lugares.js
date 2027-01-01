@@ -394,7 +394,7 @@ export function htmlPasoLugares(b, { nombre = '', volver = 'Tu nombre', falta = 
   if (abierto) {
     const pregunta = preguntaDelLugar(b, abierto.id, pedido);
     return `
-    <form class="pu pu--nombre pu--lugares pu--abierto" id="form-lugares" novalidate>
+    <form class="pu pu--nombre pu--lugares pu--abierto pu--paisaje" id="form-lugares" novalidate>
       <div class="pu-llegada">
         ${atras}
         <p class="pu-globo"><b>${pedido?.sale > 0 ? esc(_tituloCon(pedido.titulo, nombre)) : saludo(nombre, 'Muy bien')}</b></p>

@@ -275,7 +275,7 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
   const faltaCasilla = falta.includes('casilla');
   const titulo = `<h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>`;
   return `
-    <form class="pu pu--nombre${nino ? '' : ' pu--saludo'}" id="form-onboarding" novalidate>
+    <form class="pu pu--nombre${nino ? '' : ' pu--saludo pu--paisaje'}" id="form-onboarding" novalidate>
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
         <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(_aQuien(nombre))}">${_saludoDeTino(nombre, nino)}</b><span>${t.tino}</span></p>
