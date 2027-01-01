@@ -1,7 +1,7 @@
 # La primera vez, sin botones ovalados
 
 > Tres ventanas, escogidas por Esteban el 2026-12-31. **"¿Cómo te llamas?" ya está en la app** ([407](../../DECISIONS/407-decir-tu-nombre-en-la-app.md)): sus colores son `--fk-nom-*` y su hoja, `styles/nombre.css`. De ahí parten las otras dos: el valor cuando bajan las teclas y "¿Dónde más tienes?". Las programa quien lleva la ventana 1.
-> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D3, D8 a D10, D15, D16 y D19. Imagen: [las tres, de día y de noche](../../aprobado/primera-impresion-franjas.jpg). Estilos: [`ventanas.css`](ventanas.css) y [`donde-mas.css`](donde-mas.css), con [`capas.js`](capas.js) para el paisaje y Tino por detrás.
+> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D3, D8 a D10, D15, D16 y D19. Imagen: [las tres, de día y de noche](../../aprobado/primera-impresion-franjas.jpg). Estilos: [`ventanas.css`](ventanas.css) y [`donde-mas.css`](donde-mas.css) y [`donde-mas.js`](donde-mas.js), con [`capas.js`](capas.js) para el paisaje y Tino por detrás.
 > Se borra cuando esté en la app.
 
 ## Cómo es cada parte
@@ -21,14 +21,15 @@
 
 ## "¿Dónde más tienes?" (Esteban, 2026-12-31)
 
-- **Lo que ya anotó, en un cuadro hundido** del color del fondo, el mismo del valor: `#d3b48c` a `#e2c7a2` de día, `#0f1b2c` a `#17273d` de noche. "En total tienes" es el primer renglón, desde dos lugares. **Sin líneas** entre filas ni bajo el total.
-- **Lo que falta, suelto debajo:** el logo arriba y el nombre abajo, del mismo tamaño. Tres por renglón; si son cuatro, los cuatro en uno. Si solo queda "Otro lugar", va con el nombre al lado.
+- **Los seis lugares no se mueven:** Nequi, Daviplata, Bancolombia, Davivienda, Efectivo y Otro lugar, tres por renglón. Sin cuadro hundido, que es solo para escribir, y sin líneas. El logo, de 80 px; 62 acostado. Con más de seis lugares, 56.
+- **Al anotar uno,** el valor en negrita reemplaza al nombre, y queda un visto con trazo de lápiz, sin círculo, en la esquina del logo: `#0a8a58` de día, `#5fe0a6` de noche, con un filo del color del fondo. Un lugar sin logo propio (cooperativa, alcancía) conserva su nombre, con el valor debajo. **Se toca para corregirlo.**
+- **"En total tienes" va debajo de los lugares,** centrado y grande, como en una suma, desde dos lugares. Si el valor es muy largo, baja la letra: nunca se corta.
 - **"Otro lugar" es uno más,** con su ícono, como en la ventana anterior. Al pie queda solo "Continuar", de 76 px o más.
-- **Tino** va grande, de la barriga hacia arriba, y apoya la libreta completa en el borde: pasa por delante, y el cuerpo por detrás. Su dibujo se corta en y=650 de 1129, donde empieza el carriel, y el sol y la luna se ven (405 D21). Acostado, en y=875.
-- **Con cinco lugares en un celular pequeño** no cabe y no sale. El paisaje baja para que el sol, la luna y las palmeras no queden detrás de la pregunta (clase `zsin`).
-- **Acostado,** Tino también sale, hasta el borde de abajo. Lo anotado va en dos columnas y lo que falta, en un renglón.
-- **"No se guardó tu dinero"** va encima del cuadro, y "Continuar" pasa a "Intentar otra vez".
-- **Descartado:** "Otro lugar" como franja debajo de "Continuar". Tino quedaba más pequeño y los nombres, apretados.
+- **Tino** acompaña: hasta el 85 % del ancho, la libreta apenas toca el borde, y se achica cuando sale el total. Parado se corta en y=727 de 1129, con el dibujo sin la tapa del carriel; acostado, en y=875. Sin sol ni luna ([medidas](../dibujos-de-tino.md)).
+- **Con cinco lugares en un celular pequeño** no cabe y no sale. El paisaje baja para que las palmeras no queden detrás de la pregunta (clase `zsin`).
+- **Acostado,** Tino también sale, hasta el borde de abajo. El total va en un renglón.
+- **"No se guardó tu dinero"** va encima de los lugares, y "Continuar" pasa a "Intentar otra vez".
+- **Descartado:** "Otro lugar" como franja debajo de "Continuar". Tino quedaba más pequeño y los nombres, apretados. Y lo anotado aparte, en un cuadro hundido, una tarjeta, una billetera o una hoja (405 D19).
 
 ## La separación, "Tu nombre" y las rayitas (Esteban, 2026-12-31)
 

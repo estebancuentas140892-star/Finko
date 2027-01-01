@@ -40,7 +40,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 
 **1. Nunca está por estar.** En cada ventana tiene una razón que se dice en una línea: muestra, pregunta, escucha o señala algo de ahí. Si no la hay, no va. Un dibujo prestado que no cuenta de qué trata el lugar, tampoco ([339](../DECISIONS/339-un-tino-para-cada-categoria.md) D2).
 
-**2. Grande o no sale.** Nunca se encoge para caber, ni se le abre espacio a la fuerza: si lo que deja la información no le alcanza, esa ventana va sin él.
+**2. Grande, pero acompaña** (Esteban, 2026-12-31). Hace parte de la composición y no roba la atención: **la información manda.** Lo que apoya apenas toca el borde del cuadro, sin montarse sobre lo que se lee ni dejar un espacio vacío. Si ella necesita más lugar, se achica él; si ni así le alcanza, esa ventana va sin él.
 
 - La medida es "¿Qué quieres anotar?" en 393 x 787: cerca del 80 % del ancho, sin tapar texto ([imagen](../aprobado/registrar-1.jpg)).
 - Si el alto que le queda es menos del 55 % del ancho de la pantalla, no sale. Las casillas crecen y la parte verde se acorta: nada queda vacío.
@@ -122,7 +122,7 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El 
 - Todo dibujo nuevo pasa por [`mismo-color.py`](tino/mismo-color.py), después de la luz suave: lo mide y lo iguala, sin tocar el dibujo, la expresión, los ojos ni las cosas que lleva.
 - El de "¿Dónde tienes tu dinero?" era el más lejano: rojizo, con 22,8 de más en la fuerza del pelo. "¿Cuánto tienes?" tenía 7,2, y el de la libreta, 2,9. Quedaron en menos de 1,5. En el lienzo.
 - **Los mismos acabados en todos** (Esteban, 2026-12-31): **lo que se mejora en un Tino va en todos, con sus objetos.** Oreja canela, ojos marfil con brillo, nariz y lengua con volumen, carriel de cuero como la billetera, lápiz y libreta con textura. Lo hace [`acabados.py`](tino/acabados.py) sin cambiar ninguna forma, al final: `luz-suave.py`, `mismo-color.py`, [`adelante.py`](tino/adelante.py) (la capa que va por delante) y `acabados.py`. Un dibujo nuevo se le agrega ahí, con sus medidas.
-- **Nada a medias** (Esteban, 2026-12-31). Un objeto de Tino se ve casi completo o no sale: nunca un pedazo que no se entienda. El sol y la luna se ven al lado de él, no asomados por detrás. Se revisa en cada ventana y en cada tamaño (405 D21).
+- **Nada a medias** (Esteban, 2026-12-31). Un objeto de Tino se ve casi completo o no sale: nunca un pedazo que no se entienda. Detrás de él no asoma nada a medias. Se revisa en cada ventana y en cada tamaño (405 D21).
 - **Una correa siempre va hacia alguna parte** (Esteban, 2026-12-31). En "¿Dónde tienes tu dinero?", la que sale del aro derecho del carriel quedaba suelta detrás de la tapa. [`correa.py`](tino/correa.py) la sigue por detrás de la tapa y de la barriga, y acorta las dos rayitas de abajo para que no la crucen. La otra, la que sale de debajo del brazo, estaba bien y no se toca. El [original](tino/tino-donde.svg) sigue como llegó: valen los [terminados](tino/finales/). Se revisa en todo dibujo que llegue, y va en el prompt.
 - **La nariz** (Esteban, 2026-12-31; para todos los Tinos, los de ahora y los que lleguen): café como su pelo, con su fosa, el labio partido y casi sin brillo. Discreta: no llama la atención ni parece pegada. La pone [`nariz.py`](tino/nariz.py), de última, sin cambiar la silueta. Descartadas: la de un solo color ("parece una mancha"), la de anillo grueso y la grande y brillante.
 - **Los cuatro terminados,** de día y de noche: [`finales/`](tino/finales/). Son los que se ponen en la app.
@@ -130,7 +130,7 @@ Medido a mano sobre una cuadrícula: puede variar 3 %. Esos tres no pasan. **El 
 - **A Gasté y Retiré les faltan los acabados y la nariz,** en el PR 281.
 - **Para Carlos Mario:** Gasté tiene 7,3 de más y Retiré 8,3, se ven algo más anaranjados. Falta igualarlos en el PR 281.
 
-**Se descartó:** encogerlo, publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
+**Se descartó:** publicar cortes de solo cabeza, el título a su lado, el tablero en el dibujo del carro y la palma estirada en Me llegó.
 
 ## 3. En qué va cada ventana
 
@@ -173,16 +173,14 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 | Anota dónde está tu dinero | Apoya la libreta en el borde de las casillas y anota (`anota`), con la nariz y la luz nuevas | **En el lienzo** (Esteban, 2026-12-31, [imagen](../aprobado/la-referencia.jpg)). Falta en la app. Abajo, cómo se pone |
 | Inicio, tras "Lo hago después": ¿Dónde tienes tu dinero? | Sacude el carriel vacío, boca abajo, y no cae nada: "¡ay, no, mi dinero!". Tiene la billetera en la cabeza y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/inicio-carriel-vacio.jpg)) y puesto en el lienzo. Falta en la app. [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, cómo se pone en la app |
 | Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **[dibujado](tino/tino-escribe.svg)** con los prompts 38 y 39 (las cejas, 2026-12-29), medido (se aleja 1 a 2 %) y **en la app** (`escribe`). `anota` no se borra: sale en otras |
-| Con uno o dos lugares | Anota cuánto hay (`anota`) | en la app |
-| Con tres lugares o más | **No va:** la lista usa ese espacio | decidido |
+| ¿Dónde más tienes? | Anota cuánto hay (`anota`), con cualquier cantidad de lugares. Con cinco en un celular pequeño no cabe | **En el lienzo** (Esteban, 2026-12-31). En la app de hoy, solo con uno o dos |
 
-**El de la libreta, en "Anota dónde está tu dinero"** (Esteban, 2026-12-31):
+**El de la libreta, en "Anota dónde está tu dinero" y "¿Dónde más tienes?"** (Esteban, 2026-12-31):
 
-- **El corte:** parado, el borde de las casillas pasa a 650 de sus 1129 de alto, donde todavía no empieza el carriel (Esteban, 2026-12-31; antes, 708), y la libreta va por delante: una segunda capa del mismo dibujo, recortada con `polygon(76.58% 48.27%, 96.32% 47.83%, 95.26% 62.18%, 86.32% 64.30%, 68.42% 66.52%, 65.13% 64.13%)`. Acostado, a 875, con el carriel casi completo y sin esa capa.
-- **El tamaño:** hasta el 93 % del ancho, sin subir del final de la frase; con menos de 600 px de alto, hasta el 70 %, para que la libreta no toque la frase. Acostado, hasta el 90 % de su lado.
-- **El sol y la luna:** el paisaje va con `background-size: max(115 % del ancho, 86 % del alto)` y `background-position: 50% 100%`, medido sobre la parte de arriba completa (`.pu-llegada`, con los 34 px que siguen por detrás). Acostado, `max(100 %, 86 % del alto)`.
-- **Los lugares** bajan 8 px (5 en el pequeño), y la frase del celular pequeño, 7, para dejarle aire a la libreta.
-- **En "¿Dónde más tienes?"** Tino no se mueve: el que sube es el borde del cuadro, 58 de esas medidas, y tapa el carriel. Lo demás, igual.
+- **El corte:** parado, el borde del cuadro pasa a 727 de sus 1129 de alto: la libreta apenas lo toca. Por delante va solo ella, en una segunda capa recortada con `polygon(76.58% 48.27%, 96.32% 47.83%, 95.26% 62.18%, 86.32% 64.30%, 68.42% 66.52%, 65.13% 64.13%)`. Como ahí ya asomaba la tapa del carriel, parado se usan [`anota-parado`](tino/finales/), sin ella. Acostado, a 875, con `tino-anota` y el carriel casi completo.
+- **El tamaño:** hasta el 85 % del ancho, sin subir del final de la frase. Acostado, hasta el 90 % de su lado.
+- **Sin sol ni luna** (Esteban, 2026-12-31: distraían): los paisajes de [`paisaje/`](tino/paisaje/), con la misma posición de las otras ventanas.
+- **En "¿Dónde más tienes?",** lo mismo. Al salir el total, el cuadro sube y Tino se achica, como en Inicio.
 - **Sin las rayitas del habla.** La frase va en un renglón de 320 a 430 px; acostado, en dos: "Anota dónde" y "está tu dinero".
 
 **El del carriel vacío, en Inicio** (Esteban, 2026-12-31). Va tras "Lo hago después", con "¡Hola, Laura!" y "¿Dónde tienes tu dinero?". Hasta el 86 % del ancho, y el borde pasa a 820 de sus 839. Acostado no sale. Reemplaza al del billete en la oreja. **No se redibuja ni se ajusta.**
