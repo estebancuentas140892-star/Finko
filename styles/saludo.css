@@ -7,9 +7,8 @@
 
 /* ── LA LÍNEA DORADA SUBE A LOS LADOS (ADR 388 y 385 D22) ─────────
    La parte verde termina en curva y su línea pasa completa por delante de
-   Tino: igual en las pantallas de la primera vez y en la misma pregunta
-   dentro de Inicio. El cuadro de abajo ya no lleva su propio filo. */
-body:not(.kid) :is(.pu--saludo, .pu--lugares, .ini-lugares) .pu-cuadro { border-radius: 0; background: none; box-shadow: none; clip-path: none; }
+   Tino, en las pantallas de la primera vez. El cuadro de abajo ya no lleva su propio filo. */
+body:not(.kid) :is(.pu--saludo, .pu--lugares) .pu-cuadro { border-radius: 0; background: none; box-shadow: none; clip-path: none; }
 :is(.pu--saludo, .pu--lugares) .pu-llegada { position: relative; z-index: 1; border-radius: 0 0 28px 28px; }
 :is(.pu--saludo, .pu--lugares) .pu-llegada::after { position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol); clip-path: inset(calc(100% - 29px) 0 0); pointer-events: none; content: ''; }
 :is(.pu--saludo, .pu--lugares) > .pu-cuadro { margin: 0 var(--pu-salto) -20px; }
@@ -20,10 +19,7 @@ html[data-teclado] .pu--lugares .pu-llegada,
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
   .pu--lugares > .pu-cuadro { margin: calc(-1 * var(--pu-arriba)) var(--pu-salto) -20px 0; }
 }
-/* En Inicio la portada es de otra pieza: la curva va encima del cuadro. */
-body:not(.kid) .ini-lugares .pu-cuadro { background: var(--fk-bg-base); }
-body:not(.kid, .light-theme) :is(.pu--lugares, .ini-lugares) .pu-cuadro { --fk-bg-base: var(--fk-ventana-fondo); }
-.ini-lugares .pu-cuadro::before { position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; height: 29px; border-radius: 0 0 28px 28px; box-shadow: inset 0 -2px 0 var(--fk-pz-girasol), 0 0 0 28px var(--fk-bg-base); clip-path: inset(1px 0 0); pointer-events: none; content: ''; }
+body:not(.kid, .light-theme) .pu--lugares .pu-cuadro { --fk-bg-base: var(--fk-ventana-fondo); }
 
 @media (min-width: 1024px) {
   /* ── TINO Y SU LÍNEA ──────────────────────────────────────────

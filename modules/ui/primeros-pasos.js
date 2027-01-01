@@ -30,7 +30,7 @@ import { diasEntre } from '../infra/cotizaciones.js';
 import { esc, f, fechaLegible, hoy, htmlEnLineas } from '../infra/utils.js';
 import { registrarAccion } from './actions.js';
 import { htmlFormas } from './formas.js';
-import { htmlPreguntaLugares } from './lugares.js';
+import { htmlLugaresDeInicio } from './lugares.js';
 import { mostrarToast } from './toast.js';
 import { hayVoz } from './voz.js';
 
@@ -148,7 +148,7 @@ export function renderPrimerosPasos() {
   else seccion?.removeAttribute('data-llegada');
 
   const lugares = document.getElementById('hero-lugares');
-  if (lugares) lugares.innerHTML = enTelefono && _activas(S).length === 0 ? htmlPreguntaLugares({ nombre: S.perfil?.nombre, clase: ' portada', id: 'hero-lugares-titulo' }) : '';
+  if (lugares) lugares.innerHTML = enTelefono && _activas(S).length === 0 ? htmlLugaresDeInicio(S.perfil?.nombre) : '';
 
   const el = document.getElementById('panel-primeros-pasos');
   if (!el) return;

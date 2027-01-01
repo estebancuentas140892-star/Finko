@@ -120,8 +120,8 @@ test('con cero avisa, y con varios lugares todos quedan', async ({ page }) => {
 
 test('quien borró sus cuentas: se le pregunta otra vez y lo anotado sigue igual', async ({ page }) => {
   await abrir(page, { gastos: [1, 2].map(n => ({ id: `g${n}`, categoria: 'Restaurantes', nota: 'Almuerzo', monto: 20_000, fecha: '2026-12-27', cuentaId: 'zz' })) });
-  const [titulo, bancos] = await Promise.all(['.pu__titulo', '.pu-lugares'].map(s => page.locator(`#hero-lugares ${s}`).boundingBox()));
-  expect(bancos.y).toBeGreaterThanOrEqual(titulo.y + titulo.height);
+  await expect(page.locator('#hero-lugares .pu__titulo')).toHaveText('¿Dónde tienes tu dinero?');
+  await expect(page.locator('#hero-lugares .pu-sitio')).toHaveCount(6);
   await registrar(page);
   await expect(onb(page).locator('.pu-globo')).toContainText('Hola otra vez, Laura');
   await abrirLugar(page, 'nequi');
