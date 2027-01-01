@@ -70,7 +70,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
 
 ### El texto de arriba en "Anota dónde está tu dinero" (Esteban)
-- Rama `claude/project-thread-5gucx5`. Escogió [dos líneas](relevo/anota-donde/README.md). **Sigue:** el lienzo.
+- PR 388: [dos líneas](relevo/anota-donde/README.md), ya en el lienzo. **Se espera** su visto.
 
 ### Lo publicado (cuenta de Carlos Mario)
 - **Se espera:** responsable y correo de los textos legales.

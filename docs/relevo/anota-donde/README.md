@@ -1,6 +1,6 @@
 # El texto de arriba en "Anota dónde está tu dinero"
 
-> Lo pidió Esteban el 2026-12-31: el texto de arriba no está bien distribuido. **Escogió la 1, "Dos líneas"**, ese día. Falta su visto en el lienzo y ponerla en la app.
+> Lo pidió Esteban el 2026-12-31: el texto de arriba no está bien distribuido. **Escogió la 1, "Dos líneas"**, ese día. Ya está en el lienzo; falta su visto y ponerla en la app.
 > Se borra cuando esté en la app.
 
 ## Qué se encontró
@@ -49,7 +49,9 @@ En 393x873, desde arriba. La letra y Tino crecen con el ancho.
 
 ## Para seguir
 
-1. En el lienzo: `lugares/saludo-*`, `lugares/arreglo-*`, `tema/esquina-*`, `tema/mejoras-*` y los recuadros de esta ventana en `p9/cuadro3-*-1` y `p9/cuadro4-*-0`. Las imágenes las arman `lienzo.cjs` y `pegar.py`.
-2. Con su visto, programarla con el resto de la ventana 1.
+1. **Ya está en el lienzo** (2026-12-31), en todos sus casos: `lugares/saludo-*`, `lugares/arreglo-*`, `tema/esquina-*`, `tema/mejoras-*`, `p9/cuadro3-*-1` y `p9/cuadro4-*-0`. Las arman `lienzo.cjs`, `pegar.py` y `otras-ventanas.py`.
+2. Con su visto, cambiar [`la-referencia.jpg`](../../aprobado/la-referencia.jpg), que muestra el texto anterior, y programarla con el resto de la ventana 1.
+
+**Con un aviso arriba** ("Quitaste Nequi"), el saludo y la frase se esconden mientras dura: el aviso tapaba solo la primera línea y la otra quedaba cortada. Lo propuso Claude; falta el visto.
 
 **Sin probar:** es un dibujo, no la app. Falta un nombre muy largo y un celular de verdad.
