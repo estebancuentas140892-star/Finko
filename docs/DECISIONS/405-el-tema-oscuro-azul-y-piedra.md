@@ -20,7 +20,7 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **D5. Ningún título deja una palabra suelta en un renglón,** en ningún celular ni con un nombre largo.
 - **D6. Lo que se puede dejar para después pesa menos que lo principal.** "Lo hago después" no es un botón: es una franja recta hundida al pie, de borde a borde, en el tono del fondo y sin línea arriba, solo con su sombra ([cómo](../relevo/lugares-que-se-acomodan/README.md), Esteban, 2026-12-31; reemplaza al verde suave de ese mismo día). El verde oscuro es para avanzar.
 - **D7. Acostado, las dos mitades terminan curvas arriba y abajo,** con la misma separación. Lo de la derecha lleva igual margen por los cuatro lados. Nada cruza la separación ni hay un corte recto: las franjas y los botones se recortan con la curva de su mitad (Esteban, 2026-12-31).
-- **D8. En la primera vez, lo principal es una franja recta de borde a borde,** en el verde del paisaje, y debajo va hundido lo secundario. Vale para "¿Cómo te llamas?", el valor sin teclas y "¿Dónde más tienes?", donde "Otro lugar" queda debajo de "Ver mi dinero" y ya no encima (383 D2) ([cómo](../relevo/franjas/README.md), Esteban, 2026-12-31).
+- **D8. En la primera vez, lo principal es una franja recta de borde a borde,** en el verde del paisaje, y debajo va hundido lo secundario. Vale para "¿Cómo te llamas?", el valor sin teclas y "¿Dónde más tienes?", que no lleva nada debajo (D19) ([cómo](../relevo/franjas/README.md), Esteban, 2026-12-31).
 - **D9. De día, la casilla donde se escribe va en tostado,** para que no se pierda con el fondo crema.
 - **D10. La mano de Tino señala dentro de la casilla de los términos, que pasa a ámbar claro,** igual de día y de noche: el ámbar oscuro de las otras casillas se confunde con la mano. Sale solo al continuar sin aceptar. Cambia el tamaño del 392 D12. Nunca la marca por la persona (Esteban, 2026-12-31). Se ve hundida, con sombra por dentro.
 - **D11. El sol y la luna van solo en "¿Cómo te llamas?"** (Esteban, 2026-12-31). Las demás ventanas de la primera vez no los llevan. Desde Inicio, el tema se cambia en la inicial del perfil. Finko abre como el celular ([399](399-finko-abre-como-el-celular.md)).
@@ -31,6 +31,7 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 - **D16. El texto de una franja de abajo va en la mitad de su franja,** parado y acostado (Esteban, 2026-12-31).
 - **D17. No hay caneca para quitar un lugar:** se borra el valor y se toca Volver, sin preguntar, y se puede deshacer (Esteban, 2026-12-31). Ese mismo día había escogido una caneca hundida en la esquina; con el valor abajo sobraba. Y lo que sigue se llama **"Continuar"**, no "Ver mi dinero". [Cómo](../relevo/dime-cuanto-hay/README.md).
 - **D18. "¿Cómo te llamas?", acostado, muestra los tres documentos en un renglón** en lugar de "Leer" (Esteban, 2026-12-31): llenan el vacío y se abren de un toque. Parado sigue "Leer". [Cómo](../relevo/franjas/README.md).
+- **D19. En "¿Dónde más tienes?", lo hundido es lo que ya anotó y lo suelto es para escoger** ([cómo](../relevo/franjas/README.md), Esteban, 2026-12-31). Lo anotado va en un cuadro del color del fondo, sin líneas; los que faltan, sueltos debajo, y "Otro lugar" es uno más de ellos. Al pie, solo "Continuar". Cambia el 383 D2. Tino apoya la libreta, también acostado.
 
 ## Alternativas rechazadas
 
@@ -44,5 +45,5 @@ Con el tema claro quedó totalmente satisfecho. El oscuro era casi negro, gris e
 
 ## Consecuencias
 
-- En la app: D1 y D2, desde el SW v1195. **En "¿Cómo te llamas?"**, D3, D8 a D11, D15, D16 y D18, desde el v1197 ([407](407-decir-tu-nombre-en-la-app.md)). **Lo demás de D3 a D18 está en el lienzo:** entra con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
+- En la app: D1 y D2, desde el SW v1195. **En "¿Cómo te llamas?"**, D3, D8 a D11, D15, D16 y D18, desde el v1197 ([407](407-decir-tu-nombre-en-la-app.md)). **Lo demás de D3 a D19 está en el lienzo:** entra con los PR 309 (primera vez), 308 (teclado) y 281 (Registrar). Los estilos listos: [`relevo/tema-oscuro/`](../relevo/tema-oscuro/README.md).
 - Un color nuevo se prueba en `portadas.test.js` sobre el azul y sobre la piedra.

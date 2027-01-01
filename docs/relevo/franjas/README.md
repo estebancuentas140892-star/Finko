@@ -1,7 +1,7 @@
 # La primera vez, sin botones ovalados
 
-> Tres ventanas, escogidas por Esteban el 2026-12-31. **"¿Cómo te llamas?" ya está en la app** ([407](../../DECISIONS/407-decir-tu-nombre-en-la-app.md)): sus colores son `--fk-nom-*` y su hoja, `styles/nombre.css`. De ahí parten las otras dos, el valor cuando bajan las teclas y "¿Dónde más tienes?", que esperan su visto. Las programa quien lleva la ventana 1.
-> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D3, D8 a D10, D15 y D16. Imagen: [las tres, de día y de noche](../../aprobado/primera-impresion-franjas.jpg). Estilos: [`ventanas.css`](ventanas.css), con [`capas.js`](capas.js) para el paisaje y Tino por detrás.
+> Tres ventanas, escogidas por Esteban el 2026-12-31. **"¿Cómo te llamas?" ya está en la app** ([407](../../DECISIONS/407-decir-tu-nombre-en-la-app.md)): sus colores son `--fk-nom-*` y su hoja, `styles/nombre.css`. De ahí parten las otras dos: el valor cuando bajan las teclas y "¿Dónde más tienes?". Las programa quien lleva la ventana 1.
+> El porqué: [ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), D3, D8 a D10, D15, D16 y D19. Imagen: [las tres, de día y de noche](../../aprobado/primera-impresion-franjas.jpg). Estilos: [`ventanas.css`](ventanas.css) y [`donde-mas.css`](donde-mas.css), con [`capas.js`](capas.js) para el paisaje y Tino por detrás.
 > Se borra cuando esté en la app.
 
 ## Cómo es cada parte
@@ -9,17 +9,26 @@
 | Parte | De día | De noche |
 |---|---|---|
 | Lo principal ("Continuar", "Intentar otra vez") | franja recta de borde a borde, `#83c58a` a `#a9db98`, letra `#0c3a29` | `#48a07a` a `#66bb92`, letra `#08281d` |
-| Lo secundario, debajo | franja hundida, la misma de "Lo hago después" | igual |
+| Lo secundario, debajo ("Agregar otro lugar") | franja hundida, la misma de "Lo hago después" | igual |
 | Casilla para escribir | tostado, `#cda775` a `#dabb8e`; ejemplo `#54401f`, letra `#0f3d2b` | `#0c1829` a `#16263c`; ejemplo `#8fa2b5` |
 | Casilla por corregir | ámbar, `#f0c26b` a `#f6d38c` | `#4a3615` a `#5d4620` |
 
 - **Dos opciones** ("Es para un niño" y "Tengo un código familiar"; "Son $50.000" y "Son $50"): sueltas, con una línea fina entre ellas.
 - **Arriba:** el saludo, pequeño; la pregunta, en grande. "¿Dónde más tienes?" es el título de la lista.
-- **"En total tienes"** va sin barra: el primer renglón, con una línea verde debajo.
-- **Los lugares que faltan** van en la misma fila, solo con el logo. "Otro lugar" va debajo de "Continuar".
 - **Acostado,** cada mitad es una pieza entera: la de Tino, curva a la derecha; el panel, curvo a la izquierda (28 px), y 9 px parejos entre las dos. Las franjas se recortan con el panel: **nada cruza la separación.** Tino llega hasta el borde de abajo.
 - **El sol o la luna,** solo en "¿Cómo te llamas?". Acostado, en la mitad de Tino.
 - **Tino** es el de siempre en cada ventana, con la luz suave.
+
+## "¿Dónde más tienes?" (Esteban, 2026-12-31)
+
+- **Lo que ya anotó, en un cuadro hundido** del color del fondo, el mismo del valor: `#d3b48c` a `#e2c7a2` de día, `#0f1b2c` a `#17273d` de noche. "En total tienes" es el primer renglón, desde dos lugares. **Sin líneas** entre filas ni bajo el total.
+- **Lo que falta, suelto debajo:** el logo arriba y el nombre abajo, del mismo tamaño. Tres por renglón; si son cuatro, los cuatro en uno. Si solo queda "Otro lugar", va con el nombre al lado.
+- **"Otro lugar" es uno más,** con su ícono, como en la ventana anterior. Al pie queda solo "Continuar", de 76 px o más.
+- **Tino** va grande, de la barriga hacia arriba, y apoya la libreta completa en el borde: pasa por delante, y el cuerpo por detrás. Su dibujo se corta en y=708 de 1129.
+- **Con cinco lugares en un celular pequeño** no cabe y no sale. El paisaje baja para que el sol, la luna y las palmeras no queden detrás de la pregunta (clase `zsin`).
+- **Acostado,** Tino también sale, hasta el borde de abajo. Lo anotado va en dos columnas y lo que falta, en un renglón.
+- **"No se guardó tu dinero"** va encima del cuadro, y "Continuar" pasa a "Intentar otra vez".
+- **Descartado:** "Otro lugar" como franja debajo de "Continuar". Tino quedaba más pequeño y los nombres, apretados.
 
 ## La separación, "Tu nombre" y las rayitas (Esteban, 2026-12-31)
 
@@ -30,7 +39,6 @@
 - **"¿Cómo te llamas?", acostado, sin "Leer"** (Esteban, 2026-12-31): los tres documentos van a la vista, en un renglón debajo de la casilla: "Términos y condiciones", "Tratamiento de mis datos" y "Política de privacidad". Cada uno abre el suyo (`abrir-legal`), sin pasar por la lista. 48 px de alto; letra de 15 px, y 14 en el pequeño. Parado sigue "Leer". Descartado: en su propia franja.
 - **Acostado, con la letra muy grande,** los textos tienen tope según el ancho: ninguno se parte ni toca la esquina del sol.
 - **Con contraste alto,** la sombra desaparece: el borde lo marca una línea.
-- **"¿Dónde más tienes?":** Tino grande, de la barriga hacia arriba, sin rayitas. Con cinco lugares no cabe y no sale.
 - **"Tu nombre":** más delgado, con la rayita de escribir (`#2f7d5b` de día, `#8bdcb0` de noche). Lo que escribe la persona va grueso.
 - **Las rayitas del habla:** de día en cobre, `#cb591b`, y más gruesas. El paisaje se corre para que la palmera no quede detrás. **En Inicio falta correrlo.**
 - **"Continuar"** reemplaza a "Ver mi dinero" (Esteban, 2026-12-31): dice qué sigue. "Intentar otra vez" queda igual.

@@ -63,6 +63,7 @@
   - 2026-12-30. El triángulo de los avisos, como la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
   - 2026-12-31. "¿Dónde tienes tu dinero?" manda; "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo, sin casilla.
   - 2026-12-31. "¿Cuánto tienes?" ([imagen](aprobado/dime-cuanto-hay.jpg)): el valor junto a las teclas, Tino apoya la libreta, sin caneca, y vale $0 ([cómo](relevo/dime-cuanto-hay/README.md)). Falta en la app.
+  - 2026-12-31. ["¿Dónde más tienes?"](relevo/franjas/README.md): lo anotado, hundido; lo que falta, suelto. Falta en la app.
   - 2026-12-31. "¿Dónde tienes tu dinero?" ([ejemplo](aprobado/la-referencia.jpg)). Falta en la app.
 - **Descartado:** Volver en barra, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).
