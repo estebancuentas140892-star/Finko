@@ -23,7 +23,7 @@
 | Cuadro del valor, hundido, del color del fondo | `#d3b48c` a `#e2c7a2` | `#0f1b2c` a `#17273d` |
 | Cuadro con aviso | `#f0c26b` a `#f6d38c`, letra `#3d2300` | `#4a3615` a `#5d4620`, letra `#ffe9bd` |
 
-- **Arriba:** el saludo, pequeño, junto a volver, sin el sol ni la luna (Esteban, 2026-12-31: van solo en "¿Cómo te llamas?"); la pregunta, en grande, con el nombre del lugar.
+- **Arriba:** el saludo, pequeño, junto a volver, sin el sol ni la luna (Esteban, 2026-12-31: van solo en "¿Cómo te llamas?"), tampoco en el paisaje ([`paisaje/`](../tino/paisaje/); falta su visto); la pregunta, en grande, con el nombre del lugar.
 - **Parado, el paisaje sigue por detrás de las teclas,** sin separación ni línea (Esteban, 2026-12-31). Una sombra suave marca dónde empiezan: de día `0 -7px 16px -2px rgb(38 62 20/.42), 0 -2px 4px rgb(38 62 20/.28)`; de noche `0 -8px 20px -2px rgb(0 4 8/.85), 0 -2px 5px rgb(0 4 8/.6)`.
 - **Acostado,** siguen 9 px lisos entre las mitades: `#8cc08f` de día y `#1f6b6e` de noche, sin sombra.
 - **El valor va abajo, en la misma pieza de las teclas,** y Tino apoya la libreta completa en ese borde (Esteban, 2026-12-31): esa es su gracia. Solo la mano y la libreta pasan por delante; el resto, por detrás.
