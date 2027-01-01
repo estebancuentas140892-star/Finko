@@ -84,6 +84,7 @@ Regla de Astrid, 2026-12-28. Al trabajar una ventana, y **un dibujo a la vez:**
 **6. Es siempre el mismo Tino** (Astrid, 2026-12-28). Cambian los brazos, la mirada y lo que lleva. La cabeza, el hocico, el cuello y el cuerpo, no.
 
 - **El original** es [`tino-saluda.svg`](../../assets/tino/tino-saluda.svg): se adjunta en cada pedido, y manda sobre el boceto.
+- **Entre los de Primera impresión, el modelo es [`donde`](tino/tino-donde.svg)** (Esteban, 2026-12-31): prefiere su diseño al de la libreta (`anota`), que al lado parece otro personaje. `anota` se vuelve a dibujar editando `donde`, con el [prompt 49](prompts-de-tino.md). **Falta el dibujo;** mientras llega, sigue el de hoy.
 - **El boceto se calca de ese original.** `guia.cjs` ya trae su contorno: no se inventa una silueta. La anterior tenía el hocico largo y el cuello grueso, y la herramienta los copió.
 - **Al llegar un dibujo, lo primero es medirlo** (Astrid, 2026-12-28; vale para las cuatro cuentas). Si no cumple, **no se pone ni se ajusta:** se le dice a Astrid qué cambió, con una imagen al lado del original, y se le da el prompt corregido para que pase otro.
 - **Cómo se mide.** La unidad es la altura de la cabeza: de la coronilla a la esquina de la boca, en vertical. No cumple si algo se aleja más de 10 % ([así se le muestra](tino/comparacion.webp)):
