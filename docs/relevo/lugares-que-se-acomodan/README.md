@@ -14,20 +14,20 @@
 | Celular acostado: las casillas chocan arriba | Margen en los cuatro lados |
 | Inicio, con las casillas viejas de color | Casillas claras con el logo suelto e íconos nuevos en la barra. Arriba, **escogió "Con el paisaje"** (2026-12-30); con el primer lugar puesto, pasa al verde de siempre |
 | Inicio acostado: la barra cortaba a Tino (Carlos Mario) | Sin Tino, con el saludo en el centro de su lado |
-| Mucho espacio encima de "¡Mucho gusto, Laura!" (Astrid) | El saludo, a la altura de la flecha, centrado y sin tocarla; Tino crece un poco |
+| Mucho espacio encima de "¡Mucho gusto, Laura!" (Astrid) | El saludo, a la altura de la flecha. **Cambió el 2026-12-31:** en "Anota dónde está tu dinero" baja junto a la frase ([cómo](../../DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)) |
 
 Imágenes: [los cuatro tamaños](lugares-cuatro-tamanos.webp), [Inicio en los demás celulares](inicio-otros-tamanos.webp).
 
 ## Los lugares, solo con el logo (Esteban, 2026-12-31)
 
-Escogido entre tres. Reemplaza las casillas claras. **En el lienzo; falta en la app.** Imagen: [la referencia](../../aprobado/la-referencia.jpg).
+Escogido entre tres. Reemplaza las casillas claras. **En la app, los seis de la primera vez (409); falta en los demás.** Imagen: [la referencia](../../aprobado/la-referencia.jpg).
 
 **Acostado, de día** (Esteban, 2026-12-31): entre el paisaje y el fondo crema van los 9 px de separación (405 D3), nunca una línea suelta. Parado va sin separación, con sombra suave ([cómo](../franjas/README.md)). El fondo de día (`claro.css`, PR 322) pinta el `.pu-cuadro` completo y la tapa: acostado, el cuadro va sin fondo y `var(--fondo)` pasa a su `::before`, que es la mitad curva.
 
 - **Dónde:** los seis lugares, la lista de "Otro lugar", los que faltan por poner e Inicio sin cuentas.
 - **Cómo:** sin fondo, borde ni sombra. Solo el logo y, debajo, su nombre.
 - **Tamaño del logo:** el alto de la casilla menos 38 px, 74 px como máximo. Da 74 en 393 y 430; 70 en 360x780; 55 en 360x640 y 49 en 320x568. En la fila corta de los que faltan, el de hoy.
-- **Se toca igual:** el área mide lo mismo que la casilla. Falta programar que el logo se hunda al tocarlo y que el foco del teclado se vea.
+- **Se toca igual:** el área mide lo mismo que la casilla. Se hunde al tocarlo y muestra el foco del teclado.
 - El lugar ya puesto y las casillas donde se escribe siguen con su fondo.
 - **Descartado** (Esteban, 2026-12-31): una frase de ayuda bajo la pregunta, el banco con + en "Otro lugar", que sigue con las tarjetas, un solo cuero de fondo y bolsillos de billetera.
 - **De paso:** las reglas de puntas de casillas (397) dejan de aplicar en estos lugares.

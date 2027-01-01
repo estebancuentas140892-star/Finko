@@ -14,7 +14,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ### fix(primera-impresion): el triángulo de los avisos salía gris · 2027-01-01
 
-SW v1200. En "¿Cuánto tienes?", "Escribe cómo lo llamas", "¿Son $50 o $50.000?" y "Es un valor muy alto" usaban el triángulo de líneas, que se veía gris. Ahora llevan el naranja con sombrero, como "¿Cómo te llamas?" ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D8).
+SW v1201. En "¿Cuánto tienes?", "Escribe cómo lo llamas", "¿Son $50 o $50.000?" y "Es un valor muy alto" usaban el triángulo de líneas, que se veía gris. Ahora llevan el naranja con sombrero, como "¿Cómo te llamas?" ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md) D8).
+
+### feat(primera-impresion): PI.9, "Anota dónde está tu dinero", nueva · 2027-01-01
+
+SW v1200. [ADR 409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- `styles/anota.css`: la frase en dos líneas con su saludo, Tino con la libreta y los seis lugares sin casilla. En un celular bajito, la frase baja al cuadro.
+- "Lo hago después" es una franja, con el pocillo de la cuenta de Astrid (PR 309).
+- Salieron las puntas de los cuadros sobre "Lo hago después" y el arreglo de la flecha en celulares pequeños: ya no se usan.
+- La pregunta que sale al registrar sin cuentas e Inicio sin cuentas siguen como estaban.
 
 ### feat(primera-impresion): PI.8, "¿Cuánto tienes?", nueva · 2027-01-01
 

@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9327/9327 y 2 omitidas (2027-01-01, SW v1200) |
-| Tests E2E | 1.598/1.598 y 3 omitidas (SW v1200). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9328/9328 y 2 omitidas (2027-01-01, SW v1201) |
+| Tests E2E | 1.607/1.607 y 3 omitidas (SW v1201). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**"Anota dónde está tu dinero", nueva - 2027-01-01**
+La frase en dos líneas y los lugares sin casilla ([ADR 409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)). SW v1200.
 
 **"¿Cuánto tienes?", nueva - 2027-01-01**
 El valor y las teclas en una sola pieza ([ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md)). SW v1199.
@@ -40,9 +43,6 @@ En todo el teléfono, con tarjetas de marfil ([ADR 406](DECISIONS/406-el-fondo-d
 
 **El tema oscuro "Azul y piedra" - 2026-12-31**
 En todo el teléfono ([ADR 405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). SW v1195.
-
-**El tope de renta desde 2027 - 2026-12-30**
-Ingresos de 1.040 UVT ([ADR 404](DECISIONS/404-el-tope-de-renta-desde-2027.md)). SW v1194.
 
 ---
 

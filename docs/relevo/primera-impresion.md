@@ -1,14 +1,14 @@
 # Primera impresión: en qué va, para quien siga
 
 > Una sola pregunta: **qué falta en cada pantalla y cuál es el paso siguiente.** Lo aprobado: [APROBADO](../APROBADO.md), ventana 1.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-01.
 
 ## Qué falta, por pantalla
 
 | Pantalla | Hoy | Falta |
 |---|---|---|
 | ¿Cómo te llamas? | completa en la app desde el SW v1197 (ADR 407), aprobada en claro y oscuro | que la pruebe en su celular. La letra crece con la del celular, el mensaje pegado se avisa y Tino abre sin internet |
-| Anota dónde está tu dinero (antes, "¿Dónde tienes tu dinero?") | por publicar: es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app (394 D14) | programarla, junto con [Inicio sin cuentas](../aprobado/inicio-carriel-vacio.jpg) (405 D20) |
+| Anota dónde está tu dinero (antes, "¿Dónde tienes tu dinero?") | en la app ([ADR 409](../DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)), y es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app | que quede satisfecho. Programar [Inicio sin cuentas](../aprobado/inicio-carriel-vacio.jpg) (405 D20) y la que sale al registrar |
 | ¿Cuánto tienes? | en la app ([ADR 408](../DECISIONS/408-cuanto-tienes-en-la-app.md)) | que quede satisfecho |
 | ¿Dónde más tienes? | en la app como antes. El diseño nuevo lo escogió Esteban el 2026-12-31: [cómo](franjas/README.md), en el lienzo | programarla |
 | Entra con tu familia | completa en la app (ADR 390 y 394), aprobada en claro y oscuro el 2026-12-30 | que la pruebe con dos teléfonos |

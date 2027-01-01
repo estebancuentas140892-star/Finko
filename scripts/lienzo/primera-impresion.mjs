@@ -301,7 +301,7 @@ export default {
     {
       id: 'dinero', titulo: '4. Dónde está tu dinero',
       pasos: [
-        { id: 'lugares', titulo: '¿Dónde tienes tu dinero?', dice: 'Tino pide el lugar. En un celular corto, la pregunta va sobre los bancos. “Lo hago después” lo deja seguir sin contestar.', antes: (p) => lugares(p), toca: { '[data-lugar="nequi"]': 'nequi', '[data-action="lugar-otros"]': 'otros', '[data-action="onboarding-despues"]': 'inicio-despues', '[data-action="onboarding-volver"]': 'acepta' } },
+        { id: 'lugares', titulo: 'Anota dónde está tu dinero', dice: 'Tino pide el lugar. En un celular bajito, la frase va sobre los bancos. “Lo hago después” lo deja seguir sin contestar.', antes: (p) => lugares(p), toca: { '[data-lugar="nequi"]': 'nequi', '[data-action="lugar-otros"]': 'otros', '[data-action="onboarding-despues"]': 'inicio-despues', '[data-action="onboarding-volver"]': 'acepta' } },
         { id: 'nequi', titulo: 'Tocó Nequi', dice: 'Queda solo ese lugar y se abre el teclado de Finko. Volver devuelve a los lugares.', antes: (p) => enNequi(p), foco: true, toca: { '[type="submit"]': 'sin-valor', '.pu-dato': 'valor', '[data-action="onboarding-volver"]': 'lugares' } },
         { id: 'valor', titulo: 'Escribió cuánto hay', dice: 'Los puntos se ponen solos. “Listo” baja el teclado.', antes: (p) => enNequi(p, '420000'), foco: true, toca: { '[type="submit"]': 'inicio' } },
         { id: 'borrar', titulo: 'Tocó “Borrar” en el teclado', dice: 'Quita el último número. Dejarlo apretado borra todo.', antes: async (p) => { await enNequi(p, '420000'); await tecla(p, 'borrar'); }, foco: true },
@@ -403,12 +403,6 @@ export default {
       hoy: { ancho: 320, alto: 568, letra: 130, foco: true, antes: (p) => enNequi(p, '420000') },
       porque: 'Pasa en 320 de ancho, con la letra al 130 % y el teclado abierto. Propuesta: con el teclado abierto, los tres renglones van más bajitos y Volver se ve completo.',
       estilo: '#form-lugares { zoom: 0.76; }', antes: (p) => enNequi(p, '420000'),
-    },
-    {
-      titulo: 'Letra grande en un celular pequeño: no se ve “Lo hago después”', estado: 'propuesta', ancho: 320, alto: 568, letra: 130,
-      hoy: { ancho: 320, alto: 568, letra: 130, antes: (p) => lugares(p) },
-      porque: 'Pasa en 320 de ancho, con la letra al 130 %: hay que deslizar para verlo. Propuesta: los cuadros más bajitos, para que quepa todo.',
-      estilo: '#onboarding .pu-lugares > .pu-lugar:nth-child(n):nth-child(n):nth-child(n) { aspect-ratio: auto !important; min-height: 0 !important; height: 104px !important; }', antes: (p) => lugares(p),
     },
     {
       titulo: 'Políticas nuevas: si no marca la casilla, el botón parece dañado', estado: 'propuesta',
