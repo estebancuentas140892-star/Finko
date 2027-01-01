@@ -41,7 +41,7 @@
   - Nunca está por estar: en cada ventana tiene una razón que se dice en una línea.
   - Grande o no sale: cerca del 80 % del ancho, sin tapar texto ([imagen](aprobado/registrar-1.jpg)). En un celular bajito no va.
   - Se apoya en algo real: el borde de la ventana o el del celular. La línea dorada pasa por delante del cuerpo, completa; solo la mano y el carriel completo pasan por delante de ella. En "¿Qué quieres anotar?" el carriel va hacia atrás (2026-12-29). La mano puede apoyarse en una casilla sin tapar ícono ni texto. Ninguna casilla se mueve por él.
-  - Claude nunca lo dibuja: da boceto y prompt, uno a la vez. 2026-12-31: lo que se mejora en uno va en todos ([cómo](relevo/dibujos-de-tino.md)).
+  - Claude nunca lo dibuja: da boceto y prompt, uno a la vez. 2026-12-31: lo que se mejora en uno va en todos, y la nariz nueva ([cómo](relevo/dibujos-de-tino.md)).
   - 2026-12-29. Primero, entrañable. Actúa según el lugar; gracioso, solo si hace falta, sin burla. "¿Dónde tienes tu dinero?", [el de Esteban](aprobado/la-referencia.jpg), falta en la app. En la app: Gasté ([imagen](aprobado/tino-gaste.jpg)) y Retiré ([imagen](aprobado/tino-retire.jpg)). Aprobada la escena de Me llegó: ataja monedas con el carriel ([escenas](relevo/dibujos-de-tino.md)).
   - Es siempre el mismo Tino: cabeza, hocico, cuello y cuerpo del original. Cada dibujo se mide al llegar; si se aleja más de 10 %, no se pone ni se ajusta: se le dice qué cambió, con el prompt corregido ([medidas](relevo/dibujos-de-tino.md), regla 6).
 - **Descartado:** encogerlo, cortarlo en el aire, el título a su lado, otra pose en "¿Qué quieres anotar?": es la de hoy, corregida.
@@ -56,13 +56,14 @@
   - 2026-12-28. "En total tienes" es el primer renglón ([imagen](aprobado/primera-impresion-total.jpg), [383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
   - 2026-12-29. Segunda ronda ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: "Otro lugar" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
   - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir ([imagen](aprobado/primera-impresion-casillas.jpg)).
-  - 2026-12-29. Un conjunto lo cierra su última pieza; quitar es una caneca en la esquina; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
+  - 2026-12-29. Un conjunto lo cierra su última pieza; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - Volver es la punta. [El sol o la luna](aprobado/sol-y-luna.jpg), solo en el nombre, en la app.
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - **2026-12-31. "Decir tu nombre", claro y oscuro** ([imagen](aprobado/primera-impresion-franjas.jpg)), en la app ([407](DECISIONS/407-decir-tu-nombre-en-la-app.md)).
   - 2026-12-30. El triángulo de los avisos, como la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
   - 2026-12-31. "¿Dónde tienes tu dinero?" manda; "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo, sin casilla.
-  - 2026-12-31. El valor y la lista: sin separación, sombra suave, "Continuar" y caneca hundida; con teclas, [Tino anota](aprobado/dime-cuanto-hay.jpg) ([cómo](relevo/dime-cuanto-hay/README.md)). Falta en la app.
+  - 2026-12-31. "¿Cuánto tienes?" ([imagen](aprobado/dime-cuanto-hay.jpg)): el valor junto a las teclas, Tino apoya la libreta, sin caneca, y vale $0 ([cómo](relevo/dime-cuanto-hay/README.md)). Falta en la app.
+  - 2026-12-31. ["¿Dónde más tienes?"](relevo/franjas/README.md): lo anotado, hundido; lo que falta, suelto. Falta en la app.
   - 2026-12-31. "¿Dónde tienes tu dinero?" ([ejemplo](aprobado/la-referencia.jpg)). Falta en la app.
 - **Descartado:** Volver en barra, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).
