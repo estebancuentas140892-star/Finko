@@ -1,5 +1,6 @@
 # Los lugares que se acomodan a cada celular
 
+> **Desde el 2026-12-31** la primera dice "Anota dónde está tu dinero", con la libreta, e Inicio, "¿Dónde tienes tu dinero?", con el carriel vacío (405 D20).
 > Lo pidió Carlos Mario el 2026-12-30, sobre "Dime dónde está tu dinero" y sobre Inicio después de "Lo hago después". **Dibujado en el lienzo, sin aprobar y sin poner en la app.** Lo programa la cuenta de Astrid, que lleva la ventana 1.
 > Se borra cuando esté en la app.
 
