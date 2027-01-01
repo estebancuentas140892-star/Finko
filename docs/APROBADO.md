@@ -62,7 +62,7 @@
   - **2026-12-31. "Decir tu nombre", claro y oscuro** ([imagen](aprobado/primera-impresion-franjas.jpg)), en la app ([407](DECISIONS/407-decir-tu-nombre-en-la-app.md)).
   - 2026-12-30. El triángulo de los avisos, como la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
   - 2026-12-31. "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo, sin casilla.
-  - 2026-12-31. "¿Cuánto tienes?" ([imagen](aprobado/dime-cuanto-hay.jpg)): el valor junto a las teclas, sin caneca, y vale $0 ([408](DECISIONS/408-cuanto-tienes-en-la-app.md)). En el PR 383: falta que escoja "Borrar".
+  - 2026-12-31. "¿Cuánto tienes?" ([imagen](aprobado/dime-cuanto-hay.jpg)): el valor junto a las teclas, sin caneca, y vale $0 ([408](DECISIONS/408-cuanto-tienes-en-la-app.md)). En el PR 383: falta que escoja [la calculadora](relevo/dime-cuanto-hay/calculadoras/LEEME.md).
   - 2026-12-31. ["¿Dónde más tienes?"](relevo/franjas/README.md): cada lugar en su sitio; al anotarlo, un visto de lápiz y su valor. El total, abajo. Falta en la app.
   - 2026-12-31. ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg), con la libreta; en Inicio, ["¿Dónde tienes tu dinero?"](aprobado/inicio-carriel-vacio.jpg), con el carriel vacío (405 D20). Falta en la app.
 - **Descartado:** Volver en barra, el total sobre el verde, los lugares de a dos.
