@@ -2,7 +2,7 @@
  * gmf.test.js - el 4x1000 de cada cuenta (GMF.1, ADR 165): la marcada no paga
  * hasta 350 UVT al mes, un depósito de bajo monto hasta 65 UVT, una corriente
  * paga en cada retiro y los traslados entre cuentas del mismo banco no pagan.
- * Valores de 2026 (UVT $52.374). Todos los datos son inventados.
+ * Los topes salen de la UVT del año. Todos los datos son inventados.
  */
 import { describe, it, expect } from 'vitest';
 import {
@@ -10,13 +10,16 @@ import {
   textoRegimenGMF, TOPE_GMF_MARCADA, TOPE_GMF_BAJO_MONTO,
 } from '../../modules/infra/gmf.js';
 import { f } from '../../modules/infra/utils.js';
+import { UVT, legalDelAnio } from '../../modules/core/constants.js';
 
 const ahorros = (extra = {}) => ({ id: 'a', banco: 'Bancolombia', tipo: 'Ahorros', ...extra });
 
 describe('regimenGMF()', () => {
-  it('los topes son los de 2026', () => {
-    expect(TOPE_GMF_MARCADA).toBe(18_330_900);
-    expect(TOPE_GMF_BAJO_MONTO).toBe(3_404_310);
+  it('los topes son 350 y 65 UVT del año', () => {
+    expect(TOPE_GMF_MARCADA).toBe(UVT * 350);
+    expect(TOPE_GMF_BAJO_MONTO).toBe(UVT * 65);
+    expect(legalDelAnio(2026).uvt * 350).toBe(18_330_900);
+    expect(legalDelAnio(2027).uvt * 350).toBe(19_485_550);
   });
 
   it('cada cuenta según su clase, su tipo y la marca', () => {
@@ -45,8 +48,8 @@ describe('regimenGMF()', () => {
   });
 
   it('lo dice en una línea', () => {
-    expect(textoRegimenGMF(ahorros({ exenta4x1000: true }), f)).toBe('Cuenta exenta: no paga 4x1000 hasta $18.330.900 al mes');
-    expect(textoRegimenGMF({ banco: 'Daviplata', tipo: 'Daviplata' }, f)).toBe('Bajo monto: no paga 4x1000 hasta $3.404.310 al mes');
+    expect(textoRegimenGMF(ahorros({ exenta4x1000: true }), f)).toBe(`Cuenta exenta: no paga 4x1000 hasta ${f(UVT * 350)} al mes`);
+    expect(textoRegimenGMF({ banco: 'Daviplata', tipo: 'Daviplata' }, f)).toBe(`Bajo monto: no paga 4x1000 hasta ${f(UVT * 65)} al mes`);
     expect(textoRegimenGMF(ahorros({ exenta4x1000: false }), f)).toBe('Paga 4x1000 en cada retiro');
     expect(textoRegimenGMF({ banco: 'Efectivo' }, f)).toBe('');
   });

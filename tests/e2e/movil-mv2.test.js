@@ -258,7 +258,7 @@ test.describe('MV2 - móvil (ADR 098)', () => {
     await hoja.locator('#gasto-papel-fecha').click();
     await hoja.locator('#gasto-mini-fecha .chip-fecha', { hasText: 'Ayer' }).click();
     // GAS.20e: la fecha del papel con el nombre del día ("Viernes 13 de noviembre").
-    await expect(hoja.locator('#gasto-papel-fecha .papel__v-fila')).toHaveText(/^[A-ZÁÉ][a-záé]+ \d{1,2} de [a-z]+$/);
+    await expect(hoja.locator('#gasto-papel-fecha .papel__v-fila')).toHaveText(/^[A-ZÁÉ][a-záé]+ \d{1,2} de [a-z]+( de \d{4})?$/);
     await expect(page.locator('.fk-toast__accion')).toHaveText('Deshacer');
     await expect(page.locator('#modal-gasto[data-open]')).toHaveCount(1);
   });
