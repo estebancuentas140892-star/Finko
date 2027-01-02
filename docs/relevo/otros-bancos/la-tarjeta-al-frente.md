@@ -4,7 +4,7 @@
 > Muestra para tocar: [`la-tarjeta-al-frente.html`](la-tarjeta-al-frente.html). No está en la app ni en el lienzo.
 > Revisado: 2027-01-02.
 
-![Una sola pantalla: de día y de noche, con los colores aprobados y la billetera](una-sola-pantalla.jpg)
+![Una sola pantalla: de día y de noche, con los colores aprobados y Efectivo en verde](una-sola-pantalla.jpg)
 
 ## Lo que decidió Astrid, 2027-01-02
 
@@ -13,7 +13,11 @@
 - **Descartado:** la billetera (parece de computador), el abanico, el mazo, el carrete, la ronda, el logo solo, el fondo del color del banco y sin caja.
 - **Una sola pantalla:** "me gustó mucho". Se lee como que reemplaza la de los seis lugares.
 - **Los colores aprobados en Mis cuentas** ([tarjeta mate](https://github.com/estebancuentas140892-star/finko/blob/main/docs/relevo/tarjetas-ideas/README.md)), sin el brillo que se movía: molestaba a la vista.
-- **Efectivo** es la billetera de Mis cuentas, de cuero y con su surco hundido, sin puntadas amarillas. Adentro van nuestros billetes acostados, el verde adelante: así se entiende que es dinero. Al anotar, suben. Un billete parado no se reconoce. Dibujo: [`tarjetas-y-billete.mjs`](billete/tarjetas-y-billete.mjs).
+- **Efectivo, del mismo material que las tarjetas.** La billetera de cuero con los billetes dibujados "parece una caricatura en medio de algo real": tenía textura, filo oscuro y muchos dibujos, y las tarjetas son lisas. Tres formas, falta que escoja: tarjeta verde con billetes de metal (recomendada, ya en la muestra), billetera lisa o fajo con su banda. Al escribir, un billete verde liso. Dibujo: [`efectivo-mismo-material.mjs`](billete/efectivo-mismo-material.mjs). Un billete parado no se reconoce. En Mis cuentas habría que hacerlo igual, en su turno.
+- **Los logos de los lados respiran:** la tarjeta del frente es un poco más angosta y cada vecino muestra su logo completo, con espacio a ambos lados, como en el celular pequeño.
+
+![Efectivo: la de antes y tres formas del mismo material](efectivo-mismo-material.jpg)
+
 - **Sin "Cambiar de lugar":** no le convence. Mientras se escribe, los vecinos se asoman a los lados; tocarlos o deslizar lleva a ese lugar, listo para escribir, y lo escrito queda guardado. Falta su visto.
 
 - **La pregunta va arriba,** sobre el paisaje: "¿Cuánto tienes en" y el nombre en grande, hasta en dos renglones. En la tarjeta, el logo y el valor. Astrid lo pidió porque un nombre largo se montaba sobre la cifra.
@@ -21,7 +25,7 @@
 
 ![La pregunta arriba, el logo en la tarjeta y la tecla que cambia](pregunta-arriba.jpg)
 
-- **Sin Tino, propuesto:** Astrid dijo que acá ya no cumple ninguna función y preguntó si se adapta o se quita. Claude recomienda quitarlo: las tarjetas crecen 20 % y las teclas también. Falta que escoja. Con el que ya existe, apoyado en la tarjeta, quita ese espacio y tapa el paisaje.
+- **Sin Tino, propuesto:** Astrid dijo que acá ya no cumple ninguna función y preguntó si se adapta o se quita. Claude recomienda quitarlo: las tarjetas y las teclas crecen. Falta que escoja. Con el que ya existe, apoyado en la tarjeta, quita ese espacio y tapa el paisaje.
 
 ![La de antes, sin Tino y con Tino adaptado](con-y-sin-tino.jpg)
 
