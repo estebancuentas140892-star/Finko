@@ -1,7 +1,7 @@
 # Para la cuenta de Astrid
 
 > **La cuenta de Carlos Mario ya tiene uso otra vez y sigue lo suyo** (2026-12-29, 11:10 p. m.). Reemplaza el aviso anterior, que decía que lo podías tomar todo. Se borra cuando "Otro lugar" quede lista.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-02.
 
 ## 1. El lienzo corta lo que pase de 8.000 px
 
@@ -11,17 +11,9 @@ La ventana 1 medía 23.680 px de alto y Carlos Mario solo veía el principio. Ya
 
 Carlos Mario pidió cuatro correcciones y cambiar Inicio después de "Lo hago después". Ya está dibujado en el lienzo; el arreglo, listo para llevar: [`lugares-que-se-acomodan/`](lugares-que-se-acomodan/README.md).
 
-## 3. La lista de "Otro lugar"
+## 3. La lista de "Otro lugar": no la hagas
 
-**En tu ventana 1, la lista que abre "Otro lugar"** pasa a "Curvas y puntas", la regla que Carlos Mario escogió para toda cuadrícula. Hoy su fila del medio va toda curva. "¿Dónde tienes tu dinero?" ya cumple.
-
-- En las esquinas, curva afuera y en la contraria.
-- En los lados, las dos puntas hacia afuera.
-- En la columna del medio, curva en las cuatro.
-- Si un botón cierra el conjunto, la última fila lleva sus dos puntas en el borde de afuera, y el botón, puntas arriba y curvas abajo.
-- Curva de 28 y punta de 14.
-
-Está en Contexto, punto 9, y en el ADR 397. Cambia el D12 del ADR 385.
+Esteban escogió otra el 2027-01-02: un banco al frente, que se desliza, y los logos debajo ([cómo](otros-bancos/README.md)). Ya no es una cuadrícula, así que "Curvas y puntas" (ADR 397) no va ahí. La lleva la cuenta de Esteban y ya está en el lienzo, en "Agregar otro lugar".
 
 ## 4. La franja del tema claro, "verde de las lomas"
 
