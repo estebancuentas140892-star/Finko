@@ -87,7 +87,7 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 - **Todo flota:** relieve, brillo, sombra; contorno, solo foco. Ninguna línea notoria.
 - **Logos** de metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
 - **Tino:** al final. Siempre con carriel, visible si cabe, sin forzar; lápiz en la oreja, si no lo usa. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. La información manda. Lo mejorado, en todos. [Lo dibuja el usuario](relevo/dibujos-de-tino.md).
-- **No va:** vidrio, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos, lecciones.
+- **No va:** vidrio, brillo (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos, lecciones.
 
 ---
 
