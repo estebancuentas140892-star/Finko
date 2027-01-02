@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="app.css"><style>
 /* ── LA PROPUESTA. Solo cambia lo que dice acá; lo demás es la app. ── */
-.nueva{--apagado:#e6d0ad;--apagado-letra:#5b4a2c;--suave:#3f5a48}
-.nueva:not(.light-theme){--apagado:#22364e;--apagado-letra:#b4c5d4;--suave:#b4c5d4}
+.nueva{--apagado:#c9dfbb;--apagado-letra:#33543f;--suave:#3f5a48}
+.nueva:not(.light-theme){--apagado:#234a43;--apagado-letra:#bfe3cf;--suave:#b4c5d4}
 /* 1. "Continuar" descansa hasta que esté todo; ahí el verde lo llena una vez, de izquierda a derecha. */
 .nueva #onboarding #form-onboarding.pu--saludo > .pu-cuadro > .pu__pie > .pu-boton{position:relative;isolation:isolate;background:var(--apagado);box-shadow:none;color:var(--apagado-letra);transition:color .3s}
 .nueva #form-onboarding .pu__pie > .pu-boton::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fk-nom-seguir);box-shadow:var(--fk-nom-seguir-luz);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.3,.7,.2,1)}
@@ -31,7 +31,7 @@
 .texto .intro{display:block;box-sizing:border-box;width:100%;margin:auto 0 0;padding:0 16px;color:var(--fk-nom-saludo);font:600 min(1rem,4.1vw)/1.3 var(--fk-font-display);text-align:center;white-space:nowrap}
 .texto #onboarding .pu--paisaje .pu__titulo{margin:min(6px,.8vh) 0 auto;padding-inline:16px;font-size:min(2.25rem,9.1vw,6vh);line-height:1.1;letter-spacing:-.025em}
 /* Tino mide lo de siempre, y el aire que sobra queda parejo encima y debajo del texto. */
-.texto #onboarding .pu--paisaje .pu__tino{flex:1000 1 0;max-height:calc(.947*min(322px,82vw))}
+.texto #onboarding .pu--paisaje .pu__tino{flex:1000 1 0;max-height:calc(.947*min(356px,82vw))}
 }
 @media(max-height:700px) and (orientation:portrait){.texto #onboarding .pu--paisaje > .pu-llegada{background-position:5% calc(100% + 32px)}}
 /* Con el teclado queda poco alto: la pregunta va un poco más pequeña y detrás queda solo cielo. */

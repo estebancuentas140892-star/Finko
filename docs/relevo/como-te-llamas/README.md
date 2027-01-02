@@ -30,6 +30,10 @@ En dos niveles, escogido entre tres el 2027-01-02: el saludo en un renglón ("¡
 
 - **Descartado:** alineado a la izquierda (ADR 400, D1) y la pregunta antes del saludo.
 
+## Continuar y Tino
+
+Escogido el 2027-01-02: "Continuar" apagado, en verde suave, para que no se confunda con la franja de abajo. Tino crece un poco en celulares altos (hasta 356 px de ancho). **Falta escoger:** el logo, en la esquina o centrado.
+
 ## Con qué choca, al programarlo
 
 - **[ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md) D8,** de Esteban: se conserva la franja hundida con dos; cambian las palabras y se quita la línea entre ellas.
