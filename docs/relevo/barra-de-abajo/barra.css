@@ -1,34 +1,58 @@
-/* La barra de abajo, "Arena, + dorado" (Esteban, 2027-01-01). Muestra para el lienzo:
-   se pone encima de la app. Al programarla, estos valores pasan a tokens.css y themes.css,
-   y aspecto.css (seccion 4) deja de pintar el metal verde. */
+/* La barra de abajo, "El + como moneda" (Esteban, 2027-01-02). Muestra para el lienzo: se pone
+   encima de la app. Al programarla, estos valores pasan a tokens.css y themes.css, y aspecto.css
+   (seccion 4) deja de pintar el metal verde.
+   Ninguna linea bordea las piezas: las separan el tono y la sombra. */
 html {
-  --fk-barra-fondo: linear-gradient(#22374f, #131f33);
-  --fk-barra-flota: inset 0 1.5px 0 rgba(165, 198, 228, 0.28), 0 -8px 20px -2px rgba(0, 4, 8, 0.85);
-  --fk-barra-letra: #c9d6e3;
+  --fk-barra-lisa: linear-gradient(#44668a 0px, #395978 13px, #17273e 94px);
+  --fk-barra-punta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='140'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='94'%3E%3Cstop offset='0' stop-color='%2344668a'/%3E%3Cstop offset='0.14' stop-color='%23395978'/%3E%3Cstop offset='1' stop-color='%2317273e'/%3E%3C/linearGradient%3E%3Cpath d='M0 0H79Q96 0 94.86 14A42 42 0 0 0 117 76.94Q126.5 81 126.5 92V140H0Z' fill='url(%23g)'/%3E%3C/svg%3E");
+  --fk-barra-punta-chica: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='140'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='94'%3E%3Cstop offset='0' stop-color='%2344668a'/%3E%3Cstop offset='0.14' stop-color='%23395978'/%3E%3Cstop offset='1' stop-color='%2317273e'/%3E%3C/linearGradient%3E%3Cpath d='M0 0H85Q102 0 97.5 14A35 35 0 0 0 95 27V140H0Z' fill='url(%23g)'/%3E%3C/svg%3E");
+  --fk-barra-piso: linear-gradient(rgba(20, 33, 52, 0), #142134 14px);
+  --fk-barra-flota: drop-shadow(0 -3px 7px rgba(0, 4, 8, 0.8));
+  --fk-barra-letra: #dfe8f0;
   --fk-barra-estoy: #8fe0b8;
   --fk-barra-sombra-icono: rgba(0, 4, 14, 0.72);
   --fk-barra-viva-plata-1: #ffffff; --fk-barra-viva-plata-2: #d5dfe9; --fk-barra-viva-plata-3: #9fb0c2; --fk-barra-viva-plata-4: #dbe4ec; --fk-barra-viva-plata-5: #8fa2b5;
   --fk-barra-viva-oro-1: #d3ffe6; --fk-barra-viva-oro-2: #93e6bd; --fk-barra-viva-oro-3: #55b98a; --fk-barra-viva-oro-4: #9deac4; --fk-barra-viva-oro-5: #4aa97d;
 }
 html.light-theme, html .light-theme {
-  --fk-barra-fondo: linear-gradient(#f4e6cf, #ead2ae);
-  --fk-barra-flota: inset 0 1.5px 0 rgba(255, 252, 244, 0.95), 0 -7px 16px -2px rgba(92, 54, 18, 0.34), 0 -2px 4px rgba(92, 54, 18, 0.2);
-  --fk-barra-letra: #4a3519;
-  --fk-barra-estoy: #0b4a33;
+  --fk-barra-lisa: linear-gradient(#fffbf3 0px, #fdf3e2 13px, #e9d2ad 94px);
+  --fk-barra-punta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='140'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='94'%3E%3Cstop offset='0' stop-color='%23fffbf3'/%3E%3Cstop offset='0.14' stop-color='%23fdf3e2'/%3E%3Cstop offset='1' stop-color='%23e9d2ad'/%3E%3C/linearGradient%3E%3Cpath d='M0 0H79Q96 0 94.86 14A42 42 0 0 0 117 76.94Q126.5 81 126.5 92V140H0Z' fill='url(%23g)'/%3E%3C/svg%3E");
+  --fk-barra-punta-chica: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='140'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='94'%3E%3Cstop offset='0' stop-color='%23fffbf3'/%3E%3Cstop offset='0.14' stop-color='%23fdf3e2'/%3E%3Cstop offset='1' stop-color='%23e9d2ad'/%3E%3C/linearGradient%3E%3Cpath d='M0 0H85Q102 0 97.5 14A35 35 0 0 0 95 27V140H0Z' fill='url(%23g)'/%3E%3C/svg%3E");
+  --fk-barra-piso: linear-gradient(rgba(216, 186, 140, 0), #d8ba8c 14px);
+  --fk-barra-flota: drop-shadow(0 -3px 7px rgba(92, 54, 18, 0.5));
+  --fk-barra-letra: #1a4a35;
+  --fk-barra-estoy: #0b5a3e;
   --fk-barra-sombra-icono: rgba(146, 100, 44, 0.5);
   --fk-barra-viva-plata-1: #896438; --fk-barra-viva-plata-2: #7a5a33; --fk-barra-viva-plata-3: #573c1d; --fk-barra-viva-plata-4: #7f5f37; --fk-barra-viva-plata-5: #4f3619;
   --fk-barra-viva-oro-1: #2f9a70; --fk-barra-viva-oro-2: #1b7853; --fk-barra-viva-oro-3: #0b4a33; --fk-barra-viva-oro-4: #1b7652; --fk-barra-viva-oro-5: #093f2b;
 }
 @media (max-width: 1023px) {
-  html body:not(.kid) .sidebar { background: var(--fk-barra-fondo); box-shadow: var(--fk-barra-flota); --fk-barra-tinta: var(--fk-barra-letra); --fk-border-focus: var(--fk-barra-estoy); }
+  /* Dos piezas, una espejo de la otra. La punta que abraza el + mide siempre lo mismo. */
+  html body:not(.kid) .sidebar { isolation: isolate; border-radius: 0; background: none; box-shadow: none; --barra-moneda: 70px; --barra-hueco: 92px; --fk-barra-tinta: var(--fk-barra-letra); --fk-border-focus: var(--fk-barra-estoy); }
+  html body.con-nombre-registrar:not(.kid) .sidebar { --barra-moneda: 54px; --barra-hueco: 82px; --fk-barra-punta: var(--fk-barra-punta-chica); }
+  html body:not(.kid) .sidebar::before, html body:not(.kid) .sidebar::after { content: ""; position: absolute; z-index: -1; inset: 0 50% 0 0; background: var(--fk-barra-punta) 100% 0 / 130px 140px no-repeat, var(--fk-barra-lisa) 0 0 / calc(100% - 129px) 100% no-repeat; filter: var(--fk-barra-flota); }
+  html body:not(.kid) .sidebar::after { inset: 0 0 0 50%; transform: scaleX(-1); }
+  /* Tapa la lista detras del hueco del +. */
+  html body:not(.kid) .sidebar .sidebar__nav::before { content: ""; position: absolute; z-index: -2; inset: -10px 0 0; background: var(--fk-barra-piso); pointer-events: none; }
+  html body:not(.kid) .sidebar .sidebar__nav { position: static; }
+  html body:not(.kid) .sidebar .nav-group:first-child > [role="group"] { --barra-corre: 0px; grid-template-columns: 1fr 1fr var(--barra-hueco) 1fr 1fr; }
+  html body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before, html body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::after { display: none; }
   html body:not(.kid) .sidebar .nav-item .nav-item__icon.icon { fill: url("#barra-plata-viva") var(--fk-barra-letra); filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 2.5px 2px var(--fk-barra-sombra-icono)); }
+  /* Donde esta la persona: el dibujo, el nombre y una raya corta debajo. */
   html body:not(.kid) .sidebar .nav-item:is(.active, [aria-current="page"], .nav-item--bloque-activo) { color: var(--fk-barra-estoy); }
-  html body:not(.kid) .sidebar .nav-item:is(.active, [aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { fill: url("#barra-oro-viva") var(--fk-barra-estoy); filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 2.5px 2px var(--fk-barra-sombra-icono)); }
-  html body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::before { display: none; }
-  html body:not(.kid) .sidebar .nav-group:first-child > [role="group"]::after { background: var(--fk-barra-estoy); }
-  html body:not(.kid) .sidebar .nav-item__fab { box-shadow: inset 0 1.5px 0 #fffbe6, inset 0 -2px 0 rgba(138, 90, 10, 0.3), 0 3px 0 #a8741a, 0 7px 10px var(--fk-barra-sombra-icono); }
+  html body:not(.kid) .sidebar .nav-item:is(.active, [aria-current="page"], .nav-item--bloque-activo) .nav-item__icon.icon { translate: none; fill: url("#barra-oro-viva") var(--fk-barra-estoy); filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 2.5px 2px var(--fk-barra-sombra-icono)); }
+  html body:not(.kid) .sidebar .nav-item:is(.active, [aria-current="page"], .nav-item--bloque-activo) .nav-item__label::after { content: ""; display: block; width: 24px; height: 4px; margin: 3px auto -7px; border-radius: 4px; background: currentColor; }
+  /* El + es una moneda: canto estriado y brillo. Es lo unico dorado. */
+  html body:not(.kid) .sidebar .nav-item--registrar, html body:not(.kid) .sidebar .nav-item--registrar:has(> .nav-item__label:not([hidden])) { justify-content: flex-start; gap: 5px; padding: 2px 0 0; }
+  html body:not(.kid) .sidebar .nav-item__fab { position: relative; width: var(--barra-moneda); height: var(--barra-moneda); margin: 0; border-radius: 50%; background: radial-gradient(circle at 36% 22%, #fff6cf 0, #ffe08a 26%, #f6bf3c 58%, #dc981c 100%); box-shadow: inset 0 2px 1px #fff8dc, inset 0 -3px 3px rgba(128, 78, 6, 0.5), 0 3px 0 #9a6612, 0 7px 9px rgba(0, 4, 14, 0.5); }
+  html body:not(.kid) .sidebar .nav-item__fab::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(rgba(122, 76, 6, 0.5) 0 2.2deg, transparent 2.2deg 7.5deg); mask: radial-gradient(circle closest-side, transparent 85%, #000 87%); }
+  html body:not(.kid) .sidebar .nav-item__fab .icon { --fk-icon-size: calc(0.46 * var(--barra-moneda)); stroke-width: 3.6; color: #4a2c02; filter: drop-shadow(0 1.3px 0 rgba(255, 246, 205, 0.95)); }
+  html body:not(.kid) .sidebar .nav-item--registrar:active { opacity: 1; }
+  html body:not(.kid) .sidebar .nav-item--registrar:active .nav-item__fab { transform: translateY(3px); box-shadow: inset 0 3px 5px rgba(128, 78, 6, 0.55), 0 0 0 #9a6612, 0 2px 3px rgba(0, 4, 14, 0.5); }
 }
-/* En alto contraste el celular quita los degradados: sin esto, la barra queda transparente. */
+/* En alto contraste el celular pone sus colores: sin esto, la barra queda transparente. */
 @media (forced-colors: active) and (max-width: 1023px) {
   html body:not(.kid) .sidebar { background: Canvas; border-top: 2px solid CanvasText; }
+  html body:not(.kid) .sidebar::before, html body:not(.kid) .sidebar::after, html body:not(.kid) .sidebar .sidebar__nav::before { display: none; }
+  html body:not(.kid) .sidebar .nav-item__fab .icon { color: CanvasText; filter: none; }
 }
