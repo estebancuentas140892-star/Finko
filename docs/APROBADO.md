@@ -76,8 +76,8 @@
 - **Aprobado, falta en la app** ([imagen](aprobado/inicio-dos-casos.jpg)). Programado; reglas: `git show feda4f04:docs/DECISIONS/377-los-tres-casos-de-inicio.md`, D2 y D3.
   - "¿Todavía tienes eso?", desde el quinto día sin anotar: "Sí, sigue igual" o "No, cambió". Las dos se deshacen.
   - "Estás al día" y "¿Gastaste algo hoy?", para quien no tiene fijos ni deudas.
-- 2027-01-02. **Va gustando** (Astrid): cifra y un aviso.
-- **Sigue:** cuando Primera impresión quede `lista`, traerlos y probar todo.
+- 2027-01-02. [Nueva](aprobado/inicio-nueva.jpg). Falta su visto.
+- **Sigue:** cuando Primera impresión quede `lista`, traerlos y probar.
 
 ## 3. Registrar (el +)
 
