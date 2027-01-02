@@ -1,7 +1,7 @@
 # El lienzo: una sola ventana por sección
 
 > Regla estricta del usuario (2026-12-29), igual para las cuatro cuentas. "Finko · Rediseño" muestra **lo que todavía no está publicado,** y nada más.
-> Revisado: 2026-12-30.
+> Revisado: 2027-01-02.
 
 ## Para qué sirve este archivo
 
@@ -14,14 +14,20 @@
 1. **Se recorre la app de hoy y se llena la ventana de la sección:** una para los primeros pasos, otra para Inicio, otra para Gastos. No importa si queda llena.
 2. **El usuario la revisa y dice qué cambiar.** Claude da ideas. Lo que acepta se aplica en esa misma pantalla, el mismo día, en claro y en oscuro. El anterior deja de verse: sin versiones, "antes" ni opciones viejas.
 3. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo que él lo pida. Usar la app para dibujarla no es probarla.
-4. **Primero revisa en el lienzo, con calma, y aprueba cuando quede completamente satisfecho,** con sus palabras: "la 1 queda aprobada", "quedó excelente". Si dice "publícalo" y no es claro si habla del lienzo o de la app, se le pregunta en una línea. Se le avisa qué quedó puesto y dónde, y ahí se espera: no se le pide el visto, ni con una tarjeta (regla del usuario, 2026-12-30). La tarjeta es solo para escoger entre opciones. Ya aprobada, se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
+4. **Primero revisa en el lienzo, con calma, y aprueba cuando quede completamente satisfecho,** con sus palabras: "la 1 queda aprobada", "quedó excelente". Si dice "publícalo" y no es claro si habla del lienzo o de la app, se le pregunta en una línea. Al terminar un hilo se aplica en el lienzo, se le dice qué quedó puesto y dónde, y se cierra: no se le pide el visto ni se le habla de publicar, ni con tarjeta, ni "responde aprobado" (regla del usuario, 2026-12-30; Astrid, 2027-01-02). Cada cuenta o compañero dice cuándo, al revisar uno por uno y quedar totalmente satisfecho. La tarjeta es solo para escoger entre opciones. Ya aprobada, se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
 5. **Ya en la app, la ventana se borra del lienzo.** Si sigue ahí, es que falta. Con una función, igual: sale con su título. Lo que se encontró en ella va al final, en "Mejoras por decidir" (Astrid, 2026-12-29).
 
 **Nunca se le muestra un diseño antiguo** (Carlos Mario, 2026-12-29; completa el paso 2):
 
 - **Lo que escoge en el chat pasa al lienzo apenas lo escoge,** aunque falte su visto. Lo sube quien lleva esa sección, no "después".
 - **Toda muestra, opción o comparación parte del lienzo,** no de la app publicada, también en íconos, colores y formas. Si hace falta mostrar lo publicado, se rotula "En la app hoy".
-- **Lo que en el lienzo todavía no tiene diseño nuevo se rotula** `DISEÑO ANTERIOR`.
+- **Lo que todavía no tiene diseño nuevo** se muestra como está en la app y se rotula `DISEÑO ANTERIOR` o `LA APP DE HOY, SIN DISEÑO NUEVO`.
+- **Apenas se acuerda un diseño, queda ese y se borra lo que había ahí de la app** (Esteban, 2026-12-31). También en los fondos, en "Qué encontré" y en otros cuadros donde salga esa pantalla. El lienzo es para los cambios, no para mostrar la app.
+- **Lo aprobado se cambia en todo el lienzo** (Astrid, 2027-01-02). Una pieza que usan todos (la barra, un ícono, un color) va en todos los cuadros donde sale, también en los de otras cuentas.
+  - **Se ve quién cambió qué:** una línea en "Cómo van" de cada página tocada.
+  - **No queda nada viejo:** lo aprobado reemplaza a lo anterior y esa copia se borra ese mismo día. No se guarda en `project/antes/` (Astrid, 2027-01-02).
+- **El resultado final queda en el lienzo** (Astrid, 2027-01-02). Cuando la cuenta queda totalmente satisfecha, su hilo lo cambia ahí, sin pedir aprobación: las demás ven el final y no trabajan en lo mismo.
+- **Sus imágenes también se borran,** apenas ninguna pantalla las usa. Al lienzo le caben 512 archivos: lleno, no deja subir nada. Se guarda copia antes, y **la copia se borra cuando el diseño ya está en la app** (Esteban, 2026-12-31).
 
 **Escoger una opción o decir "me encanta" no es aprobar:** es el paso 2. Si pide publicar solo una parte, sale esa, sin arrastrar lo demás.
 
@@ -66,7 +72,7 @@ Y en estos casos: claro y oscuro; celular muy pequeño, mediano, grande y acosta
 
 **Solo si cumple las tres:** el usuario la vio ahí, la aprobó y ya está en la app, comprobada.
 
-- Se copia antes en los archivos del proyecto, en `lienzo/aprobado/`.
+- Se copia antes en los archivos del proyecto, en `lienzo/aprobado/`. Esa copia se borra cuando esté comprobada en la app: no se guarda de relleno.
 - Las demás conservan su número. Quita cada cuenta lo suyo: lo que otra tiene a medias, nunca.
 - Se anota en "Cómo van" y en [APROBADO](../APROBADO.md).
 
@@ -81,7 +87,6 @@ Y en estos casos: claro y oscuro; celular muy pequeño, mediano, grande y acosta
    Si el diseño está en otra rama (`otra: true`), se saca de una copia de esa rama: `git worktree add /tmp/otra origin/<rama>` y `FK_OTRA=/tmp/otra`.
    Para rehacer solo una imagen: `FK_SOLO=<id>,<id>` delante del mismo comando. Las demás quedan como están.
 4. Mirar las imágenes y los tableros antes de subir.
-   **Un cuadro por función:** el lienzo corta lo que pase de 8.000 px de alto. `lienzo.mjs` todavía arma uno solo: sus imágenes se llevan a `P-seccion-2` a `P-seccion-6`, y ese cuadro único no se sube.
 5. Subir con `publish_files` los tableros, las imágenes y `canvas.json`, y quitar con `remove` los que ya no están. Máximo 256 archivos por llamada. Nunca se borra una página de otra ventana.
 6. Si cambió una regla de [DISENO](../DISENO.md), corregirla en "Contexto" (`project/S0-contexto.dc.html`) y su fecha.
 7. En "Cómo van" de esa página, decir en qué quedó.
@@ -91,3 +96,5 @@ Un cambio de notas o títulos se hace con `edit_version` sobre `project/canvas.j
 **Si responde que alguien guardó antes:** no se fuerza. Se vuelve al paso 2. El lienzo no guarda versiones que se puedan recuperar: antes de quitar algo, se copia.
 
 **Si la sesión no puede editar el lienzo:** se anota en el bloque del relevo "Falta en el lienzo: ventana N" y se le dice al usuario.
+
+**Límite del lienzo:** 512 archivos entre todas las cuentas. Al 2026-12-31 estaba casi lleno. Si no deja subir: juntar día y noche de cada fila en una sola imagen, como `cobros-diseno/tablero.mjs`, y quitar solo las imágenes propias que ya no se usan.
