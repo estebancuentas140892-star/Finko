@@ -32,7 +32,7 @@ En dos niveles, escogido entre tres el 2027-01-02: el saludo en un renglón ("¡
 
 ## Continuar y Tino
 
-Escogido el 2027-01-02: "Continuar" apagado, en verde suave, para que no se confunda con la franja de abajo. Tino crece un poco en celulares altos (hasta 356 px de ancho). **Falta escoger:** el logo, en la esquina o centrado.
+Escogido el 2027-01-02: "Continuar" apagado, en verde suave, para que no se confunda con la franja de abajo. Tino crece un poco en celulares altos (hasta 356 px de ancho). El logo, centrado y a la mitad del cielo libre; acostado sigue en la esquina. **Descartado:** el logo en la esquina y pegado arriba.
 
 ## Con qué choca, al programarlo
 
