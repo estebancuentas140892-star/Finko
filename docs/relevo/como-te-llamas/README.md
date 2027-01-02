@@ -32,7 +32,7 @@ En dos niveles, escogido entre tres el 2027-01-02: el saludo en un renglón ("¡
 
 ## Continuar y Tino
 
-Escogido el 2027-01-02: "Continuar" por mitades (el verde suave se descartó el mismo día: parecía encendido). A medias, la letra va más oscura de día y blanca de noche, para que se lea. Tino crece un poco en celulares altos (hasta 356 px de ancho). El logo, centrado y a la mitad del cielo libre; acostado sigue en la esquina. **Descartado:** el logo en la esquina y pegado arriba.
+Escogido el 2027-01-02: "Continuar" por mitades (el verde suave se descartó el mismo día: parecía encendido). A medias, la letra va más oscura de día y blanca de noche, para que se lea. Tino crece un poco en celulares altos (hasta 356 px de ancho). El logo, el saludo y la pregunta son un solo bloque, centrado, con el mismo aire arriba y abajo: así el logo nunca queda pegado al borde y se lee como la marca que saluda. En bajitos, sin Tino, el bloque queda a la mitad del cielo y las palmeras debajo; acostado sigue en la esquina. **Descartado:** el logo en la esquina, y suelto arriba.
 
 ## Con qué choca, al programarlo
 
