@@ -10,14 +10,14 @@ description: Desempata qué capacidad de modelo y qué nivel de esfuerzo corresp
 > **Este bloque es el único lugar del proyecto donde se nombran versiones de modelo.**
 > Actualizarlo cuando cambie la familia disponible es editar esta tabla y su fecha, nada más: `CLAUDE.md` habla solo de capacidades, así que no hay que tocarlo y el contexto permanente no se ensucia con nombres que caducan.
 >
-> **Revisado: 2026-07-24.**
+> **Revisado: 2027-01-02.**
 
 | Capacidad | Modelo vigente | Niveles permitidos |
 |---|---|---|
-| **Ligero** | Haiku 4.5 | sin nivel |
-| **Equilibrado** | Sonnet 5 | Bajo · Medio · Alto |
-| **Alta capacidad** | Opus 5 | Alto · Extra |
-| **Máxima capacidad** | Fable 5 (sujeto a límites de uso más estrictos) | Alto · Extra · Max |
+| **Ligero** | Haiku 5.5 | sin nivel |
+| **Equilibrado** | Sonnet 5.6 | Bajo · Medio · Alto |
+| **Alta capacidad** | Opus 5.6 | Medio · Alto · Extra |
+| **Máxima capacidad** | Fable 5.2 (avisar antes: puede cobrarse aparte) | Alto · Extra · Max |
 
 No inventar otras combinaciones ni mezclarlas. `Max` está reservado a máxima capacidad, nunca a un escalón inferior.
 
@@ -27,7 +27,7 @@ Cambio registrado el 2026-07-24: la escala anterior nombraba Opus 4.8 en el esca
 
 ## 2. Orden de prioridad (regla del usuario, 2026-07-02)
 
-**Primero manda la etapa** (Astrid, 2027-01-02): `docs/METODO.md`, sección 4, "Modelo". Lo de abajo desempata el resto.
+**Primero manda la etapa** (Astrid, 2027-01-02): `docs/relevo/modelos.md`. Esa tabla gana; lo de abajo solo desempata lo que no cubre.
 
 La calidad del resultado manda siempre, en especial en programación. **Nunca sacrificar calidad de código, razonamiento, arquitectura o confiabilidad para ahorrar tokens.**
 
@@ -88,9 +88,9 @@ Al consolidar varios informes: buscar coincidencias entre agentes que llegaron p
 
 ## 6. Cómo se entrega la respuesta
 
-El bloque `Próximo paso` **está derogado** desde el 2026-07-25 (`CLAUDE.md` seccion 2, Estándar de comunicación): ninguna respuesta se cierra con modelo recomendado, programa recomendado, nivel de esfuerzo ni prompt para la tarea siguiente. Esas decisiones son del usuario.
+El bloque `Próximo paso` **está derogado** desde el 2026-07-25 (`CLAUDE.md` seccion 2, Estándar de comunicación): ninguna respuesta se cierra con modelo recomendado, programa recomendado, nivel de esfuerzo ni prompt para la tarea siguiente. Modelo y nivel los escoge Claude solo (`docs/relevo/modelos.md`).
 
-Esta skill se usa solo cuando el usuario **pregunta**. Cuando lo hace, la respuesta son tres líneas y nada más:
+La respuesta con este formato es solo para cuando el usuario **pregunta**. Cuando lo hace, la respuesta son tres líneas y nada más:
 
 ```
 Tarea  : <título corto>

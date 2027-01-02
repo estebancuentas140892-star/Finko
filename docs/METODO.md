@@ -84,7 +84,7 @@ Un arreglo pequeño salta el 3; los documentos, el 7.
 - **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar un ADR, borrar y unir a `main` (su visto lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, documentos y arreglar lo que rompió.
 
-**Modelo** (Astrid, 2027-01-02): sugerencias, bocetos y lienzo, Sonnet; publicar en la app, con sus pruebas, Opus.
+**Modelo y nivel** (Astrid, 2027-01-02): Claude los escoge por la tarea, sin preguntar ([tabla](relevo/modelos.md)).
 
 **Claude Code dibuja y programa** (Esteban, 2026-12-30):
 
