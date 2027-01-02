@@ -92,7 +92,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en lo que falta de la ventana 1 y en "Contexto", en el lienzo.
 
 ### Las ventanas de consejos (cuenta de Linay)
-- En la app: las siete (374) y Registrar sin deslizar (375).
+- En la app: las siete (374) y Registrar (375).
 - **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
 
 ### Fijos, los bancos y el dato para pagar (cuenta de Esteban)
@@ -103,7 +103,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
 
 ### Privacidad y términos (cuenta de Astrid)
-- PR 303, rama `claude/project-thread-539ubl`. **En pausa** ([acá](relevo/privacidad-y-terminos.md)). [Identidad](relevo/identidad-terminos/README.md): escogiendo.
+- PR 303, rama `claude/project-thread-539ubl`. **En pausa** ([acá](relevo/privacidad-y-terminos.md)). [Identidad](relevo/identidad-terminos/README.md): por escoger.
 
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
@@ -113,7 +113,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
-- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
+- **Se esperan** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
 
 ### Los temas de toda la app (cuenta de Esteban)
 - En la app: día ([406](DECISIONS/406-el-fondo-de-dia.md)) y oscuro ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Al traer `main`,** se queda su `styles/claro.css`. **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
