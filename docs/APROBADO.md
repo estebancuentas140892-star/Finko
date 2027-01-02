@@ -29,7 +29,7 @@
   - 2026-12-29. Volver, arriba a la izquierda, solo en ventanas y formularios; cerrar, a la derecha (385).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
-  - El teclado hace cuentas (387), sin el de letras. 2026-12-31: [teclas en relieve](relevo/dime-cuanto-hay/README.md); faltan fuera de "¿Cuánto tienes?".
+  - El teclado hace cuentas (387), sin el de letras. [Teclas en relieve](relevo/dime-cuanto-hay/README.md): faltan en lo demás
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
   - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación (405). Claro, crema con durazno (406), en la app
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). Hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
@@ -63,7 +63,7 @@
   - **2026-12-31. "Decir tu nombre", claro y oscuro** ([imagen](aprobado/primera-impresion-franjas.jpg)), en la app ([407](DECISIONS/407-decir-tu-nombre-en-la-app.md)).
   - 2026-12-30. El triángulo de los avisos, como la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
   - 2026-12-31. "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo, sin casilla.
-  - 2026-12-31. "¿Cuánto tienes?", con las teclas en relieve ([imagen](aprobado/dime-cuanto-hay.jpg)), en la app ([408](DECISIONS/408-cuanto-tienes-en-la-app.md)).
+  - 2026-12-31. "¿Cuánto tienes?", con teclas en relieve ([imagen](aprobado/dime-cuanto-hay.jpg)), en la app (408). 2027-01-02: [Borrar sin relleno](relevo/listo-y-borrar/README.md); falta su visto.
   - 2026-12-31. ["¿Dónde más tienes?"](relevo/franjas/README.md): cada lugar en su sitio; al anotarlo, un visto de lápiz y su valor. El total, abajo. Falta en la app.
   - 2027-01-02. Lista de ["Otro lugar"](relevo/otros-bancos/README.md) ([imagen](aprobado/otros-bancos.jpg)): un banco al frente. Falta su visto.
   - 2027-01-01. "Anota dónde está tu dinero" ([imagen](aprobado/la-referencia.jpg)), en la app ([409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)). En Inicio, ["¿Dónde tienes tu dinero?"](aprobado/inicio-carriel-vacio.jpg), en la app (410).
