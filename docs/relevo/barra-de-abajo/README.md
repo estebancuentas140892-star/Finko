@@ -15,16 +15,16 @@
 - **Los demás:** los mismos dibujos, en cuero de día y en plata de noche.
 - **La letra:** contraste de 7 a 1 o más, de día y de noche.
 
-## Dos esquinas, mejorada (2027-01-02)
+## "Abrazan el +", la base (2027-01-02)
 
-De 18 formas, la que más le ha gustado a Esteban es "Dos esquinas" (16): una pieza a cada lado, curva hacia el centro, y el + redondo en medio. **No lo convence del todo.** Cuatro versiones, **falta que escoja.** Las dibuja [`mas-formas.mjs`](mas-formas.mjs):
+A Esteban le gustó mucho: dos piezas que siguen la forma redonda del + a la misma distancia. **Siente que le falta algo.** Cuatro propuestas, **falta que escoja.** Las dibuja [`mas-formas.mjs`](mas-formas.mjs):
 
-- **16A. Abrazan el +:** el borde sigue al + a la misma distancia. La recomendada.
-- **16B. Curva larga:** baja suave hasta el final.
-- **16C. Dos hojas:** separadas del borde, con puntas y curvas como el logo de Finko.
-- **16D. Lugar lleno:** el lugar abierto se llena del verde de "Continuar".
+- **A1. Con relieve y luz:** luz en el filo, grueso y un reflejo suave del +.
+- **A2. Dibujos a color:** más grandes y en metal, como los logos de los bancos. La recomendada.
+- **A3. Lugar lleno de verde:** el lugar abierto, en el verde de "Continuar".
+- **A4. Relieve y color:** A1 con los dibujos de A2.
 
-En Principiante, con la palabra "Registrar", el + es más pequeño y las piezas de la 16A bajan rectas.
+En Principiante, con la palabra "Registrar", el + es más pequeño y las piezas bajan rectas.
 
 ## Qué se descartó
 
@@ -35,6 +35,7 @@ En Principiante, con la palabra "Registrar", el + es más pequeño y las piezas 
 | Flotante, + en su nido, tecla en relieve, cuero con costura y lomas (2027-01-02) | No le gustaron |
 | Dos piezas, cinco teclas blancas, un color por lugar, botón que se abre, verde claro con burbuja y el + a la derecha (2027-01-02) | No lo convencieron |
 | Franja recta, como el teclado, dibujos grandes, sin barra y pestaña (2027-01-02) | Prefirió "Dos esquinas" |
+| Dos esquinas con curva larga, como hojas o con el lugar lleno hasta abajo (2027-01-02) | Prefirió "Abrazan el +" |
 | Un verde más claro | Sigue siendo un bloque de color aparte |
 
 ## Para programarla, con su "aprobado"

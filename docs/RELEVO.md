@@ -116,7 +116,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app: día ([406](DECISIONS/406-el-fondo-de-dia.md)) y oscuro ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Al traer `main`,** se queda su `styles/claro.css`. **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### La barra de abajo (cuenta de Esteban)
-- Rama `claude/project-thread-5qbbga`. En el lienzo, una. **Se espera** que escoja la versión de "Dos esquinas"; después, [programarla](relevo/barra-de-abajo/README.md).
+- Rama `claude/project-thread-5qbbga`. En el lienzo, una. **Se espera** que escoja qué le falta a "Abrazan el +"; después, [programarla](relevo/barra-de-abajo/README.md).
 
 ### Mis cuentas (cuenta de Esteban)
 - **En pausa.** Dibujada completa en el lienzo, "Otras ventanas". Sin programar. **Para seguir:** [qué se escogió y qué falta](relevo/mis-cuentas-orden/README.md). **Error de hoy:** BUG-071.
