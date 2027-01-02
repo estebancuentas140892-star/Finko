@@ -5,7 +5,6 @@
 html {
   --fk-barra-lisa: linear-gradient(#44668a 0px, #395978 13px, #17273e 94px);
   --fk-barra-punta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='140'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='94'%3E%3Cstop offset='0' stop-color='%2344668a'/%3E%3Cstop offset='0.14' stop-color='%23395978'/%3E%3Cstop offset='1' stop-color='%2317273e'/%3E%3C/linearGradient%3E%3Cpath d='M0 0H79Q96 0 94.86 14A42 42 0 0 0 117 76.94Q126.5 81 126.5 92V140H0Z' fill='url(%23g)'/%3E%3C/svg%3E");
-  --fk-barra-punta-chica: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='140'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='94'%3E%3Cstop offset='0' stop-color='%2344668a'/%3E%3Cstop offset='0.14' stop-color='%23395978'/%3E%3Cstop offset='1' stop-color='%2317273e'/%3E%3C/linearGradient%3E%3Cpath d='M0 0H85Q102 0 97.5 14A35 35 0 0 0 95 27V140H0Z' fill='url(%23g)'/%3E%3C/svg%3E");
   --fk-barra-piso: linear-gradient(rgba(20, 33, 52, 0), #142134 14px);
   --fk-barra-flota: drop-shadow(0 -3px 7px rgba(0, 4, 8, 0.8));
   --fk-barra-letra: #dfe8f0;
@@ -17,7 +16,6 @@ html {
 html.light-theme, html .light-theme {
   --fk-barra-lisa: linear-gradient(#fffbf3 0px, #fdf3e2 13px, #e9d2ad 94px);
   --fk-barra-punta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='140'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='94'%3E%3Cstop offset='0' stop-color='%23fffbf3'/%3E%3Cstop offset='0.14' stop-color='%23fdf3e2'/%3E%3Cstop offset='1' stop-color='%23e9d2ad'/%3E%3C/linearGradient%3E%3Cpath d='M0 0H79Q96 0 94.86 14A42 42 0 0 0 117 76.94Q126.5 81 126.5 92V140H0Z' fill='url(%23g)'/%3E%3C/svg%3E");
-  --fk-barra-punta-chica: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='140'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='94'%3E%3Cstop offset='0' stop-color='%23fffbf3'/%3E%3Cstop offset='0.14' stop-color='%23fdf3e2'/%3E%3Cstop offset='1' stop-color='%23e9d2ad'/%3E%3C/linearGradient%3E%3Cpath d='M0 0H85Q102 0 97.5 14A35 35 0 0 0 95 27V140H0Z' fill='url(%23g)'/%3E%3C/svg%3E");
   --fk-barra-piso: linear-gradient(rgba(216, 186, 140, 0), #d8ba8c 14px);
   --fk-barra-flota: drop-shadow(0 -3px 7px rgba(92, 54, 18, 0.5));
   --fk-barra-letra: #1a4a35;
@@ -29,7 +27,8 @@ html.light-theme, html .light-theme {
 @media (max-width: 1023px) {
   /* Dos piezas, una espejo de la otra. La punta que abraza el + mide siempre lo mismo. */
   html body:not(.kid) .sidebar { isolation: isolate; border-radius: 0; background: none; box-shadow: none; --barra-moneda: 70px; --barra-hueco: 92px; --fk-barra-tinta: var(--fk-barra-letra); --fk-border-focus: var(--fk-barra-estoy); }
-  html body.con-nombre-registrar:not(.kid) .sidebar { --barra-moneda: 54px; --barra-hueco: 82px; --fk-barra-punta: var(--fk-barra-punta-chica); }
+  /* "Registrar" no se ve en ningun nivel (Astrid, 2027-01-02): queda para el lector de pantalla. */
+  html body:not(.kid) .sidebar .nav-item--registrar .nav-item__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   html body:not(.kid) .sidebar::before, html body:not(.kid) .sidebar::after { content: ""; position: absolute; z-index: -1; inset: 0 50% 0 0; background: var(--fk-barra-punta) 100% 0 / 130px 140px no-repeat, var(--fk-barra-lisa) 0 0 / calc(100% - 129px) 100% no-repeat; filter: var(--fk-barra-flota); }
   html body:not(.kid) .sidebar::after { inset: 0 0 0 50%; transform: scaleX(-1); }
   /* Tapa la lista detras del hueco del +. */

@@ -48,7 +48,7 @@ const FILAS = [
     ['Sube el dedo', 'Si suelta arriba, se queda donde estaba.', null, { viva: desliza(0.1, 0.71, 0.3) }]]],
   ['casos', 'Otros casos', 420, [
     ['Aprieta el +', 'La moneda se hunde. Es lo único dorado de la barra.', 'dash', { toca: aprieta }],
-    ['Principiante', 'El + lleva su nombre: "Registrar".', 'dash', { nivel: 'principiante' }],
+    ['Principiante', 'La misma barra: el + va sin la palabra.', 'dash', { nivel: 'principiante' }],
     ['Celular muy pequeño', 'Los cinco nombres caben.', 'dash', { w: 320, h: 568, nivel: 'principiante' }],
     ['Letra al 130 %', 'Nada se corta.', 'dash', { nivel: 'principiante', letra: 130 }]]],
   ['acostado', 'El celular acostado', 300, [

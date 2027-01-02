@@ -15,11 +15,11 @@
 - **Registrar es una moneda de oro,** con su canto estriado. Se hunde al tocarla. Es lo único dorado de la barra.
 - **Donde estás:** el dibujo y el nombre, en verde, con una raya corta debajo.
 - **Los demás:** los mismos dibujos en metal, en cuero de día y en plata de noche.
-- **En Principiante,** con la palabra "Registrar", la moneda es más pequeña y las piezas bajan rectas.
+- **Igual en los tres niveles:** el + va sin la palabra "Registrar".
 
-## El hueco en Principiante (Astrid, 2027-01-02)
+## Sin la palabra "Registrar" (Astrid, 2027-01-02)
 
-Las pantallas de Principiante del lienzo llevan las piezas rectas, y queda un hueco junto a "Registrar". **Falta escoger** entre tres formas ([imagen](hueco-principiante.jpg)); se recomienda la 1, la palabra dentro de la moneda.
+En Principiante las piezas bajaban rectas y quedaba un hueco. Vio tres formas ([imagen](hueco-principiante.jpg)) y **escogió la 3, sin la palabra:** la barra es igual en los tres niveles. El nombre sigue para el lector de pantalla.
 
 ## Qué se descartó
 
@@ -50,7 +50,7 @@ Astrid vio cuatro formas más (arco, alcancía, carriel y moneda grande) y **pre
 1. ADR nuevo, que reemplaza en la barra al 330 y al 352 (D1 a D3).
 2. Pasar los valores de [`barra.css`](barra.css) a `tokens.css` y `themes.css`, y cambiar la sección 4 de `aspecto.css`.
 3. `--fk-barra-tinta`, `--fk-barra-aqui` y `--fk-barra-1` a `3` los usan también las portadas, los cuadros y las pestañas: **no se cambian ahí**, la barra lleva los suyos.
-4. Traer la forma de las puntas de ese mismo archivo: dos dibujos pequeños, uno normal y uno para Principiante.
+4. Traer la forma de la punta de ese mismo archivo. Quitar `data-pieza="nombre-registrar"` y su fila en [`niveles.md`](../../contexto/niveles.md): reemplaza al ADR 307 D4.
 5. Corregir BUG-073 (alto contraste) en el mismo cambio, y la regla R30 de DESIGN_SYSTEM.
 6. Probar en los tres niveles y quitar el cuadro del lienzo.
 
