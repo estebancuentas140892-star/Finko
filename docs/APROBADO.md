@@ -24,7 +24,7 @@
 - **Estado:** en la app
 - **Aprobado:**
   - 2026-12-29. [62 íconos](aprobado/iconos.jpg), en la app (396). Casillas, con [curvas y puntas](aprobado/forma-de-casillas.jpg) ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); falta en la app.
-  - 2027-01-02. [Barra de abajo](aprobado/barra-de-abajo.jpg): dos piezas abrazan una moneda, sin líneas. [Se mueve](aprobado/barra-se-mueve.jpg) ([cómo](relevo/barra-de-abajo/README.md)). Falta su visto.
+  - 2027-01-02. [Barra de abajo](aprobado/barra-de-abajo.jpg). [Se mueve](aprobado/barra-se-mueve.jpg) ([cómo](relevo/barra-de-abajo/README.md)). Falta su visto.
   - Principiante: consejos. Intermedio: otra moneda. Avanzado: estadísticas e inversión.
   - 2026-12-29. Volver, arriba a la izquierda, solo en ventanas y formularios; cerrar, a la derecha (385).
   - 2026-12-29. Deshacer, del color de su lugar ([imagen](aprobado/aviso-del-lugar.jpg), [391](DECISIONS/391-el-aviso-del-color-del-lugar.md)).
