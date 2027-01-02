@@ -1,11 +1,11 @@
-# Más identidad Finko en los términos
+# Privacidad con más identidad Finko
 
-> **Para qué sirve este archivo:** que otra cuenta sepa qué se le mostró a Astrid y siga desde ahí. Bocetos, no la app.
-> Revisado: 2027-01-02.
+> Bocetos de "Tus datos", en pausa junto con el PR 303. La app no se tocó.
 
-- **Pidió** (2027-01-02): más identidad Finko en "Lo que aceptas", los documentos, "Lo que cambió" y el aviso de sin internet.
-- **Tres opciones:** A, casillas con ícono (recomendada); B, lista con ícono y forma de Finko; C, te lo cuenta Tino. Se arman con `node armar.mjs <carpeta>`.
-- **Sin internet:** los documentos ya quedan guardados en la app. El aviso solo sale si la primera descarga falló.
-- **Escogió C** (2027-01-02). La primera mejora no la convenció: quiere ver varias.
-- **Tres ideas de la charla:** el carriel (recomendada), el balcón y "se abre ahí". [Imagen](tres-ideas-tino.jpg), con `node armar.mjs <carpeta> ideas`.
-- **Falta:** que escoja. Después, "Lo que aceptas" y "Lo que cambió" en la misma forma.
+- Astrid rechazó los primeros (casillas, lista y [tres charlas con Tino](tres-ideas-tino.jpg)) y pidió partir **de lo ya aprobado y de los cambios aceptados**.
+- Tres opciones (2027-01-02), cada una desde una pantalla aprobada:
+  - **A (recomendada):** como ["Anota dónde está tu dinero"](../../aprobado/la-referencia.jpg). Íconos sueltos, Tino escribe, franja abajo.
+  - **B:** como la lista de ["Otro lugar"](../../aprobado/otros-bancos.jpg). Una pregunta al frente.
+  - **C:** como ["¿Qué quieres anotar?"](../../aprobado/registrar-1.jpg). Casillas de color con curvas y puntas.
+- [Imagen](tus-datos.jpg). Se dibujan con `node armar.mjs <salida>`.
+- **Falta:** que escoja. Después, la ventana de "No hay internet" con la misma forma.
