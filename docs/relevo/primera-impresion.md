@@ -64,6 +64,7 @@
 
 - En "Dime cuánto hay", Tino dice "Dime cuánto hay y yo lo anoto" y la casilla pregunta "¿Cuánto tienes ahí?". Propuesta: Tino dice "Yo lo anoto".
 - "Agregar otro lugar" y "Otro lugar" son el mismo botón. Propuesta: "Otro lugar" en los dos.
+- **La lista de "Otro lugar",** con Astrid: [en qué va](otros-bancos/la-tarjeta-al-frente.md).
 - En Inicio sin cuentas, "Toca un lugar y dime cuánto hay" y "¿Dónde tienes tu dinero?". En el turno de Inicio.
 
 ## Pasos, en orden
