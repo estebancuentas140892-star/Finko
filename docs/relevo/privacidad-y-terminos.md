@@ -23,7 +23,7 @@
 1. **"Lo que cambió"** (antes, "Actualizamos nuestras políticas") ya está rehecha, en claro y oscuro: ADR 398, D11. `initAceptacionLegal()`, en `modules/ui/aceptacion-legal.js`; estilos `.acepta`, al final de `styles/saludo.css`.
 2. **Se le mostró a Astrid;** se espera lo que diga. Va de día y de noche en el lienzo, en "Leer lo que aceptas".
 3. Pasar todas las pruebas, sellar, unir y mirar Vercel (skill `cerrar-tarea`).
-4. Avisar al hilo de Primera impresión (rama `claude/project-thread-qj7g1a`), que espera ese cambio y quita el tablero del lienzo.
+4. Avisar al hilo de Primera impresión (rama `claude/project-thread-qj7g1a`), que saca del lienzo "Leer lo que aceptas". Y anotar en el relevo que `domain.css`, del PR 294, ya está limpio.
 
 ## En qué van las pruebas
 

@@ -2,7 +2,7 @@
 
 > Rige el teléfono; el computador, [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 > NO contiene: qué se busca y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde está cada pantalla ([MAPA](MAPA.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-02.
 
 ---
 
@@ -16,7 +16,7 @@
 | un color, tamaño o espacio | **`tokens.css` y `themes.css`** |
 
 1. **Lo acordado se aplica en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
-2. Regla nueva: acá y en "Contexto", el mismo día.
+2. Regla nueva: acá y en "Contexto", el mismo día. Si chocan, él decide.
 
 ---
 
@@ -121,7 +121,7 @@ Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, si él lo quiere, en [`r
 
 **El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana", **una sola página**:
 
-- **El orden:** el de [APROBADO](APROBADO.md), de la 1 a la 18. "Contexto", al final.
+- **El orden:** el de [APROBADO](APROBADO.md). "Contexto", al final.
 - **Adentro:** el **recorrido** en la app de hoy, cada función con su paso a paso y todos sus casos, en claro y oscuro; al final, **"Qué encontré"**. [Una sola ventana](relevo/lienzo-al-dia.md).
 
 ---

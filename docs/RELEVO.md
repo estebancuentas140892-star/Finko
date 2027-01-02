@@ -86,7 +86,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Adjuntar la foto o el documento** (PR 122, ADR 296, [pedido](relevo/adjuntos.md)): solo está el aviso. **Siguiente paso:** dibujarla, después de Mis cuentas.
 
 ### Poner al día lo viejo (cuenta de Astrid)
-- Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. Seis hojas ya salieron. **Se espera:** su visto a privacidad y términos.
+- Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. Lo de `domain.css` (PR 294) va en el PR 303. Seis hojas ya salieron. **Se espera:** su visto a privacidad y términos.
 
 ### Cómo se distribuye el texto (Astrid)
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.
@@ -103,7 +103,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
 
 ### Privacidad y términos (cuenta de Astrid)
-- PR 303, rama `claude/project-thread-539ubl`, sin publicar. **Sigue:** su visto a "Lo que cambió"; probar y publicar ([acá](relevo/privacidad-y-terminos.md)).
+- PR 303, rama `claude/project-thread-539ubl`. **Sigue:** su visto a "Lo que cambió" ([acá](relevo/privacidad-y-terminos.md)).
 
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
