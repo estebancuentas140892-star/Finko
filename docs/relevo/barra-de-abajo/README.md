@@ -15,6 +15,17 @@
 - **Los demás:** los mismos dibujos, en cuero de día y en plata de noche.
 - **La letra:** contraste de 7 a 1 o más, de día y de noche.
 
+## Más formas, para comparar (2027-01-02)
+
+A Esteban le gustó y pidió ver otras. **Falta que escoja.** Las dibuja [`mas-formas.mjs`](mas-formas.mjs), con los mismos colores:
+
+1. **La que le gustó.**
+2. **Flotante:** separada de los bordes. En un celular de 320 px queda justa abajo.
+3. **El + en su nido:** redondo, en una curva de la barra.
+4. **Tecla en relieve:** donde estás es una tecla levantada. La recomendada.
+5. **Cuero con costura:** de día es más oscura que lo demás.
+6. **Lomas:** el borde de arriba, como el paisaje.
+
 ## Qué se descartó
 
 | Idea | Por qué no |
