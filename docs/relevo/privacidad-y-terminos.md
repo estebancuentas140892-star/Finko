@@ -3,6 +3,8 @@
 > **Para qué sirve este archivo:** que otra cuenta termine y publique el [PR 303](https://github.com/estebancuentas140892-star/Finko/pull/303) sin leer el chat. Rama `claude/project-thread-539ubl`. El porqué, en el [ADR 398](../DECISIONS/398-privacidad-y-terminos-por-preguntas.md). Se borra al publicar.
 > Revisado: 2027-01-02.
 
+**En pausa** (Astrid, 2027-01-02): la aprobación de "Lo que cambió" se decide más adelante. No se publica ni se le pide. Mientras tanto, la app sigue con los textos viejos.
+
 ## Qué escogió Astrid
 
 - Tres documentos, por preguntas. **Tema claro, cosas claras; tema oscuro, cosas oscuras:** de día, el verde claro de las lomas con letra oscura; de noche, esmeralda (ADR 398, D12).
