@@ -1,6 +1,7 @@
 # La barra de abajo: el + como moneda
 
 > Esteban la escogió el 2027-01-02, después de ver unas treinta. **Falta su visto en el lienzo.** La app sigue con la verde.
+> **La sigue Astrid desde el 2027-01-02,** a pedido de Esteban: no le convence del todo y pidió más formas (abajo).
 
 ## Para qué sirve este archivo
 
@@ -27,6 +28,17 @@
 | Dibujos de varios colores, o el lugar abierto lleno de verde | Prefirió un solo metal |
 | Un filo de luz alrededor de las piezas y del + | Nada va bordeado con líneas |
 
+## Cuatro formas más, para comparar (2027-01-02)
+
+**Falta que Astrid escoja.** Mismos dibujos y colores; cambia la forma. Las dibuja [`opciones.mjs`](opciones.mjs), y "Registrar" se lee siempre, salvo en la 3:
+
+1. **El arco:** una sola pieza que sube en el centro y guarda la moneda. La recomendada.
+2. **La alcancía:** la moneda entra por una ranura, y baja al tocarla.
+3. **El carriel:** la moneda es el broche de un bolsillo con piel de vaca, como el de Tino. No sobresale.
+4. **La moneda grande:** el + y la palabra, adentro de ella.
+
+Revisadas en claro y oscuro, a 320, 360 y 393 px, acostado y con la letra al 130 %. Las 1, 2 y 4 sobresalen de la barra y tapan un poco más de la lista.
+
 ## Para programarla, con su "aprobado"
 
 1. ADR nuevo, que reemplaza en la barra al 330 y al 352 (D1 a D3).
@@ -44,4 +56,10 @@
 
 ```bash
 node docs/relevo/barra-de-abajo/tablero.mjs ~/lienzo/project
+```
+
+## Rehacer las cuatro formas
+
+```bash
+node docs/relevo/barra-de-abajo/opciones.mjs <carpeta>
 ```
