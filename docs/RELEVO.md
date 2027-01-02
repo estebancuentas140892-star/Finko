@@ -59,7 +59,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
-- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md)). Ahora van en relieve: el código está en `valor.css` (408).
+- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md)). El código, en `valor.css` (408).
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, el lienzo por cuadros y la franja clara.
 
 ### La pantalla de los lugares (cuenta de Astrid)
@@ -67,6 +67,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; [franjas](relevo/franjas/README.md). **"Otro lugar" [la lleva Esteban](relevo/otros-bancos/README.md).**
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
+- **Que resalte "Listo" y no "Borrar"**, rama `claude/project-thread-accbel`: [tres formas](relevo/listo-y-borrar/README.md). **Falta** escoger.
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
 
 ### Lo publicado (cuenta de Carlos Mario)
@@ -81,7 +82,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 
 ### En pausa, para quien siga
-- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. Sigue sirviendo, pero va **después** de la conversación del PR 281, que cambia las mismas pantallas. Revisado el 2027-01-02: choca en `atencion-hoy.js`, `mano-datos.js` y `responsive.css`.
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. Va **después** del PR 281, que cambia las mismas pantallas. Choca en `atencion-hoy.js`, `mano-datos.js` y `responsive.css`.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
 - **Adjuntar la foto o el documento** (PR 122, ADR 296, [pedido](relevo/adjuntos.md)): solo está el aviso. **Siguiente paso:** dibujarla, después de Mis cuentas.
 
@@ -106,7 +107,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
 - **En la app**: cómo empieza el +, con Tino en Gasté y Retiré, y el Gasté viejo, que reemplaza la conversación del PR 281 (Esteban, 2026-12-31).
-- **La cuenta de Carlos Mario** sigue los otros cuatro (PR 281, rama `claude/registrar-me-llego`). La barra hundida ([cómo](relevo/factura-al-final/barra-sin-linea.md)) está en el lienzo. **Falta** su visto por número.
+- **La cuenta de Carlos Mario** sigue los otros cuatro (PR 281). La barra hundida ([cómo](relevo/factura-al-final/barra-sin-linea.md)) está en el lienzo. **Falta** su visto por número.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí.
 
 ### Tino en las categorías (cuenta de Linay)
