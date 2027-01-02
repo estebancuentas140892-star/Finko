@@ -8,11 +8,14 @@ const isotipo = leer('index.html').toString().match(/<symbol id="id-isotipo-meta
 const IC = ['p-parte-apartados', 'p-celular', 'p-parte-copia', 'p-parte-analisis', 'p-parte-personales', 'p-familia', 'p-parte-fondo', 'p-seguros', 'p-administracion', 'p-parte-agenda'];
 const iconos = IC.map(id => (leer('index.html').toString().match(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`)) || [''])[0]).join('').replaceAll('fill-opacity=".22"', 'fill-opacity=".7"');
 const marca = t => t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(.+?)\]\(.+?\)/g, '$1');
-const secciones = leer('docs/legal/tus-datos.md').toString().split(/^## /m).slice(1).map(s => {
+const partes = f => leer(f).toString().split(/^## /m).slice(1).map(s => {
   const [titulo, ...resto] = s.split('\n');
   const cuerpo = resto.join('\n').trim().split(/\n\n+/).map(b => b.startsWith('- ') ? '<ul>' + b.split('\n').map(l => '<li>' + marca(l.slice(2)) + '</li>').join('') + '</ul>' : '<p>' + marca(b) + '</p>').join('');
   return { titulo, cuerpo };
 });
+const secciones = partes('docs/legal/tus-datos.md');
+const terminos = partes('docs/legal/terminos.md');
+const claves = leer('docs/legal/terminos.md').toString().split(/^## /m)[0].split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2));
 const grad = (id, a, b, c) => `<linearGradient id="${id}" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
 const pieza = (id, forma) => `<symbol id="${id}" viewBox="0 0 100 100">${forma}</symbol>`;
 const app = leer('index.html').toString();
@@ -31,7 +34,7 @@ const suelto = (id, x) => ['L', 'D'].map((m, k) => {
 }).join('');
 const PROPIOS = ['celular', 'parte-copia', 'parte-config', 'internet'];
 const defs = isotipo + `<defs>${PROPIOS.map(n => metal(n) + metal(n + '-noche')).join('')}<linearGradient id="g-oro" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs>`
-  + PROPIOS.map(propio).join('') + suelto('foto', reg['Leer documento']) + suelto('voz', reg['Hablar']);
+  + PROPIOS.map(propio).join('') + suelto('foto', reg['Leer documento']) + `<symbol id="o-papel" viewBox="0 0 64 64"><mask id="ma-papel" maskUnits="userSpaceOnUse" x="-4" y="-4" width="72" height="72">${reg['Leer documento'].d}</mask><rect x="-4" y="-4" width="72" height="72" fill="currentColor" mask="url(#ma-papel)"/></symbol>` + suelto('voz', reg['Hablar']);
 const datos = { cuerpo: [webp('assets/tino/tino-balcon-dia.webp'), webp('assets/tino/tino-balcon-noche.webp')], mano: [webp('assets/tino/tino-balcon-f-dia.webp'), webp('assets/tino/tino-balcon-f-noche.webp')] };
 const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El viaje de tus datos</title>
@@ -83,7 +86,11 @@ h1{text-align:center;font-size:32px;font-weight:800;letter-spacing:-.015em;line-
 .todo{flex:1;min-height:0;display:flex;flex-direction:column}.todo header{flex:none;position:relative;height:166px}.todo h1{margin-top:12px}
 .lista{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;background:var(--hoja);border-radius:28px 28px 0 0;box-shadow:var(--sombra);color:var(--letra)}
 .lista button{display:flex;align-items:center;gap:14px;width:100%;height:63.5px;padding:0 20px;text-align:left;font-size:17px;font-weight:700}.lista button+button{border-top:1.5px solid var(--linea)}.lista button svg{width:34px;height:34px;flex:none;fill:currentColor;color:var(--c)}.lista button span{flex:1;line-height:1.2}.lista button em{font-style:normal;font-size:22px;opacity:.6}
-.todo .banda{flex:none;margin:0;height:64px;background:var(--arena)}.todo .franja{flex:none;height:64px;color:var(--letra)}.todo .lista:has(.texto){box-shadow:var(--sombra)}.grupos section+section{border-top:6px solid var(--arena)}.grupos h3{display:flex;align-items:center;gap:12px;height:54px;padding:4px 20px 0;font-size:19px;font-weight:800;color:var(--c)}.grupos h3 svg{width:32px;height:32px;filter:drop-shadow(0 2px 0 var(--canto))}.lista.grupos button{height:46px;padding:0 20px 0 64px;font-size:15.5px;font-weight:600}.lista.grupos button+button{border-top:1px solid var(--linea)}.grupos section:last-child{padding-bottom:10px}.obj.apagado{opacity:.4;animation:none}.k-internet{--canto:#022e41}.o .k-internet{--canto:#0f4f6e}.sinred{--c:#8a4d00}.o .sinred{--c:#ffc871}.sinred .banda{height:84px}.texto{padding:22px 22px 30px;font-size:16px;line-height:1.5;animation:entra .3s}.texto h2{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:12px}.texto p,.texto ul{margin-bottom:12px}.texto ul{padding-left:20px}.texto li{margin-bottom:6px}
+.todo .banda{flex:none;margin:0;height:64px;background:var(--arena)}.todo .franja{flex:none;height:64px;color:var(--letra)}.todo .lista:has(.texto){box-shadow:var(--sombra)}.grupos section+section{border-top:6px solid var(--arena)}.grupos h3{display:flex;align-items:center;gap:12px;height:54px;padding:4px 20px 0;font-size:19px;font-weight:800;color:var(--c)}.grupos h3 svg{width:32px;height:32px;filter:drop-shadow(0 2px 0 var(--canto))}.lista.grupos button{height:46px;padding:0 20px 0 64px;font-size:15.5px;font-weight:600}.lista.grupos button+button{border-top:1px solid var(--linea)}.grupos section:last-child{padding-bottom:10px}.obj.apagado{opacity:.4;animation:none}.k-internet{--canto:#022e41}.o .k-internet{--canto:#0f4f6e}.sinred{--c:#8a4d00}.o .sinred{--c:#ffc871}.sinred .banda{height:84px}.dos{display:flex;gap:34px}.dos svg{width:124px;height:124px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.26))}.mitades.docs svg{color:#fff}.mitades.docs button:first-child{background:linear-gradient(160deg,#9a7212,#5e4300)}.mitades.docs button+button{background:linear-gradient(160deg,#3864b5,#113a84)}
+.corta header{height:150px!important}.corta .claves{list-style:none;padding:14px 20px 12px;border-bottom:6px solid var(--arena)}.corta .claves li{font-size:15px;font-weight:600;line-height:1.35;padding-left:16px;position:relative;margin-bottom:3px}.corta .claves li:before{content:'';position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--saludo)}.corta .grupos h3{height:46px}.corta .lista.grupos button{height:42px}
+.cambio header{height:200px!important}.cambio .saludo{margin-top:12px}.cambio .lista{display:flex;flex-direction:column;overflow:hidden}.cambio ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:center}.cambio li{display:flex;align-items:center;gap:18px;padding:0 24px;flex:1;max-height:92px;font-size:17px;font-weight:600;line-height:1.35}.cambio li+li{border-top:1px solid var(--linea)}.cambio li svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 0 var(--canto))}
+.lista .acepto{display:flex;align-items:center;gap:14px;height:86px;padding:0 22px;text-align:left;font-size:16px;font-weight:600;line-height:1.35;border-top:6px solid var(--arena)}.acepto i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--arena);box-shadow:inset 0 4px 8px -2px rgba(60,30,0,.5)}.todo .franja{flex:none}
+.texto{padding:22px 22px 30px;font-size:16px;line-height:1.5;animation:entra .3s}.texto h2{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:12px}.texto p,.texto ul{margin-bottom:12px}.texto ul{padding-left:20px}.texto li{margin-bottom:6px}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0">${defs}</svg>
 <div class="mando"><button id="tema"></button></div>
@@ -135,8 +142,22 @@ function todo(){
 function sinRed(){
  return '<div class="parada sinred" style="display:contents">'+arriba('Lo que aceptas','Términos de uso')+'<div class="escena"><div class="viaje"><svg class="camino" viewBox="0 0 393 250"><path d="M88 70 C112 30 150 18 178 22" fill="none" stroke="var(--tinta)" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><path d="M228 25 C242 30 254 42 262 56" fill="none" stroke="var(--tinta)" stroke-opacity=".18" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/></svg>'+obj('celular','de')+obj('internet','hasta apagado')+'<div class="nombre n-de">Tu celular</div><div class="nombre n-hasta">Sin señal</div></div></div></div><main class="hoja"><div class="dato"><strong>No hay internet</strong><p>Conéctate para leer los términos</p></div>'+banda('red','Intentar otra vez',1,1)+'</main></div>';
 }
+// Lo demás que se acepta, con la forma del viaje (se ven con #aceptas, #terminos, #terminos-q y #cambio)
+const TER=${JSON.stringify(terminos)},CLAVES=${JSON.stringify(claves)};
+const GT=[['mandas','parte-config','Qué es Finko',[0,6,7]],['cel','celular','Tú y tu cuenta',[3,4,2]],['foto','foto','Lo que debes saber',[1,5,8]]];
+const ORDT=GT.flatMap(g=>g[3]);
+const esquinas='<button class="esq volver" aria-label="Volver">‹</button><button class="esq x" aria-label="Cerrar">✕</button>';
+const logo='<svg class="logo" viewBox="0 0 799.26 940.9"><use href="#id-isotipo-metal"/></svg>';
+const noche=()=>document.body.classList.contains('o')?'-noche':'';
+const icono=k=>'<svg class="k-'+k+'"><use href="#o-'+k+noche()+'"/></svg>';
+function aceptas(){return arriba('Antes de aceptar','Lo que aceptas')+'<div style="flex:1;display:flex;align-items:center;justify-content:center"><div class="dos">'+icono('foto')+icono('celular')+'</div></div><main class="hoja"><div class="dato"><strong>¿Qué quieres leer?</strong><p>Corto y por preguntas</p></div><div class="mitades docs"><button><svg viewBox="0 0 64 64"><use href="#o-papel"/></svg>Términos de uso</button><button><svg><use href="#b-celular"/></svg>Tus datos</button></div></main>'}
+function listaT(){return '<div class="todo corta"><header>'+esquinas+logo+'<h1>Términos de uso</h1></header><div class="lista grupos"><ul class="claves">'+CLAVES.map(c=>'<li>'+c+'</li>').join('')+'</ul>'+GT.map(g=>'<section class="'+g[0]+'"><h3>'+icono(g[1])+g[2]+'</h3>'+g[3].map(q=>'<button><span>'+TER[q].titulo+'</span><em>›</em></button>').join('')+'</section>').join('')+'</div></div>'}
+function preguntaT(){const q=1,pos=ORDT.indexOf(q);return '<div class="todo"><header>'+esquinas+logo+'<h1>Pregunta '+(pos+1)+' de '+TER.length+'</h1></header><div class="lista"><div class="texto"><h2>'+TER[q].titulo+'</h2>'+TER[q].cuerpo+'</div></div>'+banda('x','Siguiente pregunta',pos/TER.length,(pos+1)/TER.length)+'<div class="franja"><button>Todas las preguntas</button><button>Salir</button></div></div>'}
+function cambio(){const C=[['parte-config','Los términos ahora son cortos, por preguntas'],['parte-copia','Si creas una cuenta, queda una copia en la nube'],['foto','La foto de un recibo se lee fuera de tu celular'],['voz','“Hablar” usa el servicio de voz de tu navegador']];
+ return '<div class="todo cambio"><header>'+logo+'<p class="saludo">¡Hola, Laura!</p><h1>Lo que cambió</h1></header><div class="lista"><ul>'+C.map(c=>'<li>'+icono(c[0])+'<span>'+c[1]+'</span></li>').join('')+'</ul><button class="acepto"><i></i><span>Acepto los términos y el tratamiento de mis datos</span></button></div>'+banda('x','Aceptar y continuar',0,0)+'<div class="franja"><button>Términos de uso ›</button><button>Tus datos ›</button></div></div>'}
+const VISTAS={'#sin-internet':sinRed,'#aceptas':aceptas,'#terminos':listaT,'#terminos-q':preguntaT,'#cambio':cambio};
 function pinta(){
- const v=location.hash==='#sin-internet'?sinRed():leer?todo():cuenta===null?inicio():(parado||paso>=ruta().length)?fin():parada();
+ const v=VISTAS[location.hash]?VISTAS[location.hash]():leer?todo():cuenta===null?inicio():(parado||paso>=ruta().length)?fin():parada();
  tel.innerHTML=v;antes=cuenta===null?0:Math.min(1,(paso+1)/ruta().length);
  tema.textContent=document.body.classList.contains('o')?'Ver de día':'Ver de noche';
 }

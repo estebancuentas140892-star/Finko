@@ -65,3 +65,8 @@ Astrid escogió **Con Tino** y pidió: Tino con identidad según el lugar, o no 
 - Astrid seguía viendo la de antes. En el lienzo ("Mejoras por decidir", "Sin internet, abre los términos") quedó con la forma del viaje: `viaje-finko.mjs` con `#sin-internet`, ícono Internet y TV apagado y "Intentar otra vez".
 - La anterior, en `project/antes/sin-internet/`. **Ojo:** esas dos imágenes las arma `scripts/lienzo/primera-impresion.mjs` desde la app: si se regenera "Mejoras por decidir", se vuelve a poner esta.
 - Falta su visto.
+
+### Términos y "Lo que cambió" (2027-01-02)
+
+- Astrid los seguía viendo como antes. En "Leer lo que aceptas", los cuatro cuadros que quedaban ("Lo que aceptas", "Términos de uso", su pregunta y "Lo que cambió") pasaron a la forma del viaje. Salen de `viaje-finko.mjs` con `#aceptas`, `#terminos`, `#terminos-q` y `#cambio`.
+- La anterior, en `project/antes/terminos/`. Falta su visto.
