@@ -148,6 +148,7 @@ function revisar() {
   if (valido()) quitarNombre();
   if (acepto.checked) quitarCasilla();
 }
+function avisa(t) { campo.insertAdjacentHTML('beforebegin', `<p class="pu-falta" id="onboarding-falta-nombre" role="alert">${ICONO}<span>${t}</span></p>`); campo.setAttribute('aria-invalid', 'true'); }
 function quitarNombre() { $('#onboarding-falta-nombre')?.remove(); campo.removeAttribute('aria-invalid'); }
 function quitarCasilla() {
   casilla.classList.remove('pu-casilla--falta');
@@ -159,7 +160,7 @@ campo.addEventListener('input', () => {
   clearTimeout(reloj);
   // Un código escrito donde va el nombre se reconoce solo.
   if (idea && modo !== 'codigo' && /^\s*\d[\d\s-]{2,}$/.test(campo.value)) { const c = numeros(); campo.value = ''; para('codigo'); campo.value = c; }
-  if (modo === 'codigo') { campo.value = numeros(); ocho(true); revisar(); return; }
+  if (modo === 'codigo') { campo.value = numeros(); ocho(true); quitarNombre(); revisar(); return; }
   if (nueva) reloj = setTimeout(responder, primero() ? 700 : 0);
   else saludo.textContent = primero() ? `¡Hola, ${primero()}!` : '¡Hola! Soy Tino';
   acomodar(); revisar();
@@ -170,20 +171,19 @@ campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefau
 acepto.addEventListener('change', revisar);
 form.addEventListener('submit', e => {
   e.preventDefault();
-  if (modo === 'codigo') { const c = numeros().length; decir(c === 8 ? 'Aquí entra con su familia' : c ? `Son 8 números, y escribiste ${c}` : 'Escribe el código para entrar'); return; }
+  if (modo === 'codigo') { const c = numeros().length; if (c === 8) { decir('Aquí entra con su familia'); return; } quitarNombre(); avisa(c ? c === 7 ? 'Falta 1 número' : `Faltan ${8 - c} números` : 'Escribe el código para entrar'); return; }
   const otro = noEsNombre(campo.value), malo = !valido(), sin = !acepto.checked;
   campo.value = conMayuscula(campo.value.replace(/\s+/g, ' ').trim());
   if (nueva) responder();
   acomodar(); quitarNombre(); quitarCasilla();
   if (!malo && !sin) { decir('Listo. Aquí sigue "Anota dónde está tu dinero"'); return; }
   if (malo) {
-    campo.insertAdjacentHTML('beforebegin', `<p class="pu-falta" id="onboarding-falta-nombre" role="alert">${ICONO}<span>${otro ? `${NO_ES[otro]} Escribe ${otro === 'mensaje' ? 'solo ' : ''}tu nombre` : 'Escribe tu nombre para seguir'}</span></p>`);
-    campo.setAttribute('aria-invalid', 'true');
+    avisa(`${otro ? `${NO_ES[otro]} Escribe ${otro === 'mensaje' ? 'solo ' : ''}${modo === 'nino' ? 'su' : 'tu'} nombre` : `Escribe ${modo === 'nino' ? 'su' : 'tu'} nombre para seguir`}`);
   }
   if (sin) {
     void casilla.offsetWidth;
     casilla.classList.add('pu-casilla--falta');
-    $('.pu-aceptar').insertAdjacentHTML('beforeend', '<span class="pu-aceptar__texto" id="onboarding-falta-casilla" role="alert">Toca aquí para aceptar los términos</span>');
+    $('.pu-aceptar').insertAdjacentHTML('beforeend', '<span class="pu-aceptar__texto" id="onboarding-falta-casilla" role="alert">' + (modo === 'nino' ? 'Toca aquí para decir que lo cuidas y aceptar los términos' : 'Toca aquí para aceptar los términos') + '</span>');
   }
 });
 /* La ventana es la misma y cambia la pregunta. Quien acepta cambia, así que la casilla se marca de nuevo (como en la app). */
