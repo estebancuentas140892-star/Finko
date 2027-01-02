@@ -39,6 +39,15 @@
 
 Revisadas en claro y oscuro, a 320, 360 y 393 px, acostado y con la letra al 130 %. Las 1, 2 y 4 sobresalen de la barra y tapan un poco más de la lista.
 
+## La barra viva (2027-01-02)
+
+Astrid pidió ideas modernas, con propósito y que no tenga cualquier app. Las cuatro formas de arriba están quietas; esta se suma a la que escoja. **Falta que la escoja.** [`muestra.html`](muestra.html), junto a las imágenes de `opciones.mjs` y la captura `mas-en-inicio.jpg` con el nombre `que-anotar.jpg`:
+
+- **Deslizar desde el +:** salen tarjetas de Gasté, Me llegó, Retiré, Presté y Transferí. Al soltar se abre la escogida: un solo gesto en vez de dos toques.
+- **Deslizar sobre los lugares:** cada tarjeta trae su cifra y, detrás, su pantalla. Al soltar se entra; si se sube el dedo, no pasa nada.
+- **Un toque hace lo de siempre.** El gesto es un atajo, nunca el único camino.
+- **Al programarla:** con el ojo cerrado, las cifras salen ocultas; en una sección, el + muestra lo de esa sección (ADR 293); las tarjetas abren la conversación del PR 281; no puede chocar con el gesto de volver ni con el del teléfono en el borde.
+
 ## Para programarla, con su "aprobado"
 
 1. ADR nuevo, que reemplaza en la barra al 330 y al 352 (D1 a D3).
