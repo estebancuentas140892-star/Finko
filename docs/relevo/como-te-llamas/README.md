@@ -24,17 +24,11 @@ La misma franja hundida de hoy, con dos a la vista: **"Para un niño" y "Código
 - Una sola franja "Es para un niño", y la ruana en la esquina: no gustó ninguna, y no se veía dónde va el código familiar. **El código va siempre a la vista.**
 - "Para mí" desde el principio, con luz dorada en la escogida: sobra, la ventana ya es para quien la abre.
 
-## Falta escoger: el texto de arriba
+## El texto de arriba
 
-Astrid preguntó el 2027-01-02 si está bien distribuido. Hoy son tres renglones casi del mismo tamaño (22, 16 y 28 px), pegados al borde, con un hueco antes de Tino. En las tres formas el saludo queda en un renglón, la pregunta sube a 36 px y el bloque va en la mitad del espacio libre:
+En dos niveles, escogido entre tres el 2027-01-02: el saludo en un renglón ("¡Hola! Soy Tino y te ayudo con tu dinero") y, debajo, la pregunta a 36 px, en la mitad del espacio libre. Con el teclado abierto igual, sobre el cielo. Acostado no cambia: la columna es angosta.
 
-| Forma | Cómo es | En contra |
-|---|---|---|
-| **1. En dos niveles** (recomendada) | saludo pequeño y, debajo, la pregunta en grande | ninguna regla |
-| 2. A la izquierda | igual, en línea con la casilla | lo corto va centrado (ADR 400, D1) |
-| 3. La pregunta primero | el saludo queda debajo | pregunta antes de presentarse |
-
-En `marco.html`: `#idea1-texto1`, 2 y 3. Se miraron en 320, 360, 393 y 430 px, con nombre corto y largo. **Falta,** con la que escoja: acostado, con el teclado abierto y en el lienzo.
+- **Descartado:** alineado a la izquierda (ADR 400, D1) y la pregunta antes del saludo.
 
 ## Con qué choca, al programarlo
 

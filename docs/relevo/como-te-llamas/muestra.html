@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>¿Cómo te llamas?</title>
-<meta name="claude:search" content="Muestra interactiva de la primera ventana de una app de dinero, donde se escribe el nombre y se aceptan los términos. Se pueden tocar la ventana de hoy y tres formas de distribuir el texto de arriba, de día y de noche, en cuatro teléfonos lado a lado o uno a la vez en el celular.">
+<meta name="claude:search" content="Muestra interactiva de la primera ventana de una app de dinero, donde se escribe el nombre y se aceptan los términos. Se pueden tocar la ventana de hoy y una propuesta para entrar con un niño o con un código, de día y de noche, en dos teléfonos lado a lado o uno a la vez en el celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--pg:light-dark(#dfe4de,#0f1823);--ti:light-dark(#173c2d,#eef3f0);--bo:light-dark(#fff,#2a3f58)}
@@ -13,27 +13,25 @@ h1{margin:0 0 10px;font-size:22px;line-height:1.15;text-align:center}
 button{flex:1 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:inherit;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}
 [aria-pressed=true]{background:var(--bo);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 :focus-visible{outline:3px solid #2f7d5b;outline-offset:2px}
-main{display:flex;justify-content:center;gap:28px}
-figure{--z:.74;margin:0;width:calc(393px*var(--z));flex:none}figure>div{height:calc(852px*var(--z))}figcaption{margin-bottom:8px;font-size:15px;font-weight:700;text-align:center}
-iframe{display:block;width:393px;height:852px;transform:scale(var(--z));transform-origin:0 0;border:0;border-radius:34px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+main{display:flex;justify-content:center;gap:44px}
+figure{margin:0;width:393px;flex:0 1 auto}figcaption{margin-bottom:8px;font-weight:700;text-align:center}
+iframe{display:block;width:100%;height:clamp(640px,100vh - 176px,852px);border:0;border-radius:34px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 #cual{display:none}
-@media(max-width:1260px){
+@media(max-width:800px){
   body{padding:8px 0 0}h1{display:none}.mandos{gap:6px;margin-bottom:8px}#cual{display:flex}button{padding:0 11px;font-size:14px}
-  figure{display:none;width:100%}figcaption{display:none}main[data-ve=hoy] #f-hoy,main[data-ve="1"] #f-1,main[data-ve="2"] #f-2,main[data-ve="3"] #f-3{display:block}figure>div{height:auto}
-  iframe{width:100%;transform:none;height:max(560px,100svh - 124px);border-radius:0;box-shadow:none}
+  figure{display:none;width:100%}figcaption{display:none}main[data-ve=hoy] #f-hoy,main[data-ve="1"] #f-1{display:block}
+  iframe{height:max(560px,100svh - 124px);border-radius:0;box-shadow:none}
 }
 </style></head><body>
 <h1>¿Cómo te llamas?</h1>
 <div class="mandos">
-<div class="op" id="cual"><button data-v="hoy" aria-pressed="false">Ahora</button><button data-v="1" aria-pressed="true">1</button><button data-v="2" aria-pressed="false">2</button><button data-v="3" aria-pressed="false">3</button></div>
+<div class="op" id="cual"><button data-v="hoy" aria-pressed="false">Hoy</button><button data-v="1" aria-pressed="true">Propuesta</button></div>
 <div class="op" id="tema"><button data-v="dia" aria-pressed="true">Día</button><button data-v="noche" aria-pressed="false">Noche</button></div>
-<div class="op" id="momento"><button data-v="vacia" aria-pressed="true">Al abrir</button><button data-v="nombre" aria-pressed="false">Con nombre</button><button data-v="largo" aria-pressed="false">Nombre largo</button></div>
+<div class="op" id="momento"><button data-v="vacia" aria-pressed="true">Al abrir</button><button data-v="nombre" aria-pressed="false">Con nombre</button><button data-v="nino" aria-pressed="false">Un niño</button><button data-v="codigo" aria-pressed="false">Su código</button></div>
 </div>
 <main data-ve="1">
-<figure id="f-hoy"><figcaption>Como está en el lienzo</figcaption><div><iframe src="marco.html#idea1" title="Como está en el lienzo"></iframe></div></figure>
-<figure id="f-1"><figcaption>1. En dos niveles (recomendada)</figcaption><div><iframe src="marco.html#idea1-texto1" title="1. En dos niveles (recomendada)"></iframe></div></figure>
-<figure id="f-2"><figcaption>2. A la izquierda</figcaption><div><iframe src="marco.html#idea1-texto2" title="2. A la izquierda"></iframe></div></figure>
-<figure id="f-3"><figcaption>3. La pregunta primero</figcaption><div><iframe src="marco.html#idea1-texto3" title="3. La pregunta primero"></iframe></div></figure>
+<figure id="f-hoy"><figcaption>En la app hoy</figcaption><iframe src="marco.html#hoy" title="En la app hoy"></iframe></figure>
+<figure id="f-1"><figcaption>Propuesta</figcaption><iframe src="marco.html#idea1" title="Propuesta"></iframe></figure>
 </main>
 <script>{
 const marcos = [...document.querySelectorAll('iframe')], estado = { tema: 'dia', momento: 'vacia' };
@@ -53,7 +51,7 @@ addEventListener('message', e => {
 const vv = window.visualViewport; let lleno = vv?.height ?? 0;
 vv?.addEventListener('resize', () => {
   lleno = Math.max(lleno, vv.height);
-  const abierto = matchMedia('(max-width:1260px)').matches && vv.height < lleno * .75;
+  const abierto = matchMedia('(max-width:800px)').matches && vv.height < lleno * .75;
   manda({ alto: abierto ? Math.round(vv.height) : 0 });
   if (abierto) marcos.find(m => m.offsetWidth)?.scrollIntoView({ block: 'start' });
 });

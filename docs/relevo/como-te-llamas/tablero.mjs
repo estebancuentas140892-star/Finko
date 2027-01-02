@@ -47,7 +47,8 @@ const FILAS = [
     ['mediano', 'Mediano', 'Todo cabe sin deslizar.', nada, { w: 360, h: 640 }],
     ['grande', 'Grande', 'Igual, con más aire.', nada, { w: 430, h: 932 }],
   ]],
-  ['Con letra grande y acostado', [
+  ['Con el teclado, letra grande y acostado', [
+    ['teclado', 'Con el teclado abierto', 'Tino se guarda y la pregunta sigue en dos niveles, sobre el cielo.', haz(pone('Laura'), (p) => p.evaluate(() => { document.documentElement.dataset.teclado = ''; document.documentElement.style.setProperty('--fk-vv-alto', '480px'); document.body.style.height = '480px'; window.dispatchEvent(new Event('resize')); })), { h: 480 }],
     ['letra', 'Letra grande', 'Todo sigue en su lugar.', nada, { letra: 130 }],
     ['acostado', 'Acostado', 'Las dos opciones siguen a la vista.', pone('Laura'), { w: 780, h: 360 }],
   ]],
