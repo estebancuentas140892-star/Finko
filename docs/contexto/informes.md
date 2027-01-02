@@ -4,7 +4,7 @@
 
 > El informe de un periodo en PDF o en Excel, armado en el teléfono con lo que la persona registró. Etapa 5 de la nueva etapa de mejoras, [ADR 233](../DECISIONS/233-informes-en-excel-y-pdf.md). Reglas de uso y plantilla en [`README.md`](README.md).
 >
-> **Qué NO buscar acá:** el respaldo JSON y el CSV de gastos ([`configuracion.md`](configuracion.md)); el CSV de un mes y el historial unificado que el informe lee ([`movimientos.md`](movimientos.md)); el panel de Análisis ([`analisis.md`](analisis.md)).
+> **Qué NO buscar acá:** el respaldo JSON ([`configuracion.md`](configuracion.md)); el CSV de un mes y el historial unificado que el informe lee ([`movimientos.md`](movimientos.md)); el panel de Análisis ([`analisis.md`](analisis.md)).
 
 ---
 
