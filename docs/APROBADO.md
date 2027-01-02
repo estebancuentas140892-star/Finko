@@ -136,7 +136,7 @@
 ## 12. Más y el buscador
 
 - **Estado:** sin dibujo
-- **Aprobado:** dibujos de Más.
+- **Aprobado:** sus dibujos.
 - **Sigue:** su turno.
 
 ## 13. Mis cuentas
