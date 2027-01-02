@@ -102,3 +102,4 @@
 - 2027-01-02: Astrid lo aprobó en el chat y pidió el lienzo. Ya está en "Toda la app · Los avisos". Los otros cuatro avisos siguen con la forma anterior.
 - 2027-01-02: la muestra usa los billetes de Mis cuentas (billetes.mjs, uno según el valor). Reemplaza el "sin margen ni hilo" de antes. Lo pidió Astrid.
 - 2027-01-02: teclado acostado: valor a la izquierda con Volver, teclas a la derecha (acostado.jpg). Reemplaza monto arriba. Lo pidió Astrid. En el lienzo.
+- 2027-01-02: sin botones ovalados (Seguir y Continuar van de borde a borde) y más aire entre el total y Continuar. Astrid.
