@@ -2,7 +2,7 @@
 
 > **Cómo se lleva un pedido desde el chat hasta la app.**
 > NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 12 KB.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-02.
 
 ---
 
@@ -52,7 +52,7 @@ Un arreglo pequeño salta el paso 3; los documentos, también el 7.
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
 3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y se borra la de la app de hoy (2026-12-31). Sin versiones ni "antes". Desde ahí, toda muestra parte del lienzo.
 4. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que el usuario pida publicar ya.
-5. **Revisa con calma en el lienzo y dice cuándo aprueba,** por el número de la sección. **No se le pide el visto, ni con tarjeta** (2026-12-30). Se programa, se prueba todo, se publica y sale del lienzo. Si dice "publica", se aclara si habla del lienzo o de la app.
+5. **Cada cuenta o compañero dice cuándo aprueba,** al revisar uno por uno y quedar satisfecho. **Nunca se le pide, en ningún hilo** (Astrid, 2027-01-02). Se programa, se prueba todo, se publica y sale del lienzo. Si dice "publica", se aclara si habla del lienzo o de la app.
 
 **Una sección a la vez, hasta que quede lista** (2026-12-28). Las cuatro cuentas, la misma, en el orden de [DISENO](DISENO.md), 7. Lo abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o una cifra de dinero, o un valor legal con fecha. Está lista cuando:
 
