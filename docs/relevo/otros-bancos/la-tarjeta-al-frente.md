@@ -13,10 +13,10 @@
 - **Descartado:** la billetera (parece de computador), el abanico, el mazo, el carrete, la ronda, el logo solo, el fondo del color del banco y sin caja.
 - **Una sola pantalla:** "me gustó mucho". Se lee como que reemplaza la de los seis lugares.
 - **Los colores aprobados en Mis cuentas** ([tarjeta mate](https://github.com/estebancuentas140892-star/finko/blob/main/docs/relevo/tarjetas-ideas/README.md)), sin el brillo que se movía: molestaba a la vista.
-- **Efectivo es nuestra billetera, con nuestros billetes,** pero más real: parecía "una caricatura en medio de algo real". Una tarjeta verde, una billetera lisa y un fajo no le gustaron. Ahora el cuero tiene grano y luz, el surco es fino, los billetes van sin margen blanco, doblez ni hilo, y la silueta es la de una tarjeta. Tres formas, falta que escoja: sin respaldo, cuero café con respaldo (recomendada, ya en la muestra) o cuero verde. Al anotar, los billetes suben. Dibujo: [`efectivo-cuero.mjs`](billete/efectivo-cuero.mjs). En Mis cuentas habría que llevarla igual, en su turno.
+- **Efectivo es nuestra billetera, con nuestros billetes,** pero más real: parecía "una caricatura en medio de algo real". Una tarjeta verde, una billetera lisa y un fajo no le gustaron. Ahora el cuero tiene grano y luz, el surco es fino, los billetes van sin margen blanco, doblez ni hilo, y la silueta es la de una tarjeta. Astrid se quedó con el cuero café. Al anotar, los billetes suben. Dibujo: [`efectivo-cuero.mjs`](billete/efectivo-cuero.mjs). En Mis cuentas habría que llevarla igual, en su turno.
 - **Los logos de los lados respiran:** la tarjeta del frente es un poco más angosta y cada vecino muestra su logo completo, con espacio a ambos lados, como en el celular pequeño.
 
-- **La billetera 2 (cuero café) le gustó mucho,** pero el espacio sobre "Efectivo" se veía estirado. Tres formas: más billetes, respaldo más bajo, o las dos (recomendada y puesta en la muestra): el bolsillo baja, hay cuatro billetes y el respaldo empieza más abajo. Falta que escoja.
+- **La billetera 2 (cuero café) le gustó mucho,** pero el espacio sobre "Efectivo" se veía estirado. **Astrid escogió "Las dos cosas"** (2027-01-02): el bolsillo baja, hay cuatro billetes y el respaldo empieza más abajo. Ya está en la muestra.
 
 ![La billetera sin el espacio estirado](billetera-sin-estirar.jpg)
 
