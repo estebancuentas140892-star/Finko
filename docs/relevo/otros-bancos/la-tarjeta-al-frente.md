@@ -90,3 +90,4 @@
 - Lo que se crea en "Otro lugar" es un bolsillo de cuero como el del efectivo, de su color, con su inicial asomando.
 - Al escribir el nombre no hay "Volver" (ya está la flecha): solo "Seguir", apagado mientras esté vacío.
 - Regla suya: nada de líneas para señalar o separar. La casilla del nombre va hundida, sin borde.
+- Acostado, en el lienzo desde el 2 de enero (pedido suyo): monto arriba, números debajo, signos con "Borrar" y "Listo" a la derecha (acostado.jpg; el estilo usado, acostado-lienzo.css). La app todavía no lo tiene.
