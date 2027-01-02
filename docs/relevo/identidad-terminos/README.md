@@ -26,3 +26,12 @@ Astrid prefiere el viaje que lleva poco a poco, donde la persona decide si segui
 - `paradas.mjs`, imagen `paradas.jpg`. Sin cuenta son 3 paradas; con cuenta, 4. "Hasta aquí" la deja parar y volver.
 - Aspectos: **1. Con Tino** (recomendado), **2. Tarjeta** y **3. Camino**.
 - Falta: que escoja el aspecto. Después, "No hay internet" con la misma forma.
+
+## El viaje con el diseño de "¿Cómo te llamas?" (2027-01-02)
+
+Astrid escogió **Con Tino** y pidió: Tino con identidad según el lugar, o no siempre, y mucho más diseño Finko, como donde se pregunta el nombre.
+
+- `viaje-finko.mjs`, imagen `viaje-finko.jpg`. Es la muestra que vale hoy.
+- Logo, saludo y pregunta; paisaje con sol o luna; cuadro y franjas de borde a borde; "Seguir el viaje" se llena parada a parada.
+- Tino solo al empezar y al terminar, con la mano en el borde. En cada parada, la pieza del lugar viajando desde el celular.
+- Falta: su visto. Si quiere a Tino en cada parada, hacen falta dibujos nuevos (los hace ella). Después, "No hay internet".
