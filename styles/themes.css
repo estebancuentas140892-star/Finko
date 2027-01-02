@@ -119,7 +119,16 @@ body.light-theme {
   --fk-saludo-brillo: inset 0 -16px 20px -14px rgba(255, 205, 84, 0.62);
   --fk-saludo-abajo-luz: inset 0 16px 20px -14px rgba(255, 212, 100, 0.8), 0 -4px 14px rgba(13, 60, 44, 0.3);
   --fk-saludo-hueco: #7fa793;
-  --fk-emblema-fondo: linear-gradient(#bfd9c7, #bfd9c7);   /* claro, y las casillas blancas se ven (ADR 398 D10) */
+  /* De día, cosas claras: el verde de las lomas, y las casillas blancas se ven (ADR 398 D12). */
+  --fk-emblema-fondo: linear-gradient(#e4f1e4, #e4f1e4);
+  --fk-emblema-alto: radial-gradient(50% 90% at 82% 0, rgba(255, 255, 255, 0.5), transparent), linear-gradient(#b9dfb0, #a9d3a0);
+  --fk-emblema-bajo: linear-gradient(#a9d3a0, #97c78f);
+  --fk-emblema-solo: linear-gradient(#b9dfb0, #97c78f);
+  --fk-emblema-oro: linear-gradient(#0a4a33, #0a4a33);
+  --fk-emblema-tinta: #0b3527;
+  --fk-emblema-punto: #14734a;
+  --fk-emblema-hueco: #5c9468;
+  --fk-emblema-sombra: none;
   --fk-emblema-pieza: inset 0 -8px 8px -8px rgba(13, 74, 56, 0.16), 0 3px 6px -1px rgba(13, 60, 44, 0.38);
   --fk-saludo-abajo: linear-gradient(180deg, #d2e5d8, #d9e9de 90px, var(--fk-bg-base) 260px);
   --fk-nombre-halo: 0 0 9px rgba(13, 60, 44, 0.42);

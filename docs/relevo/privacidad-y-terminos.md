@@ -5,7 +5,7 @@
 
 ## Qué escogió Astrid
 
-- Tres documentos, por preguntas, en esmeralda, de día y de noche.
+- Tres documentos, por preguntas. **Tema claro, cosas claras; tema oscuro, cosas oscuras:** de día, el verde claro de las lomas con letra oscura; de noche, esmeralda (ADR 398, D12).
 - Las preguntas, **seguidas**; la que se abre se pone verde. No en tres grupos ni con toda la hoja verde.
 - El título verde es la primera casilla y encaja con las de abajo: mismo ancho, sin líneas, sin tocar los lados. De día, el fondo es claro.
 - **Publicar sin los datos de quien responde.** Los textos dicen "está por definir". Ella los da después.
