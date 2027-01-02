@@ -3,7 +3,7 @@
 > **Qué aprobó el usuario en cada ventana, en qué va y qué sigue.**
 > Va **cuando lo dice** ([METODO](METODO.md), 6).
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), lo descartado para toda la app ([OBJETIVO](OBJETIVO.md), sección 4), quién trabaja en qué ([RELEVO](RELEVO.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 14 KB.
-> Revisado: 2027-01-01.
+> Revisado: 2027-01-02.
 
 **Cómo se lee.** El estado, en orden:
 
@@ -55,9 +55,9 @@
 - **Estado:** en la app
 - **Aprobado:**
   - 2026-12-28. "En total tienes", primer renglón ([imagen](aprobado/primera-impresion-total.jpg), [383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
-  - 2026-12-29. Segunda ronda ([385](DECISIONS/385-la-primera-vez-para-todos.md)), en la app: "Otro lugar" ([imagen](aprobado/primera-impresion-cerrar.jpg)) y sin "Borrador".
+  - 2026-12-29. [Segunda ronda](DECISIONS/385-la-primera-vez-para-todos.md), en la app.
   - 2026-12-29. Casillas sin línea dorada: se hunden, y en ámbar al corregir ([imagen](aprobado/primera-impresion-casillas.jpg)).
-  - 2026-12-29. Un conjunto lo cierra su última pieza; sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
+  - 2026-12-29. Sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
   - Volver es la punta. [El sol o la luna](aprobado/sol-y-luna.jpg), solo en el nombre, en la app.
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - **2026-12-31. "Decir tu nombre", claro y oscuro** ([imagen](aprobado/primera-impresion-franjas.jpg)), en la app ([407](DECISIONS/407-decir-tu-nombre-en-la-app.md)).
@@ -65,6 +65,7 @@
   - 2026-12-31. "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo, sin casilla.
   - 2026-12-31. "¿Cuánto tienes?", con las teclas en relieve ([imagen](aprobado/dime-cuanto-hay.jpg)), en la app ([408](DECISIONS/408-cuanto-tienes-en-la-app.md)).
   - 2026-12-31. ["¿Dónde más tienes?"](relevo/franjas/README.md): cada lugar en su sitio; al anotarlo, un visto de lápiz y su valor. El total, abajo. Falta en la app.
+  - 2027-01-02. Lista de ["Otro lugar"](relevo/otros-bancos/README.md) ([imagen](aprobado/otros-bancos.jpg)): un banco al frente. Falta su visto.
   - 2027-01-01. "Anota dónde está tu dinero" ([imagen](aprobado/la-referencia.jpg)), en la app ([409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)). En Inicio, ["¿Dónde tienes tu dinero?"](aprobado/inicio-carriel-vacio.jpg), en la app (410).
 - **Descartado:** Volver en barra, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).
