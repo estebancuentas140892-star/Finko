@@ -66,7 +66,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
 - **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; [franjas](relevo/franjas/README.md). **"Otro lugar" [la lleva Esteban](relevo/otros-bancos/README.md).**
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
-- Seguir: [`primera-impresion.md`](relevo/primera-impresion.md). ["¿Cómo te llamas?"](relevo/como-te-llamas/README.md): en lienzo.
+- Seguir: [`primera-impresion.md`](relevo/primera-impresion.md). ["¿Cómo te llamas?"](relevo/como-te-llamas/README.md): falta programarlo.
 - **"Borrar" sin relleno:** [en todo el lienzo](relevo/listo-y-borrar/README.md). Falta en la app.
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
 
