@@ -53,7 +53,6 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 | | Qué |
 |---|---|
-| **Publicado** | "Decir tu nombre" (407), "¿Cuánto tienes?" (408), "Anota dónde está tu dinero" (409), "¿Dónde tienes tu dinero?" en Inicio (410), el tema oscuro y el fondo de día |
 | **Diseñado, espera su turno** | Mis cuentas: tarjetas, cuentas y cobros. El dato para pagar (PR 323). Fijos (PR 150) |
 | **Falta que Esteban responda** | si los traslados propios suman para la renta |
 
@@ -95,7 +94,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (374) y Registrar sin deslizar (375).
-- **Sigue:** los filtros de Movimientos, que obligan a deslizar, con muestra.
+- **Sigue:** los filtros de Movimientos, que obligan a deslizar.
 
 ### Fijos, los bancos y el dato para pagar (cuenta de Esteban)
 - **El dato para pagar,** PR 323: llave, referencia o contrato en Fijos y Deudas. **En pausa,** en el lienzo.
@@ -116,6 +115,9 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Los temas de toda la app (cuenta de Esteban)
 - En la app: día ([406](DECISIONS/406-el-fondo-de-dia.md)) y oscuro ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Al traer `main`,** se queda su `styles/claro.css`. **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
+
+### El paso de claro a oscuro (cuenta de Astrid)
+- [Poco a poco](relevo/tema-transicion/README.md), puesto en el lienzo ("Escoger el tema"). Falta programarlo.
 
 ### La barra de abajo (cuenta de Esteban)
 - Rama `claude/project-thread-5qbbga`. Escogida, el + como moneda. **Se espera** su visto en el lienzo; después, [programarla](relevo/barra-de-abajo/README.md).
