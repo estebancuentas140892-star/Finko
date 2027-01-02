@@ -29,7 +29,7 @@ Regla del usuario, 2026-12-29. **Nunca se le pide a la persona que lleve el mens
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
 2. Mover su estado: `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
-3. **En el lienzo, cada cuenta cambia solo el diseño que lleva,** sin esperar turno ([cómo](relevo/lienzo-al-dia.md)).
+3. **En el lienzo, cada cuenta cambia solo el diseño que lleva;** lo de todos, en todos ([cómo](relevo/lienzo-al-dia.md)).
 4. En cada página, **"Cambios" es del usuario:** se lee y nadie la borra ([cómo](relevo/cambios-en-el-lienzo.md)). Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
 
