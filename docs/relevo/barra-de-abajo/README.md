@@ -15,16 +15,16 @@
 - **Los demás:** los mismos dibujos, en cuero de día y en plata de noche.
 - **La letra:** contraste de 7 a 1 o más, de día y de noche.
 
-## Más formas, para comparar (2027-01-02)
+## Dos esquinas, mejorada (2027-01-02)
 
-A Esteban no lo convencieron las 2 a 12. Estas salen de pantallas que ya aprobó. **Falta que escoja.** Las dibuja [`mas-formas.mjs`](mas-formas.mjs):
+De 18 formas, la que más le ha gustado a Esteban es "Dos esquinas" (16): una pieza a cada lado, curva hacia el centro, y el + redondo en medio. **No lo convence del todo.** Cuatro versiones, **falta que escoja.** Las dibuja [`mas-formas.mjs`](mas-formas.mjs):
 
-- **13. Franja recta:** la misma de "Lo hago después". La recomendada.
-- **14. Como el teclado:** teclas en relieve, y la abierta en el verde de "Listo".
-- **15. Dibujos grandes:** en metal de color, como los logos de los bancos.
-- **16. Dos esquinas:** como la esquina de Volver, con el + en el centro.
-- **17. Sin barra:** los dibujos sobre el fondo.
-- **18. Pestaña:** el lugar abierto queda unido a la pantalla.
+- **16A. Abrazan el +:** el borde sigue al + a la misma distancia. La recomendada.
+- **16B. Curva larga:** baja suave hasta el final.
+- **16C. Dos hojas:** separadas del borde, con puntas y curvas como el logo de Finko.
+- **16D. Lugar lleno:** el lugar abierto se llena del verde de "Continuar".
+
+En Principiante, con la palabra "Registrar", el + es más pequeño y las piezas de la 16A bajan rectas.
 
 ## Qué se descartó
 
@@ -34,6 +34,7 @@ A Esteban no lo convencieron las 2 a 12. Estas salen de pantallas que ya aprobó
 | Arena con lo abierto hundido y el + verde | Lo hundido es solo para escribir, y el dorado es del + |
 | Flotante, + en su nido, tecla en relieve, cuero con costura y lomas (2027-01-02) | No le gustaron |
 | Dos piezas, cinco teclas blancas, un color por lugar, botón que se abre, verde claro con burbuja y el + a la derecha (2027-01-02) | No lo convencieron |
+| Franja recta, como el teclado, dibujos grandes, sin barra y pestaña (2027-01-02) | Prefirió "Dos esquinas" |
 | Un verde más claro | Sigue siendo un bloque de color aparte |
 
 ## Para programarla, con su "aprobado"
