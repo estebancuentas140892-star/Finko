@@ -1368,7 +1368,7 @@ ANTES DE ENTREGAR, compara tu dibujo con la imagen 1, uno al lado del otro. Si l
 
 ## 44. "¿Dónde tienes tu dinero?", la corrección
 
-**Por cambiar, en pausa** (Astrid, 2026-12-30): [por qué](dibujos-de-tino.md), sección 3. [El dibujo](tino/tino-donde.svg).
+**Ya no se usa** (2026-12-31): lo reemplazó [el de Esteban](tino/tino-donde.svg).
 
 **Llegó el primer dibujo del prompt 35** (2026-12-29, [cómo venía](tino/donde-para-corregir.webp)). A Astrid le encanta la expresión: esa no se toca. No le gustaron el carriel (parecía una olla), los granos ni la espalda, que se ve doble. **Se pega en el mismo chat,** con dos imágenes de carrieles suyos ya aprobados: [el frente](tino/carriel-frente.webp) y [abierto](tino/carriel-abierto.webp).
 
@@ -1402,4 +1402,56 @@ ANTES DE ENTREGAR, REVISA:
 5. ¿Hay dos brazos, dos manos, un carriel, una correa y ningún grano de café?
 6. ¿El fondo es transparente y no tiene puntos?
 Si algo falla, corrígelo antes de entregar.
+```
+
+## 45. "¿Dónde tienes tu dinero?", con el billete en la oreja
+
+**Resuelto el 2026-12-31:** Esteban trajo [el dibujo definitivo](tino/tino-donde.svg). El prompt ya no se usa.
+
+## 46 a 48. "¿Dónde tienes tu dinero?", con el carriel vacío y la billetera en la cabeza
+
+**Resuelto el 2026-12-31:** Esteban trajo [el dibujo definitivo](tino/tino-donde.svg). Los prompts ya no se usan. Lo que sirvió, para los que faltan:
+
+- **Editar un Tino ya bueno** y pedir solo lo que cambia. Con la imagen de otro animal como idea, la herramienta copiaba ese animal.
+- **La emoción se pide por partes:** ojos, cejas y boca, y al final qué debe pensar quien lo mira.
+- **La fuerza se dibuja:** brazos estirados, lo que lleva separado del cuerpo y rayas de movimiento.
+
+## 49. El de la libreta, sobre el Tino definitivo
+
+Esteban, 2026-12-31: el de "¿Dónde más tienes?" (`anota`) y el de "¿Dónde tienes tu dinero?" (`donde`) "parecen dos dibujos totalmente diferentes", y prefiere el diseño de `donde`. Se vuelve a dibujar editando ese. Sirve también en "Anota dónde está tu dinero". Se adjuntan dos cosas: [`tino-donde.svg`](tino/tino-donde.svg), como llegó, y [el boceto](tino/boceto-anota.webp).
+
+```text
+Te adjunto dos imágenes y cada una sirve para una cosa distinta.
+
+1. TINO (1-tino-base): es el personaje definitivo. Trabaja sobre este mismo dibujo, sin hacer otro.
+2. EL BOCETO (2-boceto): solo muestra dónde va cada cosa. No copies sus líneas azules, rojas ni verdes, ni sus números.
+
+QUÉ PASA: antes Tino buscaba su dinero en el carriel. Ahora ya lo está encontrando y lo anota en su libreta, contento y tranquilo.
+
+NO TOQUES NADA DE ESTO, déjalo exactamente igual: la forma y el tamaño de la cabeza, las orejas, el hocico, la nariz, los bigotes de la derecha, el cuello, la espalda, el pecho, el tamaño de los ojos, los colores, el grosor de las líneas, el tamaño de Tino y su lugar en el lienzo. Tiene que verse como el mismo dibujo, un minuto después.
+
+CAMBIA SOLO ESTO (los números son los del boceto):
+1. LA BILLETERA de la cabeza: quítala con su billete. Donde estaba, completa la coronilla y la oreja de atrás con una sola línea suave.
+2. LAS CEJAS: suaves y un poco levantadas, en arco. Ya no están preocupadas. Quita las arrugas de la frente y de debajo del ojo.
+3. LOS OJOS: del mismo tamaño y en el mismo lugar. Las pupilas, un poco más grandes, miran la libreta. Abiertos y atentos, no asustados ni medio cerrados.
+4. LA BOCA: una sonrisa pequeña y cerrada, con la esquina hacia arriba. Sin dientes, sin lengua y sin la mandíbula caída. El hocico no cambia de largo ni de grueso.
+5. LA MANO DE ADELANTE sostiene un lápiz amarillo con borrador rosado. El brazo nace del mismo hombro y es igual de grueso. La punta del lápiz toca la hoja.
+6. LA LIBRETA: pequeña, de hojas crema, con el espiral arriba y dos o tres renglones sin letras. La otra mano la sostiene por el borde de la derecha. Va donde estaba el carriel y no es más ancha que en el boceto. La esquina de abajo apenas llega a la línea verde, sin pasarla.
+7. LA CORREA: se queda la que cruza el pecho. Baja por debajo del brazo y sigue hacia atrás, por detrás del cuerpo, hasta perderse. No termina suelta en el aire.
+8. EL CUERPO sigue un poco más abajo de la línea verde, recto y completo. Esa parte no se verá: yo la corto.
+
+QUITA TAMBIÉN: el carriel completo, con sus pliegues y su tapa, la correa que le colgaba, las piedritas, el polvo y todas las rayas de movimiento.
+
+ESTILO: el mismo de la imagen 1. Caricatura plana, contorno grueso y parejo café muy oscuro, colores lisos. Sin pelo dibujado, sin textura, sin brillos y sin degradados: eso lo pongo yo después.
+
+ENTRÉGAME UNA SOLA IMAGEN: Tino solo, del mismo tamaño y proporción que la imagen 1, en SVG o en PNG con fondo transparente de verdad, sin puntos sueltos.
+
+ANTES DE ENTREGAR, REVISA:
+1. Pon tu dibujo encima de la imagen 1. ¿Coinciden la cabeza, las orejas, el hocico, el cuello y la espalda?
+2. Mira solo la cara, del tamaño de una estampilla. ¿Lo primero que piensas es "está contento anotando"? Si parece asustado, bravo, cansado o loco, corrígela.
+3. ¿Los dos ojos miran la libreta?
+4. ¿Hay dos brazos, dos manos, un lápiz, una libreta y ninguna billetera ni carriel?
+Si algo falla, corrígelo antes de entregar.
+
+NO PONGAS: textos, letras, números, fondo, sombra en el piso ni un segundo Tino.
 ```

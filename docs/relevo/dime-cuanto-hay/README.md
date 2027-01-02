@@ -1,9 +1,12 @@
-# "Dime cuánto hay" mientras se escribe
+# Las teclas en relieve
 
-> Astrid escogió **sin Tino**, 2026-12-29. Montado en el PR 276 (`saludo.css`, "Con el teclado"). Con su visto, en la app (SW v1182).
+> Las escogió Esteban el 2026-12-31 para "¿Cuánto tienes?", y ahí están en la app ([ADR 408](../../DECISIONS/408-cuanto-tienes-en-la-app.md), D9 a D11). Imagen: [de día y de noche](../../aprobado/dime-cuanto-hay.jpg).
+> **Falta llevarlas a los demás valores:** PR 308, de la cuenta de Carlos Mario. Se borra cuando estén.
 
-- El verde baja y abarca el lugar, el valor y "Ver mi dinero". Su línea dorada queda junto a la calculadora, que pierde la suya: así no compiten.
-- Arriba queda el saludo. En los celulares bajitos no cabe y no sale. Tino vuelve al bajar las teclas.
-- En 320 x 568, "Ver mi dinero" también espera a que bajen.
-- [Las opciones que vio](opciones.webp).
-- **Descartado:** Tino apoyado en la barra del lugar.
+- **El código ya existe:** `styles/valor.css`, "LAS TECLAS, EN RELIEVE", con `--fk-val-tecla` y `--fk-val-tecla-honda` en `tokens.css` y `themes.css`. Se comparte, no se copia.
+- **La tecla no lleva relleno:** es del color del fondo, y la forman una luz arriba a la izquierda y una sombra abajo a la derecha. Necesita un fondo liso: arena de día, azul de noche.
+- **El orden:** `, ÷ % ×`, `1 2 3 −`, `4 5 6 +`, `7 8 9` y `000 0 Borrar`. "Listo" ocupa las dos últimas filas, a la derecha.
+- **Solo "Listo" y "Borrar" van rellenas.** Borrar, con la palabra, en verde noche de día y azul de noche (`--fk-val-borrar`). Nada en naranja ni en rojo.
+- El menú del % ocupa lo mismo que las teclas.
+
+**Descartado** (Esteban): números sueltos sin tecla, teclas marfil encima del fondo, la franja de abajo de borde a borde, los signos aparte ("Calcular"), la caneca, "Listo" pequeño como un número borrar con flecha o con un dibujo, y el naranja en borrar.

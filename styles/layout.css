@@ -61,11 +61,6 @@
   color: var(--fk-text-accent);
   letter-spacing: -0.03em;
 }
-.sidebar__logo-badge {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-  font-weight: var(--fk-font-regular);
-}
 
 /* Nav principal */
 .sidebar__nav {
@@ -286,18 +281,6 @@
   flex-direction: column;
   gap: 2px;
 }
-.sidebar__saldo-label {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.sidebar__saldo-value {
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-text-lg);
-  font-weight: var(--fk-font-bold);
-  color: var(--fk-text-accent);
-}
 
 /* ── BARRA SUPERIOR (INT.1c, ADR 059 D1/D2/D5) ───────────────── */
 
@@ -504,20 +487,6 @@
 /* ANL.2a (ADR 038 D6): chip ghost de contexto en el header de sección
    (ej. el mes analizado en Análisis). Ocupa el lugar del botón primario
    en secciones de solo lectura que no crean nada. */
-.section__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--fk-space-2);
-  padding: var(--fk-space-2) var(--fk-space-3);
-  border-radius: var(--fk-radius-md);
-  border: 1px solid var(--fk-border-subtle);
-  background: var(--fk-bg-surface);
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-semibold);
-  color: var(--fk-text-secondary);
-  white-space: nowrap;
-}
-.section__chip .icon { --fk-icon-size: var(--fk-icon-sm); }
 .section__sub-header {
   display: flex;
   align-items: center;
@@ -529,15 +498,6 @@
   border-top: 1px solid var(--fk-border-subtle);
 }
 
-/* Agrupa dos acciones cortas dentro de un .section__sub-header (MC.18d,
-   ADR 035 D7: "+ Fijo" / "+ Puntual" bajo un solo encabezado "Fuentes de
-   ingreso", en vez de dos sub-headers con su propio CTA cada uno). */
-.section__sub-actions {
-  display: flex;
-  gap: var(--fk-space-2);
-  flex-shrink: 0;
-}
-
 /* La franja `.hub-tabs` (NAV.B, ADR 024 D4) se retiró en DIS.18, y la casa
    `#ahorro` que la reemplazó, con el ADR 125: hoy las cuatro secciones de
    ahorro se recorren con `.bloque-tabs` (ADR 104) en móvil y con el
@@ -547,13 +507,6 @@
   font-weight: var(--fk-font-bold);
   color: var(--fk-text-primary);
   margin-top: 0;
-}
-/* Aclaración corta bajo un sub-header (ej. "Otros ingresos", NAV.A1). */
-.section__sub-hint {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-muted);
-  margin-top: calc(-1 * var(--fk-space-2));
-  margin-bottom: var(--fk-space-4);
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -648,28 +601,7 @@
   font-size: clamp(2rem, 1rem + 4vw, 3.5rem);
 }
 
-/* Variantes visuales */
-.bento__cell--accent {
-  border-color: var(--fk-accent-border);
-  background: linear-gradient(
-    145deg,
-    var(--fk-bg-surface) 0%,
-    color-mix(in srgb, var(--fk-accent) 6%, transparent) 100%
-  );
-}
-.bento__cell--accent:hover {
-  box-shadow: var(--fk-shadow-glow);
-}
 /* Elementos internos de la celda */
-.bento__label {
-  font-size: var(--fk-text-xs);
-  font-weight: var(--fk-font-semibold);
-  /* --fk-text-secondary (#a3a9bd) pasa WCAG AA (7:1) sobre --fk-bg-surface.
-     --fk-text-muted (#888fa6) solo alcanza 4.0:1 y falla para texto pequeño. */
-  color: var(--fk-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-}
 .bento__value {
   font-family: var(--fk-font-mono);
   font-size: var(--fk-text-4xl);
@@ -677,35 +609,6 @@
   color: var(--fk-text-primary);
   line-height: 1;
   letter-spacing: -0.02em;
-}
-.bento__value--accent  { color: var(--fk-text-accent); }
-.bento__value--danger  { color: var(--fk-danger); }
-.bento__value--lg {
-  font-size: clamp(var(--fk-text-2xl), 5vw, var(--fk-text-4xl));
-}
-.bento__value--xl {
-  font-size: clamp(2.25rem, 1rem + 5vw, 3.75rem);
-  letter-spacing: -0.03em;
-}
-.bento__desc {
-  font-size: var(--fk-text-sm);
-  color: var(--fk-text-secondary);
-}
-.bento__icon {
-  font-size: 2rem;
-  margin-bottom: var(--fk-space-2);
-}
-/* Ícono SVG del hero de saldo (Parte 3C, acento). Grande (32px) y tintado
-   con el acento para acompañar al valor en verde. Tamaño vía
-   --fk-icon-size: ver nota de capas en .nav-item__icon.icon. */
-.bento__icon.icon {
-  --fk-icon-size: var(--fk-icon-2xl);
-  color: var(--fk-text-accent);
-}
-.bento__footer {
-  margin-top: auto;
-  padding-top: var(--fk-space-3);
-  border-top: 1px solid var(--fk-border-subtle);
 }
 /* Empty state del hero de saldo: visible cuando el usuario aún no registró
    cuentas. render.js togglea el atributo hidden en #hero-guia-saldo.
@@ -718,11 +621,6 @@
   gap: var(--fk-space-3);
   width: 100%;
   padding: var(--fk-space-2) 0;
-}
-.hero-guia__icon {
-  font-size: 3rem;
-  line-height: 1;
-  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--fk-accent) 35%, transparent));
 }
 .hero-guia__title {
   font-size: var(--fk-text-xl);
@@ -871,77 +769,11 @@
 .bento__cell[data-dominio="presupuesto"]::before { background: var(--fk-dom-presupuesto); }
 .bento__cell[data-dominio="personales"]::before  { background: var(--fk-dom-personales); }
 
-/* Icono tiñe levemente al color del dominio */
-.bento__cell[data-dominio="ingresos"]    .bento__icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--fk-dom-ingresos)   40%, transparent)); }
-.bento__cell[data-dominio="gastos"]      .bento__icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--fk-dom-gastos)     40%, transparent)); }
-.bento__cell[data-dominio="compromisos"] .bento__icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--fk-dom-compromisos) 40%, transparent)); }
-.bento__cell[data-dominio="tesoreria"]   .bento__icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--fk-dom-tesoreria)   40%, transparent)); }
-.bento__cell[data-dominio="metas"]       .bento__icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--fk-dom-metas)       40%, transparent)); }
-.bento__cell[data-dominio="analisis"]    .bento__icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--fk-dom-analisis)    40%, transparent)); }
-.bento__cell[data-dominio="presupuesto"] .bento__icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--fk-dom-presupuesto) 40%, transparent)); }
-.bento__cell[data-dominio="personales"]  .bento__icon { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--fk-dom-personales)  40%, transparent)); }
-
 /* ── ACCESOS RÁPIDOS ─────────────────────────────────────
    4 atajos en cuadrícula 2x2. En desktop ocupan 4 cols (celda base).
    El grid interno no hereda min-height del bento (auto). */
 .bento__cell--accesos {
   gap: var(--fk-space-3);
-}
-
-.accesos__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--fk-space-2);
-  flex: 1;
-  align-content: start;
-  margin-top: var(--fk-space-1);
-}
-
-.acceso-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--fk-space-2);
-  padding: var(--fk-space-3) var(--fk-space-2);
-  border-radius: var(--fk-radius-lg);
-  background: var(--fk-bg-elevated);
-  text-decoration: none;
-  color: var(--fk-text-secondary);
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-medium);
-  transition:
-    background-color var(--fk-transition-fast),
-    color var(--fk-transition-fast);
-  text-align: center;
-}
-.acceso-item:hover {
-  background: var(--fk-bg-hover);
-  color: var(--fk-text-primary);
-}
-.acceso-item:focus-visible {
-  outline: 2px solid var(--fk-accent);
-  outline-offset: 2px;
-}
-
-.acceso-item__icon {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--fk-radius-md);
-  background: var(--fk-bg-surface);
-}
-/* 20px en caja de 32px: mismo ratio ~62% que las tejas de categoría,
-   para que los accesos no se vean más livianos que el resto de glifos.
-   Tamaño vía --fk-icon-size: ver nota de capas en .nav-item__icon.icon. */
-.acceso-item__icon .icon {
-  --fk-icon-size: var(--fk-icon-md);
-  color: var(--fk-text-accent);
-}
-.acceso-item__label {
-  font-size: var(--fk-text-xs);
-  line-height: 1.2;
 }
 
 /* ── CASCADA DE ENTRADA del dashboard ──────────────────────

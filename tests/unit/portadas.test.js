@@ -163,16 +163,35 @@ describe.each([['oscuro', oscuro], ['claro', claro]])('los textos del estilo nue
   });
 });
 
-// ADR 360: el fondo del tema claro. Los textos llegan a 7:1, también donde un
+// ADR 360 y 406: el fondo del tema claro. Los textos llegan a 7:1, también donde un
 // cuadro proyecta su sombra.
 describe('el fondo del tema claro', () => {
   const hoja = css('claro.css');
   const color = (id) => rgb(hoja.match(new RegExp(`--fk-${id}: (#[0-9a-f]{6})`))[1]);
-  const enSombra = velo('rgba(13, 60, 44, 0.16)', color('ini-papel'));
+  const enSombra = velo('rgba(74, 46, 13, 0.16)', color('ini-papel'));
   it.each(['text-primary', 'text-secondary', 'text-muted', 'ini-apoyo'])('--fk-%s se lee', (tinta) => {
     expect(contraste(color(tinta), enSombra)).toBeGreaterThanOrEqual(7);
   });
   it.each(['text-accent', 'success-text', 'danger-text'])('--fk-%s se lee', (tinta) => {
     expect(contraste(color(tinta), color('ini-papel'))).toBeGreaterThanOrEqual(6.5);
+  });
+});
+
+// ADR 405: "Azul y piedra", el oscuro del teléfono. Se mide sobre la tarjeta y
+// sobre la parte más clara del fondo, donde cuesta más leer.
+describe('el tema oscuro del teléfono', () => {
+  const hoja = css('oscuro.css');
+  const color = (id) => rgb(hoja.match(new RegExp(`--fk-${id}: (#[0-9a-f]{6})`))[1]);
+  const luzDelFondo = rgb('#34506f');
+  it.each(['text-primary', 'text-secondary', 'text-muted', 'ini-apoyo'])('--fk-%s se lee', (tinta) => {
+    expect(contraste(color(tinta), color('pz-neutra'))).toBeGreaterThanOrEqual(7);
+    expect(contraste(color(tinta), luzDelFondo)).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(color(tinta), color('pz-suave'))).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each(['danger-text', 'danger', 'info-text', 'parte-metas-fuerte', 'parte-tesoreria-fuerte', 'parte-movimientos-fuerte'])('--fk-%s se lee en su tarjeta', (tinta) => {
+    expect(contraste(color(tinta), color('pz-neutra'))).toBeGreaterThanOrEqual(4.5);
+  });
+  it('el botón de plata se lee', () => {
+    for (const c of puntas(hoja.match(/--fk-metal-plata: ([^;]+);/)[1])) expect(contraste(color('metal-plata-tinta'), c)).toBeGreaterThanOrEqual(4.5);
   });
 });

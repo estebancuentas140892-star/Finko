@@ -5,7 +5,7 @@
  * Aplícalo (`impuestos`) compara tus ingresos del año con el tope.
  *
  * Cifras que cambian cada año (ADR 092, dudas): nunca escritas a mano. Los
- * textos usan los marcadores `{anio}`, `{exento4x1000}` y `{topeRenta}`, que
+ * textos usan los marcadores `{anio}`, `{exento4x1000}`, `{topeRentaUVT}` y `{topeRenta}`, que
  * la vista llena con `core/constants.js` (ADN 12), y se revisan con E.2.
  *
  * Revisión pedagógica: pendiente (ADR 092, dudas), registrada en APR.2c.
@@ -24,12 +24,12 @@ export default {
         tipo: 'concepto',
         titulo: 'El 4x1000 es un impuesto a los movimientos de dinero.',
         texto: 'Por cada $1.000 que sale de tu cuenta, el banco descuenta $4 para el Estado. Se llama gravamen a los movimientos financieros.',
-        nota: 'Se cobra al retirar o transferir, no al recibir.',
+        nota: 'Se cobra al retirar o al enviarle a otra persona, no al recibir ni entre cuentas a tu nombre.',
       },
       {
         tipo: 'elegir',
         etiqueta: 'Elige una',
-        pregunta: 'Transfieres $1.000.000 desde una cuenta que no está marcada como exenta. ¿Cuánto es el 4x1000?',
+        pregunta: 'Le envías $1.000.000 a otra persona desde una cuenta que no está marcada como exenta. ¿Cuánto es el 4x1000?',
         opciones: ['$400', '$4.000', '$40.000', '$0'],
         correcta: 1,
         bien: '$4 por cada $1.000: por $1.000.000 son $4.000.',
@@ -92,7 +92,7 @@ export default {
       {
         tipo: 'concepto',
         titulo: 'Declarar renta depende de cuánto recibes, tienes y gastas en el año.',
-        texto: 'Uno de los topes es el de ingresos: si en el año recibiste 1.400 UVT o más ({topeRenta} con valores de {anio}), tienes que declarar. Hay topes parecidos para el patrimonio, las compras con tarjeta y las consignaciones.',
+        texto: 'Uno de los topes es el de ingresos: si en el año recibiste {topeRentaUVT} UVT o más ({topeRenta} con valores de {anio}), tienes que declarar. Hay topes parecidos para el patrimonio, las compras con tarjeta y las consignaciones.',
         nota: 'Declarar no siempre significa pagar: a veces solo se informa.',
       },
       {

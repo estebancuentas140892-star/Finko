@@ -38,6 +38,22 @@ for (const width of [320, 393]) {
   });
 }
 
+for (const colorScheme of ['dark', 'light']) {
+  test(`con paisaje, la franja del celular lleva el color del cielo: la primera vez e Inicio sin cuentas, ${colorScheme} (ADR 410)`, async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 800 });
+    await page.emulateMedia({ colorScheme });
+    const cielo = async () => { const [f, p] = [await franja(page), await primeraFila(page, 200)]; return Math.max(...f.map((v, i) => Math.abs(v - p[i]))); };
+    await page.goto('/');
+    await expect(page.locator('.pu--saludo')).toBeVisible();
+    await expect.poll(cielo).toBeLessThanOrEqual(24);
+    await sembrar(page, estadoBase({ perfil: { nombre: 'Laura' }, cuentas: [] }));
+    await page.goto('/#dash');
+    await page.reload();
+    await expect(page.locator('#hero-lugares .pu-sitio').first()).toBeVisible();
+    await expect.poll(cielo).toBeLessThanOrEqual(24);
+  });
+}
+
 test('la portada va lisa, con la curva de abajo y su cifra a la izquierda (ADR 321)', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 800 });
   await sembrar(page, estadoBase());

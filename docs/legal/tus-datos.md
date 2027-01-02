@@ -10,9 +10,10 @@
 
 - **Tu nombre,** o como quieras que te digamos
 - **Lo que anotas:** cuentas, gastos, deudas, ahorros y metas
+- **Números de cuenta y llaves de Bre-B,** tuyos o de a quién le pagas, solo si los escribes. Una llave puede ser una cédula, un celular o un correo
 - **Tu correo,** solo si creas una cuenta
 
-Nunca te pedimos la cédula ni las claves de tu banco.
+No necesitamos tu cédula, y nunca te pedimos las claves de tu banco.
 
 Si anotas a otra persona, como quien te debe, escribe solo lo necesario para reconocerla.
 
@@ -20,7 +21,7 @@ Si anotas a otra persona, como quien te debe, escribe solo lo necesario para rec
 
 **Sin cuenta:** solo en tu celular. Si lo pierdes o se daña, nadie puede recuperar tus datos, salvo que hayas descargado un respaldo.
 
-**Con cuenta:** también en la nube, en Brasil, con una empresa llamada Supabase. Así los ves en tus otros dispositivos.
+**Con cuenta:** también en la nube, en Brasil, con una empresa llamada Supabase. Así los ves en tus otros dispositivos. Van también los números de cuenta y las llaves que hayas escrito.
 
 Tu PIN y las fotos y documentos que guardas nunca van a esa copia.
 

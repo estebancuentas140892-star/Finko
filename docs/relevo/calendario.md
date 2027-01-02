@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Calendario
 
-> Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
+> Revisado: 2026-12-24. **Estado: por dibujar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
 > **Se pega con** `hoy-16-calendario` y `hoy-16-calendario-al-tocar` (la app de hoy con datos inventados). Es la ventana 16 del lienzo.
 > **Al pegarlo se aceptan dos propuestas:** el recordatorio nuevo pasa al +, donde hoy no está, y Avanzado ve cómo queda el dinero día a día. En la app, "Nuevo" sigue en la sección hasta programarlo.
 > **Sin resolver:** "Te queda en diciembre" acá y "Puedes gastar" en Inicio se calculan distinto (BUG-041). Es de la lógica y se decide aparte.

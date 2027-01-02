@@ -26,7 +26,12 @@ const onb = page => page.locator('#onboarding[data-open]');
 const mano = page => page.locator('#modal-mano[data-open]');
 const registrar = page => page.click('.nav-item--registrar');
 const abrirLugar = (page, id) => onb(page).locator(`[data-action="lugar-abrir"][data-lugar="${id}"]`).click();
-const seguir = page => page.locator('#form-lugares [type="submit"]').click();
+/** "Listo" guarda las teclas de Finko y deja ver el botón (ADR 408). */
+async function seguir(page) {
+  const listo = page.locator('.bandeja--flotante .kp__accion');
+  if (await listo.isVisible()) await listo.click();
+  await page.locator('#form-lugares [type="submit"]').click();
+}
 const guardado = async (page) => { const s = await leerEstado(page); return { cuentas: s.cuentas.map(c => [c.nombre, c.saldo]), gastos: s.gastos.map(g => [g.monto, s.cuentas.find(c => c.id === g.cuentaId)?.nombre ?? null]) }; };
 
 async function abrir(page, extra = {}, hash = '#dash') {
@@ -50,7 +55,7 @@ for (const nivel of NIVELES) {
     await expect(onb(page).locator('.pu-globo')).toHaveText(/Antes de anotar, Laura.*¿De dónde descuento lo que gastas\?/);
     await expect(onb(page).locator('.pu-despues')).toHaveCount(0);
     await abrirLugar(page, 'nequi');
-    await expect(page.locator('#lugar-nota')).toHaveText('Un valor aproximado sirve.');
+    await expect(page.locator('#lugar-nota')).toHaveText('Un valor aproximado sirve');
     await page.fill('#lugar-monto', '420000');
     await seguir(page);
     await expect(onb(page)).toHaveCount(0);
@@ -70,8 +75,8 @@ for (const nivel of NIVELES) {
     await accion(page, 'mensaje-compartido', { texto: 'Bancolombia: Compraste $18.500,00 en RAPPI COLOMBIA con tu T.Deb *1234, el 28/12/2026 a las 09:30.' });
     await expect(page.locator('#anotar-si')).toContainText('Falta cuánto tienes en Bancolombia.');
     await page.click('#anotar-pie [data-action="anotar-guardar"]');
-    await expect(page.locator('#lugares-titulo')).toHaveText('Bancolombia');
-    await expect(page.locator('label[for="lugar-monto"]')).toHaveText('¿Cuánto te queda ahí hoy?');
+    await expect(page.locator('#lugares-titulo')).toHaveText('¿Cuánto te queda en Bancolombia?');
+    await expect(page.locator('#lugar-nota')).toHaveText('Lo que ves hoy en tu banco');
     // Volver conserva lo leído.
     await page.click('.pu__volver');
     await expect(page.locator('#modal-anotar[data-open]')).toContainText('$18.500');
@@ -103,7 +108,7 @@ test('con cero avisa, y con varios lugares todos quedan', async ({ page }) => {
   await page.fill('#lugar-monto', '0');
   await expect(page.locator('#lugar-nota')).toContainText('Con $0 no hay de dónde descontar');
   await page.fill('#lugar-monto', '50000');
-  await expect(page.locator('#lugar-nota')).toHaveText('Un valor aproximado sirve.');
+  await expect(page.locator('#lugar-nota')).toHaveText('Un valor aproximado sirve');
   await page.locator('#lugar-monto').blur(); // con el teclado abierto no se ve
   await page.click('[data-action="lugar-agregar"]');
   await abrirLugar(page, 'nequi');
@@ -115,8 +120,8 @@ test('con cero avisa, y con varios lugares todos quedan', async ({ page }) => {
 
 test('quien borró sus cuentas: se le pregunta otra vez y lo anotado sigue igual', async ({ page }) => {
   await abrir(page, { gastos: [1, 2].map(n => ({ id: `g${n}`, categoria: 'Restaurantes', nota: 'Almuerzo', monto: 20_000, fecha: '2026-12-27', cuentaId: 'zz' })) });
-  const [titulo, bancos] = await Promise.all(['.pu__titulo', '.pu-lugares'].map(s => page.locator(`#hero-lugares ${s}`).boundingBox()));
-  expect(bancos.y).toBeGreaterThanOrEqual(titulo.y + titulo.height);
+  await expect(page.locator('#hero-lugares .pu__titulo')).toHaveText('¿Dónde tienes tu dinero?');
+  await expect(page.locator('#hero-lugares .pu-sitio')).toHaveCount(6);
   await registrar(page);
   await expect(onb(page).locator('.pu-globo')).toContainText('Hola otra vez, Laura');
   await abrirLugar(page, 'nequi');
@@ -161,5 +166,31 @@ for (const [con, extra] of [['una cuenta', { cuentas: [cuenta()] }], ['una tarje
     await abrir(page, extra);
     await registrar(page);
     await expect(mano(page)).toHaveCount(1);
+  });
+}
+
+for (const nivel of NIVELES) {
+  test(`${nivel}: Inicio pregunta dónde está el dinero, aguanta toques al azar y se va al anotar un lugar (ADR 410)`, async ({ page }) => {
+    const errores = [];
+    page.on('pageerror', e => errores.push(e.message));
+    await abrir(page, { config: { nivel } });
+    const ventana = page.locator('#hero-lugares');
+    await expect(ventana.locator('.pu-globo')).toHaveText('¡Hola, Laura!');
+    await expect(ventana.locator('.pu-sitio')).toHaveCount(6);
+    for (const [x, y] of [[30, 130], [200, 300], [196, 420], [380, 500], [196, 745]]) { await page.mouse.click(x, y); await page.mouse.click(x, y); }
+    await page.keyboard.press('Escape');
+    await page.goto('/#dash');
+    await page.reload();
+    await ventana.locator('.pu-sitio').nth(1).dblclick();
+    await expect(onb(page)).toHaveCount(1);
+    await page.goBack();
+    await page.reload();
+    await ventana.locator('[data-lugar="nequi"]').click();
+    await page.fill('#lugar-monto', '0');
+    await seguir(page);
+    await expect(onb(page)).toHaveCount(0);
+    await expect(ventana).toBeHidden();
+    expect((await guardado(page)).cuentas).toEqual([['Nequi', 0]]);
+    expect(errores).toEqual([]);
   });
 }

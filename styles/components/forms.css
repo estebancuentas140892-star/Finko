@@ -63,12 +63,6 @@
   stroke-width: 2.5;
 }
 
-/* Íconos grandes: empty states, hero guide. */
-.icon--lg {
-  --fk-icon-size: var(--fk-icon-3xl);
-  stroke-width: 1.8;
-}
-
 /* Checkmark de completado: pop con overshoot al renderizarse.
    Lo emiten las vistas al marcar pagado/completado (metas, apartados,
    personales). a11y.css lo anula bajo prefers-reduced-motion. */
@@ -212,10 +206,6 @@ form:not(.config-form) .form-group:not(:first-child) {
   gap: var(--fk-space-2);
   padding: var(--fk-space-6) var(--fk-space-4);
 }
-.form-empty__icon {
-  font-size: var(--fk-text-4xl);
-  margin: 0;
-}
 .form-empty__title {
   font-size: var(--fk-text-lg);
   font-weight: var(--fk-font-semibold);
@@ -296,9 +286,6 @@ form:not(.config-form) .form-group:not(:first-child) {
 /* Panel "Distribuir mi ingreso" (ADR 012, MC.4a). Mismo patrón de fieldset
    condicional que .distribucion-personalizada: oculto por defecto, un botón lo
    despliega. Cada destino es una fila con toggle (incluir) y monto editable. */
-.distribuir__abrir {
-  margin-top: var(--fk-space-3);
-}
 .distribuir-ingreso {
   border: 1px solid var(--fk-border-subtle);
   border-radius: var(--fk-radius-md);
@@ -373,7 +360,6 @@ form:not(.config-form) .form-group:not(:first-child) {
   font-size: var(--fk-text-sm);
   color: var(--fk-text-secondary);
 }
-.distribuir__nec-item-cat { color: var(--fk-text-muted); }
 /* Fila de Necesidades ya pagada este periodo (MC.7d, ADR 018 revisión
    2026-07-02): checkbox marcado y deshabilitado, texto atenuado, sin invitar
    a interactuar de nuevo con una obligación ya cubierta. */
@@ -523,14 +509,6 @@ form:not(.config-form) .form-group:not(:first-child) {
   color: var(--fk-text-muted);
   margin-top: var(--fk-space-1);
 }
-/* Hint que abre con un ícono del sprite (MC-DIS.9 C6): alinea el glifo con la
-   línea de texto. Va como modificador y no en la clase base porque los hints
-   de Me deben son solo texto y no deben cambiar de layout. */
-.list-item__hint--icono {
-  display: flex;
-  align-items: center;
-  gap: var(--fk-space-1);
-}
 
 .input {
   width: 100%;
@@ -652,14 +630,6 @@ form:not(.config-form) .form-group:not(:first-child) {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Input con prefijo de moneda */
-.input-money {
-  font-family: var(--fk-font-mono);
-  font-weight: var(--fk-font-medium);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum' 1;
-}
-
 /* Input gigante para captura rápida de monto (modal gasto rapido). */
 .input.input--big-amount {
   font-family: var(--fk-font-mono);
@@ -686,36 +656,6 @@ form:not(.config-form) .form-group:not(:first-child) {
   letter-spacing: 0.02em;
   vertical-align: 0.1em;
   margin-right: var(--fk-space-2);
-}
-/* T1 (DIS.5, hallazgo A1): `.badge` esta declarada dos veces. Aca es una
-   pastilla de estado sin fondo propio; en atoms.css es un contador de
-   notificacion (fondo --fk-danger, texto blanco, alto y min-width fijos de
-   20px, padding 0 4px). components.css importa atoms DESPUES de forms, asi
-   que a igual especificidad ganaba atoms: medido a 390px, el badge "19 dias"
-   de un apartado imprimia rgb(255,71,87) = --fk-danger, con el borde ambar al
-   35% como unico rastro de la intencion, en una caja de 52x20px. El selector
-   compuesto sube la especificidad a 0,2,0 y restituye la geometria de
-   pastilla; el color vuelve a distinguir "queda tiempo" de "ya es urgente",
-   que es el criterio del ADR 019. La correccion estructural (que una de las
-   dos clases cambie de nombre) es la regla R23 y pide un barrido de CSS mas
-   alla de esta seccion. */
-.badge.badge--warn,
-.badge.badge--danger {
-  min-width: 0;
-  height: auto;
-  padding: 2px var(--fk-space-2);
-  font-weight: var(--fk-font-semibold);
-  letter-spacing: 0.02em;
-}
-.badge.badge--warn {
-  background: color-mix(in srgb, var(--fk-warning) 18%, transparent);
-  color: var(--fk-warning);
-  border: 1px solid color-mix(in srgb, var(--fk-warning) 35%, transparent);
-}
-.badge.badge--danger {
-  background: color-mix(in srgb, var(--fk-danger) 18%, transparent);
-  color: var(--fk-danger);
-  border: 1px solid color-mix(in srgb, var(--fk-danger) 35%, transparent);
 }
 
 /* Input group (prefijo/sufijo) */
@@ -754,18 +694,6 @@ textarea.input {
   resize: vertical;
   line-height: var(--fk-leading-relaxed);
 }
-
-/* Helper text */
-.helper-text {
-  font-size: var(--fk-text-xs);
-  color: var(--fk-text-muted);
-}
-.helper-text--error { color: var(--fk-danger-text); }
-.helper-text--success { color: var(--fk-success-text); }
-
-/* Input states */
-.input--error   { border-color: var(--fk-danger); }
-.input--success { border-color: var(--fk-success); }
 
 
 /* ════════════════════════════════════════════════════════════
@@ -1067,60 +995,11 @@ form:not(.config-form) .form-row:not(:first-child) { margin-top: var(--fk-space-
   gap: var(--fk-space-2);
 }
 
-/* ── Empty state v2 (sin cuentas): teja grande de tesorería ── */
-.form-empty__teja {
-  width: 66px;
-  height: 66px;
-  border-radius: var(--fk-radius-xl);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: color-mix(in srgb, var(--fk-dom-tesoreria-text) 12%, transparent);
-  color: var(--fk-dom-tesoreria-text);
-  margin-bottom: var(--fk-space-2);
-}
-.form-empty__teja .icon { --fk-icon-size: var(--fk-icon-2xl); }
-
 /* ════════════════════════════════════════════════════════════
    FORMULARIOS V2 · FORM.1b (ADR 042 D4): piezas propias del form
    de deuda. Segmented Entidad/Personal, disclosure "Condiciones
    del crédito" y el toggle switch de "Recibí este dinero".
    ════════════════════════════════════════════════════════════ */
-
-/* ── Segmented Entidad/Personal (reemplaza el chooser de 2 pasos) ── */
-.tipo-segmented {
-  display: flex;
-  gap: var(--fk-space-1);
-  padding: var(--fk-space-1);
-  border-radius: var(--fk-radius-md);
-  background: var(--fk-bg-elevated);
-  border: 1px solid var(--fk-border-subtle);
-  margin-bottom: var(--fk-space-1);
-}
-.tipo-segmented__btn {
-  flex: 1;
-  min-height: 40px;
-  padding: var(--fk-space-2);
-  border-radius: var(--fk-radius-sm);
-  border: none;
-  background: transparent;
-  font-size: var(--fk-text-sm);
-  font-weight: var(--fk-font-medium);
-  font-family: inherit;
-  color: var(--fk-text-muted);
-  cursor: pointer;
-  transition: background-color var(--fk-transition-fast), color var(--fk-transition-fast);
-}
-.tipo-segmented__btn.active {
-  background: var(--fk-bg-surface);
-  color: var(--fk-text-primary);
-  font-weight: var(--fk-font-bold);
-  box-shadow: var(--fk-shadow-sm);
-}
-.tipo-segmented__btn:focus-visible {
-  outline: 2px solid var(--fk-border-focus);
-  outline-offset: 2px;
-}
 
 /* ── Disclosure genérico: sección plegable con trigger + panel ──
    Un solo consumidor hoy ("Condiciones del crédito"), pero el

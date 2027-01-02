@@ -20,7 +20,7 @@
 | Qué tiene cada pantalla y en qué archivo está cada pieza | [`MAPA.md`](MAPA.md) |
 | Dónde mirar ante un error | [`ARCHITECTURE.md`](ARCHITECTURE.md), sección 13 |
 | Cómo funciona una sección por dentro, sus riesgos y pendientes | [`contexto/`](contexto/README.md), una ficha por sección |
-| Qué está haciendo cada cuenta ahora y qué se le pidió a Claude Design | [`RELEVO.md`](RELEVO.md); los textos, en [`relevo/`](relevo/) |
+| Qué está haciendo cada cuenta ahora y qué lleva cada ventana del lienzo | [`RELEVO.md`](RELEVO.md); los textos, en [`relevo/`](relevo/) |
 | Por qué se decidió algo | [`DECISIONS/`](DECISIONS/README.md), índice de los ADR |
 | Qué cambió y cuándo | [`CHANGELOG.md`](CHANGELOG.md) (mes corriente) y [`changelog/`](changelog/README.md) (meses anteriores) |
 | Qué errores conocidos hay | [`BUGS.md`](BUGS.md) |

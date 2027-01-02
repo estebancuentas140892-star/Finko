@@ -292,12 +292,14 @@ export function totalesDelMes(eventos, gastos, prefijoMes) {
  * en el mes sale más de lo que entra.
  *
  * @param {Record<number, any[]>} eventos Mapa día → eventos ya mergeado.
+ * @param {number} [atraso] Lo que quedó sin pagar de meses anteriores y se paga
+ *   en este (ADR 402): también sale, pero no tiene día en el mes.
  * @returns {{ entra: number, sale: number, queda: number,
  *             diaPrimeraSalida: number|null, diaPrimerIngreso: number|null }}
  */
-export function flujoDelMes(eventos) {
-  const out = { entra: 0, sale: 0, queda: 0, diaPrimeraSalida: null, diaPrimerIngreso: null };
-  if (!eventos || typeof eventos !== 'object') return out;
+export function flujoDelMes(eventos, atraso = 0) {
+  const out = { entra: 0, sale: Math.max(0, Number(atraso) || 0), queda: 0, diaPrimeraSalida: null, diaPrimerIngreso: null };
+  if (!eventos || typeof eventos !== 'object') return { ...out, queda: -out.sale };
 
   for (const [diaRaw, evs] of Object.entries(eventos)) {
     if (!Array.isArray(evs)) continue;

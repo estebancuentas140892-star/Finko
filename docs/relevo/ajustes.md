@@ -1,6 +1,6 @@
 # Pedido a Claude Design: Ajustes
 
-> Revisado: 2026-12-24. **Estado: por pegar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
+> Revisado: 2026-12-24. **Estado: por dibujar, después de [las correcciones](correcciones-del-lienzo.md).** Orden en [RELEVO](../RELEVO.md), sección 3.
 > **Se pega con** `hoy-18-ajustes` y `hoy-18-ajustes-al-tocar` (la app de hoy con datos inventados). Es la ventana 18 del lienzo.
 > **Ojo:** los textos legales (autorización de datos, qué protege el candado) no se cambian al dibujar. Privacidad y términos ya están ([ADR 398](../DECISIONS/398-privacidad-y-terminos-por-preguntas.md)).
 

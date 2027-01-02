@@ -9,6 +9,8 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { NOVEDADES_POR_VERSION, ultimaVersionNovedadesConocida } from '../../modules/core/constants.js';
 import { htmlPasoNombre } from '../../modules/ui/onboarding.js';
@@ -22,7 +24,9 @@ describe('la primera pantalla (ADR 130 D1, ADR 271 D1)', () => {
     const tino = d.querySelector('.pu__tino');
     expect(tino?.dataset.pose).toBe('balcon');
     expect(tino.getAttribute('aria-hidden')).toBe('true');
-    expect(tino.querySelector('img').getAttribute('src')).toBe('assets/tino/tino-balcon.webp');
+    // El cuerpo y la mano los pone el estilo, de día o de noche: sin internet no sale una imagen rota (ADR 407).
+    expect(tino.querySelectorAll('i')).toHaveLength(2);
+    expect(tino.querySelector('img')).toBeNull();
     expect(d.querySelector('#onboarding-titulo').textContent).toBe('¿Cómo te llamas?');
   });
 });
@@ -78,5 +82,14 @@ describe('las novedades tras actualizar (ADR 130 D2 y D3)', () => {
     expect(S.config.ultimaVersionVista).toBe(ultimaVersionNovedadesConocida());
     mostrarNovedadesSiHay();
     expect(document.querySelector('.modal--novedades')).toBeNull();
+  });
+});
+
+// Una sombra que crece hacia adentro deja la luz en un cuadro de esquinas rectas (ADR 407 D6).
+describe('la mano que hunde la casilla', () => {
+  it('sus dos sombras tienen los mismos bordes: solo cambia cuánto oscurecen', () => {
+    const tokens = readFileSync(resolve('styles/tokens.css'), 'utf8');
+    const crece = (n) => tokens.match(new RegExp(`--fk-nom-falta-${n}: ([^;]+);`))[1].split(/,\s*(?=inset)/).map((s) => s.split(/\s+/)[4]);
+    expect(crece('apretada')).toEqual(crece('honda'));
   });
 });

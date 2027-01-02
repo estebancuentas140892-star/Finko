@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2026-12-28 (cinco abiertos: dos de anotar, uno del plan de deudas, uno del computador y uno de Mis cuentas).
+> Revisado: 2027-01-01 (el último: la barra de abajo en alto contraste).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-069`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-073`.
 
 ---
 
@@ -89,3 +89,33 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `.tesoreria-informativo:not(:has(...))`
 - Líneas    : 2497 y 1334
 - Secciones : Mis cuentas
+
+### BUG-071 - Una cuenta corriente de un banco fuera de la lista no se puede marcar como corriente
+- Estado    : pendiente
+- Prioridad : media
+- Problema  : en Mis cuentas, al crear una cuenta con "Otro" banco solo se puede escoger "Ahorros" u "Otro". Una corriente queda como "Otro", y Finko pregunta si es exenta del 4x1000. Si la persona dice que sí, no se lo descuenta, y una corriente sí lo paga.
+- Causa     : `TIPOS_POR_CLASE.otro` no trae "Corriente". Arreglo: agregarlo. Va con el diseño nuevo de Mis cuentas.
+- Archivo   : `modules/core/constants.js`
+- Función   : `TIPOS_POR_CLASE`
+- Líneas    : 570
+- Secciones : Mis cuentas
+
+### BUG-072 - En Gasté, lo que se debe en la tarjeta se sale de su cuadro
+- Estado    : pendiente, se va con el formulario nuevo
+- Prioridad : baja
+- Problema  : en "¿Con qué pagaste?", a 320 px, "Debes $1.450.000" no cabe en el cuadro de la tarjeta y se lee "Debes $1.450.0". A 393 px se ve completo.
+- Causa     : `small` con `nowrap` en un cuadro de media pantalla. No se corrige: la conversación del PR 281 reemplaza esta ventana, con cada cuenta a lo ancho. Al programarla, mirar una tarjeta con deuda a 320 px.
+- Archivo   : `styles/tres-preguntas.css`
+- Función   : `.preg-rejilla--cuentas small`
+- Líneas    : 84
+- Secciones : Registrar
+
+### BUG-073 - En alto contraste, la barra de abajo queda transparente
+- Estado    : pendiente, se corrige con la barra nueva
+- Prioridad : media
+- Problema  : con los colores de alto contraste del celular, los botones de la barra quedan escritos encima de lo que hay detrás y no se leen.
+- Causa     : el fondo de la barra es solo un degradado, y ese modo lo quita. Arreglo: `background: Canvas` y un borde, ya en `docs/relevo/barra-de-abajo/barra.css`.
+- Archivo   : `styles/aspecto.css`
+- Función   : `.sidebar`, en el teléfono
+- Líneas    : 436-449
+- Secciones : todas

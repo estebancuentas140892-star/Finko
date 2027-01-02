@@ -33,6 +33,7 @@
 
 import { test, expect } from '@playwright/test';
 import { sembrar, estadoBase, leerEstado } from './helpers/estado.js';
+import { legalVigente } from '../../modules/core/constants.js';
 
 test.use({ viewport: { width: 393, height: 873 } });
 
@@ -807,15 +808,17 @@ test.describe('GUI.6a (ADR 219 D8): el ingreso fijo con su papel', () => {
     await page.waitForTimeout(250);
     expect(await violaciones(page)).toEqual([]);
     await form.locator('.chip-fecha', { hasText: 'Sí, con auxilio' }).click();
-    // El monto ya va puesto (salario + auxilio de 2026): sigue a cada cuánto.
+    // El monto ya va puesto (salario + auxilio del año): sigue a cada cuánto.
+    const { smmlv, auxilioTransporte } = legalVigente();
+    const conPuntos = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
     await expect(titulo).toHaveText('¿Cada cuánto?');
-    await expect(form.locator('#ingreso-monto')).toHaveValue('2.000.000');
+    await expect(form.locator('#ingreso-monto')).toHaveValue(conPuntos(smmlv + auxilioTransporte));
     await form.locator('.chip-fecha', { hasText: 'Quincenal' }).click();
     await expect(form).toHaveAttribute('data-pregunta-actual', 'resumen');
-    await expect(form.locator('#ingreso-monto')).toHaveValue('1.000.000');
+    await expect(form.locator('#ingreso-monto')).toHaveValue(conPuntos((smmlv + auxilioTransporte) / 2));
     await form.locator('button[type="submit"]').click();
     await expect.poll(async () => (await leerEstado(page)).ingresos?.length ?? 0).toBe(1);
-    expect((await leerEstado(page)).ingresos.at(-1)).toMatchObject({ categoria: 'Salario mínimo', monto: 1_000_000, frecuencia: 'Quincenal' });
+    expect((await leerEstado(page)).ingresos.at(-1)).toMatchObject({ categoria: 'Salario mínimo', monto: (smmlv + auxilioTransporte) / 2, frecuencia: 'Quincenal' });
   });
 
   test('editar: el papel completo primero; "Actualizar" sin tocar nada guarda lo mismo', async ({ page }) => {

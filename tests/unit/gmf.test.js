@@ -2,21 +2,24 @@
  * gmf.test.js - el 4x1000 de cada cuenta (GMF.1, ADR 165): la marcada no paga
  * hasta 350 UVT al mes, un depósito de bajo monto hasta 65 UVT, una corriente
  * paga en cada retiro y los traslados entre cuentas del mismo banco no pagan.
- * Valores de 2026 (UVT $52.374). Todos los datos son inventados.
+ * Los topes salen de la UVT del año. Todos los datos son inventados.
  */
 import { describe, it, expect } from 'vitest';
 import {
-  regimenGMF, costoGMF, retirosGMFDelMes, trasladoMismoBanco, puedeSerMarcada, esBajoMonto,
+  regimenGMF, costoGMF, retirosGMFDelMes, trasladoMismoBanco, trasladoExento, puedeSerMarcada, esBajoMonto,
   textoRegimenGMF, TOPE_GMF_MARCADA, TOPE_GMF_BAJO_MONTO,
 } from '../../modules/infra/gmf.js';
 import { f } from '../../modules/infra/utils.js';
+import { UVT, legalDelAnio } from '../../modules/core/constants.js';
 
 const ahorros = (extra = {}) => ({ id: 'a', banco: 'Bancolombia', tipo: 'Ahorros', ...extra });
 
 describe('regimenGMF()', () => {
-  it('los topes son los de 2026', () => {
-    expect(TOPE_GMF_MARCADA).toBe(18_330_900);
-    expect(TOPE_GMF_BAJO_MONTO).toBe(3_404_310);
+  it('los topes son 350 y 65 UVT del año', () => {
+    expect(TOPE_GMF_MARCADA).toBe(UVT * 350);
+    expect(TOPE_GMF_BAJO_MONTO).toBe(UVT * 65);
+    expect(legalDelAnio(2026).uvt * 350).toBe(18_330_900);
+    expect(legalDelAnio(2027).uvt * 350).toBe(19_485_550);
   });
 
   it('cada cuenta según su clase, su tipo y la marca', () => {
@@ -45,8 +48,8 @@ describe('regimenGMF()', () => {
   });
 
   it('lo dice en una línea', () => {
-    expect(textoRegimenGMF(ahorros({ exenta4x1000: true }), f)).toBe('Cuenta exenta: no paga 4x1000 hasta $18.330.900 al mes');
-    expect(textoRegimenGMF({ banco: 'Daviplata', tipo: 'Daviplata' }, f)).toBe('Bajo monto: no paga 4x1000 hasta $3.404.310 al mes');
+    expect(textoRegimenGMF(ahorros({ exenta4x1000: true }), f)).toBe(`Cuenta exenta: no paga 4x1000 hasta ${f(UVT * 350)} al mes`);
+    expect(textoRegimenGMF({ banco: 'Daviplata', tipo: 'Daviplata' }, f)).toBe(`Bajo monto: no paga 4x1000 hasta ${f(UVT * 65)} al mes`);
     expect(textoRegimenGMF(ahorros({ exenta4x1000: false }), f)).toBe('Paga 4x1000 en cada retiro');
     expect(textoRegimenGMF({ banco: 'Efectivo' }, f)).toBe('');
   });
@@ -97,5 +100,26 @@ describe('retirosGMFDelMes() y trasladoMismoBanco()', () => {
     expect(trasladoMismoBanco(cuentas[0], cuentas[2])).toBe(false);
     expect(trasladoMismoBanco({ banco: 'Otro' }, { banco: 'Otro' })).toBe(false);
     expect(trasladoMismoBanco({ banco: 'Efectivo' }, { banco: 'Efectivo' })).toBe(false);
+  });
+
+  it('entre bancos distintos: paga hasta el 31 de diciembre de 2026 y no desde 2027 (ADR 403)', () => {
+    expect(trasladoExento(cuentas[0], cuentas[2], '2026-12-31')).toBe(false);
+    expect(trasladoExento(cuentas[0], cuentas[2], '2027-01-01')).toBe(true);
+    expect(trasladoExento(cuentas[0], cuentas[1], '2026-12-31')).toBe(true);
+  });
+
+  it('pasar a efectivo es un retiro: sigue pagando en 2027; sin fecha o sin destino, tampoco es exento', () => {
+    expect(trasladoExento(cuentas[0], { banco: 'Efectivo' }, '2027-01-05')).toBe(false);
+    expect(trasladoExento(cuentas[0], undefined, '2027-01-05')).toBe(false);
+    expect(trasladoExento(cuentas[0], cuentas[2], undefined)).toBe(false);
+  });
+
+  it('desde 2027 lo que pasa a su otra cuenta no gasta el tope exento; lo que retira, sí', () => {
+    const conEfectivo = [...cuentas, { id: 'e', banco: 'Efectivo' }];
+    const transferencias = [
+      { id: 't1', cuentaOrigenId: 'a', cuentaDestinoId: 'n', monto: 200_000, fecha: '2027-01-07' },
+      { id: 't2', cuentaOrigenId: 'a', cuentaDestinoId: 'e', monto: 80_000, fecha: '2027-01-08' },
+    ];
+    expect(retirosGMFDelMes('a', { transferencias, cuentas: conEfectivo }, '2027-01')).toBe(80_000);
   });
 });

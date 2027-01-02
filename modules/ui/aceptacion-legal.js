@@ -39,6 +39,20 @@ export function faltaAceptarLegal() {
   return !aceptado || aceptado.version !== VERSION_LEGAL;
 }
 
+/** Cada cosa con su color, el mismo en la frase y en el botón que la explica (ADR 398 D13). */
+const _iconoDe = (id, color) => `<span class="acepta__icono" style="color:var(--fk-parte-${color}-fuerte)">${icon(id)}</span>`;
+
+const _DOCS = {
+  terminos: ['doc', 'movimientos', 'Términos de uso'],
+  'tus-datos': ['lock', 'fondo', 'Tus datos'],
+};
+
+/** El botón que abre un documento, con su ícono. */
+export function botonDoc(id) {
+  const [icono, color, titulo] = _DOCS[id];
+  return `<button type="button" class="pu-leer-doc" data-action="abrir-legal" data-doc="${id}" aria-haspopup="dialog">${_iconoDe(icono, color)}${titulo}</button>`;
+}
+
 /**
  * Fragmento HTML compartido: los dos documentos para leer y la casilla de
  * "¿Cómo te llamas?" (ADR 398 D11). Sin `<form>` propio: cada llamador lo
@@ -46,9 +60,8 @@ export function faltaAceptarLegal() {
  * @returns {string}
  */
 export function renderBloqueAceptacion() {
-  const doc = (id, titulo) => `<button type="button" class="pu-leer-doc" data-action="abrir-legal" data-doc="${id}" aria-haspopup="dialog">${titulo}</button>`;
   return `
-    <div class="acepta__docs">${doc('terminos', 'Términos de uso')}${doc('tus-datos', 'Tus datos')}</div>
+    <div class="acepta__docs">${botonDoc('terminos')}${botonDoc('tus-datos')}</div>
     <section class="pu-casilla">
       <label class="pu-aceptar">
         <input type="checkbox" class="sr-only" name="acepto" aria-required="true" />
@@ -120,7 +133,7 @@ export function initAceptacionLegal() {
           <svg class="sello-finko" aria-hidden="true"><use href="#id-isotipo-metal"/></svg>
           <h2 id="aceptacion-legal-titulo" tabindex="-1">Lo que cambió</h2>
         </div>
-        <ul class="acepta__cambios" id="aceptacion-legal-cambio">${CAMBIOS_LEGALES.map(c => `<li>${c}</li>`).join('')}</ul>
+        <ul class="acepta__cambios" id="aceptacion-legal-cambio">${CAMBIOS_LEGALES.map(c => `<li>${_iconoDe(c.icono, c.color)}<span>${c.texto}</span></li>`).join('')}</ul>
         ${renderBloqueAceptacion()}
         <button type="submit" class="pu-boton">Aceptar y continuar</button>
       </form>`;

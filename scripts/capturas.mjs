@@ -76,7 +76,8 @@ const abrirMas = (page) => page.locator('.nav-item--registrar').click();
  * Las que ya tienen el aspecto aprobado (docs/contexto/aspecto-telefono.md).
  * Una sección pasa acá el día en que su diseño aprobado llega a la app.
  */
-const APROBADAS = [
+export const APROBADAS = [
+  { nombre: 'inicio-sin-cuentas', titulo: 'Inicio, sin cuentas', ruta: '#dash', listo: '#hero-lugares .pu-sitio', estado: () => estadoBase({ perfil: { nombre: 'Laura' }, cuentas: [] }), oscuro: true },
   { nombre: 'inicio-principiante', titulo: 'Inicio, Principiante', ruta: '#dash', listo: '#sec-dash.active', estado: conNivel('principiante'), entera: true },
   { nombre: 'inicio-intermedio', titulo: 'Inicio, Intermedio', ruta: '#dash', listo: '#sec-dash.active', entera: true, oscuro: true },
   { nombre: 'inicio-avanzado', titulo: 'Inicio, Avanzado', ruta: '#dash', listo: '#sec-dash.active', estado: conNivel('avanzado'), entera: true },
@@ -107,6 +108,15 @@ const APROBADAS = [
       await page.locator('#onboarding-nombre').fill('Laura');
       await page.locator('#onboarding .pu-casilla__marca').click();
       await page.locator('#form-onboarding [type="submit"]').click();
+    },
+    listo: '.pu--anota',
+  },
+  {
+    nombre: 'primer-uso-3', titulo: 'Primer uso: cuánto hay', ruta: '', estado: null,
+    antes: async (page) => {
+      await page.locator('#onboarding-nombre').fill('Laura');
+      await page.locator('#onboarding .pu-casilla__marca').click();
+      await page.locator('#form-onboarding [type="submit"]').click();
       await page.locator('#onboarding [data-action="lugar-abrir"][data-lugar="nequi"]').click();
       await page.locator('#lugar-monto').fill('420000');
     },
@@ -115,7 +125,7 @@ const APROBADAS = [
 ];
 
 /** Las que esperan su diseño: sirven para mostrar qué tienen, no para copiarlas. */
-const SIN_DISENO = [
+export const SIN_DISENO = [
   { nombre: 'fondo', titulo: 'Ahorro: Fondo', ruta: '#fondo', listo: '#sec-fondo.active', entera: true },
   { nombre: 'reservas', titulo: 'Ahorro: Reservas', ruta: '#apartados', listo: '#sec-apartados.active', entera: true },
   { nombre: 'metas', titulo: 'Ahorro: Metas', ruta: '#metas', listo: '#sec-metas.active', entera: true },
@@ -270,7 +280,7 @@ function escenario() {
 }
 
 /** Una sola vez: `compromiso()` va juntando los pagos y otra vuelta los repetiría. */
-const ESCENARIO = escenario();
+export const ESCENARIO = escenario();
 
 // ── SERVIDOR ─────────────────────────────────────────────────────
 

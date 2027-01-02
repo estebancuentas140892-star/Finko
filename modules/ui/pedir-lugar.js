@@ -21,7 +21,7 @@ const _yaAnotaba = () => [S.gastos, S.ingresosPuntuales].some(x => x?.length);
 export function antesDeAnotar(alListo) {
   abrirParaRegistrar({
     ...(_yaAnotaba() ? { titulo: 'Hola otra vez', dice: 'Dime dónde está tu dinero hoy.' } : { titulo: 'Antes de anotar', dice: '¿De dónde descuento lo que gastas?' }),
-    conCero: 'Con $0 no hay de dónde descontar un gasto. Un valor aproximado sirve.',
+    conCero: 'Con $0 no hay de dónde descontar',
     boton: 'Guardar y seguir', volver: _enInicio() ? 'Inicio' : 'Volver', alListo,
   });
 }

@@ -1,0 +1,162 @@
+
+.z{--h:linear-gradient(#0d1828,#121f33);--hs:inset 0 5px 8px -4px rgb(0 4 12/.8),0 -1.5px 0 rgb(165 198 228/.2);--c:linear-gradient(#0c1829,#16263c);--cs:inset 0 4px 9px -2px rgb(0 4 12/.85),inset 0 0 0 1px rgb(0 0 0/.18),0 1.5px 0 rgb(165 198 228/.2);--t:#f3f7f4;--s:#bccbd8;--r:rgb(165 198 228/.26);--v:linear-gradient(100deg,#1c5743,#35876a);--vs:inset 0 1.5px 0 rgb(255 255 255/.22),inset 0 -3px 0 rgb(0 0 0/.22),0 6px 12px -3px rgb(0 0 0/.5);--ph:#9fb1c2}
+.light-theme .z{--h:linear-gradient(#e2c8a1,#e7cfac);--hs:inset 0 5px 8px -4px rgb(92 54 18/.34),0 -1.5px 0 rgb(255 251 242/.85);--c:linear-gradient(#fbf1e0,#fffaf1);--cs:inset 0 4px 8px -2px rgb(92 54 18/.42),inset 0 0 0 1px rgb(92 54 18/.1),0 1.5px 0 rgb(255 251 242/.9);--t:#0f3d2b;--s:#35584a;--r:rgb(92 54 18/.24);--v:linear-gradient(100deg,#0f3d30,#2a6353);--vs:inset 0 1.5px 0 rgb(255 255 255/.2),inset 0 -3px 0 rgb(0 0 0/.24),0 6px 12px -3px rgb(60 36 10/.5);--ph:#4d6c5f}
+#onboarding#onboarding#onboarding .pu-cuadro.z.z.z{display:flex!important;flex-direction:column!important;gap:0!important;padding:min(24px,2.7vh) 18px 0!important;color:var(--t);font-family:inherit}
+.z *{box-sizing:border-box;margin:0}.z b{font-weight:700}.z svg{flex:none;display:block}
+.z .campo{background:var(--c);box-shadow:var(--cs);border-radius:28px;height:min(84px,10.6vh);display:grid;grid-template-columns:58px 1fr 58px;align-items:center;text-align:center;font-weight:700;font-size:min(2.35rem,9.6vw);letter-spacing:-.02em}
+.z .campo.n{grid-template-columns:1fr;font-size:min(1.95rem,8vw);color:var(--ph);font-weight:600}
+.z .campo svg.lg{width:44px;height:44px;justify-self:end}.z .campo svg.cn{width:25px;height:25px;justify-self:center;color:var(--t)}
+.z .ter{display:flex;align-items:center;gap:14px;padding:min(18px,2vh) 6px;font-size:min(1rem,4.1vw);line-height:1.3;font-weight:500;text-align:left}
+.z .ter i{width:34px;height:34px;border-radius:11px;background:var(--c);box-shadow:var(--cs);flex:none}.z .ter span{flex:1;text-wrap:balance}
+.z .ter em{font-style:normal;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap;padding:12px 4px 12px 10px;border-left:1.5px solid var(--r)}
+.z .fl::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:2.3px 2.3px 0 0;border-radius:1px;rotate:45deg;opacity:.75;flex:none}
+.z .ok{background:var(--v);box-shadow:var(--vs);color:#f1f7f3;border-radius:30px;height:min(60px,8.6vh);display:grid;place-items:center;font-weight:600;font-size:min(1.25rem,6vw)}
+.z .fr{margin:min(20px,2.4vh) -18px 0;background:var(--h);box-shadow:var(--hs);display:flex;min-height:min(84px,11vh);padding:6px 8px min(20px,2vh);font-weight:600;font-size:min(1.1875rem,5.1vw)}
+.z .fr>span{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px}
+.z .fr.dos{font-size:min(1rem,4.15vw)}.z .fr.dos>span:first-child{flex:.8}.z .fr.dos>span+span{border-left:1.5px solid var(--r)}
+.z .mas{width:22px;height:22px;background:linear-gradient(currentColor 0 0) center/100% 2.6px no-repeat,linear-gradient(currentColor 0 0) center/2.6px 100% no-repeat}
+.z .fila{display:flex;align-items:center;gap:13px;padding:0 6px min(14px,1.6vh);font-weight:600;font-size:min(1.1875rem,5vw)}.z .fila svg{width:44px;height:44px}.z .fila b{margin-left:auto;font-size:min(1.625rem,6.9vw);letter-spacing:-.015em}
+.z .ray{height:1.5px;background:linear-gradient(90deg,transparent,var(--r) 12% 88%,transparent)}
+.z .lgs{display:flex;padding:min(16px,1.8vh) 0 min(20px,2.2vh)}.z .lgs>span{flex:1;display:grid;justify-items:center;gap:6px;font-size:min(.9375rem,3.75vw);font-weight:500}.z .lgs svg{width:min(56px,7vh);height:min(56px,7vh)}
+.z svg{filter:drop-shadow(0 2px 2px rgb(0 0 0/.3))}
+.z .campo svg.cn,.z .campo svg.cn *{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sol{position:absolute;top:0;right:0;width:66.7px;height:60px;z-index:5;outline:0!important;border:0!important}
+#onboarding#onboarding .pu.pu.pu:has(.z){min-height:100dvh!important;height:100dvh!important;margin-top:-16px!important;margin-bottom:0!important}
+#onboarding#onboarding .pu-llegada.zl.zl.zl.zl{margin-top:0!important;flex:1 1 0!important;min-height:0!important;height:auto!important}
+#onboarding#onboarding .pu.pu:has(.z){display:flex!important;flex-direction:column!important;gap:0!important;padding-block:0!important}#onboarding#onboarding .pu-cuadro.z.z.z.z{flex:none!important;margin-bottom:0!important}
+#onboarding#onboarding .zl .zg.zg.ab{position:absolute!important;top:0;left:0;right:0}#onboarding#onboarding .zl .pu__volver.pu__volver{margin-top:0!important;top:0!important}
+/* saludo y pregunta */
+#onboarding#onboarding .zg.zg{display:block!important;position:relative;width:100%;margin:0!important;padding:0!important;text-align:center;z-index:2;background:none!important;box-shadow:none!important;max-width:none!important}
+.zg small{display:flex;height:59px;align-items:center;justify-content:center;margin:0 60px;font-size:min(1.375rem,5.4vw);font-weight:600;line-height:1.2;color:#0f6b4c}.zg em{display:block;font-style:normal;font-weight:500;font-size:min(1rem,4.1vw);margin-top:-8px;color:#0f3d2b}
+.zg strong{display:block;margin-top:min(8px,1vh);font-size:min(1.75rem,7.1vw);font-weight:700;line-height:1.15;letter-spacing:-.015em;color:#0f3d2b}
+body:not(.light-theme) .zg small{color:#f6cf62}body:not(.light-theme) .zg em,body:not(.light-theme) .zg strong{color:#fff}
+#onboarding#onboarding .pu-llegada.zl.zl.zl{justify-content:flex-start!important;padding-top:0!important}
+.muestra-t{position:fixed;top:0;right:0}
+
+.light-theme .z{--c:linear-gradient(#cda775,#dabb8e);--cs:inset 0 5px 9px -2px rgb(80 44 12/.6),0 1.5px 0 rgb(255 251 242/.9);--ph:#43351a}
+.z .cu{padding-bottom:min(20px,2.4vh)}
+.z .ok{margin:0 -18px;border-radius:0;height:min(68px,9.4vh);box-shadow:inset 0 2px 0 rgb(255 255 255/.24),0 -5px 12px -4px rgb(0 0 0/.35);font-size:min(1.375rem,6vw)}
+.z .fr{margin-top:0}.z .ter{padding-bottom:0}
+.z .campo span{min-width:0;overflow:hidden;white-space:nowrap}.z .campo.n{padding:0 22px}.z .campo.n.si{color:var(--t);font-weight:700}.z .campo.n span{text-overflow:ellipsis}
+.z .campo.solo{grid-template-columns:1fr;padding:0 18px}.z .campo.c2{margin-bottom:10px;height:min(64px,8.6vh);font-size:min(1.375rem,5.8vw);letter-spacing:0}.z .campo.ej{color:var(--ph)}.z .campo.c2.ej{font-weight:600}
+.z .campo.amb{--amb:1;background:linear-gradient(#f0c26b,#f6d38c);box-shadow:inset 0 5px 9px -2px rgb(110 62 0/.55),0 1.5px 0 rgb(255 251 242/.7);color:#3d2300}.z .campo.amb svg.cn{color:#3d2300}body:not(.light-theme) .z .campo.amb{background:linear-gradient(#4a3615,#5d4620);color:#ffe9bd;box-shadow:inset 0 5px 9px -2px rgb(0 0 0/.7),0 1.5px 0 rgb(255 214 140/.25)}body:not(.light-theme) .z .campo.amb svg.cn{color:#ffe9bd}
+.z .av{display:flex;align-items:center;justify-content:center;gap:9px;padding:0 6px min(12px,1.4vh);font-size:min(1.0625rem,4.4vw);line-height:1.25;font-weight:600;text-align:left}.z .av .tri{width:22px;height:22px;filter:none}.z .av.gr{align-items:flex-start;font-size:min(1rem,4.1vw);font-weight:500}.z .av.gr b{display:block;font-size:min(1.125rem,4.7vw)}.z .av.gr .tri{width:28px;height:28px}
+.z .op{display:flex;margin-top:min(8px,1vh);font-weight:600;font-size:min(1.125rem,4.7vw)}.z .op span{flex:1;display:grid;place-items:center;min-height:48px}.z .op span+span{border-left:1.5px solid var(--r)}.z .cu:has(.op){padding-bottom:min(10px,1.2vh)}
+.z .fila{padding:0 6px min(14px,1.6vh);border-bottom:1.5px solid var(--r)}.z .va .fila{padding:min(5px,.7vh) 6px;min-height:44px}.z .va .fila svg{width:36px;height:36px}.z .va .fila b{font-size:min(1.375rem,5.8vw)}.z .cu.va:not(:has(.lgs)) .fila:last-child{border:0}.z .cu.va:not(:has(.lgs)){padding-bottom:min(10px,1vh)}
+.z .tot{display:flex;align-items:baseline;justify-content:space-between;padding:0 6px min(8px,1vh);font-weight:700;font-size:min(1.125rem,4.7vw);border-bottom:2.5px solid var(--tl)}.z .tot b{font-size:min(1.75rem,7.4vw);letter-spacing:-.02em}
+.z{--tl:rgb(127 224 180/.6)}.light-theme .z{--tl:#0f6b4c}
+.z .lgs{padding:min(16px,1.8vh) 0 0}.z .lgs u{text-decoration:none}.z .lgs.n2{padding:min(12px,1.4vh) 30px 0}.z .lgs.n2>span{grid-auto-flow:column;align-items:center;justify-content:center;gap:9px}.z .lgs.n2 svg{width:40px;height:40px}
+.z .ter i{position:relative;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}.z .ter{min-height:min(74px,11vh)}
+.z .ter i .m{position:absolute;width:46px;height:52px;left:-7px;bottom:10px;background:url(/assets/tino/tino-mano.webp) center/contain no-repeat;filter:drop-shadow(0 3px 3px rgb(40 28 0/.45));transform-origin:40% 100%}.z .falta i{background:linear-gradient(#e9a63c,#f3bb5c)!important;box-shadow:inset 0 4px 7px -2px rgb(92 48 0/.55),0 1.5px 0 rgb(255 255 255/.35)!important}.z .falta.hondo i{background:linear-gradient(#c17f1d,#d9982f)!important;box-shadow:inset 0 7px 10px -1px rgb(70 34 0/.8),0 1.5px 0 rgb(255 255 255/.35)!important}.z .ter.si i{background:linear-gradient(135deg,#1c6a4f,#2f9470)!important;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.25),0 2px 4px rgb(0 0 0/.35)!important}
+/* acostado: a la izquierda la pregunta, a la derecha lo que se llena, con las franjas al pie */
+#onboarding#onboarding .pu.pu.pu.zac:has(.z){flex-direction:row!important;margin-inline:-10px!important;width:100vw!important;max-width:none!important}
+#onboarding#onboarding .zac .pu-llegada.zl.zl.zl.zl{flex:0 0 38%!important;width:38%!important;height:100dvh!important;margin:0!important;border-radius:0!important}
+#onboarding#onboarding .zac .pu-cuadro.z.z.z.z{flex:1 1 0!important;width:auto!important;max-width:none!important;height:100dvh!important;margin:0!important;border-radius:28px 0 0 28px!important;overflow:hidden!important;padding:0 24px!important}
+.zac .cu{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0!important;min-height:0}.zac .z .ok{margin:0 -24px;height:52px;font-size:1.25rem}.zac .z .fr{margin:0 -24px;min-height:52px;padding:0 8px;font-size:1.0625rem}
+.zac .z .campo{height:min(70px,20vh);font-size:min(2rem,9vh)}.zac .z .campo.n{font-size:min(1.75rem,8vh)}.zac .z .ter{padding:12px 6px 0;min-height:60px;font-size:1rem}.zac .z .fila{font-size:1.125rem}.zac .z .fila b{font-size:1.375rem}.zac .z .lgs svg{width:44px;height:44px}.zac .z .lgs{padding-top:12px}.zac .z .av{padding-bottom:8px;font-size:1rem}
+#onboarding#onboarding .zac .zg.zg{position:static!important;padding:0 14px!important}.zac .zg small{margin:0 0 0 52px;height:52px;font-size:1.0625rem;text-align:left}#onboarding .zac .pu__volver{position:absolute!important;left:0}.zac .zg strong{font-size:1.25rem;text-wrap:balance}.zac .zg em{font-size:.9375rem;margin-top:0}
+.zac .sol{position:absolute;right:0;top:0}
+
+/* la mano, mas pequena */
+.z .ter.h1 i,.z .ter.h2 i,.z .ter.h3 i{background:var(--c)!important;box-shadow:var(--cs)!important}
+.z .ter.h1 i{width:44px;height:44px;border-radius:14px;overflow:hidden}.z .ter.h1 i .m{width:33px;height:37px;left:7px;top:-3px;bottom:auto;filter:drop-shadow(0 2px 2px rgb(40 20 0/.5))}
+.z .ter.h1 i::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 5px 7px -3px rgb(110 62 0/.45)}
+
+.z .ter.h2 i .m{width:28px;height:32px;left:15px;top:-4px;bottom:auto;rotate:180deg;scale:-1 1;filter:drop-shadow(0 -1px 2px rgb(40 20 0/.35))}
+.z .ter.h3 i .m{background:none;filter:none;inset:0;width:auto;height:auto;border-radius:12px;box-shadow:0 0 0 3px rgb(214 122 20/.85),0 0 0 8px rgb(214 122 20/.22);transform-origin:50% 50%}.z .ter.h3.hondo i .m{transform:none!important;box-shadow:0 0 0 2px rgb(214 122 20/.5),0 0 0 10px rgb(214 122 20/.13)}
+
+/* afinado */
+.z .campo{column-gap:9px}
+.z .lgs.n3{padding:min(10px,1.2vh) 10px 0}.z .lgs.n3 svg{width:44px;height:44px}
+.zg strong q{quotes:none;white-space:nowrap}
+.zac .z .cu{justify-content:flex-end;padding:0 0 min(26px,7vh)!important}
+.zac .z .cu.va{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-content:end}.zac .z .va .tot{grid-column:1/3;padding-right:64px;border:0}.zac .z .va .lgs{grid-column:1/3}.zac .z .va .fila{font-size:1rem;gap:9px}.zac .z .va .fila b{font-size:1.125rem}.zac .z .va .fila svg{width:30px;height:30px}
+#onboarding#onboarding .zac .pu-llegada__marca{position:absolute!important;left:14px;top:12px;margin:0!important}
+@media (max-width:640px) and (orientation:landscape){.zac .zg em{display:none}.zac .z .fr{font-size:.9375rem}.zac .z .fr>span{white-space:nowrap}.zac .z .fr.dos>span:first-child{flex:.7}.zac .zg small{height:44px;font-size:1rem}}
+
+.zac .z .cu.va{justify-content:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px) and (orientation:landscape){.zac .z .va .fila>span{position:absolute;opacity:0}}
+
+#onboarding .primer-uso .pu.pu.pu.zbajo,.primer-uso .pu.pu.pu.zbajo.zbajo{--pu-paisaje:var(--fk-paisaje-suelo) url("/assets/paisaje/noche.webp") left 50% bottom -76px / cover no-repeat!important}
+body.light-theme:not(.kid) .primer-uso .pu.pu.pu.zbajo.zbajo{--pu-paisaje:var(--fk-paisaje-suelo) url("/assets/paisaje/dia.webp") left 50% bottom -76px / cover no-repeat!important}
+
+/* el verde del paisaje, que escogio Esteban para la accion principal */
+.z .ok.ok{background:linear-gradient(100deg,#62bd90,#8bdcb0);color:#08281d;font-weight:700;box-shadow:inset 0 2px 0 rgb(255 255 255/.35),0 -5px 12px -4px rgb(0 4 12/.45)}
+.light-theme .z .ok.ok{background:linear-gradient(100deg,#83c58a,#a9db98);color:#0c3a29;box-shadow:inset 0 2px 0 rgb(255 255 255/.35),0 -5px 12px -4px rgb(60 36 10/.35)}
+.zac .z .va .tot{white-space:nowrap;padding-bottom:2px}
+@media (max-width:640px) and (orientation:landscape){.zac .z .va .tot{font-size:1rem}.zac .z .va .tot b{font-size:1.375rem}.zac .z .cu.va{padding-bottom:12px!important}}
+
+#onboarding#onboarding .zbajo .pu-llegada.zl.zl{background-position:50% calc(100% + 76px)!important}
+
+.z .ter i{width:44px;height:44px;border-radius:14px}.z .ter{gap:13px}
+
+/* acostado: dos piezas enteras, curvas en sus cuatro puntas del centro, y una separacion pareja de arriba abajo.
+   Nada cruza la separacion: las franjas terminan en el borde del panel. */
+#onboarding#onboarding .zac .pu-llegada.zl.zl.zl.zl{border-radius:0 28px 28px 0!important;overflow:hidden!important;clip-path:inset(0 round 0 28px 28px 0)!important}
+#onboarding#onboarding .zac .pu-cuadro.z.z.z.z{margin:0 0 0 9px!important;clip-path:inset(0 round 28px 0 0 28px)!important;background:var(--fk-saludo-abajo)!important}
+#onboarding#onboarding#onboarding .zac.zac .pu-cuadro.z.z.z.z::before{content:none!important;display:none!important}
+/* el sol o la luna, en la mitad de Tino, como en "¿Donde tienes tu dinero?" */
+.zac .sol{border-radius:0 28px 0 0}.zac .zg small{margin:0 58px;text-align:center;white-space:nowrap}
+.zac .z .va .tot{padding-right:6px!important}
+@media (max-width:640px) and (orientation:landscape){#onboarding#onboarding .zac .zg.zg{padding:0 8px!important}.zac .zg small{margin:56px 0 0;height:26px}.zac .zg strong{margin-top:2px}.zac .sol{width:55.6px;height:50px}}
+.zac .z .cu{justify-content:center;padding:0!important}.zac .z .cu.va{align-content:center;padding:0!important}
+#onboarding#onboarding#onboarding .zac.zac .pu__volver.pu__volver{left:0!important;top:0!important;margin:0!important;translate:none!important}
+.zg:not(.ab) small{margin:0 48px}
+.zac .zg:not(.ab) small{margin:0 46px}@media (max-width:640px) and (orientation:landscape){.zac .zg:not(.ab) small{margin:0 44px;height:52px}}
+.zac .zg:not(.ab):has(~ .sol) small{margin:0 58px}
+/* faltan los terminos: ambar claro, de dia y de noche (Esteban, 2026-12-31). Se ve hundida: la sombra del borde cae tambien sobre la mano */
+.z .ter.h1.falta i{filter:none;background:linear-gradient(#e2a63c,#f2c05c 45%,#f8d17a)!important;box-shadow:0 2px 0 rgb(255 251 242/.95)!important}
+.z .ter.h1.falta i::after{box-shadow:inset 0 8px 9px -4px rgb(70 34 0/.85),inset 5px 0 6px -4px rgb(92 48 0/.5),inset -5px 0 6px -4px rgb(92 48 0/.5),inset 0 0 0 1px rgb(110 62 0/.2)}
+.z .ter.h1.falta.hondo i{background:linear-gradient(#cf8f28,#e4ad48)!important}
+.z .ter.h1.falta.hondo i::after{box-shadow:inset 0 12px 12px -4px rgb(60 28 0/.9),inset 6px 0 7px -4px rgb(80 40 0/.6),inset -6px 0 7px -4px rgb(80 40 0/.6),inset 0 0 0 1px rgb(92 48 0/.3)}
+body:not(.light-theme) .z .ter.h1.falta i{box-shadow:0 2px 0 rgb(165 198 228/.38)!important}
+/* el sol y la luna, solo en "¿Como te llamas?" (Esteban, 2026-12-31) */
+.sol{width:66px!important;height:59px!important;display:grid;place-items:center;border-radius:0 0 0 34px!important;background:var(--fk-volver-cielo);box-shadow:var(--fk-esquina-honda-izq)!important}
+.sol svg{width:30px;height:30px;overflow:visible;filter:drop-shadow(0 1.5px 1.5px rgb(0 0 0/.25))}
+.zac .sol{border-radius:0 28px 0 34px!important}
+@media (max-width:640px) and (orientation:landscape){.zac .sol{width:56px!important;height:50px!important}}
+/* "Tu nombre" suave y con la rayita de escribir mientras no hay nada (Esteban, 2026-12-31) */
+.light-theme .z{--ph:#54401f}
+body:not(.light-theme) .z{--ph:#8fa2b5}
+.z .campo.n:not(.si){font-weight:500;letter-spacing:-.01em}
+.z .campo.n:not(.si) span::before{content:"";display:inline-block;width:2.5px;height:1.05em;border-radius:2px;margin-right:7px;vertical-align:-.17em;background:#2f7d5b}
+body:not(.light-theme) .z .campo.n:not(.si) span::before{background:#8bdcb0}
+/* las rayitas de Tino en cobre de dia, el verde de noche mas apagado y la casilla de noche con su filo */
+html body.light-theme:not(.kid) #onboarding#onboarding#onboarding .pu.pu .pu-llegada .pu__tino.pu__tino::after{background:#cb591b!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='24' stroke-linecap='round'%3E%3Cpath d='M26 68 41 19M62 95l67-47M76 137h52'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150' stroke='%23000' stroke-width='24' stroke-linecap='round'%3E%3Cpath d='M26 68 41 19M62 95l67-47M76 137h52'/%3E%3C/svg%3E")!important}
+html body:not(.kid) #onboarding#onboarding .pu--saludo.pu--saludo:not(.zac) .pu__tino.pu__tino::after{margin-left:-9px!important;margin-top:-4px!important;scale:.9;transform-origin:0 100%}
+body:not(.light-theme) .z .ok.ok{background:linear-gradient(100deg,#48a07a,#66bb92)!important;box-shadow:inset 0 2px 0 rgb(255 255 255/.22),0 -5px 12px -4px rgb(0 4 12/.45)!important}
+body:not(.light-theme) .z .ter:not(.si):not(.falta) i{background:linear-gradient(#081220,#101d30)!important;box-shadow:inset 0 5px 8px -2px rgb(0 2 8/.95),0 2px 0 rgb(165 198 228/.5),0 0 0 1px rgb(165 198 228/.16)!important}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac,.zbajo) .pu-llegada.zl.zl.zl.zl{background-size:max(112vw,51vh) auto!important;background-position:5% 100%!important}
+/* la separacion es solo el espacio y las dos curvas: sin linea, filo, sombra ni resplandor (Esteban, 2026-12-31) */
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu:not(.zac) .pu-llegada.zl.zl.zl.zl{box-shadow:none!important;border-radius:0 0 28px 28px!important}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu:not(.zac) .pu-llegada.zl.zl.zl.zl::after{box-shadow:none!important}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu:not(.zac) .pu-cuadro.z.z.z.z::before{border-radius:28px 28px 0 0!important;box-shadow:0 0 0 48px var(--fk-saludo-hueco)!important}
+/* las franjas de abajo, con su texto en la mitad */
+.z .fr{padding-bottom:max(6px,env(safe-area-inset-bottom))!important}
+/* acostado, el hueco entre las dos mitades es del mismo color */
+html body.light-theme:not(.kid){--fk-saludo-hueco:#8cc08f!important}
+html body:not(.light-theme):not(.kid){--fk-saludo-hueco:#1f6b6e!important}
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.zac.zac .pu-llegada.zl.zl.zl.zl,html body:not(.kid) #onboarding#onboarding#onboarding .pu.zac.zac .pu-llegada.zl.zl.zl.zl::after{box-shadow:none!important}
+/* Tino llega justo al borde del paisaje: que no se asome una raya de pasto debajo */
+html body:not(.kid) #onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-llegada .pu__tino.pu__tino{transform:translateY(1.5px)!important}
+/* "¿Como te llamas?", parado: sin separacion. El paisaje sigue detras de las curvas de la casilla (Esteban, 2026-12-31) */
+html body:not(.kid) #onboarding#onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-llegada.zl.zl.zl.zl{border-radius:0!important}
+html body:not(.kid) #onboarding#onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-cuadro.z.z.z.z::before{top:-2.5px!important;box-shadow:0 0 0 40px #a5d998!important}
+html body:not(.light-theme):not(.kid) #onboarding#onboarding#onboarding#onboarding .pu.pu--saludo:not(.zac) .pu-cuadro.z.z.z.z::before{box-shadow:0 0 0 40px #142f21!important}
+/* YA NO VA (Esteban, 2026-12-31). Era la caneca, hundida en la esquina de la casilla como Volver */
+.z .campo .cq{--c1:#0f3829;--c2:#2a7257;--c3:#0f3829;align-self:stretch;justify-self:end;width:64px;height:100%;display:grid;place-items:center;border-radius:0 28px 28px 34px;background:linear-gradient(#bb8d54,#cca470);box-shadow:inset 0 5px 8px -1px rgb(92 52 8/.5),inset 6px -4px 9px -5px rgb(92 52 8/.42),inset -1px -1.5px 0 rgb(255 240 214/.35)}.z .campo:has(.cq){grid-template-columns:58px 1fr 64px;overflow:hidden}
+.z .campo.c2 .cq{border-radius:0 28px 28px 28px}.z .campo .cq svg{width:34px;height:34px;fill:url(#cqg);filter:drop-shadow(0 1px 0 rgb(255 240 214/.5))}.z .campo.c2 .cq svg{width:30px;height:30px}
+body:not(.light-theme) .z .campo .cq{--c1:#b9c4ce;--c2:#fff;--c3:#aab6c2;background:linear-gradient(#060b15,#0c1625);box-shadow:inset 0 5px 8px -1px rgb(0 0 0/.75),inset 6px -4px 9px -5px rgb(0 0 0/.7),inset -1px -1.5px 0 rgb(150 180 215/.2)}body:not(.light-theme) .z .campo .cq svg{filter:drop-shadow(0 1.5px 1px rgb(0 0 0/.6))}
+.z .campo.amb .cq{--c1:#4a2b00;--c2:#7c4d0c;--c3:#4a2b00;background:linear-gradient(#d59f3f,#e6b867)}body:not(.light-theme) .z .campo.amb .cq{--c1:#ecc987;--c2:#fff0cf;--c3:#e3bd78;background:linear-gradient(#2c1e08,#413014)}
+/* acostado, "Leer" se cambia por los tres documentos en un renglon (Esteban, 2026-12-31) */
+.zac .z.p1 .cu{justify-content:space-evenly!important}
+.zac .z.p1 .ter{padding:0 4px!important;min-height:44px}
+.zac .z .docs{display:grid;grid-template-columns:repeat(3,1fr);font-size:.9375rem;font-weight:600;line-height:1.25;color:#1c5b41;text-align:center}
+body:not(.light-theme) .zac .z .docs{color:#9fdcbd}
+.zac .z .docs span{min-height:48px;display:grid;place-items:center;white-space:nowrap}.zac .z .docs span+span{border-left:1.5px solid var(--r)}
+@media (min-width:641px){.zac .z.p1 .ter{justify-content:center}.zac .z.p1 .ter>span{flex:0 1 auto;font-size:.9375rem;text-wrap:balance}}
+@media (max-width:640px) and (orientation:landscape){.zac .z.p1 .campo.n{height:56px}.zac .z .docs{font-size:.875rem}}
+/* acostado, con la letra muy grande: nada se parte ni toca la esquina del sol */
+.zac .z .ter>span{font-size:min(1rem,2.9vw)}.zac .z .docs{font-size:min(.9375rem,2.6vw)}
+.zac .zg.zg strong{font-size:min(1.25rem,3.2vw)}.zac .zg.zg em{font-size:min(.9375rem,2.1vw)}.zac .zg.zg:has(~ .sol) small{font-size:min(1.0625rem,2.3vw,2.4vw)}
+.zac .z .fr{font-size:min(1.0625rem,2.65vw)}.zac .z .fr.dos>span{white-space:nowrap}.zac .z .ok{font-size:min(1.25rem,3.4vw)}.zac .z .av{font-size:min(1rem,2.9vw)}

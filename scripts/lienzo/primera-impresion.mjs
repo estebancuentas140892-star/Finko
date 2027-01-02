@@ -125,12 +125,14 @@ async function politicaNueva(p) {
   await p.locator('#aceptacion-legal[data-open]').waitFor();
 }
 
-/** Lo escrito en Nequi, y un toque en la caneca. */
+/** Nequi ya anotado: borra su valor y toca Volver. */
 async function quitarSinQuerer(p) {
   await enNequi(p, '1850000');
-  await guardarTeclado(p);
-  await p.waitForTimeout(200);
-  await accion(p, 'lugar-quitar');
+  await accion(p, 'onboarding-volver');
+  await p.waitForTimeout(500);
+  await p.locator('#onboarding .pu-listo').click();
+  await p.locator('#lugar-monto').fill('');
+  await accion(p, 'onboarding-volver');
   await p.waitForTimeout(600);
 }
 async function escribirCodigo(p, codigo) {
@@ -296,39 +298,38 @@ export default {
     {
       id: 'dinero', titulo: '4. Dónde está tu dinero',
       pasos: [
-        { id: 'lugares', titulo: '¿Dónde tienes tu dinero?', dice: 'Tino pide el lugar. En un celular corto, la pregunta va sobre los bancos. “Lo hago después” lo deja seguir sin contestar.', antes: (p) => lugares(p), toca: { '[data-lugar="nequi"]': 'nequi', '[data-action="lugar-otros"]': 'otros', '[data-action="onboarding-despues"]': 'inicio-despues', '[data-action="onboarding-volver"]': 'acepta' } },
-        { id: 'nequi', titulo: 'Tocó Nequi', dice: 'Queda solo ese lugar y se abre el teclado de Finko. La caneca de la esquina lo quita y devuelve a los lugares.', antes: (p) => enNequi(p), foco: true, toca: { '[data-action="lugar-quitar"]': 'lugares', '[type="submit"]': 'sin-valor', '.pu-dato': 'valor', '[data-action="onboarding-volver"]': 'lugares' } },
-        { id: 'valor', titulo: 'Escribió cuánto hay', dice: 'Los puntos se ponen solos. “Listo” baja el teclado.', antes: (p) => enNequi(p, '420000'), foco: true, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'lugares', titulo: 'Anota dónde está tu dinero', dice: 'Tino pide el lugar. En un celular bajito, la frase va sobre los bancos. “Lo hago después” lo deja seguir sin contestar.', antes: (p) => lugares(p), toca: { '[data-lugar="nequi"]': 'nequi', '[data-action="lugar-otros"]': 'otros', '[data-action="onboarding-despues"]': 'inicio-despues', '[data-action="onboarding-volver"]': 'acepta' } },
+        { id: 'nequi', titulo: 'Tocó Nequi', dice: 'Queda solo ese lugar y se abre el teclado de Finko. Volver devuelve a los lugares.', antes: (p) => enNequi(p), foco: true, toca: { '[type="submit"]': 'sin-valor', '.pu-dato': 'valor', '[data-action="onboarding-volver"]': 'lugares' } },
+        { id: 'valor', titulo: 'Escribió cuánto hay', dice: 'Los puntos se ponen solos. “Listo” baja el teclado.', antes: (p) => enNequi(p, '420000'), foco: true, toca: { '[type="submit"]': 'inicio' } },
         { id: 'borrar', titulo: 'Tocó “Borrar” en el teclado', dice: 'Quita el último número. Dejarlo apretado borra todo.', antes: async (p) => { await enNequi(p, '420000'); await tecla(p, 'borrar'); }, foco: true },
         { id: 'volver-lugares', titulo: 'Tocó Volver con el valor escrito', dice: 'Vuelve a los lugares y Nequi conserva su valor. Si no había escrito, no queda.', antes: async (p) => { await enNequi(p, '420000'); await accion(p, 'onboarding-volver'); } },
-        { id: 'quito', titulo: 'Tocó la caneca sin querer', dice: 'Finko dice qué quitó, y “Deshacer” lo devuelve con su valor.', antes: quitarSinQuerer, toca: { '[data-lugar="nequi"]': 'nequi' } },
+        { id: 'quito', titulo: 'Borró el valor y tocó Volver', dice: 'Finko dice qué quitó, y “Deshacer” lo devuelve con su valor.', antes: quitarSinQuerer, toca: { '[data-lugar="nequi"]': 'nequi' } },
         { id: 'deshizo', titulo: 'Tocó “Deshacer”', dice: 'Nequi vuelve con sus $1.850.000.', antes: async (p) => { await quitarSinQuerer(p); await p.getByRole('button', { name: 'Deshacer' }).click(); await p.waitForTimeout(500); } },
-        { id: 'cuenta', titulo: 'Hizo una cuenta', dice: 'El resultado sale en grande y la operación, debajo. “Listo” deja solo el resultado.', antes: async (p) => { await enNequi(p); await p.waitForTimeout(450); for (const t of ['1', '2', '0', '000', '÷', '3']) await tecla(p, t); }, foco: true, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
-        { id: 'listo', titulo: 'Bajó el teclado', dice: 'Ahora puede ver su dinero o agregar otro.', antes: async (p) => { await enNequi(p, '420000'); await guardarTeclado(p); }, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-agregar"]': 'tres', '.pu-dato': 'valor', '[data-action="lugar-quitar"]': 'lugares' } },
-        { id: 'agrego', titulo: 'Tocó “Agregar otro lugar”', dice: 'Nequi queda arriba con su valor. Debajo, los que faltan.', antes: (p) => varios(p, 1) },
+        { id: 'cuenta', titulo: 'Hizo una cuenta', dice: 'El resultado sale en grande y la operación, debajo. “Listo” deja solo el resultado.', antes: async (p) => { await enNequi(p); await p.waitForTimeout(450); for (const t of ['1', '2', '0', '000', '÷', '3']) await tecla(p, t); }, foco: true, toca: { '[type="submit"]': 'inicio' } },
+        { id: 'listo', titulo: 'Bajó el teclado', dice: 'Ahora puede continuar o agregar otro lugar.', antes: async (p) => { await enNequi(p, '420000'); await guardarTeclado(p); }, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-agregar"]': 'tres', '.pu-dato': 'valor' } },
+        { id: 'agrego', titulo: 'Tocó “Otro lugar”', dice: 'Nequi queda arriba con su valor. Debajo, los que faltan.', antes: (p) => varios(p, 1) },
         { id: 'efectivo', titulo: 'Tocó Efectivo', dice: 'Pregunta lo mismo. Bancolombia, Davivienda y Daviplata también: solo cambia el logo.', antes: async (p) => { await lugares(p); await banco(p, 'efectivo'); }, foco: true },
         { id: 'tres', titulo: 'Con tres lugares', dice: 'Arriba, cuánto tiene en total; debajo, cada lugar. Tocar uno lo abre para corregirlo.', antes: (p) => varios(p, 3), toca: { '[type="submit"]': 'inicio-tres', '[data-action="lugar-otros"]': 'otros' } },
         { id: 'corrige', titulo: 'Tocó un lugar que ya puso', dice: 'Se abre con su valor para corregirlo.', antes: async (p) => { await varios(p, 3); await banco(p, 'bancolombia'); }, foco: true },
         { id: 'otros', titulo: 'Tocó “Otro lugar”', dice: 'Salen los demás bancos y billeteras. “Cerrar” vuelve sin escoger.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); }, toca: { '[data-lugar="otro-nuevo"]': 'otro-nuevo', '[data-action="lugar-otros-cerrar"]': 'lugares' } },
         { id: 'otros-nu', titulo: 'Escogió Nu', dice: 'La lista se cierra y pregunta cuánto hay.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); await p.waitForTimeout(410); await banco(p, 'nu'); }, foco: true },
         { id: 'otros-cierra', titulo: 'Cerró la lista', dice: 'Vuelve a los lugares. También tocando afuera o con el atrás del celular.', antes: async (p) => { await lugares(p); await accion(p, 'lugar-otros'); await p.waitForTimeout(410); await p.locator('#onboarding .pu-otros .pu-despues').click(); await p.waitForTimeout(400); } },
-        { id: 'otro-nuevo', titulo: 'Un lugar con su propio nombre', dice: 'Escribe cómo lo llama y cuánto hay. El ejemplo cambia cada vez.', antes: async (p) => { await otroConNombre(p); await p.locator('#lugar-nombre').fill('Cooperativa'); await valor(p, '250000'); await guardarTeclado(p); }, toca: { '[type="submit"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'otro-nuevo', titulo: 'Un lugar con su propio nombre', dice: 'Escribe cómo lo llama y cuánto hay. El ejemplo cambia cada vez.', antes: async (p) => { await otroConNombre(p); await p.locator('#lugar-nombre').fill('Cooperativa'); await valor(p, '250000'); await guardarTeclado(p); }, toca: { '[type="submit"]': 'inicio' } },
         { id: 'volver-nombre', titulo: 'Volvió al nombre', dice: 'Todo sigue como lo dejó: el nombre y lo aceptado. Ya no pregunta si es para un niño.', antes: async (p) => { await lugares(p); await accion(p, 'onboarding-volver'); } },
       ],
     },
     {
       id: 'dinero-error', titulo: '5. Si se equivoca con el dinero',
       pasos: [
-        { id: 'sin-valor', titulo: 'No escribió cuánto', dice: 'Lo pide y explica qué hacer si no tiene nada.', antes: async (p) => { await enNequi(p); await verMiDinero(p); }, foco: true, toca: { '.pu-dato': 'valor', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'sin-valor', titulo: 'No escribió cuánto', dice: '“Listo” lo deja en cero: no tener nada es normal.', antes: async (p) => { await enNequi(p); await verMiDinero(p); }, foco: true, toca: { '.pu-dato': 'valor' } },
         { id: 'cero', titulo: 'Tiene cero', dice: 'Es una respuesta válida: “Está bien empezar en cero”.', antes: (p) => enNequi(p, '0'), foco: true, toca: { '[type="submit"]': 'inicio-cero' } },
         { id: 'otro-sin-nombre', titulo: 'Un lugar sin nombre', dice: 'Pide el nombre ahí mismo, y el valor después.', antes: async (p) => { await otroConNombre(p); await p.locator('#lugar-nombre').blur(); await verMiDinero(p); await p.locator('#lugar-nombre').blur(); } },
-        { id: 'corrigio', titulo: 'Escribió lo que faltaba', dice: 'El aviso se va solo.', antes: async (p) => { await enNequi(p); await verMiDinero(p); await valor(p, '420000'); }, foco: true },
-        { id: 'poco', titulo: 'Escribió 50', dice: 'Casi siempre son 50 mil. Pregunta, y cualquiera de las dos respuestas sigue a Inicio. “Agregar otro lugar” pregunta lo mismo.', antes: async (p) => { await enNequi(p, '50'); await guardarTeclado(p); await verMiDinero(p); }, toca: { '[data-action="lugar-son-mil"]': 'inicio', '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'poco', titulo: 'Escribió 50', dice: 'Casi siempre son 50 mil. Pregunta, y cualquiera de las dos respuestas sigue a Inicio. “Otro lugar” pregunta lo mismo.', antes: async (p) => { await enNequi(p, '50'); await guardarTeclado(p); await verMiDinero(p); }, toca: { '[data-action="lugar-son-mil"]': 'inicio' } },
         { id: 'son-mil', titulo: 'Tocó “Son $50.000”', dice: 'Pone $50.000 y sigue a Inicio.', antes: async (p) => { await pregunta(p, '50'); await accion(p, 'lugar-son-mil'); await p.locator('#panel-primeros-pasos').waitFor(); } },
         { id: 'son-50', titulo: 'Tocó “Son $50”', dice: 'Le cree y sigue a Inicio con $50.', antes: async (p) => { await pregunta(p, '50'); await accion(p, 'lugar-seguro'); await p.locator('#panel-primeros-pasos').waitFor(); } },
         { id: 'cincuenta', titulo: 'Escribió “50 mil”', dice: 'Lo entiende: al salir quedan $50.000. También “2 millones”.', antes: async (p) => { await enNequi(p); await p.locator('#lugar-monto').pressSequentially('50 mil'); await guardarTeclado(p); } },
         { id: 'pegado', titulo: 'Pegó “$ 50.000,00”', dice: 'Lo entiende: al salir quedan $50.000.', antes: async (p) => { await enNequi(p); await valor(p, '$ 50.000,00'); }, foco: true },
-        { id: 'enorme', titulo: 'Un número enorme', dice: 'Se ve completo, hasta $999.999.999.999, y pide revisarlo. “Sí, es ese” lo recibe.', antes: async (p) => { await enNequi(p); await valor(p, '9999999999999999'); await guardarTeclado(p); await verMiDinero(p); }, toca: { '[data-action="lugar-quitar"]': 'lugares' } },
+        { id: 'enorme', titulo: 'Un número enorme', dice: 'Se ve completo, hasta $999.999.999.999, y pide revisarlo. “Sí, es ese” lo recibe.', antes: async (p) => { await enNequi(p); await valor(p, '9999999999999999'); await guardarTeclado(p); await verMiDinero(p); } },
         { id: 'corregir', titulo: 'Tocó “Corregir”', dice: 'Vuelve al valor, ya marcado para escribir encima.', antes: corregirEnorme, foco: true },
         { id: 'cinco', titulo: 'Con cinco lugares', dice: 'El total es el primer renglón. “Otro lugar” y “Ver mi dinero” quedan siempre completos, abajo.', ancho: 360, alto: 640, antes: (p) => varios(p, 5) },
         { id: 'lleno', titulo: 'El celular no tiene espacio', dice: 'Dice que no se guardó y por qué. Lo escrito sigue ahí para intentar otra vez.', antes: async (p) => { await enNequi(p, '420000'); await llenarCelular(p); await verMiDinero(p); await p.locator('.pu-fallo').waitFor(); } },
@@ -399,12 +400,6 @@ export default {
       hoy: { ancho: 320, alto: 568, letra: 130, foco: true, antes: (p) => enNequi(p, '420000') },
       porque: 'Pasa en 320 de ancho, con la letra al 130 % y el teclado abierto. Propuesta: con el teclado abierto, los tres renglones van más bajitos y Volver se ve completo.',
       estilo: '#form-lugares { zoom: 0.76; }', antes: (p) => enNequi(p, '420000'),
-    },
-    {
-      titulo: 'Letra grande en un celular pequeño: no se ve “Lo hago después”', estado: 'propuesta', ancho: 320, alto: 568, letra: 130,
-      hoy: { ancho: 320, alto: 568, letra: 130, antes: (p) => lugares(p) },
-      porque: 'Pasa en 320 de ancho, con la letra al 130 %: hay que deslizar para verlo. Propuesta: los cuadros más bajitos, para que quepa todo.',
-      estilo: '#onboarding .pu-lugares > .pu-lugar:nth-child(n):nth-child(n):nth-child(n) { aspect-ratio: auto !important; min-height: 0 !important; height: 104px !important; }', antes: (p) => lugares(p),
     },
     {
       titulo: 'Políticas nuevas: si no marca la casilla, el botón parece dañado', estado: 'propuesta',

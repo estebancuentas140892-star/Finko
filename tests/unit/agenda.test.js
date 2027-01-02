@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from 'vitest';
 import { eventosDelMes, eventosIngresosDelMes, eventosMetasDelMes, totalEventosDelMes, totalDia, eventosDeHoy, eventosEnProximos, tiposPresentesEnMes, totalesDelMes, pendientesDePagoDelMes, debitosAutomaticosVencidos, debitosAutomaticosProximos, resolverDebitosContraCuentas, estadosDebitosAutomaticos, pendientesDeCreditoDelMes, creditosAutomaticosVencidos } from '../../modules/dominio/agenda/logic.js';
 import { renderFormAutomaticos, renderAgenda, mostrarDia, abrirDia, soltarDia, navegarMes, resetearVistaAlMesActual, marcarEntradaSeccion, resumenMesVisible, diaSeleccionado } from '../../modules/dominio/agenda/view.js';
 import { fraseLoProximo } from '../../modules/dominio/agenda/listas.js';
@@ -6,6 +6,9 @@ import { S } from '../../modules/core/state.js';
 // Solo para el espejo de BUG-032: los tests sí cruzan dominios, el código no (ADN 10).
 import { cobrosQueAcreditaLaDistribucion } from '../../modules/dominio/tesoreria/logic.js';
 import { CATEGORIA_AGENDA_ICONO } from '../../modules/core/constants.js';
+
+// Las pruebas con fechas de 2026 dejan el reloj en ese año.
+const en2026 = () => { vi.setSystemTime(new Date(2026, 11, 20, 12)); onTestFinished(() => { vi.useRealTimers(); }); };
 
 // ── FIXTURES ─────────────────────────────────────────────────────
 
@@ -2540,6 +2543,7 @@ describe('renderFormAutomaticos (PA.1a)', () => {
   });
 
   it('pinta una fila marcada por débito, con su fecha real y su cuenta', () => {
+    en2026();
     document.body.innerHTML = renderFormAutomaticos([item()]);
     const check = document.querySelector('.lote-row__check');
     expect(check.checked).toBe(true);
@@ -2588,6 +2592,7 @@ describe('renderFormAutomaticos - créditos (PA.1b)', () => {
   });
 
   it('pinta una fila de crédito con signo + y su fecha de llegada', () => {
+    en2026();
     document.body.innerHTML = renderFormAutomaticos([credito()]);
     expect(document.querySelector('.lote-row__amount').textContent).toBe('+$3.000.000');
     expect(document.querySelector('.lote-row__sub').textContent).toBe('Debía llegar el 5 de ago · Ahorros');
@@ -3072,12 +3077,14 @@ describe('fraseLoProximo() (ADR 134 D2)', () => {
   });
 
   it('nombra el pago sin pagar más cercano desde hoy y el ingreso que sigue', () => {
+    en2026();
     const eventos = { 5: [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', monto: 1_000, dia: 5 }], 14: [{ id: 'f3', tipo: 'fijo', descripcion: 'Colegio', monto: 1_000, dia: 14 }] };
     expect(fraseLoProximo({ eventos, year: 2026, month: 10, hoyISO: '2026-11-13' }))
       .toBe('Lo próximo: <strong>Colegio, mañana</strong>. Tu siguiente ingreso llega el 1 de dic.');
   });
 
   it('sin pagos por delante dice solo el ingreso', () => {
+    en2026();
     expect(fraseLoProximo({ eventos: {}, year: 2026, month: 10, hoyISO: '2026-11-13' }))
       .toBe('Tu siguiente ingreso llega el 1 de dic.');
   });

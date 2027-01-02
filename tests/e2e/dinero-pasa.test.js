@@ -30,13 +30,14 @@ async function mover(page, opcion, monto = '200.000') {
 }
 
 for (const nivel of ['principiante', 'intermedio', 'avanzado']) {
-  test(`${nivel}: transferir cruza de un banco al otro, y se deshace`, async ({ page }) => {
+  test(`${nivel}: transferir cruza de un banco al otro, sin 4x1000 desde 2027, y se deshace`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-01-05T12:00:00-05:00')); // ADR 403
     await sembrar(page, estadoBase({ config: { nivel }, cuentas: [BANCO, NEQUI] }));
     const aviso = await mover(page, 'A otra cuenta tuya');
     await expect(aviso.locator('.fk-toast__titulo')).toHaveText('Pasaste $200.000 a Nequi');
     await expect(aviso.locator('.escena--cruza')).toBeVisible();
-    await expect(aviso.locator('.fk-toast__detalle')).toHaveText('Pagaste $800 de 4x1000');
-    await expect(aviso.locator('.fk-toast__cifra b')).toHaveText(['$799.200', '$500.000']);
+    await expect(aviso.locator('.fk-toast__detalle')).toHaveCount(0);
+    await expect(aviso.locator('.fk-toast__cifra b')).toHaveText(['$800.000', '$500.000']);
     await aviso.getByRole('button', { name: 'Deshacer' }).click();
     await expect.poll(async () => { const s = await leerEstado(page); return [...s.cuentas.map(c => c.saldo), s.transferencias.length]; }).toEqual([1_000_000, 300_000, 0]);
   });

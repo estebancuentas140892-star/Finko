@@ -20,13 +20,14 @@ export const VERSION_LEGAL = '0.3';
 
 /**
  * LEG.3: qué cambió desde la versión anterior, para la ventana "Lo que cambió"
- * (ADR 398 D11). Una idea por línea. Se reescribe en cada subida de `VERSION_LEGAL`.
+ * (ADR 398 D11). Una idea por línea, con el ícono y el
+ * color de lo que nombra. Se reescribe en cada subida de `VERSION_LEGAL`.
  */
 export const CAMBIOS_LEGALES = [
-  'Los términos ahora son cortos, por preguntas',
-  'Si creas una cuenta, queda una copia en la nube',
-  'La foto de un recibo se lee fuera de tu celular',
-  '"Hablar" usa el servicio de voz de tu navegador',
+  { icono: 'doc', color: 'movimientos', texto: 'Los términos ahora son cortos, por preguntas' },
+  { icono: 'cloud', color: 'tesoreria', texto: 'Si creas una cuenta, queda una copia en la nube' },
+  { icono: 'camara', color: 'metas', texto: 'La foto de un recibo se lee fuera de tu celular' },
+  { icono: 'micro', color: 'inversion', texto: '"Hablar" usa el servicio de voz de tu navegador' },
 ];
 
 /**

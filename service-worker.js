@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1192';
+const CACHE_NAME = 'finko-v1203';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -87,7 +87,12 @@ const CORE_ASSETS = [
   './styles/dinero-pasa.css',
   './styles/botones-y-ventanas.css',
   './styles/claro.css',
+  './styles/oscuro.css',
   './styles/saludo.css',
+  './styles/nombre.css',
+  './styles/valor.css',
+  './styles/anota.css',
+  './styles/carriel.css',
   './styles/fijos.css',
   './styles/deudas.css',
   './styles/limites.css',
@@ -167,6 +172,7 @@ const CORE_ASSETS = [
   './modules/infra/notificaciones.js',
   './modules/infra/sw-register.js',
   './modules/infra/llegada.js',
+  './modules/infra/logo-suelto.js',
   './modules/infra/actualizacion.js',
   './modules/infra/form-errors.js',
   './modules/infra/gmf.js',
@@ -421,9 +427,10 @@ const CORE_ASSETS = [
   './modules/dominio/config/nube-view.js',
 
   // Centro Legal (LEG.1) - textos fuente, docs/legal/ es la fuente de verdad.
-  './docs/legal/terminos.md',
   './docs/legal/tus-datos.md',
+  './docs/legal/terminos.md',
   './docs/legal/marcas-y-licencias.md',
+  './docs/legal/historial-de-cambios.md',
   './modules/dominio/import/logic.js',
   './modules/dominio/import/view.js',
   './modules/dominio/import/index.js',
@@ -486,6 +493,8 @@ const OPTIONAL_ASSETS = [
   // se precachean para que el vacío de una sección se vea sin red.
   './assets/paisaje/dia.webp',
   './assets/paisaje/noche.webp',
+  './assets/paisaje/sin-astro-dia.webp',
+  './assets/paisaje/sin-astro-noche.webp',
   './assets/tino/tino.webp',
   './assets/tino/tino-saluda.webp',
   './assets/tino/tino-explica.webp',
@@ -524,10 +533,20 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-bus.webp',
   './assets/tino/tino-gaste.webp',
   './assets/tino/tino-gaste-f.webp',
-  './assets/tino/tino-balcon.webp',
-  './assets/tino/tino-balcon-f.webp',
-  './assets/tino/tino-escribe.webp',
-  './assets/tino/tino-escribe-f.webp',
+  './assets/tino/tino-balcon-dia.webp',
+  './assets/tino/tino-balcon-f-dia.webp',
+  './assets/tino/tino-balcon-noche.webp',
+  './assets/tino/tino-balcon-f-noche.webp',
+  './assets/tino/tino-escribe-dia.webp',
+  './assets/tino/tino-escribe-f-dia.webp',
+  './assets/tino/tino-escribe-noche.webp',
+  './assets/tino/tino-escribe-f-noche.webp',
+  './assets/tino/tino-libreta-dia.webp',
+  './assets/tino/tino-libreta-noche.webp',
+  './assets/tino/tino-donde-dia.webp',
+  './assets/tino/tino-donde-noche.webp',
+  './assets/tino/tino-donde-f-dia.webp',
+  './assets/tino/tino-donde-f-noche.webp',
   './assets/tino/tino-retire.webp',
   './assets/tino/tino-retire-f.webp',
   './assets/tino/tino-ataja.webp',

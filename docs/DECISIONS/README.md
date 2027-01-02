@@ -392,4 +392,13 @@ Un ADR explica **por qué** se decidió algo y qué alternativas se descartaron.
 | 395 | [Los colores de Finko no se confunden](395-los-colores-no-se-confunden.md) | En curso: falta el visto (ajusta el 272; completa el 365) |
 | 398 | [Privacidad y términos, por preguntas](398-privacidad-y-terminos-por-preguntas.md) | Aceptada; falta en la app (reduce a tres los documentos de LEG.1) |
 | 400 | [Cómo se distribuye el texto](400-como-se-distribuye-el-texto.md) | Aceptada, falta en la app (completa DISENO, sección 6) |
+| 402 | [El Calendario cuenta lo atrasado de otros meses](402-el-calendario-cuenta-lo-atrasado.md) | Aceptado (completa D1 del 081) |
+| 404 | [El tope de ingresos para declarar renta, desde 2027](404-el-tope-de-renta-desde-2027.md) | Aceptada |
+| 403 | [Entre cuentas propias no hay 4x1000](403-entre-cuentas-propias-no-hay-4x1000.md) | Aceptada (cambia D3 del 165) |
 | 399 | [Finko abre como el celular](399-finko-abre-como-el-celular.md) | Aceptado (reemplaza D6 del 392; cambia D4 del 370) |
+| 405 | [El tema oscuro, "Azul y piedra"](405-el-tema-oscuro-azul-y-piedra.md) | Aceptado, falta en la app D3 a D11 (cambia D22 del 381; completa el 360 y el 392) |
+| 406 | [El fondo de día, crema con durazno](406-el-fondo-de-dia.md) | Vigente (cambia D1 del 360) |
+| 407 | ["Decir tu nombre", como llegó a la app](407-decir-tu-nombre-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza D4 del 399) |
+| 408 | ["¿Cuánto tienes?", como llegó a la app](408-cuanto-tienes-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza D12 del 405, la caneca del 363 y D3 del 390) |
+| 409 | ["Anota dónde está tu dinero", como llegó a la app](409-anota-donde-esta-tu-dinero-en-la-app.md) | Vigente (lleva a la app el 405 en esta ventana; reemplaza en ella las casillas del 324 D8) |
+| 410 | ["¿Dónde tienes tu dinero?" en Inicio, como llegó a la app](410-donde-tienes-tu-dinero-en-inicio.md) | Vigente (lleva a la app el 405 D20; reemplaza en Inicio el 324 D8 y D10 y el 348 D1) |

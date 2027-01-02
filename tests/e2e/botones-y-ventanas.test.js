@@ -37,14 +37,14 @@ test('al bajar el teclado en la primera vez no se asoma la barra de abajo', asyn
   expect(conBarra.equals(await abajo())).toBe(true);
 });
 
-for (const tema of ['light', 'dark']) {
+for (const [tema, letra] of [['light', 'rgb(12, 58, 41)'], ['dark', 'rgb(8, 40, 29)']]) {
   test(`el botón principal se lee y el logo va sin cuadro (${tema})`, async ({ page }) => {
     await page.addInitScript(t => localStorage.setItem('fk_theme', t), tema);
     await page.goto('/');
     const boton = page.locator('#form-onboarding [type="submit"]');
-    // El verde de la selva, igual en toda la primera vez (ADR 394 D10).
-    await expect(boton).toHaveCSS('color', 'rgb(255, 255, 255)');
-    expect(await boton.evaluate(e => getComputedStyle(e).backgroundImage)).toMatch(/^radial-gradient/);
+    // La franja en el verde del paisaje (ADR 405 D8).
+    await expect(boton).toHaveCSS('color', letra);
+    expect(await boton.evaluate(e => getComputedStyle(e).backgroundImage)).toMatch(/^linear-gradient/);
     await expect(page.locator('.pu__marca')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.locator('.pu__marca use')).toHaveAttribute('href', '#id-isotipo-metal');
   });

@@ -902,7 +902,7 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
      llena el suyo (ADR 324) y las puntas siguen la tabla de los cuadros. El
      primero lleva la forma del logo; el de al lado, su espejo; abajo, al revés;
      los de en medio, redondos los cuatro; toda punta redonda lleva la misma curva; el que cierra solo, redondo abajo. Entre todas llenan la pantalla. `--logo` es lo que mide el dibujo. */
-  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares,
+  body:not(.kid) :is(.pu, .pu-hoja) .pu-lugares,
   body:not(.kid) .para-empezar { --logo: 84px; --curva: 28px; --en-punta: 14px; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(50% - 3px, max(5.3rem, 30%)), 1fr)); }
   /* `:where()` deja el mismo peso a todos: manda el orden, y el de a tres va después. */
   body:not(.kid) .pu-lugares > .pu-lugar { --cuadro: var(--curva); }
@@ -961,15 +961,6 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
     body:not(.kid) .pu-otros > .pu-lugares:has(> .pu-despues:nth-child(3n + 2)) { grid-template-columns: repeat(6, 1fr); }
   }
   @media (max-height: 520px) { body:not(.kid) .pu-otros .pu-lugares:nth-child(n) > .pu-lugar { aspect-ratio: auto; min-height: 72px; max-height: 84px; padding-block: 4px; } body:not(.kid) .pu-otros .pu-despues { min-height: 44px; padding-block: 4px; } }
-  /* Sobre "Lo hago después", la última fila cierra en punta por fuera (ADR 385). */
-  @container not (min-width: calc(15.9rem + 12px)) {
-    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:nth-last-child(2):nth-child(2n + 3) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
-    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:last-child:nth-child(2n + 4) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
-  }
-  @container (min-width: calc(15.9rem + 12px)) {
-    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:nth-last-child(3):nth-child(3n + 4) { --cuadro: var(--en-punta) var(--curva) var(--curva) var(--en-punta); }
-    body:not(.kid) .pu:has(.pu__salidas > .pu-despues) .pu-lugares > .pu-lugar:last-child:nth-child(3n + 6) { --cuadro: var(--curva) var(--en-punta) var(--en-punta) var(--curva); }
-  }
   body:not(.kid) .pu-lugares > .pu-lugar { position: relative; isolation: isolate; flex-direction: column; justify-content: center; gap: 8px; min-height: 92px; padding: 10px 6px; border-radius: var(--cuadro); background: color-mix(in srgb, var(--marca-fondo), black 12%); box-shadow: 0 5px 12px rgb(0 0 0 / 0.22); color: var(--marca-tinta, var(--fk-forma-tinta)); font-size: min(1.0625rem, 5.4vw); font-weight: var(--fk-font-bold); text-align: center; }
   body:not(.kid) .pu-lugares > .pu-lugar > span:last-child { position: relative; }
   /* Debajo de la lista, los que faltan miden igual entre sí. Cuatro van en una fila,
@@ -999,7 +990,6 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
   /* El dibujo y el nombre van juntos en el centro. Sin caja propia, el metal del
      logo llena el cuadro; al dibujo se le descuenta el aire que trae alrededor. */
   body:not(.kid) .pu-lugares > .pu-lugar > .bank-avatar { position: static; isolation: auto; flex: 0 1 calc(0.56 * var(--logo)); width: 100%; height: auto; min-height: 0; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
-  body:not(.kid) .pu-abierto__cabeza > .bank-avatar { position: static; isolation: auto; overflow: visible; border-radius: inherit; background: none !important; box-shadow: none; }
   /* Un solo lugar lleno: el renglón es su cuadro alargado, con el logo sin caja. El velo
      oscurece el metal hasta que la letra blanca se lee (ADR 383 D7). */
   body:not(.kid) .pu-listo--solo { position: relative; isolation: isolate; background: none; box-shadow: none; color: var(--marca-tinta); }
@@ -1021,7 +1011,7 @@ html[data-detalle="sencillo"] .icon.icono-propio { filter: none; }
   body:not(.kid) .pu-lugar > .bank-avatar > .icon:not(.bank-avatar__glifo--logo) { height: 110%; max-height: calc(0.62 * var(--logo)); }
   /* El de Efectivo es un círculo lleno: un poco menos, y queda como los logos de al lado (ADR 356). */
   body:not(.kid) .pu-lugar[data-lugar="efectivo"] > .bank-avatar > .icon { max-height: calc(0.54 * var(--logo)); }
-  body:not(.kid) :is(.pu, .pu-hoja, .ini-lugares) .pu-lugares { --logo: min(84px, 21vw); }
+  body:not(.kid) :is(.pu, .pu-hoja) .pu-lugares { --logo: min(84px, 21vw); }
   /* En un celular bajito, más bajos: caben todos sin mover la pantalla (ADR 329). */
   @media (max-height: 760px) {
     body:not(.kid) .para-empezar { --logo: 62px; }

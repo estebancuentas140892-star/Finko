@@ -3,12 +3,15 @@
  * con su vigencia: la que se certifica el viernes rige sábado, domingo y
  * lunes. Frankfurter queda de respaldo porque no trae la de fin de semana.
  */
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi, onTestFinished } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import {
   leerTrmDeDatos, consultarTasa, debeConsultarse, textoCotizacion, guardarCotizacion, cotizacionDe,
 } from '../../modules/infra/cotizaciones.js';
 import { reiniciarFuentes } from '../../modules/infra/fuentes.js';
+
+// Las pruebas con fechas de 2026 dejan el reloj en ese año.
+const en2026 = () => { vi.setSystemTime(new Date(2026, 11, 20, 12)); onTestFinished(() => { vi.useRealTimers(); }); };
 
 // Domingo 20 de diciembre de 2026, 9:40 a. m. en Colombia.
 const DOMINGO = new Date(2026, 11, 20, 9, 40).getTime();
@@ -70,6 +73,7 @@ describe('TRM vigente desde datos.gov.co', () => {
   });
 
   it('guarda la vigencia y la dice en palabras', () => {
+    en2026();
     guardarCotizacion('USD', { tasa: 3445.69, fecha: '2026-12-19', hasta: '2026-12-21', fuente: 'BANREP' });
     const c = cotizacionDe('USD');
     expect(c.hasta).toBe('2026-12-21');

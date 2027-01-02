@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { adrRepetidos, bloqueDe, campo, haceCuanto, sigueDe, siguientePaso, situacion, vamosEn } from '../../scripts/relevo.js';
+import { adrRepetidos, bloqueDe, campo, haceCuanto, reglasSinUnir, sigueDe, siguientePaso, situacion, vamosEn } from '../../scripts/relevo.js';
 
 const RELEVO = `## 2. Frentes abiertos
 
@@ -51,6 +51,12 @@ describe('relevo.js - leer en qué iba', () => {
     expect(siguientePaso(['wip(a): x\n\nSigue: c.js', 'docs: y'], bloque)).toBe('c.js');
     expect(siguientePaso(['docs: cierre', 'wip(a): x\n\nSigue: c.js'], bloque)).toBe('unirlo.');
     expect(siguientePaso(['docs: cierre', 'wip(a): x\n\nSigue: c.js'], null)).toBe('c.js');
+  });
+
+  it('dice qué reglas escribió una rama que main no tiene', () => {
+    const base = '# Diseño\n- Una\n- Dos';
+    expect(reglasSinUnir('# Diseño nuevo\n- Una\n- Dos, mejor\n1. Tres', base, base)).toEqual(['- Dos, mejor', '1. Tres']);
+    expect(reglasSinUnir('- Una\n1. Tres', base, `${base}\n1. Tres`)).toEqual([]);
   });
 
   it('es libre al pasar un día, salvo que espere algo', () => {

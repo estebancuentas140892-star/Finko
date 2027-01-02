@@ -69,7 +69,7 @@ Ficha: [`inicio`](contexto/inicio.md), [`por-resolver`](contexto/por-resolver.md
 | La tarjeta de una cosa | Franja, valor y botones | `ui/inicio-grupos.js`, `htmlCosa()` |
 | "No se guardó el pago" | Al celular le falta espacio: el pago no quedó y se intenta otra vez | `ui/pago-sin-guardar.js`, `quedoElPago()` |
 | Quien reúne todo | Junta los avisos y repinta | `ui/atencion-hoy.js`, `renderAtencionHoy()` |
-| Recién llegado | Lo que se ve con casi nada anotado | `ui/primeros-pasos.js`, `renderPrimerosPasos()` |
+| Recién llegado | Lo que se ve con casi nada anotado. Sin cuentas: "¿Dónde tienes tu dinero?" | `ui/primeros-pasos.js`, `renderPrimerosPasos()`; `ui/lugares.js`, `htmlLugaresDeInicio()`; `carriel.css` |
 
 **Se abre desde aquí:** "Ver opciones" (`ui/inicio-plan.js`), el perfil, el nivel y el tema (`ui/hoja-perfil.js`), "Qué bueno verte" y "Ponte al día" (`ui/regreso.js`), pagar un fijo (`ui/recibo-fijo.js`) o una deuda (`ui/recibo-deuda.js`).
 
@@ -257,7 +257,7 @@ Ficha: [`calendario`](contexto/calendario.md).
 
 | Pieza | Qué muestra | Dónde |
 |---|---|---|
-| Portada | Lo que queda del mes, lo que entra y lo que sale | `dominio/agenda/telefono.js`, `_htmlBanda()` |
+| Portada | Lo que queda del mes, lo que entra y lo que sale, con lo atrasado | `dominio/agenda/telefono.js`, `_htmlBanda()` |
 | El mes | Los días con sus marcas | `dominio/agenda/telefono.js`, `_htmlMes()` |
 | Lo que viene y lo pagado | Dos listas por fecha | `dominio/agenda/telefono.js`, `_htmlLoQueViene()` y `_htmlPagados()` |
 | Tocar un día | Lo de ese día | `dominio/agenda/telefono.js`, `htmlTacoDia()` |
@@ -293,12 +293,12 @@ Ficha: [`configuracion`](contexto/configuracion.md), [`niveles`](contexto/nivele
 
 | Pieza | Qué hace | Dónde |
 |---|---|---|
-| Las dos primeras pantallas | El nombre y dónde está el dinero | `ui/onboarding.js`, `ui/lugares.js`, `infra/nombre-persona.js` |
+| Las dos primeras pantallas | El nombre, dónde está el dinero y cuánto hay | `ui/onboarding.js`, `ui/lugares.js`, `infra/nombre-persona.js` |
 | Aceptar lo legal | Cada vez que cambian los términos | `ui/aceptacion-legal.js` |
 | Candado | Pide el PIN al abrir | `ui/bloqueo-acceso.js` |
 | La app del niño | Su primera vez, quién la usa y el teléfono de un adulto | `ui/onboarding-nino.js`, `ui/quien-usa.js`, `ui/telefono-adulto.js`; ficha [`nino`](contexto/nino.md) |
 
-Estilos: `primer-uso.css`, `components/nino.css`, `components/aprende.css`.
+Estilos: `primer-uso.css`, `nombre.css` (el nombre y lo que comparte con el valor), `valor.css` (cuánto hay), `anota.css` (dónde está el dinero), `components/nino.css`, `components/aprende.css`.
 
 ---
 
@@ -316,7 +316,7 @@ Estilos: `primer-uso.css`, `components/nino.css`, `components/aprende.css`.
 | decir cómo quedó un pago | `ui/cifras-del-pago.js`, `ui/barra-del-fondo.js`, `ui/cobro-moneda.js` |
 | comparar varias bolsas | `ui/comparador.js` |
 | mostrar algo según el nivel | `infra/nivel.js`, con `ve()`; en la barra, `ui/piezas.js` |
-| íconos, logos y colores | `infra/icons.js`, `infra/marcas.js`, `infra/bancos.js`, `infra/tonos.js` |
+| íconos, logos y colores | `infra/icons.js`, `infra/marcas.js`, `infra/bancos.js`, `infra/tonos.js`, `infra/logo-suelto.js` |
 | escribir un valor o una fecha | `infra/utils.js`, `f()` |
 | explicar una sección | `ui/orientacion.js`; en el computador, `ui/proposito.js` |
 | avisar versión nueva o instalar | `ui/sw-aviso.js`, `ui/novedades.js`, `ui/install-prompt.js` |

@@ -4,7 +4,7 @@
  * y su fuente; cada pago guarda moneda, valor original, tasa, fecha de la
  * tasa, lo estimado y lo que de verdad te cobraron, y nunca se recalcula.
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi, onTestFinished } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import {
   MONEDA_BASE, esCodigoMoneda, infoMoneda, catalogoMonedas, leerDecimal, redondearEnMoneda,
@@ -21,6 +21,9 @@ import { aplicarPagosCompromisos, anotarPagadoPorFuera, cambioDelPago } from '..
 import { pedirCobroEnMoneda } from '../../modules/ui/cobro-moneda.js';
 import { htmlDetalleFijo } from '../../modules/dominio/compromisos/views/detalle.js';
 import { renderFormGastoFijo } from '../../modules/dominio/compromisos/views/formularios.js';
+
+// Las pruebas con fechas de 2026 dejan el reloj en ese año.
+const en2026 = () => { vi.setSystemTime(new Date(2026, 11, 20, 12)); onTestFinished(() => { vi.useRealTimers(); }); };
 
 const AHORA = Date.parse('2026-12-16T15:00:00Z');
 
@@ -145,6 +148,7 @@ describe('las tasas: consultar', () => {
   });
 
   it('sin tasa directa: cruza por el dólar y lo marca como indirecta', async () => {
+    en2026();
     const tabla = { ...TABLA, '/rates?base=BOB&quotes=USD': fila('BOB', 'USD', 0.1447, '2026-12-15') };
     const c = await consultarTasa('BOB', { fetchFn: fetchFalso(tabla), ahora: AHORA });
     expect(c.indirecta).toBe(true);

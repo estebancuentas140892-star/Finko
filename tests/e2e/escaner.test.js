@@ -392,7 +392,10 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     await expect(page.locator('#modal-escaner[data-open]')).toHaveCount(0);
     await expect.poll(async () => (await leerEstado(page)).gastos?.length ?? 0).toBe(1);
     const estado = await leerEstado(page);
-    expect(estado.gastos[0]).toMatchObject({ compromisoId: 'f-lec', monto: 33500, fecha: '2026-12-15', categoria: 'Gastos fijos', cuentaId: 'c-lec' });
+    // La fecha del recibo solo vale en su mismo mes; después, el pago es de hoy.
+    const hoy = await page.evaluate(() => new Date().toLocaleDateString('sv-SE'));
+    const fecha = hoy.startsWith('2026-12') ? '2026-12-15' : hoy;
+    expect(estado.gastos[0]).toMatchObject({ compromisoId: 'f-lec', monto: 33500, fecha, categoria: 'Gastos fijos', cuentaId: 'c-lec' });
     expect(estado.compromisos[0].monto).toBe(120000);
   });
 
@@ -418,7 +421,7 @@ test.describe('Escanear un recibo (ADR 228)', () => {
     const fila = lista.locator('[data-action="escanear-ver-documento"]');
     await expect(fila).toHaveCount(1);
     await expect(fila.locator('.registrar__destino-nombre')).toHaveText('SUPERMERCADO DE PRUEBA S.A.S');
-    await expect(fila.locator('.registrar__destino-desc')).toHaveText('15 de dic · $33.100');
+    await expect(fila.locator('.registrar__destino-desc')).toHaveText(/^15 de dic( de 2026)? · \$33\.100$/);
 
     await fila.click();
     const documento = hoja.locator('[data-escaner-estado="documento"]');

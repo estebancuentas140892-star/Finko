@@ -1,0 +1,16 @@
+/* El fondo de dia, crema con durazno (ADR 406): lo que se suma a styles/claro.css
+   en la primera vez, Registrar y la calculadora. Muestra: se pasan los valores, no se copia.
+   Escogido por Esteban el 2026-12-31. En la app desde el SW v1196, en styles/claro.css. */
+body.light-theme:not(.kid) {
+  /* Casillas y botones blancos, en marfil */
+  --fk-metal-plata: linear-gradient(180deg, #fffefb, #fffaf3 50%, #efe0c8);
+  --fk-metal-plata-borde: inset 0 2px 0 #fff, inset 0 -3px 0 rgb(74 46 13 / .16), 0 0 6px rgb(74 46 13 / .18), 0 2px 3px rgb(74 46 13 / .18), 0 10px 18px -3px rgb(74 46 13 / .38);
+  --fk-metal-plata-en-cuadro: linear-gradient(180deg, #fbf0de, #f4e6d1 50%, #e2cda9);
+  /* La parte de abajo y la separacion */
+  --fk-saludo-abajo: var(--fondo);
+  --fk-saludo-hueco: #8cc08f;
+  --fk-saludo-abajo-luz: inset 0 1.5px 0 rgb(255 255 255 / .7), 0 -3px 11px rgb(60 52 26 / .24);
+}
+@media (forced-colors: active) {
+  body.light-theme:not(.kid) { --fk-saludo-abajo: none; --fk-metal-plata: none; }
+}

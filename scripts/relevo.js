@@ -92,6 +92,15 @@ export function ventanaDe(texto, nombre) {
   return bloque?.replace(/\n-{3,}\s*$/, '').trim() ?? null;
 }
 
+/** Los documentos con las reglas de las cuatro cuentas (`docs/METODO.md`, sección 6). */
+export const DE_REGLAS = ['CLAUDE.md', 'docs/OBJETIVO.md', 'docs/METODO.md', 'docs/DISENO.md'];
+
+/** Las líneas que una rama escribió en un documento de reglas y main no tiene. */
+export function reglasSinUnir(rama, salida, main) {
+  const vistas = new Set([salida, main].flatMap(t => t.split('\n').map(l => l.trim())));
+  return rama.split('\n').map(l => l.trim()).filter(l => /^(- |\d+\. |\*\*|\|)/.test(l) && !vistas.has(l));
+}
+
 export function haceCuanto(horas) {
   if (horas < 1) return `hace ${Math.max(1, Math.round(horas * 60))} min`;
   if (horas < 48) return `hace ${Math.round(horas)} h`;
@@ -112,7 +121,7 @@ async function prsAbiertos() {
   return r.json();
 }
 
-const verEn = ref => intentar(() => git('show', `${ref}:docs/APROBADO.md`), '');
+const verEn = (ref, ruta = 'docs/APROBADO.md') => intentar(() => git('show', `${ref}:${ruta}`), '');
 
 /** Todo lo que se sabe de un PR sin preguntarle a nadie. */
 function frente(pr) {
@@ -121,13 +130,15 @@ function frente(pr) {
   const registro = git('log', '--no-merges', '--format=%B%x00', `origin/main..${ref}`).split('\0').map(m => m.trim()).filter(Boolean);
   const bloque = bloqueDe(git('show', `${ref}:docs/RELEVO.md`), rama);
   const horas = (Date.now() / 1000 - Number(git('log', '-1', '--format=%ct', ref))) / 3600;
+  const base = git('merge-base', 'origin/main', ref);
   const enMain = campo(bloqueDe(git('show', 'origin/main:docs/RELEVO.md'), rama)?.texto, 'Siguiente paso');
   return {
     pr, rama, bloque, enMain, horas, registro,
     sigue: siguientePaso(registro, bloque),
     espera: campo(bloque?.texto, '(?:Se|Lo que se) espera'),
     archivos: git('diff', '--name-only', `origin/main...${ref}`).split('\n').filter(Boolean),
-    aprobado: aprobadoSinUnir(verEn(ref), verEn(git('merge-base', 'origin/main', ref)), verEn('origin/main')),
+    aprobado: aprobadoSinUnir(verEn(ref), verEn(base), verEn('origin/main')),
+    reglas: DE_REGLAS.map(ruta => [ruta, reglasSinUnir(verEn(ref, ruta), verEn(base, ruta), verEn('origin/main', ruta))]).filter(([, r]) => r.length),
     atras: Number(git('rev-list', '--count', `${ref}..origin/main`)),
   };
 }
@@ -143,6 +154,7 @@ function resumen(f) {
 function detalle(f) {
   resumen(f);
   if (f.aprobado.length) console.log(`\nLo aprobado que todavía no está en main:\n${f.aprobado.map(v => `  - ${v.ventana}: ${v.texto}`).join('\n')}`);
+  for (const [ruta, r] of f.reglas) console.log(`\nReglas de ${ruta} que main no tiene:\n${r.map(l => `  ${l}`).join('\n')}`);
   if (f.bloque) console.log(`\nSu bloque en el relevo:\n${f.bloque.texto}`);
   console.log(`\nSus avances, del último al primero:\n${f.registro.map(m => `  - ${m.split('\n')[0]}`).join('\n') || '  ninguno'}`);
   console.log(`\nArchivos que lleva cambiados (${f.archivos.length}):\n${f.archivos.map(a => `  ${a}`).join('\n')}`);
@@ -174,6 +186,12 @@ async function principal() {
   if (nuevas.length) {
     console.log('\nAPROBADO EN OTRO CHAT Y TODAVÍA NO EN MAIN. Vale igual:');
     for (const v of nuevas) console.log(`  - ${v.ventana} (#${v.pr}): ${v.texto}`);
+  }
+
+  const conReglas = frentes.filter(f => f.reglas.length);
+  if (conReglas.length) {
+    console.log('\nREGLAS CAMBIADAS EN UNA RAMA Y TODAVÍA NO EN MAIN. Van solas y ese día (METODO, 6). Verlas: pnpm run relevo <número>');
+    for (const f of conReglas) console.log(`  - #${f.pr.number}: ${f.reglas.map(([ruta, r]) => `${ruta} (${r.length})`).join(', ')}`);
   }
 
   const avisos = adrRepetidos(prs).map(([n, quienes]) => `El ADR ${n} lo tomaron dos PR: ${quienes.map(q => `#${q}`).join(' y ')}. El que se una de segundo toma otro número.`);

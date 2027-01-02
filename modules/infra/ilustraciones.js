@@ -188,8 +188,6 @@ export const POSE_TINO_INTERINA = Object.freeze({
 export const TINO_EN_CAPAS = Object.freeze({
   gaste:  { ancho: 760, alto: 880 },
   retire: { ancho: 760, alto: 833 },
-  balcon: { ancho: 760, alto: 753 }, // "¿Cómo te llamas?" (ADR 388)
-  escribe: { ancho: 760, alto: 823 }, // "Dime cuánto hay" (ADR 390)
 });
 
 /** @param {string} pose clave de TINO_EN_CAPAS */
@@ -316,3 +314,7 @@ export function htmlDestellos() {
   return Array.from({ length: 8 }, (_, i) =>
     `<i class="destellos__punto" style="--i:${i}" aria-hidden="true"></i>`).join('');
 }
+
+/** El sol, dorado, y la luna, plateada, de la esquina de "¿Cómo te llamas?" (ADR 405 D18). */
+export const SOL = '<svg viewBox="0 0 24 24"><defs><linearGradient id="m-sol" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#fff0b8"/><stop offset="0.3" stop-color="#f6c945"/><stop offset="0.5" stop-color="#cf9414"/><stop offset="0.7" stop-color="#f3c13c"/><stop offset="1" stop-color="#cf9414"/></linearGradient></defs><g fill="url(#m-sol)" stroke="#7a4d00" stroke-width="1.15" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="12" r="5.7"/><path d="M10.23 5.33L11.29 0.52Q12.00 0.15 12.71 0.52L13.77 5.33Q12.00 4.85 10.23 5.33ZM15.47 6.03L18.69 4.43Q19.39 4.61 19.57 5.31L17.97 8.53Q17.06 6.94 15.47 6.03ZM18.67 10.23L23.48 11.29Q23.85 12.00 23.48 12.71L18.67 13.77Q19.15 12.00 18.67 10.23ZM17.97 15.47L19.57 18.69Q19.39 19.39 18.69 19.57L15.47 17.97Q17.06 17.06 17.97 15.47ZM13.77 18.67L12.71 23.48Q12.00 23.85 11.29 23.48L10.23 18.67Q12.00 19.15 13.77 18.67ZM8.53 17.97L5.31 19.57Q4.61 19.39 4.43 18.69L6.03 15.47Q6.94 17.06 8.53 17.97ZM5.33 13.77L0.52 12.71Q0.15 12.00 0.52 11.29L5.33 10.23Q4.85 12.00 5.33 13.77ZM6.03 8.53L4.43 5.31Q4.61 4.61 5.31 4.43L8.53 6.03Q6.94 6.94 6.03 8.53Z"/></g></svg>';
+export const LUNA = '<svg viewBox="0 0 24 24"><defs><linearGradient id="m-luna" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#cfd7de"/><stop offset="0.5" stop-color="#98a4af"/><stop offset="0.7" stop-color="#dfe5ea"/><stop offset="1" stop-color="#98a4af"/></linearGradient></defs><g fill="url(#m-luna)"><path d="M10.3 2.1a.8.8 0 0 1 .8 1.25A8 8 0 0 0 20.9 14.9a.8.8 0 0 1 1.15.95A10.2 10.2 0 1 1 10.3 2.1Z"/><path d="M17.6 3.2l1 2.35 2.35 1-2.35 1-1 2.35-1-2.35-2.35-1 2.35-1z"/></g></svg>';

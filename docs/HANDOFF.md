@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2026-12-30. Última tarea cerrada: privacidad y términos por preguntas. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2027-01-01. Última tarea cerrada: "¿Dónde tienes tu dinero?" en Inicio. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,32 +17,32 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9283/9283 de unidad (2026-12-30, SW v1191) |
-| Tests E2E | 1.586/1.586 y 1 omitida (SW v1191). `nube`, `primer-uso`, `apunte`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9329/9329 y 2 omitidas (2027-01-01, SW v1202) |
+| Tests E2E | 1.614/1.614 y 3 omitidas (SW v1202). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **5** (BUG-052, 060, 065, 068 y 069). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **7** (BUG-052, 060, 065, 068, 069, 071 y 072). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
 
-**Privacidad y términos, por preguntas - 2026-12-30**
-Tres documentos en esmeralda; falta quién responde ([ADR 398](DECISIONS/398-privacidad-y-terminos-por-preguntas.md)). SW v1192.
+**"¿Dónde tienes tu dinero?" en Inicio, nueva - 2027-01-01**
+Tino con el carriel vacío y los lugares con su logo ([ADR 410](DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md)). SW v1202.
 
-**"Entrar con tu familia" con el paisaje - 2026-12-30**
-Casillas hundidas, los tres pasos con dibujo y las teclas sobre verde ([ADR 394](DECISIONS/394-la-primera-vez-con-paisaje.md)). SW v1190.
+**"Anota dónde está tu dinero", nueva - 2027-01-01**
+La frase en dos líneas y los lugares sin casilla ([ADR 409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)). SW v1200.
 
-**Al abrir por primera vez, y el triángulo pequeño - 2026-12-30**
-Inicio ya no se asoma ([ADR 392](DECISIONS/392-como-te-llamas-con-paisaje.md) D15). SW v1190.
+**"¿Cuánto tienes?", nueva - 2027-01-01**
+El valor y las teclas en una sola pieza ([ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md)). SW v1199.
 
-**Finko abre como el celular - 2026-12-30**
-Sin tema escogido, manda el aparato ([ADR 399](DECISIONS/399-finko-abre-como-el-celular.md)). SW v1189 y v1191.
+**"Decir tu nombre", nueva - 2026-12-31**
+La primera ventana, en claro y oscuro ([ADR 407](DECISIONS/407-decir-tu-nombre-en-la-app.md)). SW v1198.
 
-**Una sola familia de íconos - 2026-12-30**
-Categorías, Más, el buscador y la barra ([ADR 396](DECISIONS/396-una-sola-familia-de-iconos.md)). SW v1188.
+**El fondo de día, crema con durazno - 2026-12-31**
+En todo el teléfono, con tarjetas de marfil ([ADR 406](DECISIONS/406-el-fondo-de-dia.md)). SW v1196.
 
 ---
 

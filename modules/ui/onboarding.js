@@ -25,20 +25,21 @@ import { renderAll } from '../infra/render.js';
 import { announce } from '../infra/a11y.js';
 import { esc, f, hoy } from '../infra/utils.js';
 import { icon, isotipo } from '../infra/icons.js';
-import { htmlTinoEnCapas, htmlTinoSol } from '../infra/ilustraciones.js';
+import { htmlTinoSol, LUNA, SOL } from '../infra/ilustraciones.js';
 import { desdeMiles, miles } from '../infra/miles.js';
 import { conMayuscula, noEsNombre } from '../infra/nombre-persona.js';
 import { NIVEL_AL_EMPEZAR } from '../infra/nivel.js';
 import { NOMBRE_MAX } from '../infra/perfiles.js';
 import { registrarAccion } from './actions.js';
+import { toggleTheme } from './shell.js';
 import { mostrarToast } from './toast.js';
 import { vigilarHoja } from './hojas.js';
 import { DIGITOS_MAX } from './calculadora.js';
 import { cerrarTecladoFlotante } from './teclado-flotante.js';
-import { registrarAceptacion } from './aceptacion-legal.js';
+import { registrarAceptacion, botonDoc } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, bancoDelLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, largoDelTotal, leerBorrador, lugarDelBanco, nombreDelLugar, notaDelMonto, quitarLugar, responderDuda, saludo, textoSuma,
+  abrirLugar, bancoDelLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, leerBorrador, letrasDeLaPregunta, lugarDelBanco, nombreDelLugar, notaDelMonto, preguntaDelLugar, quitarLugar, responderDuda, saludo,
 } from './lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
@@ -63,6 +64,7 @@ export function initOnboarding() {
   registrarAccion('onboarding-nino', () => _cambiarPara(true));
   registrarAccion('onboarding-adulto', () => _cambiarPara(false));
   registrarAccion('onboarding-volver', _volver);
+  registrarAccion('onboarding-tema', () => toggleTheme());
   registrarAccion('onboarding-leer', _abrirLeer);
   registrarAccion('onboarding-leer-cerrar', _cerrarLeer);
   registrarAccion('onboarding-despues', _dejarParaDespues);
@@ -77,12 +79,6 @@ export function initOnboarding() {
   });
   registrarAccion('lugar-otros-cerrar', _cerrarOtros);
   registrarAccion('lugar-agregar', _agregarOtro);
-  registrarAccion('lugar-quitar', (el) => {
-    const antes = _borrador();
-    _anotarBorrador(quitarLugar(antes, el?.dataset?.lugar));
-    _pintarLugares();
-    _ofrecerDeshacer(antes.lugares.find(l => l.id === el?.dataset?.lugar));
-  });
   registrarAccion('lugar-son-mil', () => _responder(true));
   registrarAccion('lugar-seguro', () => _responder());
   registrarAccion('lugar-corregir', () => {
@@ -107,6 +103,10 @@ export function initOnboarding() {
   });
 
   window.addEventListener('storage', _enOtraVentana);
+  // Al girar el celular, y al llegar la letra de Finko, el nombre vuelve a buscar su tamaño.
+  const acomodar = () => { _acomodarNombre(document.getElementById('onboarding-nombre')); _acomodarGusto(); };
+  window.addEventListener('resize', acomodar);
+  document.fonts?.ready.then(acomodar);
 
   const sinCuentas = !(S.cuentas ?? []).some(c => c.activa !== false);
   if (!S.onboarded) {
@@ -114,6 +114,7 @@ export function initOnboarding() {
     _pintarNombre();
   } else if (sinCuentas && S.config?.primerUso && !S.config.primerUso.despues) {
     _abrir();
+    _recordarElAbierto();
     _pintarLugares();
   }
   _quitarCielo();
@@ -193,12 +194,17 @@ function _atras(e) {
   permitirAtras();
 }
 
-/** Un paso atrás. Con un lugar abierto, a los lugares; lo que quedó sin terminar no se guarda (ADR 378 D3). */
+/**
+ * Un paso atrás. Con un lugar abierto, a los lugares; lo que quedó sin terminar no se guarda
+ * (ADR 378 D3). Borrar el valor y volver es como se quita un lugar: se dice y se deshace (ADR 408 D5).
+ */
 function _volver() {
   const b = _borrador();
   if (document.getElementById('form-lugares') && _vuelveALosLugares(b)) {
-    _anotarBorrador(faltaEnBorrador(b) ? quitarLugar(b, b.abierto) : { ...b, abierto: null });
+    const quedaFuera = faltaEnBorrador(b) !== null;
+    _anotarBorrador(quedaFuera ? quitarLugar(b, b.abierto) : { ...b, abierto: null });
     _pintarLugares();
+    if (quedaFuera && _comoEstaba) _ofrecerDeshacer(_comoEstaba);
   } else if (_desdeInicio) _dejarParaDespues();
   else {
     // Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó.
@@ -228,7 +234,8 @@ function _pintar(html, foco) {
   cuerpo.innerHTML = html;
   _cambioLaPantalla();
   permitirAtras();
-  _ajustarNombre(cuerpo.querySelector('#onboarding-nombre'));
+  _acomodarNombre(cuerpo.querySelector('#onboarding-nombre'));
+  _acomodarGusto();
   const el = cuerpo.querySelector(foco);
   el?.focus({ preventScroll: el.tabIndex < 0 });
   if (el?.tabIndex < 0) _overlay().scrollTop = 0;
@@ -236,14 +243,16 @@ function _pintar(html, foco) {
 
 // ── 1. EL NOMBRE ─────────────────────────────────────────────────
 
-const _NO_ES_NOMBRE = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.' };
+const _NO_ES_NOMBRE = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.', mensaje: 'Es un mensaje.' };
 
 /** En la del niño, en un celular pequeño no cabe la frase de abajo: ahí Tino se presenta en el saludo (ADR 386). */
-const _saludoDeTino = (nombre, nino) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : nino ? '¡Hola<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>!' : '¡Hola!<span class="pu-globo__tino"> Soy Tino</span>');
+const _saludoDeTino = (nombre, nino) => (_aQuien(nombre) ? saludo(_aQuien(nombre)) : nino ? '¡Hola<span class="pu-globo__soy" aria-hidden="true">, soy Tino</span>!' : '¡Hola! Soy Tino');
 
-/** Tino se presenta en el saludo; con el nombre ya escrito, lo hace en la frase de abajo (ADR 388 D3).
- *  Donde él no se ve, el estilo muestra la de Finko (ADR 392 D3). */
-const _fraseDeTino = (nombre) => `<span class="pu-globo__tino">${_aQuien(nombre) ? 'Soy Tino y te ayudo con tu dinero' : 'El guatín que te ayuda con tu dinero'}</span><span class="pu-globo__finko">Finko te ayuda con tu dinero</span>`;
+/** El sol o la luna: el estilo muestra el que va con el tema, y su texto dice a cuál pasa. */
+const _HTML_TEMA = `<button type="button" class="pu__tema" data-action="onboarding-tema"><span>${SOL}<span class="sr-only">Cambiar a tema oscuro</span></span><span>${LUNA}<span class="sr-only">Cambiar a tema claro</span></span></button>`;
+
+/** El cuerpo y, por delante del cuadro, la mano. El estilo pone el dibujo de día o el de noche. */
+const _HTML_TINO = '<span class="pu__tino" data-pose="balcon" aria-hidden="true"><i></i><i></i></span>';
 
 /**
  * La primera pantalla (ADR 324): Tino saluda y, debajo, todo lo que se toca.
@@ -258,28 +267,30 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
     ? { titulo: '¿Cómo se llama?', campo: 'Escribe solo su nombre', ejemplo: 'Su nombre', tino: 'Soy Tino. Este Finko es para un niño.', falta: 'Escribe su nombre para seguir.',
         acepto: 'Soy su mamá, papá o quien lo cuida, y acepto los términos y el tratamiento de sus datos',
         aceptar: 'Toca aquí para decir que lo cuidas y aceptar los términos', datos: 'Sus datos' }
-    : { titulo: '¿Cómo te llamas?', campo: '¿Cómo te llamas?', ejemplo: 'Tu nombre', tino: _fraseDeTino(nombre), falta: 'Escribe tu nombre para seguir.',
+    : { titulo: '¿Cómo te llamas?', campo: '¿Cómo te llamas?', ejemplo: 'Tu nombre', tino: 'Te ayudo con tu dinero', falta: 'Escribe tu nombre para seguir',
         acepto: 'Acepto los términos y el tratamiento de mis datos',
         aceptar: 'Toca aquí para aceptar los términos', datos: 'Mis datos' };
   const faltaNombre = falta.includes('nombre');
   const otro = noEsNombre(nombre);
-  const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${nino ? 'su' : 'tu'} nombre.` : t.falta;
+  const pideNombre = otro ? `${_NO_ES_NOMBRE[otro]} Escribe ${otro === 'mensaje' ? 'solo ' : ''}${nino ? 'su nombre.' : 'tu nombre'}` : t.falta;
   const faltaCasilla = falta.includes('casilla');
+  const titulo = `<h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>`;
   return `
-    <form class="pu pu--nombre${nino ? '' : ' pu--saludo'}" id="form-onboarding" novalidate>
+    <form class="pu pu--nombre${nino ? '' : ' pu--saludo pu--paisaje'}" id="form-onboarding" novalidate>
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true">${isotipo({ metal: true })}</span><b>Finko</b></p>
         <p class="pu-globo"><b id="onboarding-saludo" data-largo="${largoDelSaludo(_aQuien(nombre))}">${_saludoDeTino(nombre, nino)}</b><span>${t.tino}</span></p>
-        ${nino ? htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' }) : htmlTinoEnCapas('balcon', 'pu__tino')}
+        ${nino ? htmlTinoSol('saluda', { tamano: 300, clase: 'pu__tino' }) : `${titulo}${_HTML_TINO}${_HTML_TEMA}`}
       </div>
       <div class="pu-cuadro">
-        <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">${t.titulo}</h2>
+        ${nino ? titulo : ''}
         <section class="pu-nombre">
           <label for="onboarding-nombre">${t.campo}</label>
-          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre, 'aviso-sombrero') : ''}
+          ${faltaNombre ? htmlFalta('onboarding-falta-nombre', pideNombre) : ''}
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="${nino ? NOMBRE_MAX : 60}" placeholder="${t.ejemplo}"
                     autocomplete="${nino ? 'off' : 'given-name'}" autocapitalize="words" spellcheck="false" enterkeyhint="next"
                     aria-required="true"${faltaNombre ? ' aria-invalid="true" aria-describedby="onboarding-falta-nombre"' : ''}>${esc(nombre)}</textarea>
+          ${nino ? '' : `<span class="pu-nombre__ejemplo" aria-hidden="true">${t.ejemplo}</span>`}
         </section>
         <section class="pu-casilla${faltaCasilla ? ' pu-casilla--falta' : ''}">
           <label class="pu-aceptar">
@@ -354,9 +365,49 @@ function _enviarNombre() {
   _pintarLugares();
 }
 
+/** Achica la letra de `el` desde su tamaño hasta que `cabe` diga que sí, sin bajar de `minimo`. */
+function _achicar(el, minimo, cabe) {
+  el.style.fontSize = '';
+  let px = Math.floor(parseFloat(getComputedStyle(el).fontSize));
+  while (!cabe(px) && px > minimo) { px -= 1; el.style.fontSize = `${px}px`; }
+}
+
+/**
+ * En el teléfono el nombre se lee siempre completo (ADR 407 D3): en un renglón mientras la letra
+ * no baje de 20 px; si no cabe, en varios. Nunca de menos de 16: el iPhone acercaría la pantalla.
+ */
+function _acomodarNombre(campo) {
+  if (!campo) return;
+  if (!campo.closest('.pu--saludo') || !window.matchMedia?.('(max-width: 1023px)').matches) { campo.style.fontSize = ''; _ajustarNombre(campo); return; }
+  const caja = parseFloat(getComputedStyle(campo.parentElement).minHeight) - 12;
+  let alto = 0;
+  const medir = () => { campo.style.height = '0'; alto = campo.scrollHeight; return alto; };
+  let unRenglon = false;
+  _achicar(campo, 20, (px) => { unRenglon = medir() < px * 1.8; return unRenglon; });
+  if (!unRenglon) _achicar(campo, 16, (px) => px <= 22 && medir() <= caja);
+  campo.style.height = `${alto}px`;
+  _acomodarSaludo(document.getElementById('onboarding-saludo'));
+}
+
+/** El saludo no toca el logo ni la esquina, y un nombre no se parte: si ni pequeño cabe, saluda sin él. */
+function _acomodarSaludo(b, corto = '¡Hola!') {
+  const cabe = () => b.scrollWidth <= b.clientWidth + 1 && b.scrollHeight <= b.clientHeight + 1;
+  _achicar(b, 14, cabe);
+  if (cabe()) return;
+  b.textContent = corto;
+  b.style.fontSize = '';
+}
+
+/** El de los lugares, igual; al girar el celular vuelve a probar con el nombre (ADR 409 D3). */
+function _acomodarGusto() {
+  const b = document.querySelector('#onboarding .pu--anota .pu-globo > b');
+  if (!b) return;
+  b.textContent = b.dataset.completo ??= b.textContent;
+  _acomodarSaludo(b, '¡Mucho gusto!');
+}
+
 /** El campo crece con el nombre, hasta cuatro renglones, y la letra baja si es largo. */
 function _ajustarNombre(campo) {
-  if (!campo) return;
   const n = campo.value.length;
   campo.dataset.largo = n > 22 ? 'largo' : n > 12 ? 'medio' : 'corto';
   campo.style.height = 'auto';
@@ -378,7 +429,6 @@ export function cerrarHojaCodigo() {
  * esta hoja: `abrir-legal` abre su ventana encima.
  */
 export function htmlLeer() {
-  const doc = (id, texto) => `<button type="button" class="pu-leer-doc" data-action="abrir-legal" data-doc="${id}">${texto}</button>`;
   return `
     <div class="pu-velo" data-action="onboarding-leer-cerrar"></div>
     <section class="pu-hoja pu-hoja--codigo pu-hoja--leer" role="dialog" aria-labelledby="onboarding-leer-titulo">
@@ -387,8 +437,8 @@ export function htmlLeer() {
         <h2 id="onboarding-leer-titulo" tabindex="-1">Lo que aceptas</h2>
         <button type="button" class="pu-hoja__cerrar" data-action="onboarding-leer-cerrar" aria-label="Cerrar">${icon('x')}</button>
       </div>
-      ${doc('terminos', 'Términos de uso')}
-      ${doc('tus-datos', 'Tus datos')}
+      ${botonDoc('terminos')}
+      ${botonDoc('tus-datos')}
     </section>`;
 }
 
@@ -416,9 +466,27 @@ function _anotarBorrador(b) {
   save();
 }
 
+/** El lugar abierto, con el valor que ya traía, o null si es nuevo. */
+let _comoEstaba = null;
+
+function _recordarElAbierto() {
+  const b = _borrador();
+  _comoEstaba = b.lugares.find(l => l.id === b.abierto && l.monto !== null) ?? null;
+}
+
+function _abrirLugar(id) {
+  _anotarBorrador(abrirLugar(_borrador(), id));
+  _recordarElAbierto();
+}
+
 /** Termina el lugar abierto, o pregunta lo que falta. `sigue`: lo que se quería hacer. */
 function _terminado(sigue) {
-  const b = _borrador();
+  let b = _borrador();
+  // No tener nada es normal: no hay que escribir el 0 (ADR 408 D3).
+  if (faltaEnBorrador(b) === 'monto') {
+    b = { ...b, lugares: b.lugares.map(l => (l.id === b.abierto ? { ...l, monto: 0 } : l)) };
+    _anotarBorrador(b);
+  }
   const falta = faltaEnBorrador(b) ?? dudaEnBorrador(b);
   if (!falta) return true;
   _alResponder = sigue;
@@ -454,15 +522,18 @@ function _quedaAMedias(sigue) {
 
 function _tocarLugar(id) {
   if (_quedaAMedias(() => _tocarLugar(id))) return;
-  _anotarBorrador(abrirLugar(_borrador(), id));
+  _abrirLugar(id);
   _pintarLugares();
 }
 
-/** Quitar un lugar con algo escrito se deshace (ADR 385 D3). */
+/** Quitar un lugar se deshace (ADR 385 D3). */
 function _ofrecerDeshacer(l) {
-  if (!l || (l.monto === null && !l.nombre.trim())) return;
+  // Mientras dura, el saludo y la frase que quedan debajo no se ven a medias (ADR 409 D8).
+  const avisa = (si) => _overlay()?.toggleAttribute('data-avisa', si);
+  avisa(true);
   mostrarToast({
-    titulo: `Quitaste ${nombreDelLugar(l)}`, lugar: { banco: bancoDelLugar(l) }, detalle: l.monto === null ? '' : `Tenía ${f(l.monto)}`,
+    alCerrar: () => avisa(false),
+    titulo: `Quitaste ${nombreDelLugar(l)}`, lugar: { banco: bancoDelLugar(l) }, detalle: `Tenía ${f(l.monto)}`,
     accion: { texto: 'Deshacer', alTocar: () => {
       const b = _borrador();
       if (!document.getElementById('form-lugares') || b.lugares.some(x => x.id === l.id)) return;
@@ -498,7 +569,7 @@ function _cerrarOtros() {
 /** Desde los lugares de Inicio: la misma pantalla, con el que se tocó abierto, o la hoja de los demás. */
 function _abrirDesdeInicio(id) {
   _desdeInicio = true;
-  if (id) _anotarBorrador(abrirLugar(_borrador(), id));
+  if (id) _abrirLugar(id);
   _abrir();
   _pintarLugares();
   if (!id) _abrirOtros();
@@ -510,7 +581,8 @@ export function abrirParaRegistrar(pedido) {
   _pedido = pedido;
   const id = lugarDelBanco(pedido.banco);
   // El de siempre empieza por la pregunta; lo que se dejó escrito sigue en la lista.
-  _anotarBorrador(id ? abrirLugar(_borrador(), id) : { ..._borrador(), abierto: null });
+  if (id) _abrirLugar(id);
+  else _anotarBorrador({ ..._borrador(), abierto: null });
   _abrir();
   _pintarLugares();
 }
@@ -528,11 +600,10 @@ function _alEscribir(e) {
   _toque = null; // quien escribió ya vio la pantalla nueva
   if (campo.closest('#form-onboarding') && campo.hasAttribute('aria-invalid') && (campo.type === 'checkbox' ? campo.checked : campo.value.trim() && !noEsNombre(campo.value))) _quitarFalta(campo);
   if (campo.id === 'onboarding-nombre') {
-    _ajustarNombre(campo);
     const b = document.getElementById('onboarding-saludo');
     b.innerHTML = _saludoDeTino(campo.value, _paso1.nino);
     b.dataset.largo = largoDelSaludo(_aQuien(campo.value));
-    if (!_paso1.nino) b.nextElementSibling.innerHTML = _fraseDeTino(campo.value);
+    _acomodarNombre(campo);
     return;
   }
   if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;
@@ -543,7 +614,7 @@ function _alEscribir(e) {
   if (digitos.length > DIGITOS_MAX) campo.value = miles(digitos.slice(0, DIGITOS_MAX));
   if (campo.id === 'lugar-monto' && document.getElementById('lugar-duda')) {
     document.getElementById('lugar-duda').remove();
-    document.getElementById('lugar-falta')?.remove();
+    _quitarFalta(campo);
   }
   if (campo.hasAttribute('aria-invalid') && campo.value.trim()) _quitarFalta(campo);
   const b = _borrador();
@@ -556,12 +627,14 @@ function _alEscribir(e) {
   // Solo lo que depende de lo escrito: repintar todo cerraría el teclado.
   campo.closest('.pu-monto')?.setAttribute('data-largo', largoDelMonto(lugar.monto));
   const nota = document.getElementById('lugar-nota');
-  nota.textContent = notaDelMonto(b, lugar.id, _pedido);
+  nota.innerHTML = notaDelMonto(b, lugar.id, _pedido);
   nota.hidden = !nota.textContent;
-  const suma = document.getElementById('lugares-suma');
-  suma.textContent = textoSuma(b);
-  suma.dataset.largo = largoDelTotal(suma.textContent);
-  suma.closest('.pu-total').hidden = !suma.textContent;
+  if (campo.id !== 'lugar-nombre') return;
+  const pregunta = preguntaDelLugar(b, lugar.id, _pedido);
+  const titulo = document.getElementById('lugares-titulo');
+  titulo.textContent = pregunta;
+  titulo.style.setProperty('--letras', letrasDeLaPregunta(pregunta));
+  document.querySelector('.pu-valor__pregunta').textContent = pregunta;
 }
 
 function _enviarLugares() {

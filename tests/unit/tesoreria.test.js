@@ -76,6 +76,8 @@ import { initAccionesCuentas, inyectarFormCuenta } from '../../modules/dominio/t
 import { initAccionesTransferencias } from '../../modules/dominio/tesoreria/acciones/transferencias.js';
 import { dispatch } from '../../modules/ui/actions.js';
 import { S, EventBus, createInitialState } from '../../modules/core/state.js';
+import { TOPE_GMF_MARCADA } from '../../modules/infra/gmf.js';
+import { f } from '../../modules/infra/utils.js';
 
 // ── FIXTURES ─────────────────────────────────────────────────────
 
@@ -5531,7 +5533,10 @@ describe('acciones de transferencias (MC.17b)', () => {
 });
 
 describe('acciones de transferencias: GMF del retiro (MC.17d)', () => {
+  // En 2026 pasar a otro banco pagaba; desde 2027, entre cuentas propias no (ADR 403).
+  afterEach(() => { vi.useRealTimers(); });
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 15, 12) });
     document.body.innerHTML = `
       <div class="app-shell"></div>
       <div id="tesoreria-transferir"></div>
@@ -5560,6 +5565,17 @@ describe('acciones de transferencias: GMF del retiro (MC.17d)', () => {
     expect(S.cuentas.find(c => c.id === 'c2').saldo).toBe(699_200); // 900.000 - 200.000 - 800
     expect(S.cuentas.find(c => c.id === 'c1').saldo).toBe(500_000); // 300.000 + 200.000
     expect(S.transferencias[0].costoGMF).toBe(800);
+  });
+
+  it('ADR 403: desde 2027 pasar a su otra cuenta no paga, y la pista lo dice', () => {
+    vi.setSystemTime(new Date(2027, 0, 5, 12));
+    dispatch(document.querySelector('[data-action="abrir-transferencia"]'), new Event('click'));
+    document.getElementById('transferencia-monto').value = '200000';
+    document.getElementById('transferencia-monto').dispatchEvent(new Event('input', { bubbles: true }));
+    expect(document.getElementById('transferencia-gmf-hint').textContent).toBe('Entre cuentas a tu nombre no se paga 4x1000.');
+    document.getElementById('form-transferencia').dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(S.cuentas.find(c => c.id === 'c2').saldo).toBe(700_000);
+    expect(S.transferencias[0]).not.toHaveProperty('costoGMF');
   });
 
   it('GMF.1: la cuenta marcada no paga mientras no pase su tope del mes', () => {
@@ -5769,7 +5785,7 @@ describe('htmlDetalleCuenta() (MCD.1b, ADR 210 D6)', () => {
     }));
     const gmf = document.querySelector('[data-paso="gmf"]');
     expect(gmf.querySelector('.papel__k-chico').textContent).toBe('4x1000 · tu cuenta exenta');
-    expect(gmf.querySelector('.papel__v-fila').textContent).toBe('Exenta hasta $18.330.900 al mes');
+    expect(gmf.querySelector('.papel__v-fila').textContent).toBe(`Exenta hasta ${f(TOPE_GMF_MARCADA)} al mes`);
     const mas = [...document.querySelectorAll('.papel__mas')].map(b => [b.querySelector('.papel__mas-t').firstChild.textContent, b.dataset.paso]);
     expect(mas).toEqual([['Cuota de manejo', 'Cuota de manejo'], ['Número de cuenta', 'Datos para que te consignen']]);
   });
