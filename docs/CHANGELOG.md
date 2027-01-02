@@ -12,6 +12,16 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 
 ## Mes corriente (2027-01)
 
+### feat(primera-impresion): PI.11, anotar el dinero con tarjetas · 2027-01-02
+
+SW v1204. [ADR 411](DECISIONS/411-anotar-el-dinero-con-tarjetas.md). Ficha: [aspecto-telefono](contexto/aspecto-telefono.md).
+
+- Cuatro pantallas pasan a una: cada banco es una tarjeta que se voltea para escribir cuánto hay. También al registrar sin tener cuentas.
+- `ui/tarjetas-lugares.js` y `styles/tarjetas-de-lugares.css`, nuevos. Sale `styles/anota.css`, y de la app, los dibujos de Tino con la libreta y escribiendo.
+- El teclado de Finko se mide otra vez al girar el celular: antes conservaba el alto de la posición anterior.
+- Los colores de los logos salen también en el computador: su regla pasó de `aspecto.css` a `valor.css`.
+- Enter en el nombre o en el valor hace lo que dice el botón; antes solo cerraba las teclas.
+
 ### chore(limpieza): fuera los estilos, archivos y funciones que nadie usa · 2027-01-02
 
 SW v1203. Aprobada por Astrid el 2026-12-29 (PR 294) y puesta al día sobre el SW v1202. Nada cambia en pantalla.

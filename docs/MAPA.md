@@ -293,12 +293,12 @@ Ficha: [`configuracion`](contexto/configuracion.md), [`niveles`](contexto/nivele
 
 | Pieza | Qué hace | Dónde |
 |---|---|---|
-| Las dos primeras pantallas | El nombre, dónde está el dinero y cuánto hay | `ui/onboarding.js`, `ui/lugares.js`, `infra/nombre-persona.js` |
+| Las dos primeras pantallas | El nombre, dónde está el dinero y cuánto hay | `ui/onboarding.js`, `ui/lugares.js`, `ui/tarjetas-lugares.js` (las mueve), `infra/nombre-persona.js` |
 | Aceptar lo legal | Cada vez que cambian los términos | `ui/aceptacion-legal.js` |
 | Candado | Pide el PIN al abrir | `ui/bloqueo-acceso.js` |
 | La app del niño | Su primera vez, quién la usa y el teléfono de un adulto | `ui/onboarding-nino.js`, `ui/quien-usa.js`, `ui/telefono-adulto.js`; ficha [`nino`](contexto/nino.md) |
 
-Estilos: `primer-uso.css`, `nombre.css` (el nombre y lo que comparte con el valor), `valor.css` (cuánto hay), `anota.css` (dónde está el dinero), `components/nino.css`, `components/aprende.css`.
+Estilos: `primer-uso.css`, `nombre.css` (el nombre y lo que comparte con el valor), `valor.css` (cuánto hay), `tarjetas-de-lugares.css` (dónde está el dinero), `components/nino.css`, `components/aprende.css`.
 
 ---
 

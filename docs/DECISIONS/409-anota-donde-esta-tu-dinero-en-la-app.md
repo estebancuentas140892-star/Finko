@@ -1,7 +1,7 @@
 # ADR 409: "Anota dónde está tu dinero", como llegó a la app
 
 - **Fecha:** 2027-01-01
-- **Estado:** Aceptado (Esteban aprobó "Ve los lugares" para publicar). Lleva a la app el [ADR 405](405-el-tema-oscuro-azul-y-piedra.md) D3, D4, D6 y D16, solo en esta ventana. Reemplaza en ella las casillas de color del [324](324-registrar-y-la-primera-vez-como-inicio.md) D8 y las puntas del [385](385-la-primera-vez-para-todos.md) sobre "Lo hago después".
+- **Estado:** D2 a D6, reemplazados por el [411](411-anotar-el-dinero-con-tarjetas.md); lo demás, aceptado (Esteban aprobó "Ve los lugares" para publicar). Lleva a la app el [ADR 405](405-el-tema-oscuro-azul-y-piedra.md) D3, D4, D6 y D16, solo en esta ventana. Reemplaza en ella las casillas de color del [324](324-registrar-y-la-primera-vez-como-inicio.md) D8 y las puntas del [385](385-la-primera-vez-para-todos.md) sobre "Lo hago después".
 - **Alcance:** la segunda ventana de la primera vez, cuando todavía no se ha anotado ningún lugar. El niño no la usa. No cambian Inicio sin cuentas, "¿Dónde más tienes?", la lista de "Otro lugar" ni la pregunta que sale al registrar sin cuentas.
 
 ## Contexto

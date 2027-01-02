@@ -8,11 +8,8 @@
 | Pantalla | Hoy | Falta |
 |---|---|---|
 | ¿Cómo te llamas? | completa en la app desde el SW v1197 (ADR 407), aprobada en claro y oscuro | su visto en los cambios que escogió Astrid el 2027-01-02: [cómo](como-te-llamas/README.md), en el lienzo. Después, programarlos |
-| Anota dónde está tu dinero (antes, "¿Dónde tienes tu dinero?") | en la app ([ADR 409](../DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)), y es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app | que quede satisfecho. Dibujar y programar la que sale al registrar sin cuentas |
+| Anota dónde está tu dinero, con tarjetas: también cuánto hay, los demás bancos y al registrar sin cuentas | en la app ([ADR 411](../DECISIONS/411-anotar-el-dinero-con-tarjetas.md)), aprobada por Astrid en claro y oscuro el 2027-01-02 | un celular de verdad y un lector de pantalla |
 | ¿Dónde tienes tu dinero?, en Inicio | en la app ([ADR 410](../DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md)) | que quede satisfecho |
-| ¿Cuánto tienes? | en la app ([ADR 408](../DECISIONS/408-cuanto-tienes-en-la-app.md)) | que quede satisfecho |
-| ¿Dónde más tienes? | en la app como antes. El diseño nuevo lo escogió Esteban el 2026-12-31: [cómo](franjas/README.md), en el lienzo | programarla |
-| Los demás bancos ("Otro lugar") | en la app como antes. El nuevo lo escogió Esteban el 2027-01-02: [cómo](otros-bancos/README.md), en el lienzo | su visto y programarla |
 | Entra con tu familia | completa en la app (ADR 390 y 394), aprobada en claro y oscuro el 2026-12-30 | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 
@@ -32,10 +29,6 @@
 - **Los logos pequeños del resto de la app:** Bancolombia y Daviplata, de 28 px para abajo (394 D16), en el turno de cada sección.
 
 **Quitar el teclado de letras de Finko** (ADR 393): Astrid prefiere el del celular. Programado y sin publicar, en su turno: [`cambios.patch`](teclado-letras/cambios.patch), hecho sobre `49dbe3165`. Se aplica con `git apply --3way`, se corre `node scripts/huellas.js` y se prueba todo.
-
-**Otros textos que se repiten,** por decidir (Astrid, 2026-12-29: cada pregunta, una vez):
-
-- "Agregar otro lugar" pasa a "Otro lugar", en el lienzo. Falta su visto y programarlo.
 
 **Dos reglas que chocan, para escoger en el turno de Inicio:** Astrid quitó la línea dorada bajo el verde en Privacidad y términos (PR 303, 398 D9), y [DISENO](../DISENO.md) la mantiene en la portada. Se muestran las dos en el lienzo, una al lado de la otra. Mientras tanto, cada una queda como está.
 

@@ -12,7 +12,7 @@
 
 ## Su ejemplo
 
-[La lista de "Otro lugar"](otros-bancos/README.md) ([imagen](../aprobado/otros-bancos.jpg)): un banco al frente, con su color y su logo en grande, y los demás a los lados y debajo. Es un ejemplo de cómo proponer, no una forma para repetir en todas las ventanas.
+[Anotar el dinero, con tarjetas](../DECISIONS/411-anotar-el-dinero-con-tarjetas.md) ([imagen](../aprobado/primera-impresion-tarjetas.jpg)): un banco al frente, con su color y su logo en grande, y los demás a los lados. Se toca, se voltea y ahí se escribe. Es un ejemplo de cómo proponer, no una forma para repetir en todas las ventanas.
 
 ## Cómo se compone cada ventana
 

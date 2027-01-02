@@ -1,21 +1,13 @@
 # Para la cuenta de Astrid
 
-> **La cuenta de Carlos Mario ya tiene uso otra vez y sigue lo suyo** (2026-12-29, 11:10 p. m.). Reemplaza el aviso anterior, que decía que lo podías tomar todo. Se borra cuando "Otro lugar" quede lista.
+> **La cuenta de Carlos Mario ya tiene uso otra vez y sigue lo suyo** (2026-12-29, 11:10 p. m.). Reemplaza el aviso anterior, que decía que lo podías tomar todo. Se borra cuando se haya hecho todo.
 > Revisado: 2027-01-02.
 
 ## 1. El lienzo corta lo que pase de 8.000 px
 
 La ventana 1 medía 23.680 px de alto y Carlos Mario solo veía el principio. Ya está partida en seis cuadros, uno por función: `P-seccion` y `P-seccion-2` a `P-seccion-6`. **`scripts/lienzo.mjs` todavía arma uno solo:** antes de volver a correrlo, que escriba uno por función. Si no, se corta otra vez y quedan repetidos.
 
-## 2. "Decir dónde está tu dinero", en cada celular
-
-Carlos Mario pidió cuatro correcciones y cambiar Inicio después de "Lo hago después". Ya está dibujado en el lienzo; el arreglo, listo para llevar: [`lugares-que-se-acomodan/`](lugares-que-se-acomodan/README.md).
-
-## 3. La lista de "Otro lugar": no la hagas
-
-Esteban escogió otra el 2027-01-02: un banco al frente, que se desliza, y los logos debajo ([cómo](otros-bancos/README.md)). Ya no es una cuadrícula, así que "Curvas y puntas" (ADR 397) no va ahí. La lleva la cuenta de Esteban y ya está en el lienzo, en "Agregar otro lugar".
-
-## 4. La franja del tema claro, "verde de las lomas"
+## 2. La franja del tema claro, "verde de las lomas"
 
 Carlos Mario la escogió el 2026-12-30: la franja entre el paisaje y la hoja o el teclado. Esteban la confirmó el 2026-12-31, le puso su par de noche (petróleo `#1f6b6e`) y cambió la letra y el celular acostado: [qué tomar](tema-oscuro/README.md) y [ADR 405](../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md). El 2026-12-31 Esteban la dejó solo con el espacio y las dos curvas, sin filo, sombra ni resplandor. Todo está en el lienzo. Toda captura nueva la lleva.
 

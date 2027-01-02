@@ -112,7 +112,7 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 ## 7. El lienzo y Claude Design
 
-**Toda idea, moderna y viva** (Astrid, 2027-01-02): nunca una página estática. Para el celular, con propósito y función, propia de Finko, distinta de las demás ([cómo](relevo/ideas-que-destacan.md), [ejemplo](aprobado/otros-bancos.jpg)).
+**Toda idea, moderna y viva** (Astrid, 2027-01-02): nunca una página estática. Para el celular, con propósito, propia de Finko y distinta ([cómo](relevo/ideas-que-destacan.md), [ejemplo](aprobado/primera-impresion-tarjetas.jpg)).
 
 Dibuja Claude Code. A Claude Design, solo si él lo pide: [qué lleva](relevo/pedir-a-claude-design.md).
 

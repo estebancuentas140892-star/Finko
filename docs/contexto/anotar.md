@@ -15,7 +15,7 @@
 | Pieza | Archivo | Nota |
 |---|---|---|
 | La puerta | `modules/ui/anotar-puerta.js` | envuelve las acciones que abrían la hoja anterior; en el teléfono carga `anotar.js` a demanda. En Inicio, Día a día y donde no se anota nada propio abre "Apunte rápido" ([`mano.md`](mano.md)) |
-| Sin ninguna cuenta | `modules/ui/pedir-lugar.js` | pide el lugar antes de abrir o al guardar, con la pantalla del primer uso, y sigue ([ADR 364](../DECISIONS/364-un-lugar-antes-de-registrar.md)). Una forma nueva de sacar dinero la llama con lo que salió |
+| Sin ninguna cuenta | `modules/ui/pedir-lugar.js` | pide el lugar antes de abrir o al guardar, con las tarjetas del primer uso, y sigue ([ADR 364](../DECISIONS/364-un-lugar-antes-de-registrar.md)). Una forma nueva de sacar dinero la llama con lo que salió |
 | Lo de cada sección | `modules/ui/anotar-seccion.js` | puro: `SECCIONES` (pregunta y formas de cada sección donde se anota, [ADR 324](../DECISIONS/324-registrar-y-la-primera-vez-como-inicio.md)), `desdeElLugar()` lee la frase según dónde se dijo y "Esto parece ..." ([ADR 293](../DECISIONS/293-el-mas-pregunta-lo-de-la-seccion.md)). Solo registra ([298](../DECISIONS/298-el-mas-solo-registra.md)) |
 | El + dentro de un detalle | `modules/ui/barra-en-hoja.js` | copia de la barra mientras `#modal-fijo` o `#modal-deuda` están abiertos |
 | Leer con lo de la persona | `modules/ui/lo-dicho.js` | `leerFrase()`, `noSeEntendio()` y por qué falló la voz; la comparte "Apunte rápido" |
