@@ -40,7 +40,7 @@
 | 4. Comparar | El diseño contra la app: qué contradice, qué falta, qué no se puede | las diferencias están decididas | el ADR, en "Lo que se apartó del lienzo" |
 | 5. Mostrar | En el lienzo, cómo queda | dijo "aprobado" | abajo |
 | 6. Programar | Una parte pequeña a la vez | se puede usar | [ARCHITECTURE](ARCHITECTURE.md) |
-| 7. Probar | **Todo, ya aprobado:** en los tres niveles, con los casos extremos ([DISENO](DISENO.md), sección 6) y **como cualquier persona:** al azar, con errores absurdos y con discapacidad | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
+| 7. Probar | **Antes de cada publicación, toda la app,** como cualquier persona, y se arregla lo que falle ([cómo](relevo/probar-todo.md)) | las siete compuertas están en verde | [`contexto/niveles.md`](contexto/niveles.md) y [CONTRIBUTING](CONTRIBUTING.md) |
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien y salió del lienzo | [OPERACION](OPERACION.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
