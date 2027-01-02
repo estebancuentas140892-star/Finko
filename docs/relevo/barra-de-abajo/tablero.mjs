@@ -19,12 +19,12 @@ const aprieta = async (p) => {
 /* [titulo, que hace la persona y que responde Finko, ruta, extras] */
 const FILAS = [
   ['abierta', 'Saber dónde está', 700, [
-    ['Está en Inicio', 'El dibujo y el nombre van en verde, con la marca arriba.', 'dash', {}],
-    ['Toca "Gastos"', 'La marca se corre hasta Gastos.', 'gast', {}],
+    ['Está en Inicio', 'El dibujo y el nombre van en verde, con una raya corta debajo.', 'dash', {}],
+    ['Toca "Gastos"', 'El verde pasa a Gastos.', 'gast', {}],
     ['Toca "Ahorro"', 'Igual, en Ahorro.', 'fondo', {}],
     ['Toca "Más"', 'Igual, en Más.', 'mas', {}]]],
   ['casos', 'Otros casos', 420, [
-    ['Aprieta el +', 'La tecla baja. Es lo único dorado de la barra.', 'dash', { toca: aprieta }],
+    ['Aprieta el +', 'La moneda se hunde. Es lo único dorado de la barra.', 'dash', { toca: aprieta }],
     ['Principiante', 'El + lleva su nombre: "Registrar".', 'dash', { nivel: 'principiante' }],
     ['Celular muy pequeño', 'Los cinco nombres caben.', 'dash', { w: 320, h: 568, nivel: 'principiante' }],
     ['Letra al 130 %', 'Nada se corta.', 'dash', { nivel: 'principiante', letra: 130 }]]],

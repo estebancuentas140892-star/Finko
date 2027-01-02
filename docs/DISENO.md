@@ -15,8 +15,8 @@
 | una aprobada sin programar | **el lienzo** |
 | un color, tamaño o espacio | **`tokens.css` y `themes.css`** |
 
-1. **Lo acordado se aplica en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
-2. Regla nueva: acá y en "Contexto", el mismo día. Si chocan, él decide.
+1. **Lo acordado se aplica ese día en todo el lienzo** ([cómo](relevo/lienzo-al-dia.md)).
+2. Regla nueva: acá y en "Contexto", ese día. Si chocan, él decide.
 
 ---
 
@@ -61,11 +61,13 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 ## 5. Cómo se ve
 
-**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg). Tino acompaña, paisaje, solo con su logo; pocas palabras.
+**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg). Tino, paisaje, logo solo; pocas palabras.
 
-**Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). Un dibujo puede tener otro color de noche.
+**Composición de experto, sello Finko** (Astrid, 2027-01-02). Se revisa tamaño, lugar y orden; se propone lo mejor. **Todo respira:** margen por los cuatro lados; nada pegado al borde. A ras, lo ya aprobado ([cómo](relevo/ideas-que-destacan.md)).
 
-**En común** ([301](DECISIONS/301-el-estilo-nuevo.md)): Onest ([factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), [barra](relevo/barra-de-abajo/README.md) de arena y lo que significa cada color.
+**Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). De noche puede cambiar.
+
+**En común** ([301](DECISIONS/301-el-estilo-nuevo.md)): Onest ([factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), [barra](relevo/barra-de-abajo/README.md) y lo que significa cada color.
 
 - **Portada** ([335](DECISIONS/335-arriba-sin-nombre-y-en-placa.md)): como Inicio, sin el nombre. Degradado liso y curvo abajo: su línea dorada sube a los lados; a la izquierda, rótulo dorado, cifra y ojo. Cuadros, al borde.
 - **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre.
@@ -80,12 +82,12 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 - **Todo, en claro y oscuro** (Astrid, 2026-12-30): **tema claro, cosas claras; oscuro, oscuras.** El color distingue, no rellena.
 - **Claro:** [crema con durazno, y tarjetas de marfil](DECISIONS/406-el-fondo-de-dia.md), sin gris ni negro. El papel, solo la factura.
 - **Oscuro:** [fondo azul, tarjetas piedra](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
-- **Teclas** en relieve; llenas, aceptar y borrar (408)
+- **Teclas** en relieve; llena, solo aceptar (408 D11)
 - **Lo de abajo, sin línea** (405 D3): parado, curvo sobre el paisaje, sombra suave; acostado, 9 px.
 - **Todo flota:** relieve, brillo, sombra; contorno, solo foco. Ninguna línea notoria.
-- **Logos** en metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
+- **Logos** de metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
 - **Tino:** al final. Siempre con carriel, visible si cabe, sin forzar; lápiz en la oreja, si no lo usa. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. La información manda. Lo mejorado, en todos. [Lo dibuja el usuario](relevo/dibujos-de-tino.md).
-- **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
+- **No va:** vidrio, brillo (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos, lecciones.
 
 ---
 
@@ -108,21 +110,16 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 ---
 
-## 7. El lienzo, y pedirle algo a Claude Design
+## 7. El lienzo y Claude Design
 
-Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, si él lo quiere, en [`relevo/`](relevo/), con:
+**Toda idea, moderna y viva** (Astrid, 2027-01-02): nunca una página estática. Para el celular, con propósito y función, propia de Finko, distinta de las demás ([cómo](relevo/ideas-que-destacan.md), [ejemplo](aprobado/otros-bancos.jpg)).
 
-1. El enlace y "Lee completa la página Contexto".
-2. Qué quiere y para qué.
-3. Reglas nuevas, para "Contexto".
-4. Casos extremos, error, vencido y deshacer.
-5. Cómo revisar.
-6. "Borra lo que reemplaces. Actualiza Contexto. Dime qué cambia en las demás ventanas y qué se repite. Detente ahí."
+Dibuja Claude Code. A Claude Design, solo si él lo pide: [qué lleva](relevo/pedir-a-claude-design.md).
 
-**El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana", **una sola página**:
+**El lienzo se ordena como la app.** Cada ventana, **una sola página**:
 
 - **El orden:** el de [APROBADO](APROBADO.md). "Contexto", al final.
-- **Adentro:** el **recorrido** en la app de hoy, cada función con su paso a paso y todos sus casos, en claro y oscuro; al final, **"Qué encontré"**. [Una sola ventana](relevo/lienzo-al-dia.md).
+- **Adentro:** cada función, paso a paso, con todos sus casos ([cómo](relevo/lienzo-al-dia.md)).
 
 ---
 

@@ -1,7 +1,7 @@
 # El lienzo: una sola ventana por sección
 
 > Regla estricta del usuario (2026-12-29), igual para las cuatro cuentas. "Finko · Rediseño" muestra **lo que todavía no está publicado,** y nada más.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-02.
 
 ## Para qué sirve este archivo
 
@@ -14,7 +14,7 @@
 1. **Se recorre la app de hoy y se llena la ventana de la sección:** una para los primeros pasos, otra para Inicio, otra para Gastos. No importa si queda llena.
 2. **El usuario la revisa y dice qué cambiar.** Claude da ideas. Lo que acepta se aplica en esa misma pantalla, el mismo día, en claro y en oscuro. El anterior deja de verse: sin versiones, "antes" ni opciones viejas.
 3. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo que él lo pida. Usar la app para dibujarla no es probarla.
-4. **Primero revisa en el lienzo, con calma, y aprueba cuando quede completamente satisfecho,** con sus palabras: "la 1 queda aprobada", "quedó excelente". Si dice "publícalo" y no es claro si habla del lienzo o de la app, se le pregunta en una línea. Se le avisa qué quedó puesto y dónde, y ahí se espera: no se le pide el visto, ni con una tarjeta (regla del usuario, 2026-12-30). La tarjeta es solo para escoger entre opciones. Ya aprobada, se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
+4. **Primero revisa en el lienzo, con calma, y aprueba cuando quede completamente satisfecho,** con sus palabras: "la 1 queda aprobada", "quedó excelente". Si dice "publícalo" y no es claro si habla del lienzo o de la app, se le pregunta en una línea. Se le avisa qué quedó puesto y dónde, y ahí se espera: no se le pide el visto en ningún hilo, ni con tarjeta, ni "responde aprobado" (regla del usuario, 2026-12-30; Astrid, 2027-01-02). Cada cuenta o compañero dice cuándo, al revisar uno por uno y quedar totalmente satisfecho. La tarjeta es solo para escoger entre opciones. Ya aprobada, se programa y se prueba todo, en los tres niveles ([niveles](../contexto/niveles.md)).
 5. **Ya en la app, la ventana se borra del lienzo.** Si sigue ahí, es que falta. Con una función, igual: sale con su título. Lo que se encontró en ella va al final, en "Mejoras por decidir" (Astrid, 2026-12-29).
 
 **Nunca se le muestra un diseño antiguo** (Carlos Mario, 2026-12-29; completa el paso 2):
@@ -23,6 +23,10 @@
 - **Toda muestra, opción o comparación parte del lienzo,** no de la app publicada, también en íconos, colores y formas. Si hace falta mostrar lo publicado, se rotula "En la app hoy".
 - **Lo que todavía no tiene diseño nuevo** se muestra como está en la app y se rotula `DISEÑO ANTERIOR` o `LA APP DE HOY, SIN DISEÑO NUEVO`.
 - **Apenas se acuerda un diseño, queda ese y se borra lo que había ahí de la app** (Esteban, 2026-12-31). También en los fondos, en "Qué encontré" y en otros cuadros donde salga esa pantalla. El lienzo es para los cambios, no para mostrar la app.
+- **Lo aprobado se cambia en todo el lienzo** (Astrid, 2027-01-02). Una pieza que usan todos (la barra, un ícono, un color) va en todos los cuadros donde sale, también en los de otras cuentas.
+  - **Se ve quién cambió qué:** una línea en "Cómo van" de cada página tocada.
+  - **Se puede volver:** antes de cambiar, la anterior se guarda en el lienzo, en `project/antes/<nombre>/`, sin mostrarla. Quien lo revise sugiere, y quien decide la aprueba o vuelve. Se borra cuando ya está en la app.
+- **El resultado final queda en el lienzo** (Astrid, 2027-01-02). Cuando la cuenta queda totalmente satisfecha, su hilo lo cambia ahí, sin pedir aprobación: las demás ven el final y no trabajan en lo mismo.
 - **Sus imágenes también se borran,** apenas ninguna pantalla las usa. Al lienzo le caben 512 archivos: lleno, no deja subir nada. Se guarda copia antes, y **la copia se borra cuando el diseño ya está en la app** (Esteban, 2026-12-31).
 
 **Escoger una opción o decir "me encanta" no es aprobar:** es el paso 2. Si pide publicar solo una parte, sale esa, sin arrastrar lo demás.

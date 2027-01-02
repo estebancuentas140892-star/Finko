@@ -1,17 +1,18 @@
 # Primera impresión: en qué va, para quien siga
 
 > Una sola pregunta: **qué falta en cada pantalla y cuál es el paso siguiente.** Lo aprobado: [APROBADO](../APROBADO.md), ventana 1.
-> Revisado: 2027-01-01.
+> Revisado: 2027-01-02.
 
 ## Qué falta, por pantalla
 
 | Pantalla | Hoy | Falta |
 |---|---|---|
-| ¿Cómo te llamas? | completa en la app desde el SW v1197 (ADR 407), aprobada en claro y oscuro | que la pruebe en su celular. La letra crece con la del celular, el mensaje pegado se avisa y Tino abre sin internet |
+| ¿Cómo te llamas? | completa en la app desde el SW v1197 (ADR 407), aprobada en claro y oscuro | su visto en los cambios que escogió Astrid el 2027-01-02: [cómo](como-te-llamas/README.md), en el lienzo. Después, programarlos |
 | Anota dónde está tu dinero (antes, "¿Dónde tienes tu dinero?") | en la app ([ADR 409](../DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)), y es [el ejemplo](../aprobado/la-referencia.jpg) para toda la app | que quede satisfecho. Dibujar y programar la que sale al registrar sin cuentas |
 | ¿Dónde tienes tu dinero?, en Inicio | en la app ([ADR 410](../DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md)) | que quede satisfecho |
 | ¿Cuánto tienes? | en la app ([ADR 408](../DECISIONS/408-cuanto-tienes-en-la-app.md)) | que quede satisfecho |
 | ¿Dónde más tienes? | en la app como antes. El diseño nuevo lo escogió Esteban el 2026-12-31: [cómo](franjas/README.md), en el lienzo | programarla |
+| Los demás bancos ("Otro lugar") | en la app como antes. El nuevo lo escogió Esteban el 2027-01-02: [cómo](otros-bancos/README.md), en el lienzo | su visto y programarla |
 | Entra con tu familia | completa en la app (ADR 390 y 394), aprobada en claro y oscuro el 2026-12-30 | que la pruebe con dos teléfonos |
 | Las de niños | en la app, como antes | para después: el hijo de Tino con su mamá |
 

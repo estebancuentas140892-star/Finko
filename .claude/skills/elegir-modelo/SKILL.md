@@ -27,6 +27,8 @@ Cambio registrado el 2026-07-24: la escala anterior nombraba Opus 4.8 en el esca
 
 ## 2. Orden de prioridad (regla del usuario, 2026-07-02)
 
+**Primero manda la etapa** (Astrid, 2027-01-02): `docs/METODO.md`, sección 4, "Modelo". Lo de abajo desempata el resto.
+
 La calidad del resultado manda siempre, en especial en programación. **Nunca sacrificar calidad de código, razonamiento, arquitectura o confiabilidad para ahorrar tokens.**
 
 1. Elegir la capacidad con mayor probabilidad de entregar la mejor solución.

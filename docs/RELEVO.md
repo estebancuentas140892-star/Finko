@@ -29,7 +29,7 @@ Regla del usuario, 2026-12-29. **Nunca se le pide a la persona que lleve el mens
 
 1. Escribirlo como dice [DISENO](DISENO.md), sección 7. Guardar el texto completo en [`relevo/`](relevo/) **antes** de pegarlo, y anotarlo en la sección 3.
 2. Mover su estado: `pedido`, `dibujado`, `aprobado`, `en la app`. Solo el usuario aprueba.
-3. **En el lienzo, cada cuenta cambia solo el diseño que lleva,** sin esperar turno ([cómo](relevo/lienzo-al-dia.md)).
+3. **En el lienzo, cada cuenta cambia solo el diseño que lleva;** lo de todos, en todos ([cómo](relevo/lienzo-al-dia.md)).
 4. En cada página, **"Cambios" es del usuario:** se lee y nadie la borra ([cómo](relevo/cambios-en-el-lienzo.md)). Todo pedido termina igual: "Actualiza la página Contexto con lo que quedó dibujado, lo aprobado y lo que falta".
 5. Con el diseño en la app y su ADR escrito, se borran el texto y su fila.
 
@@ -59,14 +59,15 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
-- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md)). Ahora van en relieve: el código está en `valor.css` (408).
-- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
+- **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md)). El código, en `valor.css` (408).
+- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, el lienzo por cuadros y la franja clara.
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
-- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; la lista cambia: [franjas](relevo/franjas/README.md).
+- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; [franjas](relevo/franjas/README.md). **"Otro lugar" [la lleva Esteban](relevo/otros-bancos/README.md).**
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
-- Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
+- Seguir: [`primera-impresion.md`](relevo/primera-impresion.md). ["¿Cómo te llamas?"](relevo/como-te-llamas/README.md): falta programarlo.
+- **"Borrar" sin relleno:** [en todo el lienzo](relevo/listo-y-borrar/README.md). Falta en la app.
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
 
 ### Lo publicado (cuenta de Carlos Mario)
@@ -76,12 +77,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, $55.673. El 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
-- En la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
+- En la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Se espera** que revise el [manual](marca/README.md).
 - **Para Astrid:** cambiaron los fondos suaves de las secciones (395, `--fk-parte-*`).
 - **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 
 ### En pausa, para quien siga
-- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. Sigue sirviendo, pero va **después** de la conversación del PR 281, que cambia las mismas pantallas. Choca en `atencion-hoy.js`, `mano-datos.js` y `responsive.css`.
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. Va **después** del PR 281, que cambia las mismas pantallas. Choca en `atencion-hoy.js`, `mano-datos.js` y `responsive.css`.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
 - **Adjuntar la foto o el documento** (PR 122, ADR 296, [pedido](relevo/adjuntos.md)): solo está el aviso. **Siguiente paso:** dibujarla, después de Mis cuentas.
 
@@ -93,36 +94,36 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (374) y Registrar (375).
-- **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
+- **Sigue:** los filtros de Movimientos, que obligan a deslizar, con muestra.
 
 ### Fijos, los bancos y el dato para pagar (cuenta de Esteban)
 - **El dato para pagar,** PR 323: llave, referencia o contrato en Fijos y Deudas. **En pausa,** en el lienzo.
-- **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago. Después, ajustarlo a lo del 27.
+- **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago. Después, lo del 27.
 
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
 
 ### Privacidad y términos (cuenta de Astrid)
-- PR 303, rama `claude/project-thread-539ubl`. **En pausa** ([acá](relevo/privacidad-y-terminos.md)). [Identidad](relevo/identidad-terminos/README.md): con Tino.
+- PR 303, rama `claude/project-thread-539ubl`. **En pausa** ([acá](relevo/privacidad-y-terminos.md)). [Identidad](relevo/identidad-terminos/README.md).
 
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
 - **En la app**: cómo empieza el +, con Tino en Gasté y Retiré, y el Gasté viejo, que reemplaza la conversación del PR 281 (Esteban, 2026-12-31).
-- **La cuenta de Carlos Mario** sigue los otros cuatro (PR 281, rama `claude/registrar-me-llego`). La barra hundida ([cómo](relevo/factura-al-final/barra-sin-linea.md)) está en el lienzo. **Falta** su visto por número.
+- **La cuenta de Carlos Mario** sigue los otros cuatro (PR 281). La barra hundida ([cómo](relevo/factura-al-final/barra-sin-linea.md)) está en el lienzo. **Falta** su visto por número.
 - **Tino:** [cómo trabajamos y en qué va cada uno](relevo/dibujos-de-tino.md). **Se espera de Astrid:** el dibujo de "¿Qué quieres anotar?" y el de Me llegó, y el visto de las escenas de Presté y Transferí.
 
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
-- **Se esperan** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
+- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), desde Carro.
 
 ### Los temas de toda la app (cuenta de Esteban)
 - En la app: día ([406](DECISIONS/406-el-fondo-de-dia.md)) y oscuro ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Al traer `main`,** se queda su `styles/claro.css`. **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### La barra de abajo (cuenta de Esteban)
-- Rama `claude/project-thread-5qbbga`. En el lienzo, "Otras ventanas". **Se espera** su visto; después, [programarla](relevo/barra-de-abajo/README.md).
+- Rama `claude/project-thread-5qbbga`. Escogida, el + como moneda. **Se espera** su visto en el lienzo; luego, [programarla](relevo/barra-de-abajo/README.md).
 
 ### Mis cuentas (cuenta de Esteban)
-- **En pausa.** Dibujada completa en el lienzo, "Otras ventanas". Sin programar. **Para seguir:** [qué se escogió y qué falta](relevo/mis-cuentas-orden/README.md). **Error de hoy:** BUG-071.
+- **En pausa,** dibujada en "Otras ventanas". **Para seguir:** [qué se escogió y qué falta](relevo/mis-cuentas-orden/README.md). **Error de hoy:** BUG-071.
 - **La renta:** pasar dinero entre cuentas propias no suma como consignación (ADR 404, D4).
 
 ---

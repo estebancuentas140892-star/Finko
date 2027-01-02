@@ -2,7 +2,7 @@
 
 > **Cómo se lleva un pedido desde el chat hasta la app.**
 > NO contiene: qué se busca y qué ya se decidió ([OBJETIVO](OBJETIVO.md)), qué se está haciendo ahora ([RELEVO](RELEVO.md)), cómo se ve la app ([DISENO](DISENO.md)), las reglas del código ([CLAUDE.md](../CLAUDE.md)) ni los comandos ([README](../README.md)). Techo: 12 KB.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-02.
 
 ---
 
@@ -16,17 +16,17 @@
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta |
 
-[`CLAUDE.md`](../CLAUDE.md) las trae en cada sesión. **Mandan estas:** al usuario no se le pide pegar reglas.
+[`CLAUDE.md`](../CLAUDE.md) las trae en cada sesión. **Mandan estas.**
 
 ---
 
 ## 2. Al abrir una sesión
 
-1. Correr **`pnpm run relevo`**: en qué sección vamos, qué hace cada cuenta, [qué te pidió otra](RELEVO.md) y qué se cruza.
-2. Leer [OBJETIVO](OBJETIVO.md), la ventana en [APROBADO](APROBADO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
+1. Correr **`pnpm run relevo`**: la sección, cada cuenta, [qué te pidió otra](RELEVO.md) y qué se cruza.
+2. Leer [OBJETIVO](OBJETIVO.md), la ventana en [APROBADO](APROBADO.md) y esta página. Si cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Buscar la pantalla en el [**MAPA**](MAPA.md) y después su ficha en [`contexto/`](contexto/README.md).
 4. **No pedirle que repita nada.** Se busca en los PR y en el historial; si falta, se pregunta una vez y se escribe (sección 6).
-5. **Si dice "sigamos",** es la sección en la que vamos ([RELEVO](RELEVO.md), 2): primero lo que otra cuenta dejó a medias.
+5. **Si dice "sigamos",** es la sección actual ([RELEVO](RELEVO.md), 2): primero lo que otra cuenta dejó a medias.
 
 ---
 
@@ -44,24 +44,26 @@
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien y salió del lienzo | [OPERACION](OPERACION.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
-Un arreglo pequeño salta el paso 3; los documentos, también el 7.
+Un arreglo pequeño salta el 3; los documentos, el 7.
 
-**La regla estricta de todo diseño** (2026-12-29; [cómo](relevo/lienzo-al-dia.md)). **Ningún paso se salta ni se adelanta:**
+**La regla estricta de todo diseño** (2026-12-29; [cómo](relevo/lienzo-al-dia.md)). **Sin saltar ni adelantar pasos:**
 
-1. **Una sola ventana por sección en el lienzo,** con su número y sin 1.1 ni 1.2. Adentro, cada función con su paso a paso y todos sus casos. Se llena usando la app de verdad: eso no son "las pruebas".
+1. **Una sola ventana por sección en el lienzo,** numerada, sin 1.1 ni 1.2. Adentro, cada función con su paso a paso y todos sus casos. Se llena usando la app: eso no son "las pruebas".
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
-3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y se borra la de la app de hoy (2026-12-31). Sin versiones ni "antes". Desde ahí, toda muestra parte del lienzo.
-4. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que el usuario pida publicar ya.
-5. **Revisa con calma en el lienzo y dice cuándo aprueba,** por el número de la sección. **No se le pide el visto, ni con tarjeta** (2026-12-30). Se programa, se prueba todo, se publica y sale del lienzo. Si dice "publica", se aclara si habla del lienzo o de la app.
+3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y se borra la de la app de hoy (2026-12-31). Sin versiones ni "antes". Toda muestra parte de ahí.
+4. **Diseñando no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que pida publicar ya.
+5. **Cada cuenta o compañero dice cuándo aprueba,** al revisar uno por uno y quedar satisfecho. **Nunca se le pide, en ningún hilo** (Astrid, 2027-01-02). Se programa, prueba, publica y sale del lienzo. Si dice "publica", se aclara si el lienzo o la app.
 
-**Una sección a la vez, hasta que quede lista** (2026-12-28). Las cuatro cuentas, la misma, en el orden de [DISENO](DISENO.md), 7. Lo abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o una cifra de dinero, o un valor legal con fecha. Está lista cuando:
+**Una sección a la vez, hasta que quede lista** (2026-12-28). Las cuatro cuentas, la misma, en el orden de [DISENO](DISENO.md), 7. Lo abierto en otra se termina; nada nuevo, salvo un error que dañe datos o cifras, o un valor legal con fecha. Está lista cuando:
 
 1. Se tocó **todo** lo de su tabla del [MAPA](MAPA.md), en los tres niveles y con los casos extremos.
 2. Cada dato que anota se vio cambiar en las demás pantallas (MAPA, sección 10).
 3. Quedó en su ficha, y el usuario recibió la lista de lo probado y lo que falló.
 4. **El usuario aprobó todo y su página del lienzo quedó vacía.** Ahí se pasa a la siguiente.
 
-**Nada queda desactualizado ni sobrando** (2026-12-28 y 29):
+**En cada sección se proponen las [funciones nuevas](relevo/funciones-nuevas.md) que quepan** (Astrid, 2027-01-02).
+
+**Nada queda desactualizado ni sobrando:**
 
 1. **Al cambiar algo,** en ese mismo cambio se corrige todo lo que hable de eso: otras pantallas, ayudas, privacidad y términos, README, documentos, relevo y lienzo. `pnpm run al-dia` dice qué leer.
 2. **Lo que ya no se usa se elimina** (2026-12-30): regla, función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato guardado usa, no.
@@ -82,7 +84,9 @@ Un arreglo pequeño salta el paso 3; los documentos, también el 7.
 - **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar un ADR, borrar y unir a `main` (su visto lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, documentos y arreglar lo que rompió.
 
-**Claude Code dibuja y programa** (Esteban, 2026-12-30; antes dibujaba Claude Design):
+**Modelo** (Astrid, 2027-01-02): sugerencias, bocetos y lienzo, Sonnet; publicar en la app, con sus pruebas, Opus.
+
+**Claude Code dibuja y programa** (Esteban, 2026-12-30):
 
 | Quién | De qué se encarga |
 |---|---|
@@ -104,7 +108,7 @@ Norma completa: [CLAUDE.md](../CLAUDE.md), sección 2.
 
 **Cómo se le entrega algo**:
 
-1. **Completo.** Antes de darle algo, Claude lo compara con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte.
+1. **Completo.** Claude lo compara antes con [OBJETIVO](OBJETIVO.md) y [DISENO](DISENO.md) y le suma lo que falte.
 2. **Listo para usar.** Un pedido para Claude Design va entero, con sus imágenes, para pegar una vez.
 3. **Un paso a la vez.** Se le dice cuál le toca ahora; el siguiente, cuando termine ese.
 4. **Solo se le pregunta lo que solo él decide:** escoger un diseño, borrar o cambiar una regla. Siempre con una recomendación. **Lo demás lo decide Claude y lo cuenta,** también los detalles de diseño y las palabras (2026-12-28).
@@ -115,10 +119,10 @@ Norma completa: [CLAUDE.md](../CLAUDE.md), sección 2.
 
 ## 6. Lo importante queda como regla
 
-**Lo que decide cualquiera de las cuatro personas vale para todas las cuentas** (2026-12-28). **Claude lo escribe como regla ese día, sin que se lo pidan** (Esteban, 2026-12-30). Es regla si sirve en otra pantalla o en otro chat; si no, va en APROBADO.
+**Lo que decide cualquiera de las cuatro personas vale para todas las cuentas** (2026-12-28). **Claude lo escribe como regla ese día, sin que lo pidan** (Esteban, 2026-12-30). Es regla si sirve en otra pantalla o en otro chat; si no, va en APROBADO.
 
 1. **Buscar si ya existe:** se corrige esa, no se suma otra. Corta, con quién y cuándo, donde dice la tabla.
-2. **Llevarla a `main` ese día,** sola, en un PR de documentos, que se une sin preguntar: ya la decidió. Una que propone Claude espera su sí. En la rama de un diseño, las demás no la ven. `pnpm run relevo` avisa cuáles faltan.
+2. **Llevarla a `main` ese día,** sola, en un PR de documentos, que se une sin preguntar: ya la decidió. Una que propone Claude espera su sí. `pnpm run relevo` avisa cuáles faltan.
 3. **Si choca con otra,** vale la última que dijo una persona: la vieja se borra y se le dice. Si Claude encuentra dos que chocan y no es claro cuál vale, no escoge: se las muestra con su recomendación.
 4. **Si no cabe,** se resume o su detalle va aparte. Nunca se borra una regla para que quepa otra.
 5. **Decirle** qué regla quedó y dónde.
@@ -150,13 +154,13 @@ El porqué, con lo descartado, va en un [ADR](DECISIONS/README.md).
 2. Pasos en orden, numerados; elementos sueltos, viñetas; datos con columnas, tabla.
 3. Párrafos de 3 líneas como máximo.
 4. Con más de 5 secciones, un **"Contenido"** al principio.
-5. La historia (qué cambió y cuándo) va al CHANGELOG, nunca al encabezado.
+5. La historia va al CHANGELOG, nunca al encabezado.
 
 ---
 
 ## 8. Que otra cuenta pueda seguir
 
-Una sesión se queda sin uso **sin avisar**. **No se espera al final para guardar** (2026-12-30): se sube cada vez que el usuario escoge o cambia algo, y en cada avance.
+Una sesión se queda sin uso **sin avisar**: **se sube cada vez que el usuario escoge o cambia algo, y en cada avance** (2026-12-30).
 
 **Mientras se trabaja**
 
@@ -168,9 +172,9 @@ Una sesión se queda sin uso **sin avisar**. **No se espera al final para guarda
 2. En el [RELEVO](RELEVO.md): lo decidido, lo que se espera y lo no probado.
 3. **La copia de prueba** de Vercel gasta el cupo del día. Solo si el usuario va a mirar algo, se agrega `"<tu rama>": true` en `deploymentEnabled`, en `vercel.json`, y se quita antes de unir.
 
-**Cada hilo, una sola cosa** (Esteban, 2026-12-31), la de su título. Otro tema va en su propio hilo. **Abierto es pendiente:** si no se trabaja ni espera una fecha, se anota en el RELEVO y se cierra.
+**Cada hilo, una sola cosa** (Esteban, 2026-12-31), la de su título. Otro tema va en su propio hilo. **Abierto es pendiente:** si ya hizo lo suyo, o no se trabaja ni espera una fecha, se cierra solo (Astrid, 2027-01-02). Antes, lo que quede va al RELEVO.
 
-**Dos cuentas, en el mismo apartado, sí; en el mismo diseño, no** (2026-12-30). Si las dos llevan lo mismo, se para y **se le avisa al usuario**.
+**Dos cuentas, en el mismo apartado, sí; en el mismo diseño, no** (2026-12-30). **Se le avisa al usuario solo si es el mismo diseño,** y se para (Astrid, 2027-01-02).
 
 **Para seguir lo que dejó otra cuenta**
 
