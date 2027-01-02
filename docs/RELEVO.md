@@ -66,7 +66,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
 - **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; [franjas](relevo/franjas/README.md). **"Otro lugar" [la lleva Esteban](relevo/otros-bancos/README.md).**
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
-- Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
+- Seguir: [`primera-impresion.md`](relevo/primera-impresion.md). **"¿Cómo te llamas?":** [propuesta](relevo/como-te-llamas/README.md), rama `claude/project-thread-6tm4oh`; falta que Astrid escoja.
 - **"Borrar" sin relleno:** [escogido](relevo/listo-y-borrar/README.md), en el lienzo. **Se espera** su "aprobado".
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
 
@@ -77,7 +77,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, $55.673. El 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
-- En la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
+- En la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Se espera:** que revise el [manual](marca/README.md).
 - **Para Astrid:** cambiaron los fondos suaves de las secciones (395, `--fk-parte-*`).
 - **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 
@@ -95,7 +95,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (374) y Registrar sin deslizar (375).
-- **Siguiente paso:** lo que obliga a deslizar, con muestra: los filtros de Movimientos.
+- **Sigue:** los filtros de Movimientos, que obligan a deslizar, con muestra.
 
 ### Fijos, los bancos y el dato para pagar (cuenta de Esteban)
 - **El dato para pagar,** PR 323: llave, referencia o contrato en Fijos y Deudas. **En pausa,** en el lienzo.

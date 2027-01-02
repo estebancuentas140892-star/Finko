@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" data-primer-uso><head><meta charset="utf-8"><title>¿Cómo te llamas?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="app.css"><style>
+/* ── LA PROPUESTA. Solo cambia lo que dice acá; lo demás es la app. ── */
+.nueva{--apagado:#e6d0ad;--apagado-letra:#5b4a2c;--suave:#3f5a48}
+.nueva:not(.light-theme){--apagado:#22364e;--apagado-letra:#b4c5d4;--suave:#b4c5d4}
+/* 1. "Continuar" descansa hasta que esté todo; ahí el verde lo llena una vez, de izquierda a derecha. */
+.nueva #onboarding #form-onboarding.pu--saludo > .pu-cuadro > .pu__pie > .pu-boton{position:relative;isolation:isolate;background:var(--apagado);box-shadow:none;color:var(--apagado-letra);transition:color .3s}
+.nueva #form-onboarding .pu__pie > .pu-boton::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fk-nom-seguir);box-shadow:var(--fk-nom-seguir-luz);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.3,.7,.2,1)}
+.nueva #onboarding #form-onboarding[data-listo].pu--saludo > .pu-cuadro > .pu__pie > .pu-boton{color:var(--fk-nom-seguir-letra)}
+.nueva #form-onboarding[data-listo] .pu__pie > .pu-boton::before{clip-path:inset(0)}
+.nueva #form-onboarding[data-listo] .pu__pie > .pu-boton:active::before{box-shadow:var(--fk-nom-seguir-honda)}
+/* 2. Tino contesta donde estaba la pregunta, y su voz se dibuja una vez. */
+.nueva #onboarding .pu--paisaje .pu__titulo{box-sizing:border-box;width:100%;padding-inline:13%;white-space:nowrap}
+.nueva [data-contesta] #onboarding-titulo{animation:llega .45s cubic-bezier(.2,1.4,.4,1)}
+.nueva #form-onboarding[data-contesta] .pu__tino > i:first-child::after{animation:voz .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes llega{0%{opacity:0;transform:translateY(10px) scale(.94)}}
+@keyframes voz{0%{opacity:0;transform:translate(-10px,8px) scale(.5)}60%{transform:scale(1.18)}}
+/* En un celular bajito el paisaje va más pequeño: las palmeras no quedan detrás del saludo. */
+@media(max-height:700px) and (orientation:portrait){.nueva #onboarding .pu--paisaje > .pu-llegada{background-size:101vw auto}}
+/* 3. Las otras dos entradas, como enlaces. */
+.nueva #onboarding #form-onboarding.pu--saludo > .pu-cuadro > .pu__salidas{justify-content:center;background:none;box-shadow:none;padding:min(6px,.8vh) 10px max(min(8px,1vh),env(safe-area-inset-bottom,0px))}
+.nueva #onboarding #form-onboarding.pu--saludo .pu__salidas > .pu-enlace{flex:0 1 auto;min-height:48px;padding:4px 12px;border:0;color:var(--suave);font-weight:500;font-size:min(.9375rem,3.9vw);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+@media(prefers-reduced-motion:reduce){.nueva *,.nueva *::before,.nueva *::after{animation:none!important;transition:none!important}}
+/* Solo de la muestra: qué pasaría en la app. */
+#dice{position:fixed;left:14px;right:14px;top:72px;z-index:9999;margin:0;padding:14px 18px;border-radius:20px;background:#fffaf0;color:#173c2d;box-shadow:0 8px 22px rgba(0,0,0,.35);font:600 16px/1.3 Onest,sans-serif;text-align:center}
+#dice[hidden]{display:none}
+</style></head>
+<body class="light-theme aviso-arriba">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!--simbolos--></svg>
+<div class="modal-overlay con-portada primer-uso" id="onboarding" role="dialog" aria-modal="true" aria-label="Bienvenida a Finko" data-bloqueante="" data-vivo="" data-open="">
+    <div class="modal modal--onboarding">
+      <div class="modal__body" id="onboarding-body">
+    <form class="pu pu--nombre pu--saludo pu--paisaje" id="form-onboarding" novalidate="">
+      <div class="pu-llegada">
+        <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true"><svg class="marca-isotipo" viewBox="0 0 799.26 940.9" aria-hidden="true" focusable="false"><use href="#id-isotipo-metal"></use></svg></span><b>Finko</b></p>
+        <p class="pu-globo"><b id="onboarding-saludo" data-largo="corto">¡Hola! Soy Tino</b><span>Te ayudo con tu dinero</span></p>
+        <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">¿Cómo te llamas?</h2><span class="pu__tino" data-pose="balcon" aria-hidden="true"><i></i><i></i></span><button type="button" class="pu__tema" data-action="onboarding-tema"><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-sol" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#fff0b8"></stop><stop offset="0.3" stop-color="#f6c945"></stop><stop offset="0.5" stop-color="#cf9414"></stop><stop offset="0.7" stop-color="#f3c13c"></stop><stop offset="1" stop-color="#cf9414"></stop></linearGradient></defs><g fill="url(#m-sol)" stroke="#7a4d00" stroke-width="1.15" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="12" r="5.7"></circle><path d="M10.23 5.33L11.29 0.52Q12.00 0.15 12.71 0.52L13.77 5.33Q12.00 4.85 10.23 5.33ZM15.47 6.03L18.69 4.43Q19.39 4.61 19.57 5.31L17.97 8.53Q17.06 6.94 15.47 6.03ZM18.67 10.23L23.48 11.29Q23.85 12.00 23.48 12.71L18.67 13.77Q19.15 12.00 18.67 10.23ZM17.97 15.47L19.57 18.69Q19.39 19.39 18.69 19.57L15.47 17.97Q17.06 17.06 17.97 15.47ZM13.77 18.67L12.71 23.48Q12.00 23.85 11.29 23.48L10.23 18.67Q12.00 19.15 13.77 18.67ZM8.53 17.97L5.31 19.57Q4.61 19.39 4.43 18.69L6.03 15.47Q6.94 17.06 8.53 17.97ZM5.33 13.77L0.52 12.71Q0.15 12.00 0.52 11.29L5.33 10.23Q4.85 12.00 5.33 13.77ZM6.03 8.53L4.43 5.31Q4.61 4.61 5.31 4.43L8.53 6.03Q6.94 6.94 6.03 8.53Z"></path></g></svg><span class="sr-only">Cambiar a tema oscuro</span></span><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-luna" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.3" stop-color="#cfd7de"></stop><stop offset="0.5" stop-color="#98a4af"></stop><stop offset="0.7" stop-color="#dfe5ea"></stop><stop offset="1" stop-color="#98a4af"></stop></linearGradient></defs><g fill="url(#m-luna)"><path d="M10.3 2.1a.8.8 0 0 1 .8 1.25A8 8 0 0 0 20.9 14.9a.8.8 0 0 1 1.15.95A10.2 10.2 0 1 1 10.3 2.1Z"></path><path d="M17.6 3.2l1 2.35 2.35 1-2.35 1-1 2.35-1-2.35-2.35-1 2.35-1z"></path></g></svg><span class="sr-only">Cambiar a tema claro</span></span></button>
+      </div>
+      <div class="pu-cuadro">
+        
+        <section class="pu-nombre">
+          <label for="onboarding-nombre">¿Cómo te llamas?</label>
+          
+          <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="60" placeholder="Tu nombre" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-required="true" ></textarea>
+          <span class="pu-nombre__ejemplo" aria-hidden="true">Tu nombre</span>
+        </section>
+        <section class="pu-casilla">
+          <label class="pu-aceptar">
+            <input type="checkbox" class="sr-only" name="acepto" id="onboarding-acepto" aria-required="true">
+            <span class="pu-casilla__marca" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <span class="pu-aceptar__texto">Acepto los términos y el tratamiento de mis datos</span>
+            
+          </label>
+          <button type="button" class="pu-leer-uno" data-action="onboarding-leer" aria-label="Leer lo que aceptas" aria-haspopup="dialog">Leer</button>
+        </section>
+        <div class="pu-docs"><button type="button" data-action="abrir-legal" data-doc="terminos-y-condiciones">Términos y condiciones</button><button type="button" data-action="abrir-legal" data-doc="tratamiento-de-datos-personales">Tratamiento de mis datos</button><button type="button" data-action="abrir-legal" data-doc="politica-de-privacidad">Política de privacidad</button></div>
+        <div class="pu__pie">
+          <button type="submit" class="pu-boton">Continuar</button>
+        </div>
+      
+      <div class="pu__salidas">
+        <button type="button" class="pu-enlace pu-enlace--suave" data-action="onboarding-nino">Es para un niño</button>
+        <button type="button" class="pu-enlace pu-enlace--suave" data-action="nube-codigo-nino">Tengo un código familiar</button>
+      </div>
+      </div>
+    </form>
+    <div id="onboarding-hoja"></div></div>
+    </div>
+  </div>
+<p id="dice" role="status" hidden></p>
+<script>{
+/*nombre-persona*/
+const $ = s => document.querySelector(s), form = $('#form-onboarding'), campo = $('#onboarding-nombre'), acepto = $('#onboarding-acepto');
+const nueva = location.hash === '#nueva', saludo = $('#onboarding-saludo'), titulo = $('#onboarding-titulo'), casilla = $('.pu-casilla');
+document.body.classList.toggle('nueva', nueva);
+const ICONO = '<svg class="icon" aria-hidden="true"><use href="#i-aviso-sombrero"></use></svg>';
+const NO_ES = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.', mensaje: 'Es un mensaje.' };
+const valido = () => campo.value.trim() && !noEsNombre(campo.value);
+const primero = () => valido() ? conMayuscula(campo.value).trim().split(/\s+/)[0] : '';
+let contesto = '', reloj, aviso;
+
+function achicar(el, minimo, cabe) {
+  el.style.fontSize = '';
+  let px = Math.floor(parseFloat(getComputedStyle(el).fontSize));
+  while (!cabe(px) && px > minimo) el.style.fontSize = `${--px}px`;
+}
+/* Igual que en la app (ADR 407 D3): el nombre se ve completo. */
+function acomodar() {
+  const caja = parseFloat(getComputedStyle(campo.parentElement).minHeight) - 12;
+  let alto = 0, uno = false;
+  const medir = () => { campo.style.height = '0'; return alto = campo.scrollHeight; };
+  achicar(campo, 20, px => uno = medir() < px * 1.8);
+  if (!uno) achicar(campo, 16, px => px <= 22 && medir() <= caja);
+  campo.style.height = `${alto}px`;
+  const el = nueva ? titulo : saludo, ancho = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+  const cabe = () => { const s = getComputedStyle(el); return ancho() <= el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + 1; };
+  achicar(el, nueva ? 17 : 14, cabe);
+  if (!cabe()) { el.textContent = nueva ? '¡Mucho gusto!' : '¡Hola!'; el.style.fontSize = ''; }
+}
+function responder() {
+  const n = primero();
+  if (n === contesto) return;
+  contesto = n;
+  titulo.textContent = n ? `¡Mucho gusto, ${n}!` : '¿Cómo te llamas?';
+  form.removeAttribute('data-contesta');
+  if (n) { void form.offsetWidth; form.setAttribute('data-contesta', ''); }
+  acomodar();
+}
+function revisar() {
+  form.toggleAttribute('data-listo', !!valido() && acepto.checked);
+  if (valido()) quitarNombre();
+  if (acepto.checked) quitarCasilla();
+}
+function quitarNombre() { $('#onboarding-falta-nombre')?.remove(); campo.removeAttribute('aria-invalid'); }
+function quitarCasilla() {
+  casilla.classList.remove('pu-casilla--falta');
+  $('#onboarding-falta-casilla')?.remove();
+}
+function decir(t) { const d = $('#dice'); d.textContent = t; d.hidden = false; clearTimeout(aviso); aviso = setTimeout(() => d.hidden = true, 3200); }
+
+campo.addEventListener('input', () => {
+  clearTimeout(reloj);
+  if (nueva) reloj = setTimeout(responder, primero() ? 700 : 0);
+  else saludo.textContent = primero() ? `¡Hola, ${primero()}!` : '¡Hola! Soy Tino';
+  acomodar(); revisar();
+});
+campo.addEventListener('blur', () => { if (nueva) { clearTimeout(reloj); responder(); } });
+campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); campo.blur(); } });
+acepto.addEventListener('change', revisar);
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const otro = noEsNombre(campo.value), malo = !valido(), sin = !acepto.checked;
+  campo.value = conMayuscula(campo.value.replace(/\s+/g, ' ').trim());
+  if (nueva) responder();
+  acomodar(); quitarNombre(); quitarCasilla();
+  if (!malo && !sin) { decir('Listo. Aquí sigue "Anota dónde está tu dinero"'); return; }
+  if (malo) {
+    campo.insertAdjacentHTML('beforebegin', `<p class="pu-falta" id="onboarding-falta-nombre" role="alert">${ICONO}<span>${otro ? `${NO_ES[otro]} Escribe ${otro === 'mensaje' ? 'solo ' : ''}tu nombre` : 'Escribe tu nombre para seguir'}</span></p>`);
+    campo.setAttribute('aria-invalid', 'true');
+  }
+  if (sin) {
+    void casilla.offsetWidth;
+    casilla.classList.add('pu-casilla--falta');
+    $('.pu-aceptar').insertAdjacentHTML('beforeend', '<span class="pu-aceptar__texto" id="onboarding-falta-casilla" role="alert">Toca aquí para aceptar los términos</span>');
+  }
+});
+const OTROS = { 'onboarding-leer': 'Aquí se abren los términos', 'onboarding-nino': 'Aquí se pregunta el nombre del niño', 'nube-codigo-nino': 'Aquí se escribe el código familiar', 'abrir-legal': 'Aquí se abre ese documento' };
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-action]')?.dataset.action;
+  if (a === 'onboarding-tema') parent.postMessage({ tema: document.body.classList.contains('light-theme') ? 'noche' : 'dia' }, '*');
+  else if (OTROS[a]) decir(OTROS[a]);
+});
+addEventListener('message', ({ data: d }) => {
+  if (d.tema) document.body.classList.toggle('light-theme', d.tema === 'dia');
+  if (d.alto !== undefined) {
+    const r = document.documentElement;
+    if (d.alto && document.activeElement === campo) { r.dataset.teclado = ''; r.style.setProperty('--fk-vv-alto', `${d.alto}px`); document.body.style.height = `${d.alto}px`; } else { delete r.dataset.teclado; r.style.removeProperty('--fk-vv-alto'); document.body.style.height = ''; }
+    acomodar();
+  }
+  if (d.momento) {
+    campo.blur(); clearTimeout(reloj); quitarNombre(); quitarCasilla(); $('#dice').hidden = true;
+    campo.value = d.momento === 'vacia' ? '' : 'Laura'; acepto.checked = d.momento === 'lista';
+    if (nueva) { contesto = d.momento === 'vacia' ? 'x' : ''; responder(); } else saludo.textContent = primero() ? `¡Hola, ${primero()}!` : '¡Hola! Soy Tino';
+    acomodar(); revisar();
+    if (d.momento === 'falta') form.requestSubmit();
+  }
+});
+addEventListener('resize', acomodar);
+document.fonts.ready.then(() => { acomodar(); parent.postMessage({ lista: location.hash }, '*'); });
+}</script></body></html>
