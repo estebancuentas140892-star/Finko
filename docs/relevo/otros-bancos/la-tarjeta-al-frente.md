@@ -62,3 +62,12 @@
 - **Quitar:** al borrar todo el valor de un lugar anotado, "Listo" pasa a "Quitar", en rojo. Sale "Quitaste Nequi" con "Deshacer".
 - **Letra al 130 %, celular de 360 x 640 y acostado:** dibujados y probados, de día y de noche.
 - **Sin probar:** un celular de verdad, lector de pantalla y el teclado real del teléfono (en la muestra es un dibujo).
+
+## Propuesta en la muestra, sin su visto (2027-01-02)
+
+- Las tarjetas de los lados que ya tienen valor llevan un chulo.
+- Tocar "En total tienes" abre "Lo que llevas anotado": tocar un renglón lo corrige, la caneca lo quita y se puede deshacer.
+- La primera vez, sin nada anotado, las tarjetas dan un empujoncito para que se note que se deslizan. Una sola vez, y nunca con movimiento reducido.
+- El saludo y la pregunta van centrados en el cielo, en el mismo sitio con una o dos líneas.
+
+![Lo anotado](lo-anotado.jpg)
