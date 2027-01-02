@@ -22,5 +22,5 @@
 
 - **Falta que lo escoja.** Cambia lo publicado: [ADR 409](https://github.com/estebancuentas140892-star/finko/blob/main/docs/DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md), y los lugares de Inicio si se quiere igual (410).
 - **Falta dibujar:** el nombre de "Otro lugar", celular acostado, letra al 130 %, borrar un valor y deshacer.
-- **Las teclas** son provisionales: quedan como escoja en el hilo del teclado.
+- **Las teclas,** como escogió Astrid en el hilo del teclado: "Borrar" sin relleno, como los números; "Listo", con su color de hoy.
 - **Sigue:** con su respuesta, el lienzo ("Agregar otro lugar") y avisar a la cuenta de Esteban.
