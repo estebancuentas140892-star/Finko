@@ -25,6 +25,10 @@
 
 ![La pregunta arriba, el logo en la tarjeta y la tecla que cambia](pregunta-arriba.jpg)
 
+- **Una cuenta en $0 también se anota:** lo preguntó Astrid, y no se podía. Sin escribir, el cero va tenue y la tecla dice "Volver"; al tocar "0" queda firme y la tecla pasa a "Listo". La tarjeta guarda "$0" con su visto.
+
+![Una cuenta en $0](valor-en-cero.jpg)
+
 - **Sin Tino, propuesto:** Astrid dijo que acá ya no cumple ninguna función y preguntó si se adapta o se quita. Claude recomienda quitarlo: las tarjetas y las teclas crecen. Falta que escoja. Con el que ya existe, apoyado en la tarjeta, quita ese espacio y tapa el paisaje.
 
 ![La de antes, sin Tino y con Tino adaptado](con-y-sin-tino.jpg)
