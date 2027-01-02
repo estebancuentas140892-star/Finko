@@ -561,9 +561,32 @@
   --fk-val-tecla-honda: inset 3px 3px 6px rgba(0, 4, 14, 0.7), inset -2px -2px 5px rgba(122, 160, 210, 0.28);
   --fk-val-signo: #8fdcb6;
   --fk-val-toque: rgba(0, 4, 12, 0.34);
-  --fk-val-borrar: linear-gradient(135deg, #4b74a3, #345680);
-  --fk-val-borrar-letra: #ffffff;
   --fk-val-apagado: #9fb1c4;
+  /* Las tarjetas de los lugares (ADR 411). */
+  /* Las tarjetas de los lugares (ADR 411): iguales de día y de noche, como los objetos que son. */
+  --fk-tar-borde: rgb(0 0 0 / 0.16);
+  --fk-tar-sombra: inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 -2px 3px rgb(0 0 0 / 0.2), 0 12px 16px -8px rgb(10 5 0 / 0.5);
+  --fk-tar-sombra-chica: inset 0 1px 0 rgb(255 255 255 / 0.26), 0 3px 5px -2px rgb(10 5 0 / 0.5);
+  --fk-tar-alza: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3));
+  --fk-tar-alza-cuero: drop-shadow(0 7px 5px rgb(10 5 0 / 0.35));
+  --fk-tar-chip: linear-gradient(#7a5a1a, #7a5a1a) 32% 0 / 1px 100% no-repeat, linear-gradient(#7a5a1a, #7a5a1a) 68% 0 / 1px 100% no-repeat, linear-gradient(#7a5a1a, #7a5a1a) 0 50% / 100% 1px no-repeat, linear-gradient(135deg, #fdf3cf, #d9b866 45%, #f3dea0 60%, #a98439);
+  --fk-tar-chip-borde: inset 0 0 0 1px rgb(80 55 10 / 0.55);
+  --fk-tar-popular: #34ef00;
+  --fk-tar-lulo: #e6ff00;
+  --fk-tar-cuero-letra: #fff6e8;
+  --fk-tar-letra-sombra: 0 1px 2px rgb(20 8 0 / 0.6);
+  --fk-tar-inicial-cafe: #07301f;
+  --fk-tar-ovalo-verde: #d5e8c9;
+  --fk-tar-inicial-verde: #1f5a3e;
+  --fk-tar-ovalo-azul: #d3e3ee;
+  --fk-tar-inicial-azul: #234d6b;
+  --fk-tar-ovalo-vino: #eed5d0;
+  --fk-tar-inicial-vino: #7d2732;
+  --fk-tar-hueco: rgb(0 0 0 / 0.26);
+  --fk-tar-hueco-honda: inset 0 3px 6px rgb(0 0 0 / 0.34);
+  --fk-tar-quitar: linear-gradient(100deg, #b3261e, #c8392f);
+  --fk-tar-caja: rgba(150, 184, 226, 0.14);
+  --fk-tar-caja-sombra: inset 0 1px 0 rgba(165, 198, 228, 0.22), 0 4px 9px -3px rgba(0, 4, 12, 0.6);
   /* El cielo que se ve mientras Finko abre por primera vez (ADR 392 D15). */
   --fk-llegada-dia: linear-gradient(180deg, #d8ecf3, #eff5ee 45%, #cce7d9);
   --fk-llegada-noche: linear-gradient(180deg, #152436, #233447 45%, #142f21);

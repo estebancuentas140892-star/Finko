@@ -108,7 +108,7 @@
 | Isotipo del sidebar ([ADR 103](../DECISIONS/103-el-isotipo-de-finko.md); antes la "F" de NAV2.1b) | `styles/layout.css` + `index.html` | `.sidebar__logo-mark`, `.marca-isotipo`, `#id-isotipo` | ~41 |
 | La familia de íconos ([ADR 396](../DECISIONS/396-una-sola-familia-de-iconos.md)): categorías, Más y el buscador | `assets/svg/iconos/propios/` (la figura), `scripts/metal-iconos.js` (el color; escribe los degradados de `index.html` y `styles/iconos.css`), `styles/aspecto.css` (al principio) | `.icono-propio`, `iconoCategoria()`, `--metal`, `--metal-noche`, `--canto-*` | |
 | La barra y el + ([ADR 307](../DECISIONS/307-la-barra-con-la-moneda-dorada.md), íconos llenos en el [318](../DECISIONS/318-la-barra-con-los-iconos-llenos.md)) | `styles/aspecto.css`, sección 4 | `.sidebar`, `.nav-item__fab` | |
-| Estilos del primer uso (ADR 271) | `styles/primer-uso.css` | `.primer-uso`, `.pu*` | |
+| Estilos del primer uso (ADR 271 y 411) | `styles/primer-uso.css`, `styles/tarjetas-de-lugares.css` | `.primer-uso`, `.pu*`, `.tl-*` | |
 | Isotipo del wizard (DIS.6/C2; ADR 103) | `modules/ui/onboarding.js`, `infra/icons.js` | `htmlPasoNombre()`, `.pu__marca`, `isotipo()` | ~80 |
 | Isotipo en el perfil de Inicio (DIS.6/C4; ADR 103) | `styles/components/domain.css` + `index.html` | `.perfil-inicio__marca` | ~870 |
 | Zonas táctiles de 44px de la capa (DIS.6/C5) | `styles/modals.css` | `.modal__close.mas-sheet__close` | ~242 (la mitad de `.hub-tabs__tab` se fue con DIS.18) |

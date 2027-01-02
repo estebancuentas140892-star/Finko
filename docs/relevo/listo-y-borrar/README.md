@@ -11,6 +11,6 @@
 
 **Para llevarlo a la app, cuando alguien diga "aprobado"** (nadie se lo pide)
 
-1. En `styles/valor.css`, `[data-tecla="borrar"]`: quitar `background` y `color`. Después, quitar `--fk-val-borrar` y `--fk-val-borrar-letra` de `tokens.css` y `themes.css` si nadie más los usa.
-2. Las mismas teclas van en los demás valores (PR 308) y debajo de la tarjeta de "Otro lugar" (PR 309).
+1. **Ya está en las tarjetas de la primera vez** (411). En las demás ventanas, en `styles/valor.css`, `[data-tecla="borrar"]`: quitar `background` y `color`. Después, quitar `--fk-val-borrar` y `--fk-val-borrar-letra` de `tokens.css` y `themes.css` si nadie más los usa.
+2. Las mismas teclas van en los demás valores (PR 308).
 3. Cambiar la imagen de `aprobado/dime-cuanto-hay.jpg` y borrar esta carpeta.

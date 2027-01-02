@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1203';
+const CACHE_NAME = 'finko-v1204';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -91,7 +91,7 @@ const CORE_ASSETS = [
   './styles/saludo.css',
   './styles/nombre.css',
   './styles/valor.css',
-  './styles/anota.css',
+  './styles/tarjetas-de-lugares.css',
   './styles/carriel.css',
   './styles/fijos.css',
   './styles/deudas.css',
@@ -243,6 +243,7 @@ const CORE_ASSETS = [
   './modules/ui/en-moneda.js',
   './modules/ui/deshacer-movimiento.js',
   './modules/ui/lugares.js',
+  './modules/ui/tarjetas-lugares.js',
   './modules/ui/onboarding.js',
   './modules/ui/onboarding-nino.js',
   './modules/ui/telefono-adulto.js',
@@ -491,6 +492,16 @@ const OPTIONAL_ASSETS = [
 
   // Tino, los dibujos originales (ADR 127 D6): con luz y pelo (ADR 325);
   // se precachean para que el vacío de una sección se vea sin red.
+  './assets/lugares/anotado.svg',
+  './assets/lugares/billete.webp',
+  './assets/lugares/billete-acostado.webp',
+  './assets/lugares/billetera-adelante.webp',
+  './assets/lugares/billetera-atras.webp',
+  './assets/lugares/billetes-1.webp',
+  './assets/lugares/billetes-2.webp',
+  './assets/lugares/billetes-3.webp',
+  './assets/lugares/billetes-4.webp',
+  './assets/lugares/billetes-5.webp',
   './assets/paisaje/dia.webp',
   './assets/paisaje/noche.webp',
   './assets/paisaje/sin-astro-dia.webp',
@@ -537,12 +548,6 @@ const OPTIONAL_ASSETS = [
   './assets/tino/tino-balcon-f-dia.webp',
   './assets/tino/tino-balcon-noche.webp',
   './assets/tino/tino-balcon-f-noche.webp',
-  './assets/tino/tino-escribe-dia.webp',
-  './assets/tino/tino-escribe-f-dia.webp',
-  './assets/tino/tino-escribe-noche.webp',
-  './assets/tino/tino-escribe-f-noche.webp',
-  './assets/tino/tino-libreta-dia.webp',
-  './assets/tino/tino-libreta-noche.webp',
   './assets/tino/tino-donde-dia.webp',
   './assets/tino/tino-donde-noche.webp',
   './assets/tino/tino-donde-f-dia.webp',

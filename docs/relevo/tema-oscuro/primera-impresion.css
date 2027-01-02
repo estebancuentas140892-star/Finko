@@ -6,7 +6,7 @@ body.light-theme{--fk-teclas-hueco:var(--fondo);--fk-saludo-hueco:#8cc08f;--fk-t
 body #onboarding .pu-boton.pu-boton:not(.pu-boton--otro), body .pu-hoja--codigo .pu-boton.pu-boton{font-size:min(1.25rem,6vw)!important;font-weight:600!important}
 body.light-theme #onboarding .pu-boton.pu-boton{color:#eaf2ee!important}
 
-/* La pregunta manda; el saludo acompana; "Lo hago despues": ../lugares-que-se-acomodan/lo-hago-despues.css. */
+/* La pregunta manda; el saludo acompana; "Lo hago despues": 405 D6. */
 body:not(.kid) #onboarding .pu--lugares:not(.pu--abierto,.pu--lista,.pu--pide) .pu-globo.pu-globo.pu-globo > b[data-largo]{font-size:min(1.375rem,5.6vw)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;white-space:normal;text-wrap:balance}
 body:not(.kid) #onboarding .pu--lugares:not(.pu--abierto,.pu--lista,.pu--pide) .pu-globo.pu-globo.pu-globo > span{font-size:min(1.75rem,7vw)!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.015em!important;display:block!important;margin-top:16px!important;margin-inline:-40px!important;text-wrap:balance}
 body:not(.kid) #onboarding .pu--lugares .pu-lugares > .pu-lugar.pu-lugar:nth-child(n){font-size:min(1rem,4vw)!important;font-weight:600!important}

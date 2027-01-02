@@ -30,14 +30,38 @@ async function pasarNombre(page, nombre = 'Camila') {
   await page.waitForTimeout(410);
 }
 
-/** "Listo" guarda las teclas de Finko y deja ver "Continuar" (ADR 408). */
+/** La tecla grande: guarda lo escrito y vuelve a las tarjetas (ADR 411). */
+const listo = (page) => page.locator('.bandeja--flotante .kp__accion').click();
+const tarjeta = (page, id) => onb(page).locator(`.tl-tarjeta[data-tarjeta="${id}"]`);
+const pestana = (page, cual) => onb(page).locator(`[data-action="lugar-${cual}"]`);
+
+/** "Continuar", guardando antes lo que se esté escribiendo. */
 async function continuar(page) {
-  const listo = page.locator('.bandeja--flotante .kp__accion');
-  if (await listo.isVisible()) await listo.click();
+  if (await page.locator('.bandeja--flotante .kp__accion').isVisible()) { await listo(page); await page.waitForTimeout(410); }
   await page.locator('#form-lugares [type="submit"]').click();
 }
 
-const lugar = (page, id) => page.locator(`#onboarding [data-action="lugar-abrir"][data-lugar="${id}"]`);
+/** Abre un lugar desde "Ver todos", para escribir cuánto hay. */
+async function abrirLugar(page, id) {
+  await page.waitForTimeout(410);
+  const logo = onb(page).locator(`.tl-todo[data-lugar="${id}"]`);
+  if (!(await logo.isVisible())) { await pestana(page, 'todos').click(); await page.waitForTimeout(410); }
+  await logo.click();
+}
+
+/** Escribe cuánto hay en un lugar y lo guarda. */
+async function anotar(page, id, monto) {
+  await abrirLugar(page, id);
+  await page.locator('#lugar-monto').fill(String(monto));
+  await listo(page);
+}
+
+/** Entra con lugares ya anotados. */
+async function conLugares(page, lugares) {
+  await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares, abierto: null } } }));
+  await page.goto('/');
+  await expect(page.locator('#lugares-suma')).toBeVisible();
+}
 
 test.describe('al abrir (ADR 392 D15)', () => {
   /** Abre con la app todavía sin arrancar, como en un celular lento, y dice si se ve Inicio. */
@@ -85,15 +109,16 @@ test.describe('al abrir (ADR 392 D15)', () => {
 test.describe('primer uso (ADR 271)', () => {
   test('nombre, dónde está el dinero e Inicio con la cifra; luego el primer gasto', async ({ page }) => {
     await pasarNombre(page);
-    await lugar(page, 'nequi').click();
-    await page.locator('#lugar-monto').fill('420000');
+    // La del frente se toca, se voltea y ahí se escribe (ADR 411).
+    await tarjeta(page, 'nequi').locator('.tl-cara').click();
+    await expect(page.locator('#lugar-monto')).toBeFocused();
+    for (const t of ['4', '2', '0', '000']) await page.locator(`.bandeja--flotante [data-tecla="${t}"]`).click();
     await expect(page.locator('#lugar-monto')).toHaveValue('420.000');
-    // Con el teclado abierto ese botón espera: "Listo" lo baja.
-    await page.locator('#lugar-monto').blur();
-    await page.locator('[data-action="lugar-agregar"]').click();
-    await lugar(page, 'efectivo').click();
-    await page.locator('#lugar-monto').fill('60000');
-    await expect(page.locator('#lugar-nota')).toHaveText('En total tienes $480.000');
+    await listo(page);
+    await expect(tarjeta(page, 'nequi').locator('.tl-cuanto')).toHaveText('$420.000');
+    await anotar(page, 'efectivo', 60_000);
+    await expect(page.locator('#lugares-suma')).toHaveText('$480.000');
+    await page.waitForTimeout(410);
     await continuar(page);
 
     await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
@@ -113,42 +138,50 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('.modal-overlay[data-open]').first()).toBeVisible();
   });
 
-  test('"Otro" deja solo ese lugar, sin deslizar; los bancos vuelven al agregar otro o al quitarlo (ADR 363)', async ({ page }) => {
-    await page.setViewportSize({ width: 393, height: 787 });
+  test('"Otro lugar": primero el nombre y después cuánto hay; un nombre repetido lleva al que ya está (ADR 411)', async ({ page }) => {
     await pasarNombre(page);
-    const sobra = () => onb(page).evaluate(o => o.scrollHeight - o.clientHeight);
-    const cuadros = onb(page).locator('.pu-lugar, .pu-sitio');
-    const otro = async () => {
-      // "Otro lugar" queda donde estaba "Agregar otro lugar", y "Otro", debajo del dedo:
-      // el segundo de dos toques seguidos no cuenta.
-      await page.waitForTimeout(410);
-      await onb(page).locator('[data-action="lugar-otros"]').click();
-      await page.waitForTimeout(410);
-      await onb(page).locator('.pu-otros [data-lugar="otro-nuevo"]').click();
-    };
-    await otro();
-    await expect(page.locator('#lugar-nombre')).toBeFocused();
-    await expect(cuadros).toHaveCount(0);
-    expect(await sobra()).toBeLessThanOrEqual(1);
-
-    // Sin nombre no se guarda a medias: lo pide en el mismo lugar.
-    await page.locator('#lugar-nombre').blur();
-    await onb(page).locator('[data-action="lugar-agregar"]').click();
-    await expect(onb(page).locator('.pu-falta')).toContainText('Escribe cómo lo llamas');
-    await expect(onb(page).locator('.pu-falta use')).toHaveAttribute('href', '#i-aviso-sombrero');
-    await page.locator('#lugar-nombre').fill('Cooperativa');
+    await abrirLugar(page, 'otro-nuevo');
+    const nombre = page.locator('#lugar-nombre');
+    const seguir = onb(page).locator('.tl-hace__boton');
+    await expect(nombre).toBeFocused();
+    await expect(seguir).toBeDisabled();
+    await nombre.fill('   ');
+    await expect(seguir).toBeDisabled();
+    await nombre.fill('Cooperativa');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#lugares-titulo')).toHaveText('Cooperativa?');
     await page.locator('#lugar-monto').fill('250000');
-    // Con el teclado abierto ese botón espera: "Listo" lo baja.
-    await page.locator('#lugar-monto').blur();
-    await page.locator('[data-action="lugar-agregar"]').click();
-    await expect(cuadros).toHaveCount(5);
-    await expect(onb(page).locator('.pu-listo')).toContainText('Cooperativa');
-    expect(await sobra()).toBeLessThanOrEqual(1);
+    await listo(page);
+    await expect(onb(page).locator('.tl-todo[data-lugar="otro"]')).toHaveAttribute('aria-label', 'Cooperativa, $250.000. Cambiar');
 
-    await otro();
-    await onb(page).locator('.pu__volver').click();
-    await expect(cuadros).toHaveCount(5);
-    await expect(onb(page).locator('.pu-listo')).toContainText('$250.000');
+    await abrirLugar(page, 'otro-nuevo');
+    await nombre.fill('cooperativa');
+    await seguir.click();
+    await expect(page.locator('#lugar-monto')).toHaveValue('250.000');
+    await onb(page).locator('[data-action="lugar-nombrar"]').click();
+    await nombre.fill('Mi tía');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#lugares-titulo')).toHaveText('Mi tía?');
+    await listo(page);
+    await expect(onb(page).locator('.tl-todo[data-anotado]')).toHaveCount(1);
+  });
+
+  test('las tarjetas se pasan con el dedo y con las flechas; la de al lado se acerca y no se abre (ADR 411)', async ({ page }) => {
+    await pasarNombre(page);
+    const frente = onb(page).locator('.tl-tarjeta[data-frente]');
+    await expect(frente).toHaveAttribute('data-tarjeta', 'nequi');
+    await page.mouse.move(200, 600);
+    await page.mouse.down();
+    await page.mouse.move(60, 604, { steps: 6 });
+    await page.mouse.up();
+    await expect(frente).not.toHaveAttribute('data-tarjeta', 'nequi');
+    await expect(page.locator('#lugar-monto')).toHaveCount(0);
+    await page.waitForTimeout(700); // termina de deslizarse
+    await frente.locator('.tl-cara').focus();
+    const antes = await frente.getAttribute('data-tarjeta');
+    await page.keyboard.press('ArrowRight');
+    await expect(frente).not.toHaveAttribute('data-tarjeta', antes);
+    await expect(frente.locator('.tl-cara')).toBeFocused();
   });
 
   test('con el primer gasto, Inicio lo muestra y se toca para corregirlo', async ({ page }) => {
@@ -175,18 +208,22 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#onboarding-nombre')).toBeFocused();
 
     await pasarNombre(page);
-    await lugar(page, 'daviplata').click();
-    // En blanco vale $0: se ve antes de seguir (ADR 408).
-    await page.locator('.bandeja--flotante .kp__accion').click();
+    await expect(page.locator('#form-lugares [type="submit"]')).toHaveCount(0);
+    await abrirLugar(page, 'daviplata');
+    // Sin nada escrito, la tecla grande vuelve: en blanco no es $0.
+    await expect(page.locator('.bandeja--flotante .kp__accion')).toHaveText('Volver');
+    await page.locator('.bandeja--flotante [data-tecla="0"]').click();
     await expect(page.locator('#lugar-monto')).toHaveValue('0');
-    await expect(page.locator('#lugar-nota')).toHaveText('Está bien empezar en cero');
+    await listo(page);
+    await expect(page.locator('#lugares-suma')).toHaveText('$0');
+    await page.waitForTimeout(410);
     await continuar(page);
     await expect(page.locator('#primeros-pasos-t')).toHaveText('Anota lo que te llegue');
   });
 
   test('quien cierra a mitad de camino vuelve a la segunda pantalla con lo escrito', async ({ page }) => {
     await pasarNombre(page);
-    await lugar(page, 'nequi').click();
+    await abrirLugar(page, 'nequi');
     await page.locator('#lugar-monto').fill('150000');
     await expect.poll(async () => (await leerEstado(page)).config.primerUso?.lugares?.[0]?.monto).toBe(150_000);
     await page.reload();
@@ -256,65 +293,33 @@ test.describe('primer uso (ADR 271)', () => {
     await onb(page).locator('.pu-casilla__marca').click();
     await page.locator('#form-onboarding [type="submit"]').dblclick();
     await expect(page.locator('#lugares-titulo')).toHaveText('Anota dónde está tu dinero');
-    await onb(page).locator('[data-action="lugar-otros"]').dblclick();
-    await expect(onb(page).locator('.pu-otros')).toBeVisible();
-    await expect(page.locator('#lugar-monto')).toHaveCount(0);
-    await onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' }).click();
-    await lugar(page, 'efectivo').dblclick();
+    await pestana(page, 'todos').dblclick();
+    await expect(onb(page).locator('.tl-todo').first()).toBeVisible();
+    await page.waitForTimeout(410);
+    await onb(page).locator('.tl-todo[data-lugar="efectivo"]').dblclick();
     await expect(page.locator('#lugar-monto')).toBeFocused();
-    await expect(onb(page).locator('.pu-falta')).toHaveCount(0);
+    await expect(page.locator('#lugar-monto')).toHaveValue('');
   });
 
-  for (const [ancho, alto, letra] of [[393, 873, 100], [360, 640, 130], [844, 390, 100]]) {
-    test(`"Cerrar" va abajo y siempre a la vista, ${ancho} x ${alto} al ${letra} % (ADR 385 D12)`, async ({ page }) => {
-      await page.setViewportSize({ width: ancho, height: alto });
-      await page.goto('/');
-      await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
-      await pasarNombre(page);
-      await onb(page).locator('[data-action="lugar-otros"]').click();
-      const cerrar = onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' });
-      await expect(cerrar).toBeInViewport({ ratio: 0.95 });
-      const caja = await cerrar.boundingBox();
-      expect(caja.y).toBeGreaterThan(alto * 0.7);
-      expect(caja.height).toBeGreaterThanOrEqual(44);
-      await cerrar.click();
-      await expect(onb(page).locator('.pu-otros')).toHaveCount(0);
-    });
-  }
-
-  test('con un banco ya usado, "Cerrar" va al lado de "Otro", que no se estira (ADR 385 D12)', async ({ page }) => {
-    await page.setViewportSize({ width: 393, height: 873 });
-    await pasarNombre(page);
-    // Sale donde estaba "Agregar otro lugar": el segundo de dos toques seguidos no cuenta.
-    const abrir = async () => { await page.waitForTimeout(410); await onb(page).locator('[data-action="lugar-otros"]').click(); };
-    await abrir();
-    await onb(page).locator('.pu-otros [data-lugar]').nth(3).click();
-    await page.locator('#lugar-monto').fill('5000');
-    await page.locator('#lugar-monto').blur();
-    await page.locator('[data-action="lugar-agregar"]').click();
-    await abrir();
-    const otro = await onb(page).locator('.pu-otros [data-lugar="otro-nuevo"]').boundingBox();
-    const cerrar = await onb(page).locator('.pu-otros').getByRole('button', { name: 'Cerrar' }).boundingBox();
-    expect(Math.abs(otro.width - otro.height)).toBeLessThanOrEqual(1);
-    expect([cerrar.y, cerrar.width, cerrar.height].map(Math.round)).toEqual([otro.y, otro.width, otro.height].map(Math.round));
-    expect(cerrar.x).toBeGreaterThan(otro.x);
-  });
-
-  test('con un lugar abierto, volver y el atrás llevan a los lugares; el aviso se va al escribir (ADR 378 D3)', async ({ page }) => {
+  test('con un lugar abierto, volver y el atrás llevan a las tarjetas, con lo escrito (ADR 378 D3)', async ({ page }) => {
     await pasarNombre(page);
     const volver = onb(page).locator('.pu__volver');
-    await lugar(page, 'nequi').click();
+    const nequi = tarjeta(page, 'nequi').locator('.tl-cara');
+    await nequi.click();
     await expect(volver).toHaveAttribute('aria-label', 'Volver a los lugares');
     await volver.click();
     await expect(page.locator('#lugares-titulo')).toHaveText('Anota dónde está tu dinero');
     await expect(volver).toHaveAttribute('aria-label', 'Volver a tu nombre');
 
-    await lugar(page, 'nequi').click();
+    await page.waitForTimeout(410);
+    await nequi.click();
     await page.locator('#lugar-monto').fill('-$ 420.000,00');
     await expect(page.locator('#lugar-monto')).toHaveValue('420.000,00');
     await page.keyboard.press('Escape'); // baja el teclado (ADR 387 D3)
+    await expect(page.locator('.bandeja--flotante')).toHaveCount(0);
+    await expect(onb(page).locator('.tl-hace__boton')).toHaveText('Listo');
     await page.keyboard.press('Escape');
-    await expect(onb(page).locator('.pu-listo')).toContainText('$420.000');
+    await expect(tarjeta(page, 'nequi').locator('.tl-cuanto')).toHaveText('$420.000');
     await page.keyboard.press('Escape');
     await expect(page.locator('#onboarding-nombre')).toHaveValue('Camila');
   });
@@ -345,69 +350,69 @@ test.describe('primer uso (ADR 271)', () => {
     await expect.poll(async () => (await leerEstado(page)).perfil.nombre).toBe('Maria de los Angeles');
   });
 
-  test('"50 mil" toma sus ceros; con $50 pregunta y sigue con lo que se iba a hacer (ADR 382 D3 y D4)', async ({ page }) => {
+  test('"50 mil" toma sus ceros; con $50 pregunta una vez, con las dos respuestas iguales (ADR 382 D3 y D4)', async ({ page }) => {
     await pasarNombre(page);
-    await lugar(page, 'nequi').click();
+    await abrirLugar(page, 'nequi');
     const monto = page.locator('#lugar-monto');
     await monto.pressSequentially('50 mil');
-    await monto.blur();
-    await expect(monto).toHaveValue('50.000');
+    await listo(page);
+    await expect(page.locator('#lugares-suma')).toHaveText('$50.000');
 
+    await abrirLugar(page, 'efectivo');
     await monto.fill('50');
-    await monto.blur();
-    await page.locator('[data-action="lugar-agregar"]').click();
-    await expect(page.locator('#lugar-falta')).toHaveText('¿Son $50 o $50.000?');
-    // Las dos respuestas, fuera del cuadro y del mismo ancho; lo que hay que corregir, en ámbar y sin línea (ADR 385).
-    const anchos = await page.locator('#lugar-duda button').evaluateAll(bs => bs.map(b => Math.round(b.getBoundingClientRect().width)));
-    expect(anchos[0]).toBe(anchos[1]);
-    await expect(page.locator('.pu-dato #lugar-duda')).toHaveCount(0);
-    await expect(page.locator('.pu-dato:has(#lugar-monto)')).toHaveCSS('background-image', 'linear-gradient(rgb(74, 54, 21), rgb(93, 70, 32))');
+    await listo(page);
+    await expect(page.locator('#lugares-titulo')).toHaveText('¿Son $50 o $50.000?');
+    await expect(page.locator('.bandeja--flotante')).toHaveCount(0);
+    const teclas = await page.locator('#lugar-duda button').evaluateAll(bs => bs.map(b => b.getBoundingClientRect()).map(c => `${Math.round(c.width)} x ${Math.round(c.height)}`));
+    expect(new Set(teclas).size).toBe(1);
     await page.locator('[data-action="lugar-son-mil"]').click();
-    await expect(onb(page).locator('.pu-listo__monto')).toHaveText('$50.000');
+    await expect(page.locator('#lugares-suma')).toHaveText('$100.000');
 
     // Quien sí tiene $350 lo dice una vez, y no se le vuelve a preguntar.
-    await page.waitForTimeout(410);
-    await lugar(page, 'efectivo').click();
+    await abrirLugar(page, 'daviplata');
     await monto.fill('350');
-    await monto.blur();
-    // Salir sin contestar no borra el valor: se pregunta al guardar.
-    await onb(page).locator('[data-action="onboarding-volver"]').click();
-    await page.locator('#form-lugares [type="submit"]').click();
-    await expect(page.locator('#lugar-falta')).toHaveText('¿Son $350 o $350.000?');
+    await listo(page);
     await page.locator('[data-action="lugar-seguro"]').click();
+    await abrirLugar(page, 'daviplata');
+    await expect(monto).toHaveValue('350');
+    await listo(page);
+    await expect(page.locator('#lugar-duda')).toHaveCount(0);
+    await page.waitForTimeout(410);
+    await continuar(page);
     await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
-    await expect.poll(async () => (await leerEstado(page)).cuentas.map(c => c.saldo)).toEqual([50_000, 350]);
+    await expect.poll(async () => (await leerEstado(page)).cuentas.map(c => c.saldo)).toEqual([50_000, 50_000, 350]);
   });
 
-  test('con el teclado de Finko se puede escribir 0, y el número que sigue lo reemplaza (ADR 382 D6)', async ({ page }) => {
+  test('con el teclado de Finko se puede escribir 0, y el número que sigue lo reemplaza; dividir entre cero no deja guardar (ADR 382 D6)', async ({ page }) => {
     await pasarNombre(page);
-    await lugar(page, 'nequi').click();
+    await tarjeta(page, 'nequi').locator('.tl-cara').click();
     const tecla = (t) => page.locator(`.bandeja--flotante [data-tecla="${t}"]`).click();
     await tecla('0');
     await expect(page.locator('#lugar-monto')).toHaveValue('0');
-    await expect(page.locator('#lugar-nota')).toHaveText('Está bien empezar en cero');
     await tecla('5');
     await expect(page.locator('#lugar-monto')).toHaveValue('5');
+    await tecla('÷');
+    await tecla('0');
+    await expect(onb(page).locator('.tl-reverso .kp-cuenta')).toContainText('No se puede dividir entre cero');
+    await listo(page);
+    await expect(page.locator('#lugar-monto')).toBeVisible();
   });
 
   test('un valor enorme no se corta y pide revisarlo (ADR 382 D5)', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await pasarNombre(page);
-    await lugar(page, 'nequi').click();
+    await abrirLugar(page, 'nequi');
     const monto = page.locator('#lugar-monto');
     await monto.fill('9999999999999999');
     await expect(monto).toHaveValue('999.999.999.999');
     expect(await monto.evaluate(c => c.scrollWidth - c.clientWidth)).toBeLessThanOrEqual(1);
-    await monto.blur();
-    await page.locator('#form-lugares [type="submit"]').click();
-    await expect(page.locator('#lugar-falta')).toHaveText('Es un valor muy alto. Revísalo');
+    await listo(page);
+    await expect(page.locator('#lugares-titulo')).toHaveText('Es un valor muy alto');
     await page.locator('[data-action="lugar-corregir"]').click();
     await expect(monto).toBeFocused();
     await monto.fill('999999');
-    await expect(page.locator('#lugar-duda')).toHaveCount(0);
-    await monto.blur();
-    await page.locator('#form-lugares [type="submit"]').click();
-    await expect(page.locator('#onboarding[data-open]')).toHaveCount(0);
+    await listo(page);
+    await expect(page.locator('#lugares-suma')).toHaveText('$999.999');
   });
 
   test('la hoja del código se cierra con el atrás y tocando afuera (ADR 378 D3)', async ({ page }) => {
@@ -464,9 +469,10 @@ test.describe('primer uso (ADR 271)', () => {
     for (const [width, height] of [[393, 787], [430, 932], [360, 640], [780, 360]]) {
       await page.setViewportSize({ width, height });
       expect(await mide(), `saludo, ${width}`).toEqual(bien);
-      await lugar(page, 'nequi').click();
+      await abrirLugar(page, 'nequi');
       await expect(page.locator('#lugar-monto')).toBeFocused();
-      expect(await mide(), `Nequi, ${width}`).toEqual(bien);
+      // Acostado, escribiendo, es la esquina del cuadro de la izquierda (ADR 411): se toca igual desde el borde.
+      expect(await mide(), `Nequi, ${width}`).toEqual(width > height ? { ...bien, x: 12, arriba: false } : bien);
       await onb(page).locator('.pu__volver').click();
     }
   });
@@ -510,49 +516,46 @@ test.describe('primer uso (ADR 271)', () => {
     }
   });
 
-  test('"¿Cuánto tienes?": todo cabe sin deslizar, y la libreta de Tino se apoya en el cuadro (ADR 408)', async ({ page }) => {
-    await page.goto('/');
+  test('escribiendo todo cabe sin deslizar: la cifra completa, y las teclas abajo sin pisarla (ADR 408 y 411)', async ({ page }) => {
     await pasarNombre(page, 'Laura');
-    await lugar(page, 'nequi').click();
+    await abrirLugar(page, 'bancolombia');
+    await page.locator('#lugar-monto').fill('999000000');
     await expect(page.locator('html[data-teclado="finko"]')).toHaveCount(1);
-    for (const tema of [false, true]) {
-      await page.evaluate((claro) => document.body.classList.toggle('light-theme', claro), tema);
-      for (const [width, height, letra, conTino] of [[393, 873, 100, true], [360, 740, 100, true], [360, 640, 100, false], [320, 568, 130, false], [780, 360, 100, false], [568, 320, 100, false]]) {
+    for (const claro of [false, true]) {
+      await page.evaluate((c) => document.body.classList.toggle('light-theme', c), claro);
+      for (const [width, height, letra] of [[393, 873, 100], [360, 740, 100], [360, 640, 100], [320, 568, 130], [780, 360, 100], [568, 320, 100]]) {
         await page.setViewportSize({ width, height });
         await page.evaluate((l) => { document.documentElement.style.fontSize = `${l}%`; }, letra);
         const mide = () => page.evaluate(() => {
-          const ver = (q) => document.querySelector(q);
-          const caja = (q) => ver(q).getBoundingClientRect();
-          const o = ver('#onboarding');
+          const o = document.querySelector('#onboarding'), cifra = document.querySelector('#lugar-monto');
           const teclas = [...document.querySelectorAll('.bandeja--flotante .kp > button')].map(b => b.getBoundingClientRect());
-          const [valor, cifra, t] = [caja('.pu-valor'), ver('#lugar-monto'), ver('#onboarding .pu__tino > i:last-child')];
-          const libreta = getComputedStyle(t, '::before');
-          const baja = parseFloat(libreta.top) + parseFloat(libreta.height) - t.getBoundingClientRect().height;
+          const valor = document.querySelector('[data-abierta] .tl-reverso').getBoundingClientRect();
           return {
             desliza: o.scrollHeight - o.clientHeight > 1 || o.scrollWidth > o.clientWidth,
             seTocan: teclas.length === 19 && teclas.every(c => c.width >= 44 && c.height >= 44 && c.bottom <= window.innerHeight + 0.5 && c.right <= window.innerWidth + 0.5),
             encima: teclas.some(c => c.top < valor.bottom && c.left < valor.right),
             cifra: cifra.scrollWidth <= cifra.clientWidth + 1,
-            tino: getComputedStyle(t).visibility === 'visible' && t.getClientRects().length > 0 && libreta.content !== 'none' && baja > 12 && baja < 20,
           };
         });
-        await expect.poll(mide, `${width} x ${height}, ${tema ? 'claro' : 'oscuro'}`).toEqual({ desliza: false, seTocan: true, encima: false, cifra: true, tino: conTino });
+        await expect.poll(mide, `${width} x ${height}, ${claro ? 'claro' : 'oscuro'}`).toEqual({ desliza: false, seTocan: true, encima: false, cifra: true });
       }
     }
   });
 
-  test('borrar el valor y volver quita el lugar, y se puede deshacer (ADR 408)', async ({ page }) => {
+  test('borrar el valor y "Quitar" quita el lugar, y se puede deshacer; volver lo deja como estaba (ADR 411)', async ({ page }) => {
     await pasarNombre(page);
-    await lugar(page, 'nequi').click();
-    await page.locator('#lugar-monto').fill('420000');
-    await onb(page).locator('.pu__volver').click();
-    await expect(onb(page).locator('.pu-listo')).toContainText('$420.000');
-    await onb(page).locator('.pu-listo').click();
+    await anotar(page, 'nequi', 420_000);
+    await abrirLugar(page, 'nequi');
     await page.locator('#lugar-monto').fill('');
     await onb(page).locator('.pu__volver').click();
-    await expect(onb(page).locator('.pu-listo')).toHaveCount(0);
+    await expect(page.locator('#lugares-suma')).toHaveText('$420.000');
+    await abrirLugar(page, 'nequi');
+    await page.locator('#lugar-monto').fill('');
+    await expect(page.locator('.bandeja--flotante .kp__accion')).toHaveText('Quitar');
+    await listo(page);
+    await expect(page.locator('#lugares-suma')).toHaveCount(0);
     await page.getByRole('button', { name: 'Deshacer' }).click();
-    await expect(onb(page).locator('.pu-listo')).toContainText('$420.000');
+    await expect(page.locator('#lugares-suma')).toHaveText('$420.000');
   });
 
   test('el código se llena con las teclas de Finko, y "Entrar" se ve siempre (ADR 390)', async ({ page, context }) => {
@@ -604,127 +607,43 @@ test.describe('primer uso (ADR 271)', () => {
     }
   });
 
-  test('con todos los lugares llenos, el total va arriba y los dos botones quedan completos abajo (ADR 383)', async ({ page }) => {
-    for (const [width, height, letra] of [[320, 568, 100], [360, 640, 130], [393, 700, 100]]) {
+  test('con todos los lugares anotados, el total, los logos y "Continuar" quedan completos; con más, la lista se desliza sola (ADR 411)', async ({ page }) => {
+    const TODOS = ['nequi', 'bancolombia', 'daviplata', 'efectivo', 'davivienda', 'nu', 'bogota', 'scotiabank', 'lulo', 'avvillas', 'bbva', 'popular', 'occidente'].map(id => ({ id, monto: 99_000_000, nombre: '' }));
+    const propios = ['otro', 'otro-2', 'otro-3', 'otro-4'].map((id, n) => ({ id, monto: 1_000, nombre: `Cooperativa del municipio número ${n}` }));
+    for (const [width, height, letra, lugares] of [[320, 568, 100, TODOS], [360, 640, 130, TODOS], [393, 787, 100, [...TODOS, ...propios]], [667, 375, 100, TODOS], [844, 390, 100, TODOS]]) {
       await page.setViewportSize({ width, height });
-      const lugares = ['nequi', 'daviplata', 'bancolombia', 'davivienda', 'efectivo', 'nu', 'lulo'].map(id => ({ id, monto: 99_000_000, nombre: '' }));
-      await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares, abierto: null } } }));
-      await page.goto('/');
+      await conLugares(page, lugares);
       await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
-      await expect(page.locator('#lugares-suma')).toHaveText('$693.000.000');
-      const m = await page.evaluate(() => {
-        const r = (s) => document.querySelector(`#onboarding ${s}`).getBoundingClientRect();
-        const [total, titulo, fila, otro, ver] = ['.pu-total', '#lugares-titulo', '.pu-listo', '.pu-boton--otro', '.pu__pie [type="submit"]'].map(r);
-        const cabe = (s) => { const e = document.querySelector(`#onboarding ${s}`); return e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight; };
-        const iconos = [...document.querySelectorAll('#onboarding .pu-listo .bank-avatar')].map((e, n, todos) => {
-          const forma = n === 0 ? '38% 13%' : n === todos.length - 1 ? '13% 38%' : '28%';
-          const [i, f] = [e, e.closest('.pu-listo')].map(x => x.getBoundingClientRect());
-          return getComputedStyle(e).borderRadius === forma && Math.min(i.top - f.top, f.bottom - i.bottom, i.left - f.left) >= 5.5;
+      for (const cual of ['todos', 'lista']) {
+        await pestana(page, cual).click();
+        await page.waitForTimeout(410);
+        const m = await onb(page).evaluate((r) => {
+          const caja = (q) => r.querySelector(q).getBoundingClientRect();
+          const [total, cambia, seguir, caja2] = ['.tl-total', '.tl-cambia', '[type="submit"]', '.tl-todos'].map(caja);
+          const suma = r.querySelector('#lugares-suma');
+          return {
+            sobra: r.scrollHeight - r.clientHeight,
+            total: suma.getBoundingClientRect().right <= cambia.left || total.bottom <= cambia.top,
+            abajo: Math.round(seguir.bottom) === window.innerHeight,
+            titulo: caja('.pu__titulo').bottom <= caja2.top + 1 || window.innerWidth > window.innerHeight,
+            filas: [...r.querySelectorAll('.tl-todo, .tl-fila')].every(b => b.getBoundingClientRect().height >= 44 && b.getBoundingClientRect().width >= 44),
+          };
         });
-        return { iconos: iconos.every(Boolean), primero: titulo.bottom < total.top && total.bottom < fila.top, abajo: Math.max(otro.bottom, ver.bottom) <= window.innerHeight, enOrden: otro.bottom < ver.top, caben: cabe('.pu-total') && cabe('.pu-boton--otro') && cabe('.pu__pie [type="submit"]') };
-      });
-      expect(m, `${width} x ${height}`).toEqual({ iconos: true, primero: true, abajo: true, enOrden: true, caben: true });
-    }
-  });
-
-  test('un solo lugar lleva el color de su banco; con dos, renglones claros, y al quitar uno vuelve el color (ADR 383 D7)', async ({ page }) => {
-    await page.setViewportSize({ width: 393, height: 787 });
-    await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares: [{ id: 'nequi', monto: 250_000, nombre: '' }], abierto: null } } }));
-    await page.goto('/');
-    const filas = page.locator('.pu--lista .pu-listo');
-    const letra = () => filas.first().evaluate(e => getComputedStyle(e).color);
-    await expect(filas).toHaveCount(1);
-    await expect(filas).toHaveClass(/pu-listo--solo/);
-    expect(await letra()).toBe('rgb(255, 255, 255)');
-    await page.locator('.pu--lista [data-lugar="bancolombia"]').click();
-    await page.fill('#lugar-monto', '100000');
-    await page.locator('#lugar-monto').blur();
-    await page.locator('[data-action="lugar-agregar"]').click();
-    await expect(filas).toHaveCount(2);
-    await expect(page.locator('.pu-listo--solo')).toHaveCount(0);
-    expect(await letra()).not.toBe('rgb(255, 255, 255)');
-    await filas.first().click();
-    await page.fill('#lugar-monto', '');
-    await onb(page).locator('.pu__volver').click();
-    await expect(filas).toHaveCount(1);
-    await expect(filas).toHaveClass(/pu-listo--solo/);
-    await expect(filas).toContainText('Bancolombia');
-    expect(await letra(), 'sobre el amarillo, letra oscura').not.toBe('rgb(255, 255, 255)');
-  });
-
-  test('debajo de la lista, los que faltan miden igual, y dos o uno son renglones (ADR 383 D5)', async ({ page }) => {
-    for (const [width, height] of [[320, 568], [360, 740], [393, 787]]) {
-      await page.setViewportSize({ width, height });
-      for (const [usados, porFila] of [[1, width < 360 ? 2 : 4], [2, 3], [3, 2], [4, 1]]) {
-        const lugares = ['nequi', 'bancolombia', 'daviplata', 'davivienda'].slice(0, usados).map(id => ({ id, monto: 250_000, nombre: '' }));
-        await sembrar(page, estadoBase({ onboardingCompleto: false, perfil: { nombre: 'Laura' }, config: { primerUso: { lugares, abierto: null } } }));
-        await page.goto('/');
-        await expect(page.locator('.pu-listo')).toHaveCount(usados);
-        const m = await page.locator('.pu--lista .pu-lugar').evaluateAll(els => els.map(e => e.getBoundingClientRect()).map(c => ({ ancho: Math.round(c.width), alto: Math.round(c.height), y: Math.round(c.top) })));
-        const caso = `${usados} usados a ${width} px`;
-        expect(m, caso).toHaveLength(5 - usados);
-        const puntas = await page.locator('.pu--lista .pu-lugar').evaluateAll(els => els.map(e => getComputedStyle(e).borderRadius.split(' ').length));
-        // Una sola medida es la casilla del centro; cuatro, la de un lado, en punta por fuera (ADR 385 D18).
-        if (porFila > 2) expect(puntas, caso).toEqual(porFila === 4 ? [4, 1, 1, 4] : [4, 1, 4]);
-        expect(m.filter(c => c.y === m[0].y), caso).toHaveLength(porFila);
-        expect(new Set(m.map(c => `${c.ancho} x ${c.alto}`)).size, caso).toBe(1);
-        if (usados === 1 && width >= 360) expect(m[0].alto, caso).toBe(m[0].ancho);
-        if (usados >= 3) expect(m[0].alto, caso).toBeLessThanOrEqual(64);
+        expect(m, `${width} x ${height}, ${cual}`).toEqual({ sobra: 0, total: true, abajo: true, titulo: true, filas: true });
       }
     }
   });
 
-  test('las puntas de los bancos siguen su lugar, haya los que haya: los de en medio son iguales entre sí', async ({ page }) => {
-    await sembrar(page, estadoBase({ perfil: { nombre: 'Laura' }, cuentas: [] }));
-    await page.goto('/');
-    // Al registrar sin cuentas: la pregunta que sigue con los cuadros de los bancos.
-    const abrir = async () => { await page.locator('.nav-item--registrar').click(); await expect(page.locator('.pu--pide .pu-lugar')).toHaveCount(6); };
-    await abrir();
-    /** Cada cuadro, por sus puntas: "C" curva arriba a la izquierda, "D" a la derecha, "-" las cuatro, "U" redondo abajo; en la última fila, "I" en punta por la izquierda y "E" por la derecha. */
-    const formas = () => page.locator('.pu--pide .pu-lugares').evaluate((caja) => {
-      const modelo = caja.querySelector('.pu-lugar');
-      return Array.from({ length: 9 }, (_, n) => {
-        caja.replaceChildren(...Array.from({ length: n + 1 }, () => modelo.cloneNode(true)));
-        return [...caja.children].map((c) => {
-          const e = getComputedStyle(c);
-          const p = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(l => e[`border${l}Radius`]).join(' ');
-          return { '28px 14px 28px 14px': 'C', '14px 28px 14px 28px': 'D', '28px 28px 28px 28px': '-', '14px 14px 28px 28px': 'U', '14px 28px 28px 14px': 'I', '28px 14px 14px 28px': 'E' }[p] ?? p;
-        }).join('');
-      });
-    });
-    expect(await formas(), 'de a tres').toEqual(['-', 'CD', 'C-D', 'C-DC', 'C-DDC', 'C-DD-C', 'C-D---C', 'C-D---DC', 'C-D---D-C']);
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.reload();
-    await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
-    await abrir();
-    expect(await formas(), 'de a dos').toEqual(['-', 'CD', 'CDU', 'CDDC', 'CD--U', 'CD--DC', 'CD----U', 'CD----DC', 'CD------U']);
-  });
-
-  test('los cuadros de los bancos miden igual y llevan todo al centro; en "Otro lugar", de a tres y sin estirarse', async ({ page }) => {
-    await pasarNombre(page);
-    const revisar = async (raiz) => {
-      const cuadros = await page.locator(`${raiz} .pu-lugar`).evaluateAll(els => els.map((el) => {
-        const c = el.getBoundingClientRect();
-        const partes = [...el.children].map(h => h.getBoundingClientRect());
-        return { nombre: el.textContent, ancho: Math.round(c.width), alto: Math.round(c.height), arriba: partes[0].top - c.top, abajo: c.bottom - partes.at(-1).bottom };
-      }));
-      expect(new Set(cuadros.map(c => `${c.ancho} x ${c.alto}`)).size, JSON.stringify(cuadros)).toBe(1);
-      for (const c of cuadros) expect(Math.abs(c.arriba - c.abajo), JSON.stringify(c)).toBeLessThanOrEqual(1);
-      return cuadros;
-    };
-    await page.locator('#onboarding [data-action="lugar-otros"]').click();
-    const otros = await revisar('.pu-otros');
-    expect(otros).toHaveLength(9);
-    // Ningún nombre roza el borde, y el logo va a la misma altura en todos (ADR 355).
-    const nombres = await page.locator('.pu-otros .pu-lugar').evaluateAll(els => els.map((el) => {
-      const c = el.getBoundingClientRect(), texto = document.createRange(), logo = el.firstElementChild.getBoundingClientRect();
-      texto.selectNodeContents(el.lastElementChild);
-      return { aire: texto.getBoundingClientRect().left - c.left, logo: Math.round(logo.top - c.top) };
-    }));
-    expect(new Set(nombres.map(n => n.logo)).size).toBe(1);
-    expect(Math.min(...nombres.map(n => n.aire))).toBeGreaterThanOrEqual(10);
-    expect(Math.abs(otros[0].ancho - otros[0].alto)).toBeLessThanOrEqual(1);
-    expect(await page.locator('.pu-otros .pu-lugares').evaluate(g => getComputedStyle(g).gridTemplateColumns.split(' ').length)).toBe(3);
+  test('lo anotado se toca para corregirlo, y al terminar vuelve a la lista', async ({ page }) => {
+    await conLugares(page, [{ id: 'nequi', monto: 250_000, nombre: '' }, { id: 'otro', monto: 5_000, nombre: '<b>Tía</b>' }]);
+    await pestana(page, 'lista').click();
+    await expect(onb(page).locator('.tl-fila__nombre')).toHaveText(['Nequi', '<b>Tía</b>']);
+    await page.waitForTimeout(410);
+    await onb(page).locator('.tl-fila').first().click();
+    await page.locator('#lugar-monto').fill('300000');
+    await listo(page);
+    await expect(onb(page).locator('.tl-fila__monto').first()).toHaveText('$300.000');
+    await expect(page.locator('#lugares-suma')).toHaveText('$305.000');
   });
 });
 
@@ -745,7 +664,7 @@ for (const tema of ['light', 'dark']) {
           return violations.map(v => `${v.id}: ${v.nodes[0].target}`);
         }, raiz);
         malos.push(...await page.locator(raiz).evaluate((r) => [...r.querySelectorAll('button, .pu-casilla label')]
-          .filter(b => b.offsetParent)
+          .filter(b => b.offsetParent && !b.closest('.tl-tarjeta:not([data-frente])'))
           .map(b => [b, b.getBoundingClientRect()])
           .filter(([, c]) => c.height < 43.5 || c.width < 43.5 || c.right > window.innerWidth + 0.5)
           .map(([b, c]) => `${b.textContent.trim()}: ${Math.round(c.width)} x ${Math.round(c.height)}`)));
@@ -756,15 +675,20 @@ for (const tema of ['light', 'dark']) {
       await page.locator('#form-onboarding [type="submit"]').click();
       await revisar('#onboarding');
       await pasarNombre(page, 'María Fernanda de los Ángeles');
-      await lugar(page, 'nequi').click();
+      await revisar('#onboarding');
+      await abrirLugar(page, 'nequi');
       await revisar('#onboarding');
       await page.locator('#lugar-monto').fill('1234567890');
-      await page.locator('#lugar-monto').blur();
-      await page.locator('#form-lugares [type="submit"]').click();
+      await listo(page);
       // Un valor tan alto se pregunta primero (ADR 382 D5).
       await expect(page.locator('#lugar-duda')).toBeVisible();
       await revisar('#onboarding');
       await page.locator('[data-action="lugar-seguro"]').click();
+      await expect(onb(page).locator('.tl-todo[data-anotado]')).toHaveCount(1);
+      await revisar('#onboarding');
+      await pestana(page, 'lista').click();
+      await revisar('#onboarding');
+      await continuar(page);
       await expect(page.locator('#sec-dash')).toHaveAttribute('data-llegada', 'empezar');
       await revisar('#panel-primeros-pasos');
       // Lo mismo para quien lo dejó para después (ADR 410).
@@ -777,41 +701,34 @@ for (const tema of ['light', 'dark']) {
   });
 }
 
-// "Anota dónde está tu dinero" (ADR 409): todo cabe sin deslizar, nada se pisa y Tino se apoya en el cuadro.
+// "Anota dónde está tu dinero" (ADR 411): la tarjeta del frente va completa, nada se desliza ni se pisa.
 for (const [ancho, alto, letra] of [[320, 568, 100], [360, 640, 130], [360, 780, 100], [393, 660, 100], [393, 787, 200], [430, 932, 100], [820, 1180, 100], [780, 360, 100], [568, 320, 130]]) {
-  test(`los seis lugares, la frase y "Lo hago después" caben completos, ${ancho} x ${alto} al ${letra} %`, async ({ page }) => {
+  test(`la tarjeta, la frase y "Lo hago después" caben completos, ${ancho} x ${alto} al ${letra} %`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: alto });
     await pasarNombre(page);
     await page.addStyleTag({ content: `html { font-size: ${letra}% !important; }` });
     const medir = () => onb(page).evaluate((r) => {
-      const caja = (e) => e.getBoundingClientRect();
-      const texto = (e) => { const t = document.createRange(); t.selectNodeContents(e); return t.getBoundingClientRect(); };
+      const caja = (q) => r.querySelector(q).getBoundingClientRect();
+      const texto = (q) => { const t = document.createRange(); t.selectNodeContents(r.querySelector(q)); return t.getBoundingClientRect(); };
       const pisa = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
-      const q = (s) => r.querySelector(s);
-      const sitios = [...r.querySelectorAll('.pu-sitio')];
-      const [volver, saludo, frase, franja, cuadro] = [caja(q('.pu__volver')), texto(q('.pu-globo > b')), texto(q('.pu__titulo')), caja(q('.pu-despues')), caja(q('.pu-cuadro'))];
-      const capa = q('.pu__tino > i'), e = getComputedStyle(capa, '::before');
-      const tino = caja(capa).top + parseFloat(e.top);
-      const acostado = window.innerWidth > window.innerHeight;
+      const [volver, saludo, frase, franja, todos, frente] = [caja('.pu__volver'), texto('.pu-globo > b'), texto('.pu__titulo'), caja('.pu-despues'), caja('.tl-cambia'), caja('[data-frente] .tl-cara')];
+      const [logo, nombre, cuanto] = ['.tl-logo', '.tl-nombre', '.tl-cuanto'].map((q) => texto(`[data-frente] ${q}`));
       return {
-        sobra: r.scrollHeight - r.clientHeight,
-        sitios: sitios.length,
-        iguales: new Set(sitios.map((s) => `${Math.round(caja(s).width)} x ${Math.round(caja(s).height)}`)).size,
-        seTocan: sitios.every((s) => caja(s).width >= 44 && caja(s).height >= 44) && franja.height >= 44,
-        nombres: sitios.every((s) => texto(s.lastElementChild).width <= caja(s).width && texto(s.lastElementChild).bottom <= franja.top && !pisa(texto(s.lastElementChild), caja(s.firstElementChild))),
-        pisa: pisa(volver, saludo) || pisa(volver, frase) || pisa(saludo, frase) || sitios.some((s) => pisa(frase, caja(s.firstElementChild))),
-        frase: frase.left >= 10 && frase.right <= (acostado ? caja(q('.pu-llegada')).right : window.innerWidth) - 10,
-        franja: [Math.round(franja.left - cuadro.left), Math.round(window.innerWidth - franja.right), Math.round(window.innerHeight - franja.bottom)],
-        tino: e.backgroundImage.includes('tino-libreta-') && parseFloat(e.width) >= (acostado ? 0.2 : 0.45) * window.innerWidth && (acostado || frase.top > cuadro.top || tino >= frase.bottom) && (acostado || Math.abs(tino + 1.033 * parseFloat(e.width) - cuadro.top) <= 2),
+        sobra: Math.max(r.scrollHeight - r.clientHeight, r.scrollWidth - r.clientWidth),
+        seTocan: todos.height >= 44 && franja.height >= 44,
+        frente: frente.left >= 0 && frente.right <= window.innerWidth && frente.top >= 0 && frente.bottom <= window.innerHeight && !pisa(frente, todos) && !pisa(frente, franja),
+        adentro: !pisa(logo, nombre) && !pisa(nombre, cuanto) && [nombre, cuanto].every((c) => c.left >= frente.left && c.right <= frente.right && c.bottom <= frente.bottom),
+        pisa: pisa(volver, saludo) || pisa(volver, frase) || pisa(saludo, frase) || pisa(frase, frente) || pisa(todos, franja),
+        abajo: [Math.round(window.innerWidth - franja.right), Math.round(window.innerHeight - franja.bottom)],
       };
     });
-    await expect.poll(medir).toEqual({ sobra: 0, sitios: 6, iguales: 1, seTocan: true, nombres: true, pisa: false, frase: true, franja: [0, 0, 0], tino: true });
+    await expect.poll(medir).toEqual({ sobra: 0, seTocan: true, frente: true, adentro: true, pisa: false, abajo: [0, 0] });
   });
 }
 
 test('el saludo de los lugares baja de tamaño con un nombre largo; si no cabe va sin él, y la frase no se mueve (ADR 409)', async ({ page }) => {
   const altura = {};
-  for (const [nombre, dice] of [['Laura', '¡Mucho gusto, Laura!'], ['Maximiliano', '¡Mucho gusto, Maximiliano!'], ['W'.repeat(40), '¡Mucho gusto!'], ['<b>Ana</b>', '¡Mucho gusto, <b>Ana</b>!']]) {
+  for (const [nombre, dice] of [['Laura', '¡Mucho gusto, Laura!'], ['Maximiliano', '¡Mucho gusto, Maximiliano!'], ['W'.repeat(40), '¡Mucho gusto!'], ['<b>A</b>', '¡Mucho gusto, <b>A</b>!']]) {
     for (const [width, height] of [[320, 568], [393, 787], [568, 320]]) {
       await page.setViewportSize({ width, height });
       await page.evaluate(() => localStorage.clear()).catch(() => {});
@@ -835,12 +752,10 @@ test('al girar el celular el nombre vuelve al saludo, y el aviso de un lugar qui
   await expect(onb(page).locator('.pu-globo')).toHaveText('¡Mucho gusto!');
   await page.setViewportSize({ width: 393, height: 787 });
   await expect(onb(page).locator('.pu-globo')).toHaveText('¡Mucho gusto, Bartolomeoignacio!');
-  await lugar(page, 'nequi').click();
-  await page.locator('#lugar-monto').fill('5000');
-  await onb(page).locator('.pu__volver').click();
-  await onb(page).locator('.pu-listo').click();
+  await anotar(page, 'nequi', 5_000);
+  await abrirLugar(page, 'nequi');
   await page.locator('#lugar-monto').fill('');
-  await onb(page).locator('.pu__volver').click();
+  await listo(page);
   await expect(page.locator('.fk-toast')).toBeVisible();
   await expect(page.locator('#lugares-titulo')).toHaveCSS('opacity', '0');
   await page.locator('.fk-toast__cerrar').click();
@@ -905,34 +820,6 @@ test.describe('a Tino se le ven la cara y las manos (ADR 343)', () => {
   }
 });
 
-// Con tres lugares o más todo queda abajo y Tino espera arriba, si cabe grande.
-// Si no, los renglones toman su lugar: nunca queda un hueco (ADR 385 D11).
-for (const [ancho, alto, lugares, conTino] of [[393, 873, 3, true], [393, 873, 5, true], [393, 787, 3, true], [393, 787, 5, false], [360, 640, 3, false]]) {
-  test(`con ${lugares} lugares no sobra espacio, ${ancho} x ${alto}`, async ({ page }) => {
-    await page.setViewportSize({ width: ancho, height: alto });
-    await page.goto('/');
-    await pasarNombre(page);
-    for (const id of ['nequi', 'bancolombia', 'efectivo', 'daviplata', 'davivienda'].slice(0, lugares)) {
-      await onb(page).locator(`[data-action="lugar-abrir"][data-lugar="${id}"]`).first().click();
-      await page.locator('#lugar-monto').fill('50000');
-      await page.locator('#lugar-monto').blur();
-      await page.locator('#form-lugares [data-action="lugar-agregar"]').click();
-    }
-    await expect(onb(page).locator('.pu-listo')).toHaveCount(lugares);
-    const medir = () => onb(page).evaluate((r) => {
-      const caja = (q) => r.querySelector(q).getBoundingClientRect();
-      const img = r.querySelector('.pu__tino img');
-      return {
-        tino: getComputedStyle(img).visibility === 'visible' && caja('.pu__tino img').width >= 0.45 * window.innerWidth,
-        abajo: window.innerHeight - caja('[type="submit"]').bottom <= 40,
-        verdeVacio: caja('.pu-cuadro').top - caja('.pu__volver').bottom,
-      };
-    });
-    await expect.poll(medir).toMatchObject({ tino: conTino, abajo: true });
-    if (!conTino) expect((await medir()).verdeVacio).toBeLessThan(100);
-  });
-}
-
 // En un celular pequeño Tino va grande o no sale, y nada se desliza (ADR 386).
 for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [320, 568, false]]) {
   test(`Tino sale grande o no sale, ${ancho} x ${alto}`, async ({ page }) => {
@@ -956,8 +843,6 @@ for (const [ancho, alto, enElNombre] of [[360, 640, true], [393, 660, true], [32
       await expect(onb(page).locator('.pu__tino')).toBeHidden();
       expect((await medir()).sobra).toBe(0);
     }
-    await pasarNombre(page);
-    await grande();
   });
 }
 
@@ -1116,10 +1001,10 @@ test.describe('la pantalla del nombre queda fija (ADR 346)', () => {
     await expect(pregunta).toBeVisible();
     await bajar(200, 80);
     await expect(pregunta).toBeVisible();
-    await page.locator('#onboarding [data-action="lugar-otros"]').click();
-    await expect(onb(page).locator('.pu-otros')).toBeVisible();
+    await pestana(page, 'todos').click();
+    await expect(onb(page).locator('.tl-todo').first()).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(onb(page).locator('.pu-otros')).toHaveCount(0);
+    await expect(onb(page).locator('.tl-todo')).toHaveCount(0);
     await expect(pregunta).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(nombre).toHaveValue('Camila');

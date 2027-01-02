@@ -60,13 +60,12 @@
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-31. "Decir tu nombre" ([imagen](aprobado/primera-impresion-franjas.jpg)), en la app ([407](DECISIONS/407-decir-tu-nombre-en-la-app.md)). 2027-01-02: [cambia](relevo/como-te-llamas/README.md) ([imagen](aprobado/como-te-llamas.jpg)). Falta su visto.
   - 2026-12-30. El triángulo de los avisos, como la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)).
-  - 2026-12-31. "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7). Los lugares, solo con su logo.
-  - 2026-12-31. "¿Cuánto tienes?", con teclas en relieve ([imagen](aprobado/dime-cuanto-hay.jpg)), en la app (408). 2027-01-02: [Borrar](aprobado/borrar-como-una-tecla.jpg) [sin relleno](relevo/listo-y-borrar/README.md); falta en la app.
-  - 2026-12-31. ["¿Dónde más tienes?"](relevo/franjas/README.md): cada lugar en su sitio; al anotarlo, un visto de lápiz y su valor. El total, abajo. Falta en la app.
-  - 2027-01-02. Lista de ["Otro lugar"](relevo/otros-bancos/README.md) ([imagen](aprobado/otros-bancos.jpg)): un banco al frente. Falta su visto.
-  - 2027-01-01. "Anota dónde está tu dinero" ([imagen](aprobado/la-referencia.jpg)), en la app ([409](DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md)). En Inicio, ["¿Dónde tienes tu dinero?"](aprobado/inicio-carriel-vacio.jpg), en la app (410).
+  - 2026-12-31. "Lo hago después", franja recta, suave y sin botón; [acostado](aprobado/primera-impresion-acostado.jpg) (405, D4 a D7).
+  - 2026-12-31. "¿Cuánto tienes?", con teclas en relieve ([imagen](aprobado/dime-cuanto-hay.jpg)), en la app (408). 2027-01-02: [Borrar](aprobado/borrar-como-una-tecla.jpg) [sin relleno](relevo/listo-y-borrar/README.md); falta fuera de esta ventana.
+  - 2027-01-02. **Anotar el dinero, con tarjetas,** en claro y oscuro ([imagen](aprobado/primera-impresion-tarjetas.jpg)), con chulo de esmeralda, en la app ([411](DECISIONS/411-anotar-el-dinero-con-tarjetas.md)). Reemplaza los seis lugares, "¿Dónde más tienes?" y la lista de "Otro lugar". Para el resto de la app, el ejemplo sigue siendo [este](aprobado/la-referencia.jpg).
+  - 2027-01-01. En Inicio, ["¿Dónde tienes tu dinero?"](aprobado/inicio-carriel-vacio.jpg), en la app (410).
 - **Descartado:** Volver en barra, el total sobre el verde, los lugares de a dos.
-- **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)).
+- **Dónde está tu dinero:** la letra no crece con la del celular.
 - **Falta su visto:** lo demás del lienzo, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo con su mamá.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).
 

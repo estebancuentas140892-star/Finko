@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2027-01-02. Última tarea cerrada: la limpieza de lo que nadie usa. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2027-01-02. Última tarea cerrada: anotar el dinero, con tarjetas. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,8 +17,8 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9006/9006 y 2 omitidas (2027-01-02, SW v1203) |
-| Tests E2E | 1.612/1.612 y 3 omitidas (SW v1203). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9007/9007 y 2 omitidas (2027-01-02, SW v1204) |
+| Tests E2E | 1.601/1.601 y 3 omitidas (SW v1204). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
@@ -28,6 +28,9 @@
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**Anotar el dinero, con tarjetas - 2027-01-02**
+Una tarjeta por banco que se voltea para escribir cuánto hay ([ADR 411](DECISIONS/411-anotar-el-dinero-con-tarjetas.md)). SW v1204.
 
 **La limpieza de lo que nadie usa - 2027-01-02**
 Estilos, funciones y la importación en CSV que ningún botón abría (LIM.1). SW v1203.
@@ -40,9 +43,6 @@ La frase en dos líneas y los lugares sin casilla ([ADR 409](DECISIONS/409-anota
 
 **"¿Cuánto tienes?", nueva - 2027-01-01**
 El valor y las teclas en una sola pieza ([ADR 408](DECISIONS/408-cuanto-tienes-en-la-app.md)). SW v1199.
-
-**"Decir tu nombre", nueva - 2026-12-31**
-La primera ventana, en claro y oscuro ([ADR 407](DECISIONS/407-decir-tu-nombre-en-la-app.md)). SW v1198.
 
 ---
 

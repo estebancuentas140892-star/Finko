@@ -77,6 +77,6 @@
 
   /* Acostado, el fondo va en su mitad curva: así se ve la franja entre las dos (ADR 405 D7). */
   @media (orientation: landscape) and (max-height: 520px) {
-    body.light-theme:not(.kid) .primer-uso :is(.pu--saludo, .pu--lugares) > .pu-cuadro { background: none; }
+    body.light-theme:not(.kid) .primer-uso .pu--saludo > .pu-cuadro { background: none; }
   }
 }

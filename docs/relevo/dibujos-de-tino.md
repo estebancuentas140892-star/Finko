@@ -172,19 +172,8 @@ Mientras llegan los suyos, Me llegó, Presté y Transferí muestran a `anota`, q
 | Ventana | Para qué está Tino | Estado |
 |---|---|---|
 | ¿Cómo te llamas? | Se presenta y saluda por el nombre (`saluda`) | **en la app** (`balcon`, [cómo queda](../aprobado/primera-impresion-franjas.jpg)). El de siempre, más de cerca y con una mano en la línea ([dibujo](tino/tino-balcon.svg), prompt 36), con la luz suave, y uno por tema ([407](../DECISIONS/407-decir-tu-nombre-en-la-app.md)). La del niño sigue con `saluda` |
-| Anota dónde está tu dinero | Apoya la libreta en el borde de las casillas y anota (`libreta`) | **En la app** ([409](../DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md), [imagen](../aprobado/la-referencia.jpg)) |
+| Anota dónde está tu dinero, con tarjetas | No sale: cada lugar es una tarjeta y la información ocupa ese espacio (Astrid, 2027-01-02) | **Sin Tino** ([411](../DECISIONS/411-anotar-el-dinero-con-tarjetas.md)). Los de la libreta y el que escribe salieron de la app; quedan en `tino/finales/` por si sirven en otra |
 | Inicio, tras "Lo hago después": ¿Dónde tienes tu dinero? | Sacude el carriel vacío, boca abajo, y no cae nada: "¡ay, no, mi dinero!". Tiene la billetera en la cabeza y no se ha dado cuenta | **Dibujado por Esteban** (2026-12-31, [imagen](../aprobado/inicio-carriel-vacio.jpg)) y **en la app** ([410](../DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md)). [Original](tino/tino-donde.svg), [capa de atrás](tino/tino-donde.webp) y [de adelante](tino/tino-donde-f.webp); [cómo se les pone el pelo](tino/donde/pelo.py). Abajo, sus medidas |
-| Dime cuánto hay y yo lo anoto | Escribe concentrado: agacha la cabeza hacia la libreta, que va acostada frente a él con el espiral a la derecha, y se muerde la lengua. Ideas de Astrid, 2026-12-29 | **[dibujado](tino/tino-escribe.svg)** con los prompts 38 y 39 (las cejas, 2026-12-29), medido (se aleja 1 a 2 %) y **en la app** (`escribe`). `anota` no se borra: sale en otras |
-| ¿Dónde más tienes? | Anota cuánto hay (`libreta`), con cualquier cantidad de lugares. Con cinco en un celular pequeño no cabe | **En el lienzo** (Esteban, 2026-12-31). En la app de hoy, solo con uno o dos |
-
-**El de la libreta, en "Anota dónde está tu dinero" y "¿Dónde más tienes?"** (Esteban, 2026-12-31):
-
-- **El dibujo:** [`tino-libreta`](tino/finales/), de día y de noche, 760 x 833. Es el de Esteban (2026-12-31, [original](tino/libreta/original.webp)), hecho a partir de `donde` y aprobado con la correa: cruza el pecho y pasa por detrás del brazo ([cómo se armó](tino/libreta/)). Reemplaza a `anota` en estas dos ventanas.
-- **El corte:** parado, el borde del cuadro pasa a 785 de sus 833 de alto: la libreta apenas lo toca. Por delante va solo ella con su mano, en una segunda capa recortada con `polygon(62% 76%, 100% 76%, 100% 100%, 62% 100%)`. Acostado, el borde de abajo pasa a 824, y no va segunda capa.
-- **El tamaño:** hasta el 77 % del ancho, centrado, con aire a los lados y sin subir del final de la frase. Acostado, hasta el 82 % de su lado.
-- **Sin sol ni luna** (Esteban, 2026-12-31: distraían): los paisajes de [`paisaje/`](tino/paisaje/), con la misma posición de las otras ventanas.
-- **En "¿Dónde más tienes?",** lo mismo. Al salir el total, el cuadro sube y Tino se achica, como en Inicio.
-- **Sin las rayitas del habla.** La frase va en un renglón de 320 a 430 px; acostado, en dos: "Anota dónde" y "está tu dinero".
 
 **El del carriel vacío, en Inicio** (Esteban, 2026-12-31). Va tras "Lo hago después", con "¡Hola, Laura!" y "¿Dónde tienes tu dinero?". Hasta el 86 % del ancho, y el borde pasa a 820 de sus 839. Acostado no sale. Reemplaza al del billete en la oreja. **No se redibuja ni se ajusta.**
 
