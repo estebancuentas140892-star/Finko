@@ -1,7 +1,7 @@
 # La barra de abajo: el + como moneda
 
 > Esteban la escogió el 2027-01-02, después de ver unas treinta. **Falta su visto en el lienzo.** La app sigue con la verde.
-> **La sigue Astrid desde el 2027-01-02,** a pedido de Esteban: no le convence del todo y pidió más formas (abajo).
+> **La sigue Astrid desde el 2027-01-02,** a pedido de Esteban. Ese día escogió cómo se mueve (abajo). **Está en el lienzo,** PR 397.
 
 ## Para qué sirve este archivo
 
@@ -29,15 +29,15 @@
 | El arco, la alcancía, el carriel y la moneda grande (Astrid) | Le gustan más las dos piezas |
 | Un filo de luz alrededor de las piezas y del + | Nada va bordeado con líneas |
 
-## Con vida, para escoger (2027-01-02)
+## Cómo se mueve (Astrid, 2027-01-02)
 
-Astrid vio cuatro formas más (arco, alcancía, carriel y moneda grande) y **prefirió las dos piezas que abrazan el +.** Pidió ideas modernas, con propósito y que no tenga cualquier app. Las tres conservan esa forma, y se pueden sumar. **Falta que escoja.** [`viva.html`](viva.html), con las imágenes de [`piezas.mjs`](piezas.mjs):
+Astrid vio cuatro formas más (arco, alcancía, carriel y moneda grande) y **prefirió las dos piezas que abrazan el +.** Pidió ideas modernas, con propósito y que no tenga cualquier app. Vio tres movimientos sobre esa forma y **escogió los tres juntos** ([imagen](../../aprobado/barra-se-mueve.jpg)). La muestra: [`viva.html`](viva.html), con las imágenes de [`piezas.mjs`](piezas.mjs):
 
 1. **Se abre:** al tocar el +, las dos piezas se abren como puertas y salen Retiré, Me llegó, Gasté, Presté y Transferí alrededor de la moneda, que queda en X.
 2. **La moneda se voltea:** al cambiar de sección gira y muestra lo que se anota ahí (ADR 293).
 3. **Tarjetas al deslizar:** el dedo pasa por los lugares y cada tarjeta trae su cifra. Al soltar se entra; si sube, no pasa nada.
 
-**Lo que tocan:** la 1 reemplaza en Inicio la ventana "¿Qué quieres anotar?", con su Tino; las demás preguntas no cambian (PR 281). En la 3, con el ojo cerrado, las cifras salen ocultas. Un toque siempre funciona: el gesto es un atajo.
+**Lo que tocan:** la 1 reemplaza en Inicio la ventana "¿Qué quieres anotar?", con su Tino; las demás preguntas no cambian. **Para la cuenta de Carlos Mario, PR 281:** esa ventana de Inicio no se sigue dibujando hasta que Astrid dé su visto acá. En la 3, con el ojo cerrado, las cifras salen ocultas. Un toque siempre funciona: el gesto es un atajo.
 
 **Sin probar:** en un iPhone y un Android de verdad, con el gesto de volver y el del borde de abajo.
 
@@ -57,8 +57,10 @@ Astrid vio cuatro formas más (arco, alcancía, carriel y moneda grande) y **pre
 ## Rehacer el cuadro del lienzo
 
 ```bash
-node docs/relevo/barra-de-abajo/tablero.mjs ~/lienzo/project
+node docs/relevo/barra-de-abajo/tablero.mjs ~/lienzo/project <carpeta de las piezas>
 ```
+
+La carpeta de las piezas lleva lo que saca `piezas.mjs` y `viva.html` copiada como `index.html`. Los dos GIF se graban aparte, a 393 x 852.
 
 ## Rehacer las piezas de la muestra
 
