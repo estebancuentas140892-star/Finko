@@ -31,7 +31,7 @@
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
   - El teclado hace cuentas (387), sin el de letras. [Teclas en relieve](relevo/dime-cuanto-hay/README.md): faltan en lo demás
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
-  - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación (405). Claro, crema (406), en la app. Cambian [poco a poco](relevo/tema-transicion/README.md), sin visto
+  - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta separar (405). Claro, crema (406), en la app. Cambian [poco a poco](relevo/tema-transicion/README.md), sin visto
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). Hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una a la vez
 
