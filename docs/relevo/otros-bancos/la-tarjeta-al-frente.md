@@ -85,5 +85,5 @@
 **Después, el 2 de enero (en la muestra, sin su visto):**
 
 - El aviso de Deshacer es el de la app (ADR 391): del color del lugar, con su logo y cuánto tenía.
-- "Otro lugar" usa el teclado del celular. La tarjeta dice "Escribe el nombre", con tres ejemplos para tocar. El teclado de letras inventado se quitó.
+- "Otro lugar" usa el teclado del celular. La tarjeta dice "Escribe el nombre"; los ejemplos para tocar se quitaron a pedido suyo. El teclado de letras inventado se quitó.
 - Acostado: los lugares bajan y no chocan con Volver. A la derecha, en orden: pregunta, total, "Ver tarjetas" y "Continuar".
