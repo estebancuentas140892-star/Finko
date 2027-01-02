@@ -1,6 +1,6 @@
 # Registro de errores
 
-> Revisado: 2027-01-01 (el último: la barra de abajo en alto contraste).
+> Revisado: 2027-01-02 (el último: un aviso sin color en el computador).
 
 **Para qué sirve este archivo**
 
@@ -32,7 +32,7 @@
 ```
 
 - Numerar `BUG-001`, `BUG-002`... de forma consecutiva.
-- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-073`.
+- No reutilizar un número aunque su error se haya borrado. El último usado es `BUG-074`.
 
 ---
 
@@ -119,3 +119,13 @@ Vistos en la app con datos inventados y confirmados en el código el 2026-12-23 
 - Función   : `.sidebar`, en el teléfono
 - Líneas    : 436-449
 - Secciones : todas
+
+### BUG-074 - En el computador, "Tus pagos suman más que tu dinero libre" no se resalta
+- Estado    : pendiente
+- Prioridad : baja
+- Problema  : en Inicio, ese aviso sale del mismo color que los demás textos, sin nada que lo distinga.
+- Causa     : el código pone `hero-inicio__libre-t--falta` y el estilo esperaba `hero-inicio__libre--falta`, que nunca se ponía. Ese estilo suelto salió con la limpieza.
+- Archivo   : `modules/infra/render.js`
+- Función   : `_libreEscritorio()`
+- Líneas    : 166
+- Secciones : Inicio, computador

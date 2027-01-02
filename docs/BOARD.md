@@ -1,6 +1,6 @@
 # Tablero de trabajo pendiente
 
-> Revisado: 2026-12-29.
+> Revisado: 2027-01-02.
 
 **Para qué sirve este archivo**
 
@@ -45,9 +45,8 @@ Las tarjetas del tablero, **en orden de valor** desde la poda del 2026-11-13 ([A
 |---|---|---|---|---|
 | MEJ | Nueva etapa de mejoras: MEJ.6b a MEJ.8 (pedido del 2026-12-17) | Transversal | alta | nada |
 | LEC | Lector de recibos y documentos: LEC.6b (pedido del 2026-12-17) | Transversal | alta | LEC.6b: tiempos en teléfono e informe final |
-| LIM.1a | Publicar la limpieza ya hecha y aprobada (PR 294) | Transversal | alta | que se una el PR 287 |
-| LEG.2 | Publicar la privacidad y los términos puestos al día | Ajustes, Primera impresión | alta | el visto de Astrid; después de LIM.1a |
-| LIM.1 | Borrar lo que ya sobraba (`pnpm run sin-uso --todo`: unas 320 piezas), por partes. Incluye la oferta de salario y las deudas de antes que quedaron sin entrada | Inicio, Deudas | media | que se unan los PR abiertos que tocan esos archivos |
+| LEG.2 | Publicar la privacidad y los términos puestos al día | Ajustes, Primera impresión | alta | el visto de Astrid (PR 303) |
+| LIM.1 | Borrar lo que ya sobraba (`pnpm run sin-uso --todo`: 248 piezas), por partes. Incluye la oferta de salario y las deudas de antes que quedaron sin entrada | Inicio, Deudas | media | que se unan los PR abiertos que tocan esos archivos |
 | LIM.4 | Borrar los estilos y el código que la pantalla nueva de Límites dejó sin uso | Límites | baja | nada |
 | MANO.2 | Lo que falta en el + para quitar los últimos "Agregar" ([ADR 289](DECISIONS/289-la-seccion-no-repite-el-mas.md) D3) | Deudas, Mis cuentas, Fondo | media | nada, ya está dibujado |
 | NIV | Niveles de experiencia: NIV.2d a NIV.5 (reparto en pesos, Avanzado, evolución del patrimonio, sugerir avanzar) | Transversal | alta | nada |
