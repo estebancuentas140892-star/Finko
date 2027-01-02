@@ -97,7 +97,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Sigue:** los filtros de Movimientos (obligan a deslizar).
 
 ### Inicio (cuenta de Astrid)
-- Muestra, rama `claude/project-thread-70fx6x`. Se espera a Astrid.
+- En el lienzo, "La pantalla nueva". Rama `claude/project-thread-70fx6x`.
 
 ### Fijos, los bancos y el dato para pagar (cuenta de Esteban)
 - **El dato para pagar,** PR 323: llave, referencia o contrato en Fijos y Deudas. **En pausa,** en el lienzo.
