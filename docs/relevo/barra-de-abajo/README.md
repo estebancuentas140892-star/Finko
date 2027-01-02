@@ -26,27 +26,20 @@
 | Flotante, en cuero, con lomas, cinco teclas, un color por lugar, botón que se abre, verde claro, el + a la derecha, franja recta, sin barra, pestaña | No lo convencieron |
 | Las dos piezas con lados rectos, en curva larga o como hojas | Prefirió que abracen el + |
 | Dibujos de varios colores, o el lugar abierto lleno de verde | Prefirió un solo metal |
+| El arco, la alcancía, el carriel y la moneda grande (Astrid) | Le gustan más las dos piezas |
 | Un filo de luz alrededor de las piezas y del + | Nada va bordeado con líneas |
 
-## Cuatro formas más, para comparar (2027-01-02)
+## Con vida, para escoger (2027-01-02)
 
-**Falta que Astrid escoja.** Mismos dibujos y colores; cambia la forma. Las dibuja [`opciones.mjs`](opciones.mjs), y "Registrar" se lee siempre, salvo en la 3:
+Astrid vio cuatro formas más (arco, alcancía, carriel y moneda grande) y **prefirió las dos piezas que abrazan el +.** Pidió ideas modernas, con propósito y que no tenga cualquier app. Las tres conservan esa forma, y se pueden sumar. **Falta que escoja.** [`viva.html`](viva.html), con las imágenes de [`piezas.mjs`](piezas.mjs):
 
-1. **El arco:** una sola pieza que sube en el centro y guarda la moneda. La recomendada.
-2. **La alcancía:** la moneda entra por una ranura, y baja al tocarla.
-3. **El carriel:** la moneda es el broche de un bolsillo con piel de vaca, como el de Tino. No sobresale.
-4. **La moneda grande:** el + y la palabra, adentro de ella.
+1. **Se abre:** al tocar el +, las dos piezas se abren como puertas y salen Retiré, Me llegó, Gasté, Presté y Transferí alrededor de la moneda, que queda en X.
+2. **La moneda se voltea:** al cambiar de sección gira y muestra lo que se anota ahí (ADR 293).
+3. **Tarjetas al deslizar:** el dedo pasa por los lugares y cada tarjeta trae su cifra. Al soltar se entra; si sube, no pasa nada.
 
-Revisadas en claro y oscuro, a 320, 360 y 393 px, acostado y con la letra al 130 %. Las 1, 2 y 4 sobresalen de la barra y tapan un poco más de la lista.
+**Lo que tocan:** la 1 reemplaza en Inicio la ventana "¿Qué quieres anotar?", con su Tino; las demás preguntas no cambian (PR 281). En la 3, con el ojo cerrado, las cifras salen ocultas. Un toque siempre funciona: el gesto es un atajo.
 
-## La barra viva (2027-01-02)
-
-Astrid pidió ideas modernas, con propósito y que no tenga cualquier app. Las cuatro formas de arriba están quietas; esta se suma a la que escoja. **Falta que la escoja.** [`muestra.html`](muestra.html), junto a las imágenes de `opciones.mjs` y la captura `mas-en-inicio.jpg` con el nombre `que-anotar.jpg`:
-
-- **Deslizar desde el +:** salen tarjetas de Gasté, Me llegó, Retiré, Presté y Transferí. Al soltar se abre la escogida: un solo gesto en vez de dos toques.
-- **Deslizar sobre los lugares:** cada tarjeta trae su cifra y, detrás, su pantalla. Al soltar se entra; si se sube el dedo, no pasa nada.
-- **Un toque hace lo de siempre.** El gesto es un atajo, nunca el único camino.
-- **Al programarla:** con el ojo cerrado, las cifras salen ocultas; en una sección, el + muestra lo de esa sección (ADR 293); las tarjetas abren la conversación del PR 281; no puede chocar con el gesto de volver ni con el del teléfono en el borde.
+**Sin probar:** en un iPhone y un Android de verdad, con el gesto de volver y el del borde de abajo.
 
 ## Para programarla, con su "aprobado"
 
@@ -67,8 +60,8 @@ Astrid pidió ideas modernas, con propósito y que no tenga cualquier app. Las c
 node docs/relevo/barra-de-abajo/tablero.mjs ~/lienzo/project
 ```
 
-## Rehacer las cuatro formas
+## Rehacer las piezas de la muestra
 
 ```bash
-node docs/relevo/barra-de-abajo/opciones.mjs <carpeta>
+node docs/relevo/barra-de-abajo/piezas.mjs <carpeta>
 ```
