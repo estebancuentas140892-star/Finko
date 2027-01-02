@@ -61,9 +61,12 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md)). El código, en `valor.css` (408).
 - **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, el lienzo por cuadros y la franja clara.
 
+### Anotar el dinero, con tarjetas (cuenta de Astrid)
+- Rama `claude/project-thread-2c4sfz`, ADR 411. Aprobado. **Siguiente paso:** programarlo (`lugares.js`, `onboarding.js`).
+
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
-- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; [franjas](relevo/franjas/README.md). **"Otro lugar" [la lleva Esteban](relevo/otros-bancos/README.md).**
+- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino, y todo lo de los lugares de `main` (411).
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md). ["¿Cómo te llamas?"](relevo/como-te-llamas/README.md): falta programarlo.
 - **"Borrar" sin relleno:** [en todo el lienzo](relevo/listo-y-borrar/README.md). Falta en la app.
