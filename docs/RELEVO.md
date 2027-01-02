@@ -52,7 +52,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30, 9:15 a. m.)
 Escogido no es aprobado
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
-- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros, la franja clara y [el sol y la luna](relevo/sol-y-luna/README.md).
+- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): [las tarjetas de banco](relevo/otros-bancos/la-tarjeta-al-frente.md), en prueba (Esteban: cambian tu "Otro lugar"), y [el sol y la luna](relevo/sol-y-luna/README.md).
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - En la app: los lugares (383), Tino grande (386) y "Dime cuánto hay" (390).

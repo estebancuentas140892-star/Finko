@@ -23,7 +23,16 @@
 4. "Ver todos" muestra todos los logos, con el valor de los anotados. Tocar uno anotado lo corrige.
 
 - Cambia lo publicado: [ADR 409](https://github.com/estebancuentas140892-star/finko/blob/main/docs/DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md), y los lugares de Inicio si se quiere igual (410).
-- **Falta dibujar:** el nombre de "Otro lugar", celular acostado, letra al 130 %, borrar un valor y deshacer.
 - **Las teclas,** como escogió Astrid en el hilo del teclado: "Borrar" sin relleno, como los números; "Listo", con su color de hoy.
 - **Ojo:** en otro hilo Astrid mira una propuesta para "¿Cómo te llamas?" que ya dice "¡Mucho gusto, Laura!". Si queda, acá no se repite.
-- **Sigue:** dibujar lo que falta, montarlo en el lienzo ("Agregar otro lugar") y avisar a la cuenta de Esteban.
+- **Sigue:** que Astrid la pruebe hasta quedar del todo satisfecha. Solo entonces va al lienzo ("Agregar otro lugar"); nadie le pide la aprobación.
+
+## Los demás casos
+
+![Nombre, quitar, letra grande y acostado](los-demas-casos.jpg)
+
+- **Otro lugar:** se voltea y pregunta "¿Cómo se llama?"; después, cuánto hay. Queda con su inicial y un color propio, y nace otra tarjeta vacía de "Otro lugar". "Cambiar nombre" lo corrige.
+- **Si escribe un banco que ya tiene tarjeta,** se abre esa: no quedan dos iguales.
+- **Quitar:** al borrar todo el valor de un lugar anotado, "Listo" pasa a "Quitar", en rojo. Sale "Quitaste Nequi" con "Deshacer".
+- **Letra al 130 %, celular de 360 x 640 y acostado:** dibujados y probados, de día y de noche.
+- **Sin probar:** un celular de verdad, lector de pantalla y el teclado real del teléfono (en la muestra es un dibujo).
