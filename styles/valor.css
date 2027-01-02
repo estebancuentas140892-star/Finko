@@ -7,6 +7,8 @@
 /* ── EL LOGO SUELTO ───────────────────────────────────────────────
    Sin cuadro, en el metal de su marca; de noche, en su tono claro (ADR 394 D9). */
 symbol[id^="i-suelto-"] path { fill: var(--fk-logo-plata, currentColor); }
+symbol[id^="b-"] [fill="currentColor"] { fill: var(--fk-logo-plata, currentColor); }
+symbol[id^="b-"] :is([fill="#fff"], [fill="#ffffff"]) { fill: var(--fk-logo-plata, white); }
 .logo-suelto { --metal: var(--noche); flex: none; width: 46px; height: 46px; overflow: visible; filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--metal), black 55%)) drop-shadow(0 2.4px 2px color-mix(in srgb, black 30%, transparent)); }
 .logo-suelto linearGradient { --metal: var(--noche); }
 .light-theme :is(.logo-suelto, .logo-suelto linearGradient) { --metal: var(--dia); }

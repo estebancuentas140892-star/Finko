@@ -6,18 +6,19 @@
    Todo mide en --t, que baja con el celular: cabe sin deslizar, y la letra no crece.
    ============================================================ */
 
-#form-lugares { --t: min(1.3px, 0.2545vw, 0.1066dvh + 0.2px); --w: calc(225 * var(--t)); --h: calc(333 * var(--t)); --corre: 0.29; --achica: 0.57; gap: 0; }
+#form-lugares { --t: min(1.3px, 0.2545vw, 0.1066dvh + 0.2px); --w: calc(225 * var(--t)); --h: calc(333 * var(--t)); --corre: 0.29; --achica: 0.57; --alto: calc(var(--h) + 30 * var(--t)); gap: 0; }
+.tl-todos { --logo: min(64 * var(--t), var(--alto) / 5 - 27px); }
 #form-lugares[data-escribe] { --corre: 0.39; --achica: 0.7; --w: calc(280 * var(--t)); --h: calc(184 * var(--t)); }
 #form-lugares [hidden] { display: none; }
 
 /* ── LA PISTA ─────────────────────────────────────────────────────
    Cada tarjeta se coloca desde ui/tarjetas-lugares.js con `transform`. --lado va de -1 a 1
    y --lejos, de 0 (al frente) a 1 (a un lado). */
-.tl-pista { position: relative; height: calc(var(--h) + 30 * var(--t)); overflow-x: clip; overflow-y: visible; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.tl-pista { position: relative; isolation: isolate; height: calc(var(--h) + 30 * var(--t)); overflow-x: clip; overflow-y: visible; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .tl-tarjeta { position: absolute; top: calc(16 * var(--t)); left: 50%; width: var(--w); height: var(--h); color: var(--tj-letra); }
 .tl-giro { position: absolute; inset: 0; transform-style: preserve-3d; }
 .tl-tarjeta[data-abierta] > .tl-giro { transform: rotateY(180deg); }
-.tl-cara, .tl-reverso { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: calc(25 * var(--t)); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: radial-gradient(130% 120% at 12% -10%, color-mix(in srgb, var(--tj-luz), transparent 25%), transparent 62%), radial-gradient(90% 90% at 100% 110%, rgb(0 0 0 / 0.16), transparent 70%), linear-gradient(155deg, var(--tj-alto), var(--tj-bajo)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 -2px 3px rgb(0 0 0 / 0.2), 0 12px 16px -8px rgb(10 5 0 / 0.5); color: inherit; font-family: var(--fk-font-display); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tl-cara, .tl-reverso { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: calc(25 * var(--t)); overflow: clip; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: radial-gradient(130% 120% at 12% -10%, color-mix(in srgb, var(--tj-luz), transparent 25%), transparent 62%), radial-gradient(90% 90% at 100% 110%, rgb(0 0 0 / 0.16), transparent 70%), linear-gradient(155deg, var(--tj-alto), var(--tj-bajo)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 -2px 3px rgb(0 0 0 / 0.2), 0 12px 16px -8px rgb(10 5 0 / 0.5); color: inherit; font-family: var(--fk-font-display); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .tl-reverso { transform: rotateY(180deg); }
 /* La del lado, un poco más oscura: la del frente manda. */
 .tl-cara::after { position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: calc(0.1 * var(--lejos, 0)); pointer-events: none; content: ''; }
@@ -102,25 +103,27 @@ symbol[id="b-banco-occidente"] [fill^="url"] { fill: var(--fk-logo-todo, url("#b
 .tl-total > span { display: flex; align-items: center; gap: 3px; font-size: max(13px, 15.5 * var(--t)); line-height: 1.25; font-weight: var(--fk-font-semibold); }
 .tl-total .icon { --fk-icon-size: 15px; stroke-width: 2.6; }
 .tl-total[aria-expanded="true"] .icon { rotate: 90deg; }
-.tl-total > b { display: block; font-size: min(30 * var(--t), 400 * var(--t) / var(--letras)); line-height: 1.1; font-weight: var(--fk-font-extrabold); letter-spacing: -0.01em; white-space: nowrap; }
+.tl-total > b { display: block; font-size: min(30 * var(--t), 320 * var(--t) / var(--letras)); line-height: 1.1; font-weight: var(--fk-font-extrabold); letter-spacing: -0.01em; white-space: nowrap; }
 .tl-cambia { display: flex; flex: none; align-items: center; justify-content: center; gap: calc(10 * var(--t)); min-height: 52px; padding: 0 8px; font-size: max(14px, 17 * var(--t)); font-weight: var(--fk-font-bold); white-space: nowrap; }
 .tl-cambia > svg { width: calc(22 * var(--t)); height: calc(22 * var(--t)); fill: currentColor; }
 [data-escribe] :is(.tl-cuenta, .pu__pie), #form-lugares[data-escribe] .tl-todos, #form-lugares:not([data-escribe]):is([data-vista="todos"], [data-vista="lista"]) .tl-pista { display: none; }
 
 /* ── TODOS A LA VISTA Y LO ANOTADO ────────────────────────────── */
-.tl-todos { --alto: calc(var(--h) + 30 * var(--t)); display: flex; flex-wrap: wrap; align-content: space-evenly; justify-content: center; box-sizing: border-box; min-height: var(--alto); padding: calc(14 * var(--t)) calc(8 * var(--t)) 0; }
-.tl-todo { position: relative; display: flex; flex: 0 0 33.33%; flex-direction: column; align-items: center; justify-content: center; gap: calc(5 * var(--t)); min-width: 0; min-height: max(56px, 104 * var(--t)); padding: 0 2px; border: 0; border-radius: 18px; background: none; color: inherit; font: var(--fk-font-semibold) max(13px, 15.5 * var(--t))/1.2 var(--fk-font-display); cursor: pointer; }
+.tl-todos { display: flex; flex-wrap: wrap; align-content: space-evenly; justify-content: center; box-sizing: border-box; min-height: var(--alto); padding: calc(14 * var(--t)) calc(8 * var(--t)) 0; }
+/* Más de quince: cinco filas a la vista y la otra asoma. */
+.tl-todos[data-muchos] { --filas: 4.6; position: relative; align-content: flex-start; height: var(--alto); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.tl-todo { position: relative; display: flex; flex: 0 0 33.33%; flex-direction: column; align-items: center; justify-content: center; gap: calc(5 * var(--t)); min-width: 0; min-height: calc((var(--alto) - 14 * var(--t)) / var(--filas, 5)); padding: 0 2px; border: 0; border-radius: 18px; background: none; color: inherit; font: var(--fk-font-semibold) max(13px, 15.5 * var(--t))/1.2 var(--fk-font-display); cursor: pointer; }
 .tl-todo > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tl-todo > :is(.logo-suelto, .tl-letra, .tl-billete) { width: calc(64 * var(--t)); height: calc(64 * var(--t)); }
+.tl-todo > :is(.logo-suelto, .tl-letra, .tl-billete) { width: var(--logo); height: var(--logo); }
 .tl-todo[data-anotado] { color: var(--fk-nom-saludo); font-weight: var(--fk-font-extrabold); }
 body:not(.light-theme) .tl-todo[data-anotado] { color: var(--fk-nom-raya); }
-.tl-todo > .tl-visto { position: absolute; top: calc(50% - 56 * var(--t)); left: calc(50% + 14 * var(--t)); }
+.tl-todo > .tl-visto { position: absolute; top: calc(50% - 0.5 * var(--logo) - 24 * var(--t)); left: calc(50% + 14 * var(--t)); }
 .tl-billete { display: block; background: url("../assets/lugares/billete.webp") center / contain no-repeat; }
-.tl-todo > .tl-billete { width: calc(78 * var(--t)); }
+.tl-todo > .tl-billete { width: calc(1.22 * var(--logo)); }
 .tl-letra--suelta { position: relative; z-index: 0; box-sizing: border-box; font-size: calc(28 * var(--t)); }
 .tl-letra--suelta::before { position: absolute; inset: 20% -10%; z-index: -1; border-radius: 3px; background: url("../assets/lugares/billete-acostado.webp") center / 100% 100%; filter: var(--billete, none); content: ''; }
 
-[data-vista="lista"] .tl-todos { display: block; height: calc(var(--alto) + 60 * var(--t)); padding-inline: calc(20 * var(--t)); overflow-y: auto; overscroll-behavior: contain; }
+[data-vista="lista"] .tl-todos { display: block; align-content: start; min-height: 0; max-height: calc(var(--alto) + 60 * var(--t)); padding-inline: calc(20 * var(--t)); overflow-y: auto; overscroll-behavior: contain; }
 .tl-lista__titulo { margin: calc(6 * var(--t)) 0 calc(8 * var(--t)); color: inherit; font: var(--fk-font-bold) max(15px, 18 * var(--t))/1.2 var(--fk-font-display); text-align: center; }
 .tl-lista { margin: 0; padding: 0; list-style: none; }
 .tl-lista > li + li { border-top: 1px solid var(--fk-nom-linea); }
@@ -147,6 +150,7 @@ body:not(.light-theme) .tl-todo[data-anotado] { color: var(--fk-nom-raya); }
 [data-duda] .tl-reverso > :is(.tl-renombra, .tl-nota) { display: none; }
 
 @media (max-width: 1023px) {
+  #form-lugares { overflow: clip; }
   /* Volver, la esquina hundida, como la del sol en la primera pantalla. */
   #form-lugares .pu__volver { position: absolute; top: 0; left: 0; z-index: 3; width: calc(66px + env(safe-area-inset-left, 0px)); height: calc(54px + env(safe-area-inset-top, 0px)); margin: 0; padding: env(safe-area-inset-top, 0px) 0 0 env(safe-area-inset-left, 0px); border: 0; border-radius: 0 0 28px; background: var(--fk-nom-esquina); box-shadow: var(--fk-nom-esquina-honda); color: inherit; }
   #form-lugares .pu__volver:active { box-shadow: var(--fk-nom-apretada); filter: none; }
@@ -171,7 +175,7 @@ body:not(.light-theme) .tl-todo[data-anotado] { color: var(--fk-nom-raya); }
   #form-lugares .pu-despues:active, .tl-hace__boton:active { box-shadow: var(--fk-nom-apretada); transform: none; }
   html:not([data-teclado]) .tl-hace__boton { min-height: calc(74 * var(--t) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); }
   /* Lo de abajo sube para que los logos respiren. */
-  #form-lugares[data-vista="todos"]:not([data-escribe]) { --alto: calc(510 * var(--t)); }
+  #form-lugares[data-vista="todos"]:not([data-escribe]) { --alto: min(510 * var(--t), 100dvh - 158 * var(--t) - max(90px, 18dvh - 14px)); }
 
   /* Con las teclas del celular, la pantalla mide lo que ellas dejan. */
   html[data-teclado] #form-lugares { min-height: var(--fk-vv-alto, 100dvh); }
@@ -187,6 +191,12 @@ body:not(.light-theme) .tl-todo[data-anotado] { color: var(--fk-nom-raya); }
 #form-lugares :is(.pu-boton, .tl-hace__boton):focus-visible { outline-color: currentColor; }
 #form-lugares .tl-cara:focus-visible { outline: 3px solid var(--fk-nom-raya); outline-offset: 3px; }
 
+/* En un celular bajito, la esquina de volver deja pasar el título. */
+@media (max-height: 620px) and (orientation: portrait) {
+  #form-lugares .pu__volver { width: 56px; height: 46px; border-radius: 0 0 24px; }
+  #onboarding #form-lugares[data-duda] .pu__titulo { margin-top: 14px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tl-pista { transition: height 0.45s cubic-bezier(0.3, 1, 0.4, 1); }
   .tl-tarjeta { transition: width 0.45s cubic-bezier(0.3, 1, 0.4, 1), height 0.45s cubic-bezier(0.3, 1, 0.4, 1); }
@@ -199,14 +209,20 @@ body:not(.light-theme) .tl-todo[data-anotado] { color: var(--fk-nom-raya); }
    Las tarjetas a la izquierda y lo demás a la derecha, sin paisaje. Al escribir, el lugar y
    su valor a la izquierda, y las teclas a la derecha. */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
-  #form-lugares { --t: min(1px, 0.2083dvh + 0.02vw); --w: calc(185 * var(--t)); --h: calc(262 * var(--t)); --columna: min(330px, 43vw); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--columna); grid-template-rows: auto minmax(0, 1fr); height: 100dvh; overflow: hidden; }
+  #form-lugares { --t: min(1px, 0.2083dvh + 0.02vw); --w: calc(185 * var(--t)); --h: calc(262 * var(--t)); --columna: clamp(200px, 37vw, 330px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--columna); grid-template-rows: auto minmax(0, 1fr); height: 100dvh; overflow: hidden; }
   #onboarding #form-lugares.pu--tarjetas { background: var(--fondo); color: var(--fk-nom-letra); }
-  html #onboarding #form-lugares.pu--tarjetas > .pu-llegada.pu-llegada { position: static; grid-area: 1 / 2; flex: none; justify-content: center; height: auto; margin: 0; padding: 0; border-radius: 0; background: none; }
+  html #onboarding #form-lugares.pu--tarjetas > .pu-llegada.pu-llegada { position: static; z-index: 2; grid-area: 1 / 2; flex: none; justify-content: center; height: auto; margin: 0; padding: 0; border-radius: 0; background: none; }
   #onboarding #form-lugares .pu-globo { margin-top: max(18px, 9dvh); }
   #onboarding #form-lugares .pu-globo > b { margin: 0 14px; font-size: max(14px, 17 * var(--t)); }
   #onboarding #form-lugares .pu__titulo { margin-top: 2px; padding: 0 12px; font-size: min(26 * var(--t), 3.4vw); }
   #onboarding #form-lugares > .pu-cuadro.pu-cuadro { display: contents; }
   .tl-pista { grid-area: 1 / 1 / 3 / 2; align-self: center; width: 100%; height: 100%; }
+  .tl-logo { top: calc(50 * var(--t)); left: calc(50% - 48 * var(--t)); width: calc(96 * var(--t)); height: calc(96 * var(--t)); transform: translate(calc(-1 * var(--corre) * var(--w) * var(--lado, 0)), calc((0.5 * var(--h) - 98 * var(--t)) * var(--lejos, 0))) scale(calc(1 - 0.45 * var(--lejos, 0))); }
+  .tl-chip { top: calc(14 * var(--t)); right: calc(14 * var(--t)); width: calc(40 * var(--t)); height: calc(31 * var(--t)); }
+  .tl-nombre { bottom: calc(58 * var(--t)); font-size: calc(20 * var(--t)); }
+  .tl-cuanto { bottom: calc(17 * var(--t)); font-size: calc(18 * var(--t)); }
+  .tl-tarjeta[data-anotado] .tl-cuanto { font-size: min(24 * var(--t), 245 * var(--t) / (var(--letras) + 1.6)); }
+  .tl-cuanto > .tl-visto { width: calc(34 * var(--t)); height: calc(34 * var(--t)); }
   .tl-tarjeta { top: calc(50% - var(--h) / 2 + 12px); }
   .tl-cuenta, [data-con] .tl-cuenta { grid-area: 2 / 2; flex-direction: column; align-items: stretch; justify-content: center; gap: calc(7 * var(--t)); min-height: 0; margin-bottom: calc(66 * var(--t) + env(safe-area-inset-bottom, 0px)); padding: 0 14px; }
   .tl-cuenta > button { background: var(--fk-tar-caja); box-shadow: var(--fk-tar-caja-sombra); }
@@ -216,11 +232,11 @@ body:not(.light-theme) .tl-todo[data-anotado] { color: var(--fk-nom-raya); }
   #onboarding #form-lugares > .pu-cuadro > .pu__pie { position: absolute; right: 0; bottom: 0; width: var(--columna); }
   #onboarding #form-lugares > .pu-cuadro > .pu__pie > :is(.pu-boton, .pu-despues) { min-height: calc(62 * var(--t) + env(safe-area-inset-bottom, 0px)); border-radius: 28px 0 0; font-size: max(16px, 20 * var(--t)); }
   #form-lugares[data-vista="todos"]:not([data-escribe]) { --alto: auto; }
-  .tl-todos { grid-area: 1 / 1 / 3 / 2; align-self: stretch; min-height: 0; padding: 8px 0 8px 60px; }
-  .tl-todo { flex-basis: 20%; min-height: 0; height: 30%; gap: 3px; font-size: clamp(12px, 1.9vw, 15px); }
-  .tl-todo > :is(.logo-suelto, .tl-letra, .tl-billete) { width: calc(52 * var(--t)); height: calc(52 * var(--t)); }
+  .tl-todos { --logo: calc(52 * var(--t)); grid-area: 1 / 1 / 3 / 2; align-self: stretch; min-height: 0; padding: 8px 0 8px 62px; }
+  .tl-todos[data-muchos] { height: 100dvh; }
+  .tl-todo { flex-basis: 20%; min-height: 0; height: 30%; gap: 3px; font-size: clamp(12px, 1.6vw, 14px); }
   .tl-todo > .tl-visto { width: calc(34 * var(--t)); height: calc(34 * var(--t)); }
-  [data-vista="lista"] .tl-todos { height: 100dvh; padding: 10px 14px 10px 76px; }
+  [data-vista="lista"] .tl-todos { height: 100dvh; max-height: none; padding: 10px 14px 10px 76px; }
 
   /* Escribiendo. */
   #form-lugares[data-escribe] { --panel: clamp(182px, 34.4vw, 268px); grid-template-columns: calc(var(--panel) + 12px + env(safe-area-inset-left, 0px)) minmax(0, 1fr); }
@@ -231,7 +247,8 @@ body:not(.light-theme) .tl-todo[data-anotado] { color: var(--fk-nom-raya); }
   [data-escribe] .tl-tarjeta { top: 10px; left: calc(12px + env(safe-area-inset-left, 0px)); width: var(--panel); height: calc(100dvh - 20px); color: var(--fk-nom-letra); transform: none !important; }
   [data-escribe] .tl-tarjeta > .tl-giro { transform: none; transition: none; }
   [data-escribe] .tl-reverso { padding: 40px 10px 10px; border-radius: 24px; background: var(--fk-val-casilla); box-shadow: var(--fk-val-casilla-honda); transform: none; }
-  [data-escribe] .tl-tarjeta[data-cuero] .tl-reverso::before { content: none; }
+  [data-escribe] .tl-tarjeta[data-cuero] .tl-reverso { color: inherit; }
+  .tl-reverso > .tl-fondo, [data-escribe] .tl-tarjeta[data-cuero] .tl-reverso::before { display: none; }
   .tl-logo2 { display: none; }
   .tl-logo3 { display: grid; place-items: center; height: min(80px, 22dvh); margin-bottom: 6px; color: var(--inicial); }
   .tl-logo3 > .logo-suelto { width: min(80px, 22dvh); height: min(80px, 22dvh); }
@@ -240,6 +257,9 @@ body:not(.light-theme) .tl-todo[data-anotado] { color: var(--fk-nom-raya); }
   .tl-pregunta { position: static; width: auto; height: auto; clip-path: none; font-size: clamp(14px, 2.2vw, 17px); line-height: 1.2; font-weight: var(--fk-font-semibold); text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
   #form-lugares .pu-monto { max-width: 100%; min-height: 46px; font-size: min(36px, 1.5 * var(--panel) / (var(--letras) + 1)); }
   #form-lugares :is(.tl-nota, .kp-cuenta) { padding: 0; font-size: 14px; }
+  #onboarding #form-lugares[data-duda] :is(.pu-globo, .pu__titulo) { position: static; width: auto; height: auto; clip-path: none; text-align: center; }
+  #onboarding #form-lugares[data-duda] .pu-globo { margin-top: 22dvh; }
+  #onboarding #form-lugares[data-duda] .pu__titulo { margin-top: 2px; }
   .tl-hace { grid-area: 1 / 2 / 3 / 3; align-self: end; padding: 0 14px 14px; }
   .tl-hace__boton { border-radius: 18px; }
   html[data-teclado="finko"] #onboarding #form-lugares > .pu-cuadro.pu-cuadro { padding: 0; }
@@ -253,19 +273,25 @@ body:not(.light-theme) .tl-todo[data-anotado] { color: var(--fk-nom-raya); }
   #form-lugares[data-nombra] .tl-hace { align-self: center; padding: 10px 14px; }
 }
 
+/* En los más cortos, cuatro por fila: así los nombres caben. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 780px) {
+  .tl-todo { flex-basis: 25%; height: 23.5%; }
+  .tl-todos { --logo: calc(44 * var(--t)); align-content: flex-start; }
+  .tl-todo > span { max-width: none; overflow: visible; }
+}
+
 /* ── EN EL COMPUTADOR ─────────────────────────────────────────────
    En su ventana: las mismas tarjetas, con las teclas del computador. */
 @media (min-width: 1024px) {
-  #form-lugares { --t: min(0.94px, 0.13vh); --pu-salto: calc(-1 * var(--pu-borde, 20px)); color: var(--fk-nom-letra); }
+  #form-lugares { --t: min(0.94px, 0.13vh); --pu-salto: calc(-1 * var(--pu-borde, 20px)); margin-bottom: -20px; color: var(--fk-nom-letra); }
   #form-lugares > .pu-llegada { padding-bottom: 50px; }
   #form-lugares .pu-globo > b { font-size: 1.125rem; line-height: 1.3; }
   #form-lugares .pu__titulo { margin: 2px 0 0; color: inherit; font-size: 1.75rem; text-align: center; }
   #form-lugares .pu__titulo > span { display: block; }
-  #form-lugares > .pu-cuadro { gap: 0; margin-bottom: -20px; padding: 0; border-radius: 28px 28px 0 0; overflow: hidden; background: var(--fondo); }
+  #form-lugares > .pu-cuadro { gap: 0; margin: -28px var(--pu-salto) 0; padding: 0; border-radius: 28px 28px 0 0; overflow: hidden; background: var(--fk-bg-base); }
   #form-lugares > .pu-cuadro > .pu__pie { position: static; margin: 0; padding: 0; background: none; }
   #form-lugares > .pu-cuadro > .pu__pie > .pu-boton { min-height: 64px; border-radius: 0; background: var(--fk-nom-seguir); box-shadow: var(--fk-nom-seguir-luz); color: var(--fk-nom-seguir-letra); font-weight: var(--fk-font-extrabold); }
-  #form-lugares[data-vista="todos"]:not([data-escribe]) { --alto: calc(510 * var(--t)); }
-  .tl-hace { min-height: calc(120 * var(--t)); }
+  #form-lugares[data-vista="todos"]:not([data-escribe]) { --alto: min(510 * var(--t), 90vh - 300px); }
   :is(.tl-todo, .tl-fila, .tl-cambia, .tl-total):hover { background: var(--fk-val-toque); border-radius: 14px; }
 }
 

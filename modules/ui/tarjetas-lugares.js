@@ -16,6 +16,8 @@ import {
 import { f } from '../infra/utils.js';
 
 /** La pista de ahora y por dónde va: `_pos` es la tarjeta del frente, con decimales. */
+/** El último lugar que se abrió. */
+let _ultimo = '';
 let _pista = null;
 let _pos = 0;
 let _meta = 0;
@@ -260,7 +262,12 @@ export function ponerAlDia(form, b, m) {
 
   const todos = form.querySelector('.tl-todos');
   todos.hidden = vista === 'tarjetas';
+  todos.toggleAttribute('data-muchos', vista === 'todos' && ids.length > 15);
   _poner(todos, vista === 'todos' ? htmlTodos(b) : vista === 'lista' ? htmlAnotado(b) : '');
+  // Con muchos, la lista se desliza: queda a la vista el último que se tocó.
+  if (abierta) _ultimo = abierta;
+  const suyo = 'muchos' in todos.dataset && !abierta ? todos.querySelector(`[data-lugar="${_ultimo}"]`) : null;
+  if (suyo) { todos.scrollTop = suyo.offsetTop + suyo.offsetHeight - todos.clientHeight; _ultimo = ''; }
   const hace = form.querySelector('.tl-hace');
   hace.hidden = abierta === null;
   _poner(hace, abierta === null ? '' : htmlHace(b, m));
