@@ -3,13 +3,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="app.css"><style>
 /* ── LA PROPUESTA. Solo cambia lo que dice acá; lo demás es la app. ── */
-.nueva{--apagado:#c9dfbb;--apagado-letra:#33543f;--suave:#3f5a48}
-.nueva:not(.light-theme){--apagado:#234a43;--apagado-letra:#bfe3cf;--suave:#b4c5d4}
-/* 1. "Continuar" descansa hasta que esté todo; ahí el verde lo llena una vez, de izquierda a derecha. */
+.nueva{--apagado:#e6d0ad;--apagado-letra:#5b4a2c;--suave:#3f5a48}
+.nueva:not(.light-theme){--apagado:#22364e;--apagado-letra:#b4c5d4;--suave:#b4c5d4}
+/* 1. "Continuar" descansa en su tono de siempre y el verde lo llena por mitades: una con el nombre, otra al aceptar. */
 .nueva #onboarding #form-onboarding.pu--saludo > .pu-cuadro > .pu__pie > .pu-boton{position:relative;isolation:isolate;background:var(--apagado);box-shadow:none;color:var(--apagado-letra);transition:color .3s}
 .nueva #form-onboarding .pu__pie > .pu-boton::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fk-nom-seguir);box-shadow:var(--fk-nom-seguir-luz);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.3,.7,.2,1)}
 .nueva #onboarding #form-onboarding[data-listo].pu--saludo > .pu-cuadro > .pu__pie > .pu-boton{color:var(--fk-nom-seguir-letra)}
+.nueva #form-onboarding[data-medio] .pu__pie > .pu-boton::before{clip-path:inset(0 50% 0 0)}
 .nueva #form-onboarding[data-listo] .pu__pie > .pu-boton::before{clip-path:inset(0)}
+/* A medias la letra pasa sobre dos tonos: se ajusta para leerse en los dos. */
+.nueva.light-theme #onboarding #form-onboarding[data-medio].pu--saludo > .pu-cuadro > .pu__pie > .pu-boton{color:#2f2a14}
+.nueva:not(.light-theme) #onboarding #form-onboarding[data-medio].pu--saludo > .pu-cuadro > .pu__pie > .pu-boton{color:#fff}
+.nueva:not(.light-theme) #form-onboarding[data-medio] .pu__pie > .pu-boton::before{background:#2c664f}
 .nueva #form-onboarding[data-listo] .pu__pie > .pu-boton:active::before{box-shadow:var(--fk-nom-seguir-honda)}
 /* 2. Tino contesta donde estaba la pregunta, y su voz se dibuja una vez. */
 .nueva #onboarding .pu--paisaje .pu__titulo{box-sizing:border-box;width:100%;padding-inline:13%;white-space:nowrap}
@@ -159,8 +164,9 @@ function ocho(quieto) {
   o.innerHTML = Array.from({ length: 8 }, (_, i) => `${i === 4 ? '<b></b>' : ''}<i style="--n:${i}"${i === c.length ? ' data-sigue' : ''}>${c[i] ?? ''}</i>`).join('');
 }
 function revisar() {
-  if (modo === 'codigo') { form.toggleAttribute('data-listo', numeros().length === 8); return; }
+  if (modo === 'codigo') { form.removeAttribute('data-medio'); form.toggleAttribute('data-listo', numeros().length === 8); return; }
   form.toggleAttribute('data-listo', !!valido() && acepto.checked);
+  form.toggleAttribute('data-medio', !!valido() !== acepto.checked);
   if (valido()) quitarNombre();
   if (acepto.checked) quitarCasilla();
 }

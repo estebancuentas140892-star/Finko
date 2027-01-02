@@ -5,7 +5,7 @@
 
 ## Qué cambia
 
-- **"Continuar" se ve apagado** y se llena de verde, una vez, cuando hay nombre y aceptación. Se toca igual: avisa qué falta o sale la mano de Tino. Así respeta la razón del [ADR 271](../../DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md), que pedía no apagarlo.
+- **"Continuar" empieza apagado, en su tono de arena,** y el verde lo llena por mitades: una con el nombre y otra al aceptar. Se toca igual: avisa qué falta o sale la mano de Tino. Así respeta la razón del [ADR 271](../../DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md), que pedía no apagarlo.
 - **Con el nombre escrito, la pregunta pasa a "¡Mucho gusto, Laura!"** y las rayitas de la voz de Tino salen una vez. Hoy dice "¡Hola, Laura!" y sigue preguntando "¿Cómo te llamas?".
 - **En un celular bajito el paisaje va más pequeño:** las palmeras no quedan detrás del saludo.
 
@@ -32,7 +32,7 @@ En dos niveles, escogido entre tres el 2027-01-02: el saludo en un renglón ("¡
 
 ## Continuar y Tino
 
-Escogido el 2027-01-02: "Continuar" apagado, en verde suave, para que no se confunda con la franja de abajo. Tino crece un poco en celulares altos (hasta 356 px de ancho). El logo, centrado y a la mitad del cielo libre; acostado sigue en la esquina. **Descartado:** el logo en la esquina y pegado arriba.
+Escogido el 2027-01-02: "Continuar" por mitades (el verde suave se descartó el mismo día: parecía encendido). A medias, la letra va más oscura de día y blanca de noche, para que se lea. Tino crece un poco en celulares altos (hasta 356 px de ancho). El logo, centrado y a la mitad del cielo libre; acostado sigue en la esquina. **Descartado:** el logo en la esquina y pegado arriba.
 
 ## Con qué choca, al programarlo
 
