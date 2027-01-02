@@ -398,7 +398,7 @@ Todos los tamaños de icono salen de esta escala (definida en `styles/tokens.css
 | `--fk-icon-lg` | 24px | Navegación (sidebar y bottom-nav), FAB Registrar, ojo del hero, nudges SVG. Estándar Material 3 / Apple HIG |
 | `--fk-icon-xl` | 28px | Launchers y heroes de sección: menú Más, chooser de estrategia, heroes de Ahorro/Inversión |
 | `--fk-icon-2xl` | 32px | Tejas de la hoja Registrar, icono del hero de saldo |
-| `--fk-icon-3xl` | 48px | Empty states y guías (`.icon--lg`) |
+| `--fk-icon-3xl` | 48px | Empty states y guías |
 
 Tejas (contenedor redondeado del glifo de categoría o marca; el glifo de categoría y los íconos de Finko van al ~62% del lado, el logo de una marca llena la teja porque su retícula de 24 ya trae el margen, BR.7): `--fk-teja-md` 32px en superficies compactas (detalle del calendario, picker, hints) y `--fk-teja-lg` 36px en filas de lista, el contexto de reconocimiento primario. En el teléfono, el cuadro de una marca lleva luz y sombra en los cuatro tonos de su color (`infra/tonos.js`) y un borde con brillo (`--fk-logo-*`), y su dibujo, el plateado y su propia medida (`--fk-logo-escala`): [ADR 311](DECISIONS/311-los-logos-parejos-y-con-brillo.md).
 
@@ -514,7 +514,7 @@ Reglas móviles: inputs con `font-size` >= 16px (anti-zoom iOS), touch targets >
 </article>
 ```
 
-Variantes reales: `.list-item__icon--cat` (ícono de categoría con chip de acento), `.list-item__meta`, `.list-item__action`, `.list-item__value`, `.list-item__progress-label`. Nota de color: los montos de gasto van en neutro, no en rojo (criterio AUD.4).
+Variantes reales: `.list-item__icon--cat` (ícono de categoría con chip de acento), `.list-item__meta`, `.list-item__action`, `.list-item__value`. Nota de color: los montos de gasto van en neutro, no en rojo (criterio AUD.4).
 
 **R2 · Fila de obligación**, anatomía única en 2 líneas: teja 32px (`--fk-dom-X` al 14% + `-text`) · nombre 14/600 truncado · meta con `.dom-badge` y estado temporal · monto 14/700 tabular. En una línea el badge se come ~64px y trunca el nombre justo donde se decide qué pagar.
 

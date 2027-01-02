@@ -43,7 +43,7 @@ El computador usa otras vistas: casi siempre el `view.js` de la misma carpeta ([
 | | Análisis | `#analisis` | `analisis/` |
 | | Ajustes | `#config` | `config/` |
 
-**Sin pantalla propia:** `resumen/` (avisos de Inicio en el computador), `logros/` (se guardan en silencio), `informes/` (el PDF y el Excel), `import/` y `export/` (los gastos en CSV), `aprende/` y `nino/` (la app del niño).
+**Sin pantalla propia:** `resumen/` (avisos de Inicio en el computador), `logros/` (se guardan en silencio), `informes/` (el PDF y el Excel), `aprende/` y `nino/` (la app del niño).
 
 **Cada carpeta por dentro:** `logic.js` hace las cuentas, `view.js` o `telefono.js` dibuja, `index.js` responde a los toques.
 
@@ -322,7 +322,7 @@ Estilos: `primer-uso.css`, `nombre.css` (el nombre y lo que comparte con el valo
 | avisar versión nueva o instalar | `ui/sw-aviso.js`, `ui/novedades.js`, `ui/install-prompt.js` |
 | que todo quepa y responda bien al dedo | `ui/franja.js`, `ui/sin-zoom.js`, `ui/toque.js`, `ui/tejas.js`, `ui/placeholder.js`, `ui/letra.js` |
 
-**Sin uso, por borrar** (tarjeta LIM.1): `ui/hamaca.js` y `ui/inicio-avanzado.js`. La lista completa: `pnpm run sin-uso --todo`.
+**Sin uso, por borrar** (tarjeta LIM.1): la lista la da `pnpm run sin-uso --todo`.
 
 ---
 

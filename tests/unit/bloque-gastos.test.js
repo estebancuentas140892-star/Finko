@@ -23,10 +23,8 @@ import {
   sincronizarOjos,
   initBloqueGastos,
   primerMesFinko,
-  filasHojaMeses,
   irAMesDelBloque,
   claveDelOjo,
-  partesDelMes,
   htmlHojaMeses,
   deudaAlCierreDelMes,
 } from '../../modules/ui/bloque-gastos.js';
@@ -37,7 +35,7 @@ import { resumenLimitesDelMes } from '../../modules/dominio/presupuesto/logic.js
 import { S } from '../../modules/core/state.js';
 import {
   mesBloque, navegarMesBloque, irAMesActualBloque,
-  prefijoMesBloque, rangoMesBloque, etiquetaMesBloque, etiquetaCortaMesBloque, esMesActualBloque,
+  prefijoMesBloque, rangoMesBloque,
   vigilarCambioDeMes,
 } from '../../modules/infra/mes-bloque.js';
 
@@ -67,7 +65,6 @@ describe('mes-bloque', () => {
   beforeEach(() => irAMesActualBloque());
 
   it('arranca en el mes corriente', () => {
-    expect(esMesActualBloque()).toBe(true);
     const hoyDate = new Date();
     expect(mesBloque()).toEqual({ anio: hoyDate.getFullYear(), mes: hoyDate.getMonth() });
   });
@@ -91,15 +88,6 @@ describe('mes-bloque', () => {
     navegarMesBloque((2026 - anio) * 12 + (1 - mes));
     expect(prefijoMesBloque()).toBe('2026-02');
     expect(rangoMesBloque()).toEqual({ desde: '2026-02-01', hasta: '2026-02-28' });
-    expect(etiquetaMesBloque()).toBe('Febrero 2026');
-  });
-
-  it('la pastilla calla el año corriente y acorta el mes de otro año (GAS.4a)', () => {
-    irAMesActualBloque();
-    const { anio, mes } = mesBloque();
-    navegarMesBloque((2026 - anio) * 12 + (10 - mes));
-    expect(etiquetaCortaMesBloque(new Date(2026, 10, 16))).toBe('Noviembre');
-    expect(etiquetaCortaMesBloque(new Date(2027, 0, 5))).toBe('Nov 2026');
   });
 
   it('el rango de un mes de 31 días llega al 31', () => {
@@ -127,7 +115,6 @@ describe('mes-bloque: el mes nuevo llega solo (MES.1, ADR 235 D2 y D3)', () => {
     expect(prefijoMesBloque()).toBe('2026-11');
     vi.setSystemTime(new Date(2026, 11, 1, 7, 0));
     expect(prefijoMesBloque()).toBe('2026-12');
-    expect(esMesActualBloque()).toBe(true);
   });
 
   it('un mes elegido a mano se respeta mientras el calendario siga en el mismo mes', () => {
@@ -404,25 +391,6 @@ describe('la hoja "Elige el mes" (GAS.7b, ADR 179 D2)', () => {
     expect(primerMesFinko({}, hoy)).toEqual({ anio: 2026, mes: 10 });
   });
 
-  it('filasHojaMeses: del mes tope al primero, con su barra, "Este mes", el primero y el visto', () => {
-    const hoy = new Date(2026, 10, 18);
-    const filas = filasHojaMeses(2026, {
-      gastos: [g('2026-11-02', 1_284_600), g('2026-10-02', 1_396_200), g('2026-09-02', 1_180_400)],
-      tope: { anio: 2026, mes: 10 }, primero: { anio: 2026, mes: 7 }, visto: { anio: 2026, mes: 10 }, hoyDate: hoy,
-    });
-    expect(filas.map(f => f.mes)).toEqual([10, 9, 8, 7]);
-    expect(filas[0]).toMatchObject({ esActual: true, esVisto: true, esPrimero: false });
-    expect(filas[1].pct).toBe(100);
-    expect(filas[3]).toMatchObject({ total: 0, pct: 0, esPrimero: true });
-  });
-
-  it('filasHojaMeses: un año fuera de la historia no tiene filas; uno anterior va de diciembre al primero', () => {
-    const base = { gastos: [], tope: { anio: 2026, mes: 10 }, primero: { anio: 2025, mes: 9 }, visto: { anio: 2026, mes: 10 } };
-    expect(filasHojaMeses(2027, base)).toEqual([]);
-    expect(filasHojaMeses(2024, base)).toEqual([]);
-    expect(filasHojaMeses(2025, base).map(f => f.mes)).toEqual([11, 10, 9]);
-  });
-
   it('irAMesDelBloque: lleva el reloj del bloque al mes elegido', () => {
     irAMesActualBloque();
     const { anio } = mesBloque();
@@ -487,28 +455,6 @@ describe('la tarjeta de Límites (GAS.7b, ADR 179 D2 y D6)', () => {
 describe('GAS.13e (ADR 188 D5): el resumen del apartado', () => {
   const g = (id, categoria, monto, fecha, extra = {}) => ({ id, categoria, monto, fecha, ...extra });
 
-  it('Día a día: las categorías del mes de mayor a menor, sin pagos de fijos ni deudas', () => {
-    const gastos = [
-      g('a', 'Mercado', 60_000, '2026-11-03'), g('b', 'Café', 40_000, '2026-11-04'),
-      g('c', 'Gastos fijos', 900_000, '2026-11-05', { compromisoId: 'f1' }), g('d', 'Mercado', 10_000, '2026-10-30'),
-    ];
-    const partes = partesDelMes('gast', { gastos, compromisos: [{ id: 'f1', tipo: 'fijo' }] }, 2026, 10);
-    expect(partes.map(p => [p.nombre, p.total, p.pct, p.categoria])).toEqual([['Mercado', 60_000, 60, 'Mercado'], ['Café', 40_000, 40, 'Café']]);
-  });
-
-  it('Fijos y Deudas: cada pago o abono por su compromiso; Límites, solo lo que tiene límite', () => {
-    const compromisos = [{ id: 'f1', tipo: 'fijo', descripcion: 'Arriendo', categoria: 'Arriendo' }, { id: 'd1', tipo: 'deuda-entidad', descripcion: 'Visa' }];
-    const gastos = [
-      g('p1', 'Gastos fijos', 900_000, '2026-11-05', { compromisoId: 'f1' }),
-      g('p2', 'Deudas', 200_000, '2026-11-06', { compromisoId: 'd1' }),
-      g('a', 'Mercado', 60_000, '2026-11-03'), g('b', 'Café', 40_000, '2026-11-04'),
-    ];
-    expect(partesDelMes('fijos', { gastos, compromisos }, 2026, 10).map(p => [p.nombre, p.total, p.categoria])).toEqual([['Arriendo', 900_000, null]]);
-    expect(partesDelMes('deudas', { gastos, compromisos }, 2026, 10).map(p => p.nombre)).toEqual(['Visa']);
-    const presupuestos = [{ id: 'l1', categoria: 'Café', montoMensual: 50_000, activo: true }];
-    expect(partesDelMes('presupuesto', { gastos, compromisos, presupuestos }, 2026, 10).map(p => p.nombre)).toEqual(['Café']);
-  });
-
   it('la hoja (GAS.15d, ADR 192): seis meses, el total del mes a la vista y sus partes con el filtro de Movimientos', () => {
     const hoy = new Date();
     const pre = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`;
@@ -537,13 +483,3 @@ describe('GAS.13e (ADR 188 D5): el resumen del apartado', () => {
   });
 });
 
-describe('GAS.14c (ADR 189 D3): el resumen de Límites respeta "Solo una parte"', () => {
-  it('un límite de solo Tinto cuenta solo el tinto', () => {
-    const presupuestos = [{ id: 'l', categoria: 'Café', montoMensual: 20_000, subcategorias: { 'cafe-tinto': 20_000 }, soloParte: true, activo: true }];
-    const gastos = [
-      { id: 'a', categoria: 'Café', subcategoriaId: 'cafe-tinto', monto: 15_000, fecha: '2026-11-03' },
-      { id: 'b', categoria: 'Café', subcategoriaId: 'cafe-cafeteria', monto: 40_000, fecha: '2026-11-04' },
-    ];
-    expect(partesDelMes('presupuesto', { gastos, presupuestos }, 2026, 10).map(p => [p.nombre, p.total])).toEqual([['Café', 15_000]]);
-  });
-});

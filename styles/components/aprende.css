@@ -816,7 +816,6 @@
 /* ── LA SECCIÓN OFRECE SU LECCIÓN (APR.2a, ADR 092 D6) ───────────
    Una fila bajo el bloque protagonista, en el color de la sección. Hecha la
    lección, baja al pie como una fila corta de "Repasar" (R65). */
-.leccion-oferta-hueco { margin-top: var(--fk-space-4); }
 .leccion-oferta {
   display: flex;
   align-items: flex-start;

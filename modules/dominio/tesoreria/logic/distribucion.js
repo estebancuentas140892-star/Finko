@@ -347,79 +347,6 @@ export function cuentaIngresoPrincipal(ingresos = []) {
 }
 
 /**
- * Cuánto del cobro que se va a distribuir ya entró a una cuenta antes de
- * abrir el asistente (BUG-030, HF.0b): lo que acreditó la hoja de créditos
- * automáticos (PA.1b, ADR 052). Ese dinero ya está en el saldo, así que
- * Distribuir lo reparte sin volver a sumarlo: un cobro aumenta el saldo de las
- * cuentas una sola vez.
- *
- * La identidad del cobro es explícita, nunca por parecido. Un `IngresoPuntual`
- * cuenta solo si su `ingresoId` es uno de los ingresos que forman el cobro (los
- * de la frecuencia principal, el mismo conjunto que suma `montoCobroPrincipal`)
- * y su `fecha` es exactamente la del último cobro de ese ingreso
- * (`ultimoPagoHasta`). La hoja escribe esa misma fecha porque las dos salen de
- * `ocurrenciasEnMes`. Mismo monto, descripción o cuenta no bastan: dos cobros
- * reales pueden compartirlos, y un ingreso puntual sin `ingresoId` es un
- * evento aparte (decisión (a) del ADR 041).
- *
- * Una frecuencia sin día datable (Semanal, Diario, Variable) no tiene periodo
- * que comparar y devuelve 0: el asistente acredita como siempre.
- *
- * Desde HF.0i el asistente no la llama: `ocurrenciasPorDistribuir` marca cada
- * ocurrencia acreditada por la hoja (`yaAcreditado`) y `resolverCobroDistribuido`
- * la reparte sin sumarla. Queda como la vista agregada de esa misma regla.
- *
- * Pura: no lee `S` ni el DOM.
- *
- * @param {import('../../../core/state.js').Ingreso[]} ingresos
- * @param {Array<{ingresoId?:string, fecha?:string, monto?:number}>} ingresosPuntuales
- * @param {Date} [hoy=new Date()] Fecha de referencia (inyectable).
- * @returns {number} COP del cobro que ya están en una cuenta (0 si nada).
- */
-export function montoYaAcreditadoDelCobro(ingresos = [], ingresosPuntuales = [], hoy = new Date()) {
-  const puntuales = Array.isArray(ingresosPuntuales) ? ingresosPuntuales : [];
-
-  let total = 0;
-  for (const { ing, fecha } of _ocurrenciasDelCobro(ingresos, hoy)) {
-    const credito = puntuales.find(ip => ip?.ingresoId === ing.id && ip.fecha === fecha);
-    if (credito) total += Number(credito.monto) || 0;
-  }
-  return total;
-}
-
-/**
- * Las ocurrencias del cobro que esta distribución acredita (BUG-032, HF.0h):
- * el sentido inverso de `montoYaAcreditadoDelCobro`. Son las del mismo cobro
- * (`ingresoId` + fecha exacta, `_ocurrenciasDelCobro`) que la hoja de créditos
- * automáticos todavía no acreditó; lo que la hoja ya registró no se cuenta acá
- * porque su `IngresoPuntual` ya lo protege.
- *
- * Distribuir no deja `IngresoPuntual` (eso es HF.1d), así que el asistente
- * guarda estos pares en `S.config.cobrosDistribuidos` y la hoja los descarta
- * uno por uno (`pendientesDeCreditoDelMes`). Por ocurrencia y no por periodo:
- * `ultimaDistribucionPeriodo` es una sola fecha y no dice qué ingresos formaban
- * el cobro, ni separa la primera quincena de la segunda.
- *
- * Desde HF.0i el asistente sella lo que el usuario confirmó como recibido
- * (`resolverCobroDistribuido().sellar`), no siempre el cobro entero: esta
- * función es ese conjunto cuando todo llegó.
- *
- * Pura: no lee `S` ni el DOM.
- *
- * @param {import('../../../core/state.js').Ingreso[]} ingresos
- * @param {Array<{ingresoId?:string, fecha?:string}>} ingresosPuntuales
- * @param {Date} [hoy=new Date()] Fecha de referencia (inyectable).
- * @returns {Array<{ingresoId:string, fecha:string}>}
- */
-export function cobrosQueAcreditaLaDistribucion(ingresos = [], ingresosPuntuales = [], hoy = new Date()) {
-  const puntuales = Array.isArray(ingresosPuntuales) ? ingresosPuntuales : [];
-
-  return _ocurrenciasDelCobro(ingresos, hoy)
-    .filter(({ ing, fecha }) => !puntuales.some(ip => ip?.ingresoId === ing.id && ip.fecha === fecha))
-    .map(({ ing, fecha }) => ({ ingresoId: ing.id, fecha }));
-}
-
-/**
  * Meses hacia atrás que conserva `cobrosDistribuidos`. Desde HF.0i la lista
  * también dice qué ya repartió Distribuir, y el cobro que arma el asistente
  * mira hasta un periodo atrás de la frecuencia principal (`ultimoPagoHasta`,
@@ -427,41 +354,6 @@ export function cobrosQueAcreditaLaDistribucion(ingresos = [], ingresosPuntuales
  * a proponerse. La hoja, que solo revisa dos meses, queda cubierta de sobra.
  */
 const _MESES_COBROS_DISTRIBUIDOS = 12;
-
-/**
- * Sin uso en la app desde HF.1d-2 (ADR 143 D6): Distribuir ya no escribe la
- * lista, deja su `IngresoPuntual` (`registrosDelCobroDistribuido`). Queda como
- * la regla con que se escribió lo que la lista todavía guarda.
- *
- * Suma a `S.config.cobrosDistribuidos` lo que acaba de repartir Distribuir
- * (BUG-032 HF.0h, HF.0i), sin repetir pares y sin guardar para siempre: lo
- * anterior a la ventana del cobro ya no protege nada. Conserva la marca
- * `yaAcreditado` (lo repartido que había acreditado la hoja). Descarta entradas
- * mal formadas en vez de fallar.
- *
- * Pura: no lee `S` ni el DOM.
- *
- * @param {Array<{ingresoId?:string, fecha?:string, yaAcreditado?:boolean}>|undefined} previos
- * @param {Array<{ingresoId:string, fecha:string, yaAcreditado?:boolean}>} nuevos
- * @param {Date} [hoy=new Date()]
- * @returns {Array<{ingresoId:string, fecha:string, yaAcreditado?:true}>}
- */
-export function acumularCobrosDistribuidos(previos = [], nuevos = [], hoy = new Date()) {
-  const desde = isoFecha(new Date(hoy.getFullYear(), hoy.getMonth() - _MESES_COBROS_DISTRIBUIDOS, 1));
-  const vistos = new Set();
-  const out = [];
-  for (const c of [...(Array.isArray(previos) ? previos : []), ...(Array.isArray(nuevos) ? nuevos : [])]) {
-    if (!c || typeof c.ingresoId !== 'string' || typeof c.fecha !== 'string') continue;
-    if (c.fecha < desde) continue;
-    const clave = `${c.ingresoId}|${c.fecha}`;
-    if (vistos.has(clave)) continue;
-    vistos.add(clave);
-    out.push(c.yaAcreditado === true
-      ? { ingresoId: c.ingresoId, fecha: c.fecha, yaAcreditado: true }
-      : { ingresoId: c.ingresoId, fecha: c.fecha });
-  }
-  return out;
-}
 
 /**
  * Clave de una ocurrencia de cobro: `ingresoId` + fecha exacta (HF.0i). Es la

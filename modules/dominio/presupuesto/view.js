@@ -1264,20 +1264,6 @@ export function htmlMedidorLimite(lleva, maximo) {
 }
 
 /**
- * GAS.15k (ADR 196 D4): tres montos para tocar alrededor del sugerido, en
- * pasos redondos de su orden ($20.000, $30.000, $40.000 para $30.000).
- *
- * @param {number} sugerido
- * @returns {number[]}
- */
-export function montosSugeridosLimite(sugerido) {
-  const n = Math.round(Number(sugerido) || 0);
-  if (n <= 0) return [];
-  const paso = Math.max(1000, 10 ** (String(n).length - 1));
-  return [n - paso, n, n + paso].filter(x => x > 0);
-}
-
-/**
  * Chips de categoría del formulario de creación. Incluye las que el usuario
  * creó en Gastos (TX.9b): sin ellas, la sección listaba "Domicilios" entre las
  * categorías sin tope y el formulario no la ofrecía (regla R35).
@@ -1362,4 +1348,3 @@ function _claseProgreso(porcentaje) {
   if (porcentaje >= 75) return 'progress-bar--warn';
   return '';
 }
-

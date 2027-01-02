@@ -149,21 +149,6 @@ export function claseMovimiento(m) {
   }
 }
 
-/**
- * Las clases en el orden en que se ofrecen, con su nombre (GAS.11a).
- */
-export const CLASES_MOVIMIENTO = Object.freeze([
-  ['gastos', 'Gastos'],
-  ['fijos', 'Gastos fijos'],
-  ['deudas', 'Deudas'],
-  ['ingresos', 'Ingresos'],
-  ['transferencias', 'Transferencias'],
-  ['ahorro', 'Ahorro'],
-  ['metas', 'Metas'],
-  ['personales', 'Me deben'],
-  ['ajustes', 'Ajustes de saldo'],
-]);
-
 /** Minúsculas y sin tildes: "Café" y "cafe" se encuentran (GAS.11a). */
 function _plano(texto) {
   return String(texto ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -194,32 +179,6 @@ export function rangoDePeriodo(periodo, hoyISO) {
     case 'anio':       return { desde: iso(anio, 0, 1), hasta: hoyISO };
     default:           return null;
   }
-}
-
-/**
- * GAS.11a (ADR 186 D2): lo que se puede elegir en los filtros, sacado de los
- * movimientos que hay (nunca una opción que deje la lista vacía). Las
- * categorías de los gastos del día a día, de la más usada a la menos (los
- * pagos de fijos y deudas tienen su tipo); las subcategorías de cada una, en
- * el orden del catálogo, y las cuentas que aparecen en algún movimiento.
- *
- * @param {Movimiento[]} movimientos
- * @returns {{ categorias: string[], subcategorias: Record<string, Array<{ id: string, nombre: string }>>, cuentaIds: string[] }}
- */
-export function opcionesDeFiltro(movimientos) {
-  const delDia = (movimientos ?? []).filter(m => m?.tipo === 'gasto' && claseMovimiento(m) === 'gastos');
-  const categorias = categoriasFrecuentes(delDia);
-  const subcategorias = {};
-  for (const c of categorias) {
-    const ids = new Set(delDia.filter(m => m.categoria === c && m.subcategoriaId).map(m => m.subcategoriaId));
-    const lista = SUBCATEGORIAS_GASTO.filter(s => ids.has(s.id)).map(s => ({ id: s.id, nombre: s.nombre }));
-    if (lista.length) subcategorias[c] = lista;
-  }
-  const cuentaIds = new Set();
-  for (const m of movimientos ?? []) {
-    for (const id of [m?.cuentaId, m?.cuentaOrigenId, m?.cuentaDestinoId]) if (id) cuentaIds.add(id);
-  }
-  return { categorias, subcategorias, cuentaIds: [...cuentaIds] };
 }
 
 /**
@@ -617,59 +576,6 @@ export function esRetiro(m, cuentas = []) {
 }
 
 /**
- * Filtra movimientos ya derivados por texto, dominio y rango de fechas
- * (MOV.2). Pura y barata (barrido lineal): se aplica sobre la fuente ya
- * combinada, ANTES de agrupar por mes y paginar (PERF.1): nunca sobre el DOM
- * ya pintado, que con años de historial ni siquiera tiene todos los nodos.
- *
- * @param {Movimiento[]} movimientos
- * @param {{
- *   texto?: string|null,     Substring, sin distinguir mayúsculas ni tildes, contra
- *                            la descripción visible (incluida la de una
- *                            transferencia), la categoría, la subcategoría y la nota.
- *   dominio?: string|null,   Una clase (`claseMovimiento`) exacta, o null/'' = todos.
- *                            Se llama `dominio` por las llegadas de `movimientos:ver`.
- *   categoria?: string|null, Categoría de gasto exacta, o null/'' = todas. Solo
- *                            los gastos la llevan, así que con este filtro
- *                            puesto el resto de las fuentes queda fuera (G5).
- *   subcategoriaId?: string|null, Id de subcategoría exacto (GAS.11a).
- *   desde?: string,          'YYYY-MM-DD' inclusive. '' = sin piso.
- *   hasta?: string,          'YYYY-MM-DD' inclusive. '' = sin techo.
- *   cuentas?: import('../../core/state.js').Cuenta[],  Para resolver el texto de una transferencia.
- * }} [filtros]
- * @returns {Movimiento[]}
- */
-export function filtrarMovimientos(movimientos, { texto, dominio, categoria, subcategoriaId, compromisoId, cuentaId, desde, hasta, cuentas } = {}) {
-  const lista = Array.isArray(movimientos) ? movimientos : [];
-  const q = _plano(texto?.trim()) || null;
-  // GAS.11a (ADR 186 D2): se busca en lo que la fila dice (título, categoría y
-  // subcategoría) y en la nota, sin tildes ni mayúsculas.
-  const buscable = m => _plano([descripcionMovimiento(m, cuentas), m.categoria, m.subcategoria, m.nota].filter(Boolean).join(' '));
-
-  // Una transferencia toca DOS cuentas y las dos cuentan como suyas: filtrar
-  // por la cuenta origen y perder el traslado que entró ahí dejaría el saldo
-  // sin explicación. El aporte al fondo no tiene cuenta (su dinero ya está
-  // dentro de `cuentas`), así que queda fuera de cualquier filtro por cuenta.
-  const esDeLaCuenta = m => m.cuentaId === cuentaId
-    || m.cuentaOrigenId === cuentaId
-    || m.cuentaDestinoId === cuentaId;
-
-  return lista.filter(m => {
-    // GAS.11a (ADR 186 D3): el tipo es la clase, no el dominio que colorea.
-    if (dominio && claseMovimiento(m) !== dominio) return false;
-    if (categoria && m.categoria !== categoria) return false;
-    if (subcategoriaId && m.subcategoriaId !== subcategoriaId) return false;
-    // MOV.4: la deuda recibida y el avance llevan su compromiso, pero no son pagos.
-    if (compromisoId && (m.tipo !== 'gasto' || m.compromisoId !== compromisoId)) return false;
-    if (cuentaId && !esDeLaCuenta(m)) return false;
-    if (desde && m.fecha < desde) return false;
-    if (hasta && m.fecha > hasta) return false;
-    if (q && !buscable(m).includes(q)) return false;
-    return true;
-  });
-}
-
-/**
  * Combina y ordena (más reciente primero) los movimientos de las 5 fuentes.
  * A igualdad de fecha, el orden entre movimientos de tipos distintos no está
  * garantizado (no hay hora de creación en el dato de origen); dentro de un
@@ -812,26 +718,6 @@ export function sumaDeMovimientos(movimientos) {
     else if (m.direccion === 'ingreso') entra += monto;
   }
   return { sale, entra, neto: entra - sale };
-}
-
-/**
- * Las categorías más usadas, para los atajos de la búsqueda. A igual uso, en
- * orden alfabético, para que el orden no salte entre visitas.
- *
- * @param {Movimiento[]} movimientos
- * @param {number} [tope=Infinity]
- * @returns {string[]}
- */
-export function categoriasFrecuentes(movimientos, tope = Infinity) {
-  const conteo = new Map();
-  for (const m of movimientos ?? []) {
-    if (!m.categoria) continue;
-    conteo.set(m.categoria, (conteo.get(m.categoria) ?? 0) + 1);
-  }
-  return [...conteo.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'))
-    .slice(0, tope)
-    .map(([categoria]) => categoria);
 }
 
 /**

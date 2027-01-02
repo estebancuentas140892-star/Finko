@@ -300,9 +300,3 @@ export function mostrarErroresForm(form, errores, titulo, revalidar) {
     form.addEventListener('focusout', _alSalir, { passive: true });
   }
 }
-
-/** Limpia el bloque de errores manualmente (ej. al cerrar el modal). */
-export function limpiarErroresForm(form) {
-  if (!form) return;
-  _limpiar(form);
-}

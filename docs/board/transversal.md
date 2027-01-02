@@ -1,6 +1,6 @@
 # Tablero - Transversal
 
-> Revisado: 2026-12-29.
+> Revisado: 2027-01-02.
 
 > Satélite de [`BOARD.md`](../BOARD.md) (afecta varias secciones). Reglas de uso, plantilla de tarjeta y skill `triaje-tarea`: ver el índice.
 
@@ -20,13 +20,23 @@
 - Depende de : nada
 - Modelo     : ver la skill `elegir-modelo`
 
-### LIM.1 - Borrar la hamaca y lo que el primer uso dejó sin entrada
+### LEG.2 - Privacidad y términos al día
+
+- Prioridad  : alta
+- Estado     : programado en el PR 303; falta el visto de Astrid
+- Área       : ambos
+- Objetivo   : que los textos digan lo que la app hace hoy
+- Archivos   : `docs/legal/`, `modules/ui/aceptacion-legal.js`. El cambio completo y su resumen están en los archivos del proyecto, en `textos-legales/`
+- Pasos      : (1) su visto; (2) aplicar el cambio, poner la fecha y subir el SW; (3) E2E completo; (4) unir. El responsable, la ciudad y el correo de contacto los da el usuario; un abogado los revisa
+- Depende de : nada
+
+### LIM.1 - Borrar lo que ya no usa ninguna pantalla
 - Prioridad  : baja
-- Estado     : pendiente, pide confirmación (borra archivos y pruebas)
+- Estado     : en curso, por partes. Salieron la hamaca, el Inicio de Avanzado y los estilos y funciones que ningún PR abierto toca
 - Área       : code
-- Objetivo   : retirar `modules/ui/hamaca.js` con sus pruebas y `assets/tino/tino-hamaca.svg` (ADR 284, ya no se ven), `limiteDeLaAlerta()` de Límites y, si nadie la quiere en Mis cuentas, la oferta de salario al crear una cuenta de nómina (`_ofrecerSalario`, ADR 271); los símbolos `il-tino-*` del sprite y sus SVG de `assets/svg/ilustraciones/` (ADR 325, unos 100 KB de `index.html`); y lo que el [ADR 283](../DECISIONS/283-deudas-dice-por-cual-empezar.md) dejó sin entrada en el teléfono: `_renderInventarioDeudas`, `_renderFilaInventario`, `_renderVacioDeudas`, `setGrupoDeudas`, la acción `comp-ver-grupo`, la hoja del plan y el papel del abono del teléfono
+- Objetivo   : retirar, si nadie la quiere en Mis cuentas, la oferta de salario al crear una cuenta de nómina (`_ofrecerSalario`, ADR 271); los símbolos `il-tino-*` del sprite y sus SVG de `assets/svg/ilustraciones/` (ADR 325, unos 100 KB de `index.html`); y lo que el [ADR 283](../DECISIONS/283-deudas-dice-por-cual-empezar.md) dejó sin entrada en el teléfono: `_renderInventarioDeudas`, `_renderFilaInventario`, `_renderVacioDeudas`, `setGrupoDeudas`, la acción `comp-ver-grupo`, la hoja del plan y el papel del abono del teléfono
 - Secciones  : Inicio, Mis cuentas, Deudas
-- Archivos   : `modules/ui/hamaca.js`, `modules/dominio/tesoreria/`, `modules/dominio/compromisos/views/`, `styles/identidad.css` (`.deudas-puerta*`, `.deuda-inv__*`: algunas clases siguen en uso)
+- Archivos   : `modules/dominio/tesoreria/`, `modules/dominio/compromisos/views/`, `styles/identidad.css` (`.deudas-puerta*`, `.deuda-inv__*`: algunas clases siguen en uso)
 - Depende de : nada
 - Modelo     : baja, esfuerzo bajo
 

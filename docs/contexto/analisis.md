@@ -16,7 +16,7 @@
 
 | Pieza | Archivo | Ancla | Línea |
 |---|---|---|---|
-| Las dos lentes del teléfono y Tu situación (ANA.1a, ADR 176 D1 y D9; CYA.2c, ADR 211 D16) | `modules/dominio/analisis/telefono.js` | `lenteAnalisis()`, `cambiarLenteAnalisis()`, `_htmlTuSituacion()`, `aLaSiguienteBanda()`, `htmlHojaSituacion()` (hojas `tienes` y `debes`) | |
+| Las dos lentes del teléfono y Tu situación (ANA.1a, ADR 176 D1 y D9; CYA.2c, ADR 211 D16) | `modules/dominio/analisis/telefono.js` | `cambiarLenteAnalisis()`, `_htmlTuSituacion()`, `aLaSiguienteBanda()`, `htmlHojaSituacion()` (hojas `tienes` y `debes`) | |
 | Los periodos de Tus gastos (ANA.1b, ADR 176 D2 a D5): rango, la misma altura, ritmo, días, meses y promedio | `modules/dominio/analisis/logic.js` | `rangoPeriodo()`, `moverPeriodo()`, `periodoAnteriorALaAltura()`, `datosPeriodo()`, `categoriasDelPeriodo()`, `primerGastoDe()` | |
 | Tus gastos del lienzo (CYA.2a, ADR 211 D10 a D14): fila y hoja del periodo, consulta de la gráfica, primer periodo y vacíos | `modules/dominio/analisis/telefono.js` | `_htmlFilaPeriodo()`, `htmlHojaPeriodo()`, `_htmlConsulta()`, `consultarGrafica()`, `_htmlPrimerPeriodo()`, `_htmlNuncaGastos()`, `htmlAnalisisVacioTelefono()`; CSS en `identidad.css`, bloque "ANÁLISIS EN EL TELÉFONO, DEL LIENZO (CYA.2" | |
 | Tus gastos en el teléfono: pastilla, encabezado con gráfica, en qué gastas, vacío con Tino (ANA.1b) | `modules/dominio/analisis/telefono.js` | `periodoAnalisis()`, `htmlPastillaPeriodo()`, `_htmlTusGastos()`, `_graficaDia/Semana/Mes/Anio()`, `_htmlSinGastos()` | |
@@ -32,7 +32,6 @@
 | Cómputo diferido del detalle (PERF.3, memoizado) | `modules/dominio/analisis/view.js` | `_calcularDetalleGastos()`, `_calcularDetalleGastosMemo`, `_renderDetalleGastos()` | ~71 |
 | Resumen agregado (gastos, compromisos, activos/pasivos, patrimonio, volatilidad) | `modules/dominio/analisis/logic.js` | `generarResumen()` | ~175 |
 | Activos / pasivos / patrimonio neto (ANL.3: `prestamosSinCuenta` para el aviso de patrimonio) | `modules/dominio/analisis/logic.js` | `calcularActivos()`, `calcularPasivos()`, `calcularPatrimonioNeto()` | ~47, ~77, ~104 |
-| Proyección de patrimonio a 6/12/24 meses | `modules/dominio/analisis/logic.js` | `proyectarPatrimonio()`, `proyeccionMultiHorizonte()` | ~123, ~136 |
 | Score de salud financiera (3 o 4 factores). Liquidez y Control, de meses completos; sin ellos valen `null` (ADR 303) | `modules/dominio/analisis/logic.js` | `calcularScoreSalud()`, `mesesCompletos()`, `loQueFaltaMedir()`, `clasificarScore()` | |
 | Score hero v2 (anillo + pill + factores 2×2 + frase) | `modules/dominio/analisis/view.js` | `_renderScoreSalud()`, `_fraseScore()`, `_FACTORES_SCORE` | |
 | Chip de mes, en el rótulo del grupo mensual (ANL.3, ya no en el header) | `modules/dominio/analisis/view.js` | `renderAnalisis()` (`mesTxt`, `_MESES`) | |

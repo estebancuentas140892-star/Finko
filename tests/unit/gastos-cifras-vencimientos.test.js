@@ -27,7 +27,7 @@ import { htmlCalendarioTelefono } from '../../modules/dominio/agenda/telefono.js
 import { normalizarCompromiso, validarCompromiso, fechaInicioValida } from '../../modules/dominio/compromisos/logic/modelo.js';
 import { renderFormGastoFijo } from '../../modules/dominio/compromisos/views/formularios.js';
 import { primerMesFinko } from '../../modules/infra/mes-bloque.js';
-import { filasHojaMeses, totalesDeLaLente, lenteDeLaHoja } from '../../modules/ui/bloque-gastos.js';
+import { totalesDeLaLente, lenteDeLaHoja } from '../../modules/ui/bloque-gastos.js';
 import { totalesPagadosDelAnio } from '../../modules/dominio/compromisos/logic.js';
 import { faltaPorPagarDelMes, resumenFijosDelMes, renderListaCompromisos, setFiltroPorPagar } from '../../modules/dominio/compromisos/views/lista.js';
 import { irAMesActualBloque, navegarMesBloque } from '../../modules/infra/mes-bloque.js';
@@ -35,7 +35,6 @@ import { vencimientosDelMes, inicioDeVencimientos } from '../../modules/infra/ve
 import {
   calcularGastadoCategoria, sinLimiteDelMes, resumenLimitesDelMes, totalesLimitesDelAnio, gastoPorSubcategoria,
 } from '../../modules/dominio/presupuesto/logic.js';
-import { totalesDiaADiaDelAnio } from '../../modules/dominio/gastos/logic.js';
 import {
   coberturaDeVencimientos, vencimientosSinPagar, vencimientoCubierto, vencimientosSinPagarDelMes, estadoDelFijoEnMes,
 } from '../../modules/infra/vencimientos.js';
@@ -90,23 +89,6 @@ describe('GAS.12a: la hoja "Elige el mes" habla de la pestaña que la abre (ADR 
     const presupuestos = [{ id: 'l1', categoria: 'Mercado', montoMensual: 400_000, activo: true }];
     expect(totalesDeLaLente('presupuesto', { ...datos, presupuestos }, 2026)[10]).toBe(300_000);
     expect(totalesLimitesDelAnio(presupuestos, gastosNoviembre, 2026)[9]).toBe(0);
-  });
-
-  it('las filas de Fijos llevan los totales de Fijos', () => {
-    const filas = filasHojaMeses(2026, {
-      ...datos, lente: 'fijos',
-      tope: { anio: 2026, mes: 10 }, primero: { anio: 2026, mes: 9 }, visto: { anio: 2026, mes: 10 },
-      hoyDate: new Date(2026, 10, 20),
-    });
-    expect(filas.map(f => [f.mes, f.total])).toEqual([[10, 800_000], [9, 0]]);
-  });
-
-  it('sin pestaña, la hoja sigue siendo la del día a día', () => {
-    const filas = filasHojaMeses(2026, {
-      gastos: gastosNoviembre,
-      tope: { anio: 2026, mes: 10 }, primero: { anio: 2026, mes: 10 }, visto: { anio: 2026, mes: 10 },
-    });
-    expect(filas[0].total).toBe(totalesDiaADiaDelAnio(gastosNoviembre, 2026)[10]);
   });
 
   it('lenteDeLaHoja: la tarjeta donde se tocó el mes; Fijos y Deudas por el hash', () => {

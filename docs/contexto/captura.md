@@ -18,7 +18,7 @@
 
 | Pieza | Archivo | Ancla | Nota |
 |---|---|---|---|
-| Componentes del lenguaje | `styles/components/forms.css` | bloque "FORMULARIOS V2" (`.modal__teja`, `.monto-hero*`, `.chips-cat`/`.chip-cat*`, `.fecha-chips`/`.chip-fecha`, `.modal__footer--principal`, `.form-empty__teja`) | tinte por `--fk-section-accent` (variante `-text`, declarada por `[data-dom]` en `modals.css`, mecanismo IV.2b): el componente se tiñe solo según el modal que lo aloja |
+| Componentes del lenguaje | `styles/components/forms.css` | bloque "FORMULARIOS V2" (`.modal__teja`, `.monto-hero*`, `.chips-cat`/`.chip-cat*`, `.fecha-chips`/`.chip-fecha`, `.modal__footer--principal`) | tinte por `--fk-section-accent` (variante `-text`, declarada por `[data-dom]` en `modals.css`, mecanismo IV.2b): el componente se tiñe solo según el modal que lo aloja |
 | Excepción móvil del input gigante | `styles/responsive.css` | `.input.input--big-amount` dentro de la media query de inputs | la capa `responsive` le gana por ORDEN a `components`: toda excepción móvil de inputs vive ahí, no en `forms.css` |
 | Primer consumidor (flagship) | `modules/dominio/gastos/view.js` | `renderFormGasto()` | detalle en la ficha [`gastos.md`](gastos.md), bloque "Formulario de gasto" |
 | Estado seleccionado de chips | `styles/components/forms.css` | `.chip-cat:has(.chip-cat__radio:checked)` | patrón calibrado D.16b (tinte 12% + borde 50% + texto primario); radio oculto DENTRO del label, foco vía `:has(:focus-visible)` |

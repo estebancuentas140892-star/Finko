@@ -22,7 +22,6 @@ import {
   FRECUENCIAS_APORTE,
   PLANTILLAS_APARTADO,
   PLANTILLAS_APARTADO_FRECUENTES,
-  PERIODOS_RECURRENCIA,
   PERIODO_RECURRENCIA_DEFAULT,
   ICONO_APARTADO_DEFAULT,
 } from '../../modules/dominio/apartados/logic.js';
@@ -814,14 +813,6 @@ describe('catálogos', () => {
       'Seguro del hogar',
       'Reparaciones inesperadas',
     ]));
-  });
-
-  it('PERIODOS_RECURRENCIA incluye el anual (SOAT) con meses y etiqueta', () => {
-    expect(PERIODOS_RECURRENCIA.some(p => p.meses === 12)).toBe(true);
-    for (const p of PERIODOS_RECURRENCIA) {
-      expect(Number.isInteger(p.meses)).toBe(true);
-      expect(typeof p.etiqueta).toBe('string');
-    }
   });
 });
 

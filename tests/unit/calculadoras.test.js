@@ -1,12 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import {
   calcularCDT,
-  calcularCredito,
   calcularInteresCompuesto,
   calcularInteresSimple,
   calcularRegla72,
   calcularRentabilidadReal,
-  validarCampos,
   estimarIngresoAnual,
   FACTOR_ANUAL_INGRESO,
   FACTOR_MENSUAL_INGRESO,
@@ -102,48 +100,6 @@ describe('calcularCDT()', () => {
 
 // ── calcularCredito() ─────────────────────────────────────────────
 
-describe('calcularCredito()', () => {
-  it('calcula la cuota mensual de un crédito estándar', () => {
-    // 10M al 24% EA por 36 meses
-    const r = calcularCredito(10_000_000, 0.24, 36);
-    expect(r.cuotaMensual).toBeGreaterThan(300_000);
-    expect(r.cuotaMensual).toBeLessThan(450_000);
-  });
-
-  it('totalPagado ≈ cuotaMensual × plazoMeses (±plazo por redondeo)', () => {
-    const r = calcularCredito(5_000_000, 0.18, 24);
-    // Ambas cifras se redondean independientemente; la diferencia máxima es ±1 por cuota.
-    expect(Math.abs(r.totalPagado - r.cuotaMensual * 24)).toBeLessThanOrEqual(24);
-  });
-
-  it('totalIntereses = totalPagado − principal', () => {
-    const r = calcularCredito(5_000_000, 0.18, 24);
-    expect(r.totalIntereses).toBe(r.totalPagado - 5_000_000);
-  });
-
-  it('tasa mensual es positiva', () => {
-    const r = calcularCredito(10_000_000, 0.24, 36);
-    expect(r.tasaMensual).toBeGreaterThan(0);
-    expect(r.tasaMensual).toBeLessThan(5);
-  });
-
-  it('con tasa 0% la cuota es principal / meses (amortización simple)', () => {
-    const r = calcularCredito(12_000_000, 0, 12);
-    expect(r.cuotaMensual).toBe(1_000_000);
-    expect(r.totalIntereses).toBe(0);
-  });
-
-  it('cuota mensual es entera', () => {
-    const r = calcularCredito(8_000_000, 0.20, 48);
-    expect(Number.isInteger(r.cuotaMensual)).toBe(true);
-  });
-
-  it('totalIntereses siempre ≥ 0', () => {
-    const r = calcularCredito(5_000_000, 0.15, 12);
-    expect(r.totalIntereses).toBeGreaterThanOrEqual(0);
-  });
-});
-
 // ── calcularInteresCompuesto() ────────────────────────────────────
 
 describe('calcularInteresCompuesto()', () => {
@@ -217,50 +173,6 @@ describe('calcularRegla72()', () => {
 
 
 // ── validarCampos() ───────────────────────────────────────────────
-
-describe('validarCampos()', () => {
-  it('retorna vacío con todos los campos válidos', () => {
-    const errores = validarCampos(
-      { monto: '1000000', tasa: '12' },
-      { monto: { min: 1 }, tasa: { min: 0, max: 100 } }
-    );
-    expect(errores).toEqual([]);
-  });
-
-  it('reporta error si valor no es número', () => {
-    const errores = validarCampos({ monto: 'abc' }, { monto: { min: 1 } });
-    expect(errores.length).toBeGreaterThan(0);
-  });
-
-  it('reporta error si valor < min', () => {
-    const errores = validarCampos({ dias: '0' }, { dias: { min: 1 } });
-    expect(errores.length).toBeGreaterThan(0);
-  });
-
-  it('reporta error si valor > max', () => {
-    const errores = validarCampos({ tasa: '200' }, { tasa: { min: 0, max: 100 } });
-    expect(errores.length).toBeGreaterThan(0);
-  });
-
-  it('reporta error si entero: true y el valor tiene decimales', () => {
-    const errores = validarCampos({ meses: '12.5' }, { meses: { min: 1, entero: true } });
-    expect(errores.length).toBeGreaterThan(0);
-  });
-
-  it('no reporta error si entero: true y el valor es entero', () => {
-    const errores = validarCampos({ meses: '12' }, { meses: { min: 1, entero: true } });
-    expect(errores).toEqual([]);
-  });
-
-  it('puede retornar múltiples errores', () => {
-    const errores = validarCampos(
-      { a: 'x', b: '0' },
-      { a: { min: 1 }, b: { min: 1 } }
-    );
-    expect(errores.length).toBeGreaterThanOrEqual(2);
-  });
-});
-
 
 // ── calcularRentabilidadReal() ────────────────────────────────────
 

@@ -1,6 +1,6 @@
 # HANDOFF: dónde estamos hoy
 
-> Revisado: 2027-01-01. Última tarea cerrada: "¿Dónde tienes tu dinero?" en Inicio. En curso ahora: [RELEVO](RELEVO.md).
+> Revisado: 2027-01-02. Última tarea cerrada: la limpieza de lo que nadie usa. En curso ahora: [RELEVO](RELEVO.md).
 
 **Para qué sirve este archivo**
 
@@ -17,17 +17,20 @@
 
 | Métrica | Valor |
 |---|---|
-| Tests unitarios + integración | 9329/9329 y 2 omitidas (2027-01-01, SW v1202) |
-| Tests E2E | 1.614/1.614 y 3 omitidas (SW v1202). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
+| Tests unitarios + integración | 9006/9006 y 2 omitidas (2027-01-02, SW v1203) |
+| Tests E2E | 1.612/1.612 y 3 omitidas (SW v1203). `nube`, `primer-uso`, `apunte`, `publicado`, `escaner` (CSP) y `distribucion-*` tienen intermitentes. **Compuerta** desde el 2026-07-30 |
 | Schema version (`localStorage`) | v62 (Moto aparte de Carro, ICO.2) |
 | Lighthouse | 100 en Performance, Accessibility, Best Practices y SEO (producción, 2026-11-15) |
 | Cobertura lógica | 99,6 % líneas |
 | `onclick` / `window.X` en módulos | 0 / 0. `style=""` es 0 en HTML estático, no en el HTML que generan los módulos (29 usos) |
-| Errores abiertos | **7** (BUG-052, 060, 065, 068, 069, 071 y 072). Detalle: [`BUGS.md`](BUGS.md) |
+| Errores abiertos | **9** (BUG-052, 060, 065, 068, 069 y 071 a 074). Detalle: [`BUGS.md`](BUGS.md) |
 
 ---
 
 ## 2. Últimas 5 tareas cerradas
+
+**La limpieza de lo que nadie usa - 2027-01-02**
+Estilos, funciones y la importación en CSV que ningún botón abría (LIM.1). SW v1203.
 
 **"¿Dónde tienes tu dinero?" en Inicio, nueva - 2027-01-01**
 Tino con el carriel vacío y los lugares con su logo ([ADR 410](DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md)). SW v1202.
@@ -40,9 +43,6 @@ El valor y las teclas en una sola pieza ([ADR 408](DECISIONS/408-cuanto-tienes-e
 
 **"Decir tu nombre", nueva - 2026-12-31**
 La primera ventana, en claro y oscuro ([ADR 407](DECISIONS/407-decir-tu-nombre-en-la-app.md)). SW v1198.
-
-**El fondo de día, crema con durazno - 2026-12-31**
-En todo el teléfono, con tarjetas de marfil ([ADR 406](DECISIONS/406-el-fondo-de-dia.md)). SW v1196.
 
 ---
 

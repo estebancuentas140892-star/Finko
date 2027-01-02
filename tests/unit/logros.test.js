@@ -7,9 +7,7 @@
 
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
-  evaluarLogros, LOGROS,
-  mesCompleto, rachaMesesCompletos, deudasSaldadas,
-  gastoHormigaMes, hormigaALaRaya,
+  evaluarLogros, LOGROS, rachaMesesCompletos, deudasSaldadas, hormigaALaRaya,
   UMBRAL_GASTO_HORMIGA, UMBRAL_HORMIGA_RELEVANTE,
 } from '../../modules/dominio/logros/logic.js';
 import { createInitialState } from '../../modules/core/state.js';
@@ -317,72 +315,9 @@ describe('ficha 17 de MOV.1 (G3)', () => {
       expect(l.hint, l.id).not.toMatch(/Ahorros|Límites de gasto/);
     }
   });
-
 });
 
 // ── mesCompleto() (LG.2c, ADR 032 D3) ─────────────────────────────
-
-describe('mesCompleto()', () => {
-  test('true con gasto en 3 semanas distintas del mes', () => {
-    const gastos = [
-      { fecha: '2026-06-03', monto: 1 }, // bloque 1 (días 1-7)
-      { fecha: '2026-06-10', monto: 1 }, // bloque 2 (días 8-14)
-      { fecha: '2026-06-17', monto: 1 }, // bloque 3 (días 15-21)
-    ];
-    expect(mesCompleto(gastos, '2026-06')).toBe(true);
-  });
-
-  test('false con gasto en solo 2 semanas', () => {
-    const gastos = [
-      { fecha: '2026-06-03', monto: 1 },
-      { fecha: '2026-06-10', monto: 1 },
-    ];
-    expect(mesCompleto(gastos, '2026-06')).toBe(false);
-  });
-
-  test('varios gastos en la misma semana cuentan como una sola', () => {
-    const gastos = [
-      { fecha: '2026-06-01', monto: 1 },
-      { fecha: '2026-06-02', monto: 1 },
-      { fecha: '2026-06-03', monto: 1 },
-    ];
-    expect(mesCompleto(gastos, '2026-06')).toBe(false);
-  });
-
-  test('el bloque final corto (días 29-31) cuenta como semana propia', () => {
-    const gastos = [
-      { fecha: '2026-01-03', monto: 1 }, // bloque 1
-      { fecha: '2026-01-10', monto: 1 }, // bloque 2
-      { fecha: '2026-01-31', monto: 1 }, // bloque 5 (29-31)
-    ];
-    expect(mesCompleto(gastos, '2026-01')).toBe(true);
-  });
-
-  test('ignora gastos de otros meses', () => {
-    const gastos = [
-      { fecha: '2026-05-03', monto: 1 },
-      { fecha: '2026-05-10', monto: 1 },
-      { fecha: '2026-05-17', monto: 1 },
-    ];
-    expect(mesCompleto(gastos, '2026-06')).toBe(false);
-  });
-
-  test('acepta un ISO completo como mesISO y usa solo el prefijo', () => {
-    const gastos = [
-      { fecha: '2026-06-03', monto: 1 },
-      { fecha: '2026-06-10', monto: 1 },
-      { fecha: '2026-06-17', monto: 1 },
-    ];
-    expect(mesCompleto(gastos, '2026-06-15')).toBe(true);
-  });
-
-  test('false con lista vacía, nula o mesISO inválido', () => {
-    expect(mesCompleto([], '2026-06')).toBe(false);
-    expect(mesCompleto(undefined, '2026-06')).toBe(false);
-    expect(mesCompleto([{ fecha: '2026-06-03' }], '')).toBe(false);
-    expect(mesCompleto([{ fecha: '2026-06-03' }], undefined)).toBe(false);
-  });
-});
 
 // ── rachaMesesCompletos() (LG.2c, ADR 032 D3) ─────────────────────
 
@@ -579,42 +514,6 @@ const mesConHormiga = (mesISO, totalHormiga) => ([
   ...hormigasDelMes(mesISO, totalHormiga),
 ]);
 
-describe('gastoHormigaMes()', () => {
-  test('suma solo las transacciones que no superan el umbral', () => {
-    const gastos = [
-      { fecha: '2026-05-03', monto: UMBRAL_GASTO_HORMIGA, categoria: 'Antojos' },      // cuenta
-      { fecha: '2026-05-04', monto: UMBRAL_GASTO_HORMIGA + 1, categoria: 'Antojos' },  // no cuenta
-      { fecha: '2026-05-05', monto: 5_000, categoria: 'Antojos' },                     // cuenta
-      { fecha: '2026-05-06', monto: 1_000, categoria: 'Antojos' },                     // cuenta: la tercera (GAS.11b)
-    ];
-    expect(gastoHormigaMes(gastos, '2026-05')).toBe(UMBRAL_GASTO_HORMIGA + 5_000 + 1_000);
-  });
-
-  test('ignora gastos de otros meses', () => {
-    expect(gastoHormigaMes(hormigasDelMes('2026-04', 50_000), '2026-05')).toBe(0);
-  });
-
-  test('ignora montos no numéricos, negativos y fechas inválidas', () => {
-    const gastos = [
-      { fecha: '2026-05-03', monto: 'abc', categoria: 'Antojos' },
-      { fecha: '2026-05-03', monto: -5_000, categoria: 'Antojos' },
-      { fecha: '2026-05', monto: 5_000, categoria: 'Antojos' },
-      { monto: 5_000, categoria: 'Antojos' },
-      { fecha: '2026-05-04', monto: 5_000, categoria: 'Antojos' },
-      { fecha: '2026-05-06', monto: 5_000, categoria: 'Antojos' },
-      { fecha: '2026-05-08', monto: 5_000, categoria: 'Antojos' },
-    ];
-    expect(gastoHormigaMes(gastos, '2026-05')).toBe(15_000);
-  });
-
-  test('acepta un ISO completo como mesISO y 0 con entradas inválidas', () => {
-    const gastos = hormigasDelMes('2026-05', 30_000);
-    expect(gastoHormigaMes(gastos, '2026-05-15')).toBe(30_000);
-    expect(gastoHormigaMes(gastos, '')).toBe(0);
-    expect(gastoHormigaMes(undefined, '2026-05')).toBe(0);
-  });
-});
-
 describe('hormigaALaRaya()', () => {
   const HOY_ISO = '2026-06-15'; // mes cerrado = 2026-05; previos = 04, 03, 02
 
@@ -717,7 +616,6 @@ describe('evaluarLogros() - familia comportamiento (LG.2e)', () => {
     });
     expect(evaluarLogros(s)).not.toContain('hormiga-a-raya');
   });
-
 });
 
 // ── APR.1b: el tope de gasto pequeño es configurable (ADR 092, dudas) ─────────
@@ -740,16 +638,5 @@ describe('hormigaALaRaya() con el tope configurable (APR.1b)', () => {
 
   test('una bajada real se sigue reconociendo con el tope por defecto explícito', () => {
     expect(hormigaALaRaya(cuatroMeses(120_000, 200_000), HOY_ISO, UMBRAL_GASTO_HORMIGA)).toBe(true);
-  });
-
-  test('gastoHormigaMes() cuenta con el tope que se le pasa', () => {
-    const gastos = [
-      { fecha: '2026-05-03', monto: 25_000, categoria: 'Antojos' },
-      { fecha: '2026-05-05', monto: 5_000, categoria: 'Antojos' },
-      { fecha: '2026-05-06', monto: 5_000, categoria: 'Antojos' },
-      { fecha: '2026-05-07', monto: 5_000, categoria: 'Antojos' },
-    ];
-    expect(gastoHormigaMes(gastos, '2026-05')).toBe(15_000);
-    expect(gastoHormigaMes(gastos, '2026-05', 30_000)).toBe(40_000);
   });
 });

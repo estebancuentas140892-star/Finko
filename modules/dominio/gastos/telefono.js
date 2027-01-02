@@ -51,7 +51,7 @@ import {
 } from '../../core/constants.js';
 import { despertarOverlay } from '../../infra/a11y.js';
 import { f, hoy, esc as _esc } from '../../infra/utils.js';
-import { miles, desdeMiles } from '../../infra/miles.js';
+import { desdeMiles } from '../../infra/miles.js';
 import { icon, iconoCategoria, tejaCategoria } from '../../infra/icons.js';
 import { bancoAvatar } from '../../infra/bancos.js';
 import { htmlOpcionCuenta, nombreCortoCuenta } from '../../infra/cuenta-helper.js';
@@ -1224,12 +1224,4 @@ function _pintarHormiga(form, { cat, m, origen }) {
   caja.hidden = !h;
   const t = caja.querySelector('[data-hormiga-texto]');
   if (t) t.innerHTML = h ? `Finko lo cuenta como <strong>gasto hormiga</strong>: ${h.veces}.º ${_esc(h.etiqueta.toLowerCase())} en 30 días` : '';
-}
-
-/** Escribe un monto en el campo del teclado de Finko (prellenar). */
-export function escribirMontoGasto(form, valor) {
-  const campo = form?.querySelector('#gasto-monto');
-  if (!campo) return;
-  campo.value = valor ? miles(valor) : '';
-  campo.dispatchEvent(new Event('input', { bubbles: true }));
 }
