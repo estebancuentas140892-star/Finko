@@ -15,7 +15,7 @@
 | `en la app` | Publicado | Falta que diga que quedó satisfecho |
 | `lista` | Dijo que quedó satisfecho | No se toca sin que lo pida |
 
-**Cómo se escribe.** Cada aprobación es una viñeta con fecha, en su ventana. Lo que cambia se corrige, no se apila. Su imagen se copia en [`aprobado/`](aprobado/), con datos inventados. Al quedar `lista`, baja a dos líneas y se borra su imagen.
+**Cómo se escribe.** Cada aprobación es una viñeta con fecha, en su ventana. Lo que cambia se corrige, no se apila. Su imagen se copia en [`aprobado/`](aprobado/), con datos inventados. `lista`: dos líneas, sin imagen.
 
 ---
 
@@ -64,15 +64,16 @@
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), 390): Tino anota.
   - El triángulo, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)), con teclas [verde lomas](aprobado/teclado-lomas.jpg).
   - Espera su visto: dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
+  - 2027-01-02. Anotar con tarjetas, claro y oscuro ([imagen](aprobado/primera-impresion-tarjetas.jpg)).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)); [franja clara, verde lomas](relevo/para-astrid.md).
-- **Falta su visto:** las otras cuatro funciones, el sol, los colores (395) y el triángulo en rojo. **Falta dibujo:** el hijo y su mamá.
+- **Falta su visto:** las otras cuatro funciones, el sol, los colores (395), el triángulo en rojo. **Falta dibujo:** hijo y mamá.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).
 
 ## 2. Inicio
 
 - **Estado:** en la app
-- **Aprobado, falta en la app** ([imagen](aprobado/inicio-dos-casos.jpg)). Ya están programados y probados en el commit `feda4f04`; sus reglas: `git show feda4f04:docs/DECISIONS/377-los-tres-casos-de-inicio.md`, D2 y D3.
+- **Aprobado, falta en la app** ([imagen](aprobado/inicio-dos-casos.jpg)). Programados y probados en el commit `feda4f04`; sus reglas: `git show feda4f04:docs/DECISIONS/377-los-tres-casos-de-inicio.md`, D2 y D3.
   - "¿Todavía tienes eso?", desde el quinto día sin anotar: "Sí, sigue igual" o "No, cambió". Las dos se deshacen.
   - "Estás al día" y "¿Gastaste algo hoy?", para quien no tiene fijos ni deudas.
 - **Sigue:** cuando Primera impresión quede `lista`, traer esos dos casos y probar la ventana completa.
@@ -91,7 +92,7 @@
   - La parte verde también termina curva a los lados, con su línea dorada (381 D22).
 - **Descartado:** tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, que el micrófono se encienda solo (381 D12), y volver o cerrar abajo.
 - **Falta escoger:** si "¿Cómo lo anotas?" pasa a decir "Cuéntame tu gasto", y así con cada uno.
-- **Sigue:** que pruebe Gasté; después, los otros cuatro ([el plan](relevo/factura-al-final/README.md)). Cada Tino que llegue va primero al lienzo. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
+- **Sigue:** que pruebe Gasté; después, los otros cuatro ([el plan](relevo/factura-al-final/README.md)). Cada Tino va primero al lienzo. [Lo que falta en el +](https://github.com/estebancuentas140892-star/Finko/pull/243) (ADR 376) se une después.
 
 ## 4. Gastos: Día a día
 
@@ -108,7 +109,7 @@
   - 2026-12-27, y manda sobre la imagen: cada pago en su ficha, los cuadros "Por pagar", "Pagados" y "En espera" sobre el borde, la barra de metal y "¿Usas todos estos?" ([detalle](relevo/fijos-correcciones.md)).
   - 2026-12-27. Una compra a cuotas va en Deudas, nunca en Fijos: la nevera de la imagen ya no va.
 - **Descartado:** cuadros sueltos con la fecha, carpetas, pestañas, monedas y "Una sola pieza".
-- **Sigue:** en su turno, continuar el PR 150 (ADR 312), que ya lo tiene programado, y ajustarlo a lo del 2026-12-27.
+- **Sigue:** en su turno, el PR 150 (ADR 312), ya programado, ajustado a lo del 2026-12-27.
 
 ## 6. Gastos: Deudas
 
