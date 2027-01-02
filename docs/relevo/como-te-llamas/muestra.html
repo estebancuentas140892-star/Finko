@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>¿Cómo te llamas? Tres ideas</title>
-<meta name="claude:search" content="Muestra interactiva de la primera ventana de una app de dinero, donde se escribe el nombre y se aceptan los términos. Se pueden tocar tres ideas para entrar con un niño o con un código, de día y de noche, en tres teléfonos lado a lado o uno a la vez en el celular.">
+<html lang="es"><head><meta charset="utf-8"><title>¿Cómo te llamas?</title>
+<meta name="claude:search" content="Muestra interactiva de la primera ventana de una app de dinero, donde se escribe el nombre y se aceptan los términos. Se pueden tocar la ventana de hoy y dos propuestas para entrar con un niño o con un código, de día y de noche, en tres teléfonos lado a lado o uno a la vez en el celular.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--pg:light-dark(#dfe4de,#0f1823);--ti:light-dark(#173c2d,#eef3f0);--bo:light-dark(#fff,#2a3f58)}
@@ -19,20 +19,20 @@ iframe{display:block;width:100%;height:clamp(640px,100vh - 176px,852px);border:0
 #cual{display:none}
 @media(max-width:800px){
   body{padding:8px 0 0}h1{display:none}.mandos{gap:6px;margin-bottom:8px}#cual{display:flex}button{padding:0 11px;font-size:14px}
-  figure{display:none;width:100%}figcaption{display:none}main[data-ve="1"] figure:nth-child(1),main[data-ve="2"] figure:nth-child(2),main[data-ve="3"] figure:nth-child(3){display:block}
+  figure{display:none;width:100%}figcaption{display:none}main[data-ve=hoy] #f-hoy,main[data-ve="1"] #f-1,main[data-ve="2"] #f-2{display:block}
   iframe{height:max(560px,100svh - 124px);border-radius:0;box-shadow:none}
 }
 </style></head><body>
-<h1>Cuando es para un niño</h1>
+<h1>¿Cómo te llamas?</h1>
 <div class="mandos">
-<div class="op" id="cual"><button data-v="1" aria-pressed="true">Idea 1</button><button data-v="2" aria-pressed="false">2</button><button data-v="3" aria-pressed="false">3</button></div>
+<div class="op" id="cual"><button data-v="hoy" aria-pressed="false">Hoy</button><button data-v="1" aria-pressed="true">1</button><button data-v="2" aria-pressed="false">2</button></div>
 <div class="op" id="tema"><button data-v="dia" aria-pressed="true">Día</button><button data-v="noche" aria-pressed="false">Noche</button></div>
-<div class="op" id="momento"><button data-v="vacia" aria-pressed="true">Al abrir</button><button data-v="nino" aria-pressed="false">Para un niño</button><button data-v="codigo" aria-pressed="false">Con código</button></div>
+<div class="op" id="momento"><button data-v="vacia" aria-pressed="true">Al abrir</button><button data-v="nombre" aria-pressed="false">Con nombre</button><button data-v="nino" aria-pressed="false">Un niño</button><button data-v="codigo" aria-pressed="false">Su código</button></div>
 </div>
 <main data-ve="1">
-<figure><figcaption>1. La frase que se completa (recomendada)</figcaption><iframe src="marco.html#idea1" title="1. La frase que se completa (recomendada)"></iframe></figure>
-<figure><figcaption>2. Una sola entrada</figcaption><iframe src="marco.html#idea2" title="2. Una sola entrada"></iframe></figure>
-<figure><figcaption>3. Tarjetas que se asoman</figcaption><iframe src="marco.html#idea3" title="3. Tarjetas que se asoman"></iframe></figure>
+<figure id="f-hoy"><figcaption>En la app hoy</figcaption><iframe src="marco.html#hoy" title="En la app hoy"></iframe></figure>
+<figure id="f-1"><figcaption>1. Una sola franja (recomendada)</figcaption><iframe src="marco.html#idea1" title="1. Una sola franja (recomendada)"></iframe></figure>
+<figure id="f-2"><figcaption>2. Abajo, solo Continuar</figcaption><iframe src="marco.html#idea2" title="2. Abajo, solo Continuar"></iframe></figure>
 </main>
 <script>{
 const marcos = [...document.querySelectorAll('iframe')], estado = { tema: 'dia', momento: 'vacia' };
