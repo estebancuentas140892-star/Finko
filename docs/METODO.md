@@ -168,7 +168,7 @@ Una sesión se queda sin uso **sin avisar**. **No se espera al final para guarda
 2. En el [RELEVO](RELEVO.md): lo decidido, lo que se espera y lo no probado.
 3. **La copia de prueba** de Vercel gasta el cupo del día. Solo si el usuario va a mirar algo, se agrega `"<tu rama>": true` en `deploymentEnabled`, en `vercel.json`, y se quita antes de unir.
 
-**Cada hilo, una sola cosa** (Esteban, 2026-12-31), la de su título. Otro tema va en su propio hilo. **Abierto es pendiente:** si no se trabaja ni espera una fecha, se anota en el RELEVO y se cierra.
+**Cada hilo, una sola cosa** (Esteban, 2026-12-31), la de su título. Otro tema va en su propio hilo. **Abierto es pendiente:** si ya hizo lo suyo, o no se trabaja ni espera una fecha, se cierra solo (Astrid, 2027-01-02). Antes, lo que quede va al RELEVO.
 
 **Dos cuentas, en el mismo apartado, sí; en el mismo diseño, no** (2026-12-30). Si las dos llevan lo mismo, se para y **se le avisa al usuario**.
 
