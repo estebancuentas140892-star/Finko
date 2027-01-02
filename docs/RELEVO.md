@@ -60,11 +60,11 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 ### Lo que lleva la cuenta de Carlos Mario (2026-12-30)
 - **Registrar,** PR 281, rama `claude/registrar-me-llego`. **En pausa,** también Gasté, hasta terminar Primera impresión.
 - **Teclas nuevas en toda la app,** PR 308 ([cómo](relevo/dime-cuanto-hay/README.md)). Ahora van en relieve: el código está en `valor.css` (408).
-- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, "Otro lugar" (397), el lienzo por cuadros y la franja clara.
+- **Para Astrid, en la ventana 1** ([detalle](relevo/para-astrid.md)): los lugares en cada celular, el lienzo por cuadros y la franja clara.
 
 ### La pantalla de los lugares (cuenta de Astrid)
 - **"Entrar con tu familia"** (394), en la app. **Falta** probarla en dos teléfonos.
-- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; la lista cambia: [franjas](relevo/franjas/README.md).
+- **Al traer `main`,** quedan su `nombre.css`, `saludo.css` y Tino. El valor ya está en la app (408): quedan `valor.css` y `anota.css` (409) de `main`; [franjas](relevo/franjas/README.md). **"Otro lugar" [la lleva Esteban](relevo/otros-bancos/README.md).**
 - **Se espera** su visto: la ventana 1, los colores (395) y los avisos (391). Rama `claude/project-thread-qj7g1a`.
 - Seguir: [`primera-impresion.md`](relevo/primera-impresion.md).
 - **Tino** (PR 335): [ponerlo](relevo/dibujos-de-tino.md). **[Terminados](relevo/tino/finales/), con la nariz nueva;** falta PR 281.
@@ -120,7 +120,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-5qbbga`. Escogida, el + como moneda. **Se espera** su visto en el lienzo; después, [programarla](relevo/barra-de-abajo/README.md).
 
 ### Mis cuentas (cuenta de Esteban)
-- **En pausa.** Dibujada completa en el lienzo, "Otras ventanas". Sin programar. **Para seguir:** [qué se escogió y qué falta](relevo/mis-cuentas-orden/README.md). **Error de hoy:** BUG-071.
+- **En pausa,** dibujada en "Otras ventanas". **Para seguir:** [qué se escogió y qué falta](relevo/mis-cuentas-orden/README.md). **Error de hoy:** BUG-071.
 - **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube.
 - **La renta:** pasar dinero entre cuentas propias no suma como consignación (ADR 404, D4).
 
