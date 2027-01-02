@@ -69,5 +69,8 @@
 - Tocar "En total tienes" abre "Lo que llevas anotado": tocar un renglón lo corrige, la caneca lo quita y se puede deshacer.
 - La primera vez, sin nada anotado, las tarjetas dan un empujoncito para que se note que se deslizan. Una sola vez, y nunca con movimiento reducido.
 - El saludo y la pregunta van centrados en el cielo, en el mismo sitio con una o dos líneas.
+- "Ver todos" (y lo anotado) sube hasta la pregunta, con los lugares de a tres y más grandes. Lo propuso Astrid. Acostado queda como estaba.
 
 ![Lo anotado](lo-anotado.jpg)
+
+![Ver todos](ver-todos.jpg)
