@@ -17,6 +17,10 @@
 - **Los demás:** los mismos dibujos en metal, en cuero de día y en plata de noche.
 - **En Principiante,** con la palabra "Registrar", la moneda es más pequeña y las piezas bajan rectas.
 
+## El hueco en Principiante (Astrid, 2027-01-02)
+
+Las pantallas de Principiante del lienzo llevan las piezas rectas, y queda un hueco junto a "Registrar". **Falta escoger** entre tres formas ([imagen](hueco-principiante.jpg)); se recomienda la 1, la palabra dentro de la moneda.
+
 ## Qué se descartó
 
 | Idea | Por qué no |
