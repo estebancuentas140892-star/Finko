@@ -212,6 +212,15 @@ html[data-teclado] .pu-casilla { position: absolute; opacity: 0; pointer-events:
 .pu-lugar:active { transform: scale(0.98); }
 .pu-lugar > .bank-avatar { flex: none; width: 42px; height: 42px; border-radius: 13px; }
 
+.pu-llegada:not(:has(.pu__tino)) { flex: none; padding-bottom: 40px; }
+.pu-monto { display: flex; align-items: baseline; justify-content: center; font-family: var(--fk-font-display); font-size: min(3rem, 12.6vw); line-height: 1.2; font-weight: var(--fk-font-extrabold); letter-spacing: -0.045em; }
+.pu-monto input { box-sizing: content-box; field-sizing: content; flex: 0 1 auto; min-width: 1ch; max-width: 100%; padding: 0 0.08em 0 0; border: 0; outline: none; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+@supports not (field-sizing: content) { .pu-monto { padding-left: 30%; } .pu-monto input { flex: 1; width: 0; min-width: 0; } }
+
+.pu-fallo { display: flex; gap: 12px; padding: 16px 18px; border-radius: var(--fk-forma-compacta); background: var(--fk-pz-aviso); color: var(--fk-text-primary); }
+.pu-fallo .icon { --fk-icon-size: 24px; flex: none; }
+.pu-fallo p { margin: 0; color: inherit; font-size: 1rem; line-height: 1.4; }
+.pu-fallo b { display: block; margin-bottom: 2px; font-size: 1.0625rem; }
 /* El aviso grande es la pieza que abre el conjunto, del material de la ventana.
    Lo que dice que es un aviso es su sello ámbar (ADR 385 D18). */
 

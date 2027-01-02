@@ -96,7 +96,7 @@ export function initOnboarding() {
   document.addEventListener('input', _alEscribir);
   // Con ratón, soltar el foco al apretar baja el teclado: el botón se corría y el clic caía por fuera.
   document.addEventListener('mousedown', (e) => {
-    if (e.target?.closest?.('#form-lugares button')) e.preventDefault();
+    if (e.target?.closest?.('#form-lugares') && !e.target.closest('input')) e.preventDefault();
   });
   // El nombre va en un <textarea> para que baje de renglón: Enter continúa.
   // Se mira antes de que nadie la cierre: un documento legal se cierra solo, sin llevarse la hoja de abajo.
