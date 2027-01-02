@@ -99,3 +99,4 @@
 - Aviso con paisaje y grano de Finko; el nombre largo baja de renglón sin chocar con la X y un valor enorme se achica. Probado a 320 y 360. Falta su visto.
 - Sobre la ventana con montañas, el paisaje del aviso se pierde. Recomendado: el aviso sin paisaje (aviso-sobre-ventana.jpg, opción 2). Falta que escoja.
 - Escogió el aviso CON paisaje. Se quitó el brillo blanco de los bordes (nada de líneas).
+- 2027-01-02: Astrid lo aprobó en el chat y pidió el lienzo. Ya está en "Toda la app · Los avisos". Los otros cuatro avisos siguen con la forma anterior.
