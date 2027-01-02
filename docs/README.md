@@ -30,7 +30,7 @@
 | Cómo proponer un cambio y qué se exige antes de commitear | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | Publicar, dominio, constantes legales del año, Service Worker | [`OPERACION.md`](OPERACION.md) |
 | Dependencias y cabeceras de seguridad | [`SECURITY.md`](SECURITY.md) |
-| Textos legales que muestra la app | [`legal/`](legal/README.md); los de la cuenta en la nube, en [`legal/nube/`](legal/nube/README.md) |
+| Textos legales que muestra la app | [`legal/`](legal/README.md) |
 | Documentos históricos que ya no rigen | [`archive/`](archive/) |
 
 ## Fuera de `docs/`

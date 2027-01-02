@@ -2,8 +2,8 @@
  * aceptacion-legal.js - aceptación obligatoria versionada del paquete legal (LEG.2).
  *
  * Contrato:
- * - `renderBloqueAceptacion()` es el fragmento compartido (checkbox + enlaces al
- *   Centro Legal): lo usan el gate independiente de esta misma pantalla
+ * - `renderBloqueAceptacion()` es el fragmento compartido (los documentos y la
+ *   casilla): lo usan el gate independiente de esta misma pantalla
  *   (usuario existente cuya versión aceptada quedó vieja) y el adulto que
  *   recibe un teléfono de niño. El usuario nuevo tiene su propia casilla.
  * - `initAceptacionLegal()` solo actúa sobre usuarios YA onboarded: un usuario
@@ -19,7 +19,8 @@ import { save } from '../core/storage.js';
 import { abrirModal, cerrarModal } from './modales.js';
 import { announce } from '../infra/a11y.js';
 import { hoy } from '../infra/utils.js';
-import { VERSION_LEGAL, CAMBIO_LEGAL } from '../dominio/config/legal.js';
+import { icon } from '../infra/icons.js';
+import { VERSION_LEGAL, CAMBIOS_LEGALES } from '../dominio/config/legal.js';
 import { mostrarNovedadesSiHay } from './novedades.js';
 
 /**
@@ -38,31 +39,60 @@ export function faltaAceptarLegal() {
   return !aceptado || aceptado.version !== VERSION_LEGAL;
 }
 
+/** Cada cosa con su color, el mismo en la frase y en el botón que la explica (ADR 398 D13). */
+const _iconoDe = (id, color) => `<span class="acepta__icono" style="color:var(--fk-parte-${color}-fuerte)">${icon(id)}</span>`;
+
+const _DOCS = {
+  terminos: ['doc', 'movimientos', 'Términos de uso'],
+  'tus-datos': ['lock', 'fondo', 'Tus datos'],
+};
+
+/** El botón que abre un documento, con su ícono. */
+export function botonDoc(id) {
+  const [icono, color, titulo] = _DOCS[id];
+  return `<button type="button" class="pu-leer-doc" data-action="abrir-legal" data-doc="${id}" aria-haspopup="dialog">${_iconoDe(icono, color)}${titulo}</button>`;
+}
+
 /**
- * Fragmento HTML compartido: checkbox único de aceptación con enlaces al
- * Centro Legal (reutiliza la acción global `abrir-legal` ya registrada por
- * config/index.js). Sin `<form>` propio: cada
- * llamador lo envuelve en el suyo.
+ * Fragmento HTML compartido: los dos documentos para leer y la casilla de
+ * "¿Cómo te llamas?" (ADR 398 D11). Sin `<form>` propio: cada llamador lo
+ * envuelve en el suyo.
  * @returns {string}
  */
 export function renderBloqueAceptacion() {
   return `
-    <div class="form-group form-group--checkbox">
-      <label class="checkbox-row">
-        <input type="checkbox" name="acepto" required aria-required="true" />
-        <span>
-          Acepto los
-          <button type="button" class="onboarding__link" data-action="abrir-legal" data-doc="terminos-y-condiciones">Términos y condiciones</button>,
-          la
-          <button type="button" class="onboarding__link" data-action="abrir-legal" data-doc="politica-de-privacidad">Política de privacidad</button>
-          y el
-          <button type="button" class="onboarding__link" data-action="abrir-legal" data-doc="tratamiento-de-datos-personales">Tratamiento de datos personales</button>.
-        </span>
+    <div class="acepta__docs">${botonDoc('terminos')}${botonDoc('tus-datos')}</div>
+    <section class="pu-casilla">
+      <label class="pu-aceptar">
+        <input type="checkbox" class="sr-only" name="acepto" aria-required="true" />
+        <span class="pu-casilla__marca" aria-hidden="true">${icon('check')}</span>
+        <span class="pu-aceptar__texto">Acepto los términos y el tratamiento de mis datos</span>
       </label>
-    </div>
-    <p class="onboarding__note">
-      Tus datos viven solo en tu dispositivo.
-    </p>`;
+    </section>`;
+}
+
+/**
+ * true si la casilla está marcada. Si no, la señala con su frase, como en
+ * "¿Cómo te llamas?", hasta que se toque.
+ * @param {HTMLFormElement} form
+ * @returns {boolean}
+ */
+export function casillaAceptada(form) {
+  const casilla = form.querySelector('[name="acepto"]');
+  if (casilla?.checked) return true;
+  const pieza = casilla?.closest('.pu-casilla');
+  if (pieza && !pieza.classList.contains('pu-casilla--falta')) {
+    pieza.classList.add('pu-casilla--falta');
+    casilla.setAttribute('aria-invalid', 'true');
+    pieza.querySelector('.pu-aceptar').insertAdjacentHTML('beforeend', '<span class="pu-aceptar__texto" role="alert">Toca aquí para aceptar los términos</span>');
+    casilla.addEventListener('change', () => {
+      pieza.classList.remove('pu-casilla--falta');
+      casilla.removeAttribute('aria-invalid');
+      pieza.querySelector('[role="alert"]').remove();
+    }, { once: true });
+  }
+  casilla?.focus();
+  return false;
 }
 
 /**
@@ -98,20 +128,19 @@ export function initAceptacionLegal() {
   const body = overlay.querySelector('#aceptacion-legal-body');
   if (body) {
     body.innerHTML = `
-      <form id="form-aceptacion-legal" novalidate>
-        <h2 class="onboarding__title">Actualizamos nuestras políticas</h2>
-        <p class="onboarding__desc">
-          Antes de seguir usando Finko, confirma que las leíste y las aceptas.
-        </p>
-        <p class="onboarding__desc" id="aceptacion-legal-cambio">${CAMBIO_LEGAL}</p>
-        ${renderBloqueAceptacion()}
-        <div class="onboarding__footer">
-          <button type="submit" class="btn btn-primary btn-lg">Aceptar y continuar</button>
+      <form id="form-aceptacion-legal" class="acepta" novalidate>
+        <div class="acepta__cabeza">
+          <svg class="sello-finko" aria-hidden="true"><use href="#id-isotipo-metal"/></svg>
+          <h2 id="aceptacion-legal-titulo" tabindex="-1">Lo que cambió</h2>
         </div>
+        <ul class="acepta__cambios" id="aceptacion-legal-cambio">${CAMBIOS_LEGALES.map(c => `<li>${_iconoDe(c.icono, c.color)}<span>${c.texto}</span></li>`).join('')}</ul>
+        ${renderBloqueAceptacion()}
+        <button type="submit" class="pu-boton">Aceptar y continuar</button>
       </form>`;
   }
 
   abrirModal(overlay);
+  document.getElementById('aceptacion-legal-titulo')?.focus();
   overlay.addEventListener('submit', _onSubmitGate);
 }
 
@@ -121,11 +150,7 @@ function _onSubmitGate(e) {
   const form = e.target;
   if (form.id !== 'form-aceptacion-legal') return;
 
-  const acepto = form.querySelector('[name="acepto"]')?.checked === true;
-  if (!acepto) {
-    announce('Marca la casilla para confirmar que aceptas los documentos.', 'assertive');
-    return;
-  }
+  if (!casillaAceptada(form)) return;
 
   registrarAceptacion();
   save();

@@ -36,7 +36,7 @@ import { mostrarToast } from './toast.js';
 import { vigilarHoja } from './hojas.js';
 import { DIGITOS_MAX } from './calculadora.js';
 import { cerrarTecladoFlotante } from './teclado-flotante.js';
-import { registrarAceptacion } from './aceptacion-legal.js';
+import { registrarAceptacion, botonDoc } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
   abrirLugar, bancoDelLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, leerBorrador, letrasDeLaPregunta, lugarDelBanco, nombreDelLugar, notaDelMonto, preguntaDelLugar, quitarLugar, responderDuda, saludo,
@@ -300,10 +300,10 @@ export function htmlPasoNombre({ nombre = '', acepto = false, nino = false, falt
             ${faltaCasilla ? `<span class="pu-aceptar__texto" id="onboarding-falta-casilla" role="alert">${t.aceptar}</span>` : ''}
           </label>
           ${nino
-    ? `<div class="pu-leer">${doc('terminos-y-condiciones', 'Términos')}${doc('tratamiento-de-datos-personales', t.datos)}${doc('politica-de-privacidad', 'Privacidad')}</div>`
+    ? `<div class="pu-leer">${doc('terminos', 'Términos')}${doc('tus-datos', t.datos)}</div>`
     : '<button type="button" class="pu-leer-uno" data-action="onboarding-leer" aria-label="Leer lo que aceptas" aria-haspopup="dialog">Leer</button>'}
         </section>
-        ${nino ? '' : `<div class="pu-docs">${doc('terminos-y-condiciones', 'Términos y condiciones')}${doc('tratamiento-de-datos-personales', 'Tratamiento de mis datos')}${doc('politica-de-privacidad', 'Política de privacidad')}</div>`}
+        ${nino ? '' : `<div class="pu-docs">${doc('terminos', 'Términos de uso')}${doc('tus-datos', 'Tus datos')}</div>`}
         <div class="pu__pie">
           <button type="submit" class="pu-boton">Continuar</button>
         </div>
@@ -425,21 +425,20 @@ export function cerrarHojaCodigo() {
 }
 
 /**
- * Los tres documentos que se aceptan (ADR 392 D5). Al cerrar uno se vuelve a
+ * Los dos documentos que se aceptan (ADR 392 D5 y 398). Al cerrar uno se vuelve a
  * esta hoja: `abrir-legal` abre su ventana encima.
  */
 export function htmlLeer() {
-  const doc = (id, texto) => `<button type="button" class="pu-leer-doc" data-action="abrir-legal" data-doc="${id}">${texto}</button>`;
   return `
     <div class="pu-velo" data-action="onboarding-leer-cerrar"></div>
     <section class="pu-hoja pu-hoja--codigo pu-hoja--leer" role="dialog" aria-labelledby="onboarding-leer-titulo">
       <div class="pu-hoja__cabeza">
+        <svg class="sello-finko" aria-hidden="true"><use href="#id-isotipo-metal"/></svg>
         <h2 id="onboarding-leer-titulo" tabindex="-1">Lo que aceptas</h2>
         <button type="button" class="pu-hoja__cerrar" data-action="onboarding-leer-cerrar" aria-label="Cerrar">${icon('x')}</button>
       </div>
-      ${doc('terminos-y-condiciones', 'Términos y condiciones')}
-      ${doc('tratamiento-de-datos-personales', 'Tratamiento de mis datos')}
-      ${doc('politica-de-privacidad', 'Política de privacidad')}
+      ${botonDoc('terminos')}
+      ${botonDoc('tus-datos')}
     </section>`;
 }
 

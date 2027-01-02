@@ -2778,15 +2778,6 @@ div.meta-fila__btn { cursor: default; }
 }
 
 /* ════════════════════════════════════════════════════════════
-   ACCESOS-ACTIVIDAD (IN.8g, ADR 034 D7) - fusión de "Accesos rápidos" +
-   "Actividad reciente" en un solo bento__cell, último bloque de Inicio.
-   Dos secciones separadas por border-top; cada una conserva su propio
-   role="region" (accesibilidad sin cambios, solo cambia el contenedor
-   visual). La superficie de card (antes en el bento__cell de accesos y
-   en .actividad-reciente como su propia card) vive ahora acá.
-   ════════════════════════════════════════════════════════════ */
-
-/* ════════════════════════════════════════════════════════════
    MOVIMIENTOS - vista completa del historial (TX.8b, ruta #movimientos).
    Reusa .list-item/.cat-teja (mismo componente que Gastos/Deudas): solo
    agrega el divisor de mes, un encabezado compacto sin totales (el resumen

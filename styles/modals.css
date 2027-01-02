@@ -164,8 +164,6 @@
    La pantalla "Más" NO las usa (vive en ubicarse.css). Son el lenguaje
    de la hoja "Registrar" (NAV.A2) y de los accesos de Inicio (IN.4a). */
 
-/* Ajustes (config) no es un dominio financiero: queda monocromo. */
-
 .menu-mas__label {
   font-size: var(--fk-text-xs);
   font-weight: var(--fk-font-semibold);
@@ -435,25 +433,6 @@
 }
 .onboarding__footer { margin-top: var(--fk-space-5); }
 .onboarding__footer .btn { width: 100%; }
-.onboarding__note {
-  margin: var(--fk-space-4) 0 0;
-  font-size: var(--fk-text-xs);
-  line-height: var(--fk-leading-relaxed);
-  color: var(--fk-text-muted);
-}
-/* Enlace inline dentro de una frase (LEG.2, checkbox de aceptación legal):
-   ningún componente existente cubre "texto de link a mitad de una oración",
-   el resto son botones o filas completas. */
-.onboarding__link {
-  padding: 0;
-  border: none;
-  background: none;
-  font: inherit;
-  color: var(--fk-accent);
-  text-decoration: underline;
-  cursor: pointer;
-}
-.onboarding__link:hover { color: var(--fk-accent-hover); }
 /* El bloque centra el wizard, pero un formulario se lee alineado. */
 .modal--onboarding .form-group { text-align: left; }
 
@@ -480,7 +459,6 @@
   color: var(--fk-text-primary);
   cursor: pointer;
 }
-/* A 320 las seis columnas dejaban 38px de ancho: bajo el piso de 44 (R4). */
 .onboarding-edad input:checked + span { border-color: var(--fk-accent); background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
 .onboarding-edad input:focus-visible + span { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
 

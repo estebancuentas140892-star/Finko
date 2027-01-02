@@ -19,7 +19,6 @@ import { renderSmart, renderAll } from '../../infra/render.js';
 import { announce } from '../../infra/a11y.js';
 import { hoy } from '../../infra/utils.js';
 import { APP_VERSION } from '../../core/constants.js';
-import { mdToHtml } from '../../infra/markdown.js';
 import { confirmar } from '../../ui/confirm.js';
 import { pedirPermiso } from '../../infra/notificaciones.js';
 import { LABEL_SECCION_AVISO } from '../../infra/avisos.js';
@@ -32,7 +31,7 @@ import {
 import { pedirContrasenaRespaldo } from '../../ui/contrasena-respaldo.js';
 import { abrirModal } from '../../ui/modales.js';
 import { renderPanelConfig, renderModalFiscal, desdeMiles, textoUltimoRespaldo, lineaCopia, alternarFila, htmlResumenBorrado, htmlValoresAlDia } from './view.js';
-import { documentoLegalPorId, cargarDocumentoLegal } from './legal.js';
+import { documentoLegalPorId, cargarDocumentoLegal, htmlPorPreguntas } from './legal.js';
 import { validarPin, crearBloqueo, verificarPin, limpiarFallos, candadoActivo } from './bloqueo.js';
 import { confirmarPin } from '../../ui/bloqueo-acceso.js';
 import { mostrarErroresForm } from '../../infra/form-errors.js';
@@ -581,7 +580,7 @@ async function _llevarAlCalendario() {
  * Abre el modal genérico "Centro Legal" con el documento pedido (LEG.1).
  * Muestra un estado de carga mientras `fetch` trae el `.md` (mismo origen;
  * el service worker lo sirve desde cache si el dispositivo está offline),
- * lo convierte con `mdToHtml` y lo pinta. Si falla, un mensaje corto invita
+ * lo convierte con `htmlPorPreguntas` y lo pinta. Si falla, un mensaje corto invita
  * a reintentar en vez de dejar el modal en blanco.
  * @param {string} id - id del catálogo `DOCUMENTOS_LEGALES`.
  */
@@ -598,7 +597,8 @@ async function _mostrarDocumentoLegal(id) {
 
   try {
     const md = await cargarDocumentoLegal(doc);
-    body.innerHTML = mdToHtml(md);
+    body.innerHTML = htmlPorPreguntas(md);
+    body.parentElement.scrollTop = 0;
   } catch (err) {
     console.error('[config] cargarDocumentoLegal falló:', err);
     body.innerHTML = '<p class="form-hint form-hint--muted">No se pudo cargar este documento. Intenta de nuevo.</p>';
@@ -678,7 +678,12 @@ function _abrirPerfilFiscal() {
 
 /** Delegación de clicks dentro del visor: enlaces `[texto](otro.md)` cambian de documento sin cerrar el modal. */
 function _wireLegalLinks() {
-  document.getElementById('modal-legal-body')?.addEventListener('click', (e) => {
+  const body = document.getElementById('modal-legal-body');
+  // Al abrir una se cierra la de arriba, y la nueva podía quedar fuera de la vista.
+  body?.addEventListener('toggle', (e) => {
+    if (e.target.open && e.target.getBoundingClientRect().top < body.parentElement.getBoundingClientRect().top) e.target.scrollIntoView({ block: 'start' });
+  }, true);
+  body?.addEventListener('click', (e) => {
     const link = e.target.closest('[data-doc-link]');
     if (!link) return;
     e.preventDefault();

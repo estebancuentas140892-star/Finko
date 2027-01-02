@@ -12,7 +12,7 @@
 
 **Texto:** Con una cuenta, Finko guarda una copia de tus datos para que los veas en todos tus dispositivos y no los pierdas si cambias de teléfono. Tu dispositivo sigue teniendo todo. No usamos tus datos para publicidad ni los vendemos.
 
-**Casilla (obligatoria, sin marcar de entrada):** Autorizo a `[PENDIENTE: responsable]` a tratar mis datos de la cuenta y la información financiera que registre, para guardarla, sincronizarla entre mis dispositivos y recuperarla, según la [Política de tratamiento de datos personales](tratamiento-de-datos-personales.md). Sé que puedo consultar, corregir y borrar mis datos y revocar esta autorización cuando quiera.
+**Casilla (obligatoria, sin marcar de entrada):** Autorizo a `[PENDIENTE: responsable]` a tratar mis datos de la cuenta y la información financiera que registre, para guardarla, sincronizarla entre mis dispositivos y recuperarla, según la [información sobre tus datos](../tus-datos.md). Sé que puedo consultar, corregir y borrar mis datos y revocar esta autorización cuando quiera.
 
 **Botones:** Crear cuenta · Seguir sin cuenta
 
@@ -26,7 +26,7 @@ Implementado el 2026-10-27 en Familia, "Su teléfono" (`htmlVincularNino()`); mi
 
 **Casillas (las dos obligatorias, sin marcar de entrada):**
 
-- Soy padre, madre o representante legal de `{nombre}` y autorizo a `[PENDIENTE: responsable]` a tratar sus datos para estas finalidades, en su interés superior, según la [Política de tratamiento de datos personales](tratamiento-de-datos-personales.md).
+- Soy padre, madre o representante legal de `{nombre}` y autorizo a `[PENDIENTE: responsable]` a tratar sus datos para estas finalidades, en su interés superior, según la [información sobre tus datos](../tus-datos.md).
 - Le conté a `{nombre}` qué es Finko y qué se guarda, y tuve en cuenta su opinión.
 
 **Botones:** Autorizar y vincular · Ahora no

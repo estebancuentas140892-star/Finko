@@ -77,7 +77,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, $55.673. El 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
-- En la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Se espera:** que revise el [manual](marca/README.md).
+- En la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Se espera** que revise el [manual](marca/README.md).
 - **Para Astrid:** cambiaron los fondos suaves de las secciones (395, `--fk-parte-*`).
 - **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 
@@ -88,21 +88,23 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Poner al día lo viejo (cuenta de Astrid)
 - **La limpieza,** en la app (PR 394, continúa el 294). **Siguiente paso:** las 248 piezas que quedan, cuando se unan los PR que las tocan.
-- **Privacidad y términos,** PR 303. **Se espera** el visto de Astrid.
 
 ### Cómo se distribuye el texto (Astrid)
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en lo que falta de la ventana 1 y en "Contexto", en el lienzo.
 
 ### Las ventanas de consejos (cuenta de Linay)
-- En la app: las siete (374) y Registrar sin deslizar (375).
+- En la app: las siete (374) y Registrar (375).
 - **Sigue:** los filtros de Movimientos, que obligan a deslizar, con muestra.
 
 ### Fijos, los bancos y el dato para pagar (cuenta de Esteban)
 - **El dato para pagar,** PR 323: llave, referencia o contrato en Fijos y Deudas. **En pausa,** en el lienzo.
-- **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago. Después, ajustarlo a lo del 27.
+- **En pausa,** PR 150, ADR 312 y 315: Fijos, y los bancos con Mercado Pago. Después, lo del 27.
 
 ### La factura de papel térmico (cuenta de Linay)
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
+
+### Privacidad y términos (cuenta de Astrid)
+- PR 303, rama `claude/project-thread-539ubl`. **En pausa** ([acá](relevo/privacidad-y-terminos.md)). [Identidad](relevo/identidad-terminos/README.md).
 
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
@@ -112,17 +114,16 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 
 ### Tino en las categorías (cuenta de Linay)
 - 18 dibujos en la app ([339](DECISIONS/339-un-tino-para-cada-categoria.md)). Rama `claude/project-thread-51zl17`.
-- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), de Carro en adelante.
+- **Se espera:** [los otros 11](relevo/dibujos-de-tino.md), desde Carro.
 
 ### Los temas de toda la app (cuenta de Esteban)
 - En la app: día ([406](DECISIONS/406-el-fondo-de-dia.md)) y oscuro ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Al traer `main`,** se queda su `styles/claro.css`. **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### La barra de abajo (cuenta de Esteban)
-- Rama `claude/project-thread-5qbbga`. Escogida, el + como moneda. **Se espera** su visto en el lienzo; después, [programarla](relevo/barra-de-abajo/README.md).
+- Rama `claude/project-thread-5qbbga`. Escogida, el + como moneda. **Se espera** su visto en el lienzo; luego, [programarla](relevo/barra-de-abajo/README.md).
 
 ### Mis cuentas (cuenta de Esteban)
 - **En pausa,** dibujada en "Otras ventanas". **Para seguir:** [qué se escogió y qué falta](relevo/mis-cuentas-orden/README.md). **Error de hoy:** BUG-071.
-- **Para Astrid, PR 303:** Privacidad no nombra las llaves de Bre-B, que ya van a la nube.
 - **La renta:** pasar dinero entre cuentas propias no suma como consignación (ADR 404, D4).
 
 ---

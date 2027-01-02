@@ -30,7 +30,7 @@ import { mostrarErroresForm } from '../infra/form-errors.js';
 import { leerVinculo } from '../infra/nube.js';
 import { perfilActivo, entrarComo, NOMBRE_MAX } from '../infra/perfiles.js';
 import { validarPin, crearBloqueo, limpiarFallos, PIN_LARGO_MIN, PIN_LARGO_MAX } from '../dominio/config/bloqueo.js';
-import { renderBloqueAceptacion, registrarAceptacion } from './aceptacion-legal.js';
+import { renderBloqueAceptacion, casillaAceptada, registrarAceptacion } from './aceptacion-legal.js';
 
 /** Nombre y PIN del paso 1, en memoria hasta que el paso 2 los guarda. */
 let _pendiente = null;
@@ -100,7 +100,7 @@ export function htmlLegalAdulto(nombre) {
       <button type="button" class="btn btn-ghost btn-sm onboarding__volver" data-action="telefono-adulto-atras">${icon('arrow-left')}Volver</button>
       <h2 class="onboarding__title" id="telefono-adulto-titulo" tabindex="-1">Un último paso, ${esc(nombre)}</h2>
       <p class="onboarding__desc">Revisa y acepta estos documentos.</p>
-      ${renderBloqueAceptacion()}
+      <div class="acepta">${renderBloqueAceptacion()}</div>
       <div class="onboarding__footer">
         <button type="submit" class="btn btn-primary btn-lg">Entrar a Finko</button>
       </div>
@@ -153,10 +153,7 @@ function _enviarDatos(form) {
 
 async function _enviarLegal(form) {
   if (!_pendiente) return;
-  if (form.querySelector('[name="acepto"]')?.checked !== true) {
-    mostrarErroresForm(form, ['Marca la casilla para confirmar que aceptas los documentos.'], 'Falta un paso:');
-    return;
-  }
+  if (!casillaAceptada(form)) return;
   const { nombre, pin } = _pendiente;
   if (!S.config || typeof S.config !== 'object') S.config = {};
   S.config.bloqueo = await crearBloqueo(pin);

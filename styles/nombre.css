@@ -160,9 +160,9 @@
   /* Con las teclas, hasta donde ellas empiezan. */
   html[data-teclado] #form-onboarding.pu--saludo { min-height: var(--fk-vv-alto, 100dvh); }
   html[data-teclado] #form-onboarding.pu--saludo > :is(.pu-llegada, .pu-cuadro.pu-cuadro) { align-self: flex-start; height: var(--fk-vv-alto, 100dvh); }
-  /* En vez de "Leer", los tres documentos a la vista. */
+  /* En vez de "Leer", los dos documentos a la vista. */
   #form-onboarding.pu--saludo .pu-leer-uno { display: none; }
-  html:not([data-teclado]) #form-onboarding.pu--saludo .pu-docs { display: grid; grid-template-columns: repeat(3, 1fr); margin-inline: var(--lado); }
+  html:not([data-teclado]) #form-onboarding.pu--saludo .pu-docs { display: grid; grid-template-columns: repeat(2, 1fr); margin-inline: var(--lado); }
   #form-onboarding.pu--saludo .pu-docs > button { min-width: 0; min-height: 48px; padding: 2px 4px; border: 0; background: none; color: var(--fk-nom-documento); font: var(--fk-font-semibold) min(0.9375rem, 2.25vw)/1.25 var(--fk-font-display); text-align: center; text-wrap: balance; cursor: pointer; }
   #form-onboarding.pu--saludo .pu-docs > button + button { border-left: 1.5px solid var(--fk-nom-linea); }
   #form-onboarding.pu--saludo .pu-docs > button:active { background: var(--fk-nom-linea); }

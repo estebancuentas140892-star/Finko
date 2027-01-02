@@ -408,18 +408,10 @@ describe('renderPanelConfig() - Centro Legal (LEG.1)', () => {
     expect(botones).toHaveLength(DOCUMENTOS_LEGALES.length);
   });
 
-  // B9: los dos que la gente busca de verdad quedan sueltos arriba; los otros
-  // ocho, a un toque dentro del desplegable.
-  it('destaca Términos y Privacidad y pliega los ocho restantes', () => {
+  it('los tres documentos quedan a la vista, sin desplegable (ADR 398)', () => {
     const legal = document.querySelector('section[aria-labelledby="config-legal-title"]');
-    const sueltos = [...legal.querySelectorAll('.legal-lista__link')]
-      .filter(b => !b.closest('details'))
-      .map(b => b.dataset.doc);
-    expect(sueltos).toEqual(['terminos-y-condiciones', 'politica-de-privacidad']);
-
-    const plegados = legal.querySelectorAll('details .legal-lista__link');
-    expect(plegados).toHaveLength(DOCUMENTOS_LEGALES.length - 2);
-    expect(legal.querySelector('details > summary').textContent).toContain('Más documentos (8)');
+    expect([...legal.querySelectorAll('.legal-lista__link')].map(b => b.dataset.doc)).toEqual(['terminos', 'tus-datos', 'marcas-y-licencias']);
+    expect(legal.querySelector('details')).toBeNull();
   });
 
   it('cada botón lleva el id correcto en data-doc y el título visible', () => {
@@ -517,7 +509,7 @@ describe('renderPanelConfig() - preferencias de avisos por tipo (CFG.3c)', () =>
 
 describe('documentoLegalPorId()', () => {
   it('encuentra un documento existente', () => {
-    expect(documentoLegalPorId('politica-de-privacidad')?.archivo).toBe('politica-de-privacidad.md');
+    expect(documentoLegalPorId('tus-datos')?.archivo).toBe('tus-datos.md');
   });
 
   it('devuelve null para un id desconocido (defensivo ante un data-doc-link roto)', () => {

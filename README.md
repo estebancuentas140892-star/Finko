@@ -113,4 +113,4 @@ Las cifras al día (pruebas y cobertura) están en [`docs/HANDOFF.md`](docs/HAND
 
 ## 6. Derechos
 
-Todos los derechos reservados. Ver el código no da permiso para copiarlo ni usarlo: [`LICENSE`](LICENSE). Lo que es de terceros conserva su licencia: [`docs/legal/licencias-de-terceros.md`](docs/legal/licencias-de-terceros.md).
+Todos los derechos reservados. Ver el código no da permiso para copiarlo ni usarlo: [`LICENSE`](LICENSE). Lo que es de terceros conserva su licencia: [`docs/legal/marcas-y-licencias.md`](docs/legal/marcas-y-licencias.md).

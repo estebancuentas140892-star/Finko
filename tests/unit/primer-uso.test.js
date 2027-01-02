@@ -27,10 +27,10 @@ describe('"¿Cómo te llamas?" (D1 y D2)', () => {
     const d = div(htmlPasoNombre());
     expect(d.querySelector('#onboarding-titulo').textContent).toBe('¿Cómo te llamas?');
     expect(d.querySelector('[name="acepto"]').checked).toBe(false);
-    // Los tres documentos salen de "Leer", fuera de lo que se toca para aceptar (ADR 348 D5 y 392 D5).
+    // Los dos documentos salen de "Leer", fuera de lo que se toca para aceptar (ADR 348 D5 y 392 D5).
     expect(d.querySelector('[data-action="onboarding-leer"]').textContent).toBe('Leer');
     expect([...div(htmlLeer()).querySelectorAll('[data-action="abrir-legal"]')].map(b => b.dataset.doc))
-      .toEqual(['terminos-y-condiciones', 'tratamiento-de-datos-personales', 'politica-de-privacidad']);
+      .toEqual(['terminos', 'tus-datos']);
     expect(d.querySelector('.pu-aceptar [data-action]')).toBeNull();
     expect(d.querySelector('[data-action="nube-codigo-nino"]')).not.toBeNull();
     expect(d.querySelector('.pu-falta')).toBeNull();

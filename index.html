@@ -2240,7 +2240,7 @@
        dentro del onboarding, no acá (aceptacion-legal.js). -->
   <div class="modal-overlay" id="aceptacion-legal" data-bloqueante
        role="dialog" aria-modal="true"
-       aria-label="Aceptación de políticas" aria-hidden="true">
+       aria-label="Lo que cambió en los términos" aria-hidden="true">
     <div class="modal modal--onboarding">
       <div class="modal__body" id="aceptacion-legal-body">
         <!-- aceptacion-legal.js inyecta el contenido del gate aquí -->
@@ -2248,7 +2248,7 @@
     </div>
   </div>
 
-  <!-- Modal: Centro Legal (LEG.1) - un solo modal genérico para los 10 documentos.
+  <!-- Modal: Centro Legal (LEG.1) - un solo modal genérico para los tres documentos.
        Va después de #onboarding y #aceptacion-legal, que lo abren: entre dos
        ventanas abiertas se ve la última del documento (ADR 378 D1). -->
   <div class="modal-overlay" id="modal-legal"
@@ -2256,13 +2256,14 @@
        aria-labelledby="modal-legal-title" aria-hidden="true">
     <div class="modal modal--lg">
       <header class="modal__header">
+        <svg class="sello-finko" aria-hidden="true"><use href="#id-isotipo-metal"/></svg>
         <h2 class="modal__title" id="modal-legal-title">Documento legal</h2>
         <button class="modal__close btn btn-icon btn-ghost"
                 data-action="modal-close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
       </header>
       <div class="modal__body">
         <div class="legal-doc" id="modal-legal-body">
-          <!-- config/legal.js + index.js: cargarDocumentoLegal() + mdToHtml() -->
+          <!-- config/legal.js + index.js: cargarDocumentoLegal() + htmlPorPreguntas() -->
         </div>
       </div>
     </div>

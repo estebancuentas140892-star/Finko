@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1203';
+const CACHE_NAME = 'finko-v1204';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -425,15 +425,9 @@ const CORE_ASSETS = [
   './modules/dominio/config/nube-view.js',
 
   // Centro Legal (LEG.1) - textos fuente, docs/legal/ es la fuente de verdad.
-  './docs/legal/terminos-y-condiciones.md',
-  './docs/legal/politica-de-privacidad.md',
-  './docs/legal/tratamiento-de-datos-personales.md',
-  './docs/legal/aviso-de-cookies.md',
-  './docs/legal/descargo-de-responsabilidad.md',
-  './docs/legal/propiedad-intelectual.md',
-  './docs/legal/marcas-de-terceros.md',
-  './docs/legal/licencias-de-terceros.md',
-  './docs/legal/aviso-legal.md',
+  './docs/legal/tus-datos.md',
+  './docs/legal/terminos.md',
+  './docs/legal/marcas-y-licencias.md',
   './docs/legal/historial-de-cambios.md',
   './modules/dominio/presupuesto/limites-mes.js',
   './modules/dominio/presupuesto/telefono.js',

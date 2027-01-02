@@ -108,7 +108,7 @@ test.describe('APR.6b - este teléfono es de un adulto (ADR 100)', () => {
     await onb.locator('#telefono-adulto-pin').fill('1234');
     await onb.locator('#telefono-adulto-pin2').fill('1234');
     await onb.locator('#form-telefono-adulto [type="submit"]').click();
-    await onb.locator('#form-telefono-adulto-legal input[name="acepto"]').check();
+    await onb.locator('#form-telefono-adulto-legal .pu-aceptar').click();
     await onb.locator('#form-telefono-adulto-legal [type="submit"]').click();
 
     await expect(page.locator('body')).not.toHaveClass(/\bkid\b/);

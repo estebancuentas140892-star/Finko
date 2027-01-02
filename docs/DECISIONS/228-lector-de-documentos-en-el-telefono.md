@@ -118,5 +118,5 @@ Alternativas rechazadas: registrar el gasto por lo entregado y el cambio como in
 - Costo recurrente: $0. Sin cuentas, claves ni tarjetas.
 - El arranque no cambia: el motor no está en el precache del service worker ni se importa al abrir.
 - La primera lectura necesita conexión; después, el lector funciona sin internet.
-- Sube la superficie de código de terceros que corre en la app. Mitigación: copias fijas con huella, licencias en cada carpeta y en `docs/legal/licencias-de-terceros.md`, y la CSP sigue sin `'unsafe-eval'`.
+- Sube la superficie de código de terceros que corre en la app. Mitigación: copias fijas con huella, licencias en cada carpeta y en `docs/legal/marcas-y-licencias.md`, y la CSP sigue sin `'unsafe-eval'`.
 - Pendiente de verificar en un teléfono: que `capture` abra la cámara con `Permissions-Policy: camera=()` (esa política bloquea `getUserMedia`, que Finko no usa), tiempos y memoria reales, y recibos largos.

@@ -56,8 +56,6 @@ body:not(.kid, .light-theme) .pu--lugares .pu-cuadro { --fk-bg-base: var(--fk-ve
 .light-theme .pu--saludo { --tino-cuerpo: url("../assets/tino/tino-balcon-dia.webp"); --tino-mano: url("../assets/tino/tino-balcon-f-dia.webp"); }
 /* La X de los documentos es la esquina de su ventana, como en "Lo que aceptas" (ADR 394 D21). */
 @media (max-width: 1023px) {
-  body:not(.kid) #modal-legal .modal { box-shadow: var(--fk-hoja-luz); }
-  body:not(.kid) #modal-legal .modal__header { padding-right: calc(var(--fk-esquina-ancho) + 8px); }
   body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; margin: 0; border-radius: 0 0 0 var(--fk-esquina-curva); background: var(--fk-volver-cielo); box-shadow: var(--fk-esquina-honda); }
   body:not(.kid) #modal-legal .modal__header > .modal__close::before { content: none; }
   body:not(.kid) #modal-legal .modal__header > .modal__close:active { background: var(--fk-esquina-apretada); transform: none; }
@@ -105,7 +103,7 @@ html[data-llegada] #app { visibility: hidden; }
   body:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar::before { content: none; }
   /* De día, el mismo fondo claro de "¿Cómo te llamas?": título verde y la X como Volver (ADR 392 D14). */
   body.light-theme:not(.kid) .pu-hoja:is(.pu-hoja--leer, .pu-hoja--codigo) { --fk-saludo-oro: var(--fk-saludo-verde); --fk-letrero-sombra: none; background: var(--fk-saludo-abajo); color: var(--fk-text-primary); }
-  body.light-theme:not(.kid) :is(.pu-hoja--leer, .pu-hoja--codigo) .pu-hoja__cerrar.pu-hoja__cerrar { background: var(--fk-volver-cielo); color: var(--fk-pz-sobre); }
+  body.light-theme:not(.kid) .pu-hoja--codigo .pu-hoja__cerrar.pu-hoja__cerrar { background: var(--fk-volver-cielo); color: var(--fk-pz-sobre); }
   body.light-theme:not(.kid) .pu-hoja--codigo > :is(.pu-codigo, .pu-hoja__donde) { box-shadow: var(--fk-metal-plata-borde); }
 }
 @media (max-width: 1023px) and (orientation: portrait) {
@@ -145,3 +143,64 @@ body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp
 #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] .kp__k--palabra { --fk-tecla-signo: var(--fk-azul-noche); --fk-tecla-signo-tinta: var(--fk-noche-tinta); --fk-tecla-sombra: var(--fk-tecla-azul-borde); font-weight: var(--fk-font-semibold); }
 body.light-theme:not(.kid) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { background: var(--fk-teclas-hueco); box-shadow: var(--fk-teclas-luz); --fk-tecla-bg: var(--fk-tecla-serena); --fk-tecla-sombra: var(--fk-tecla-borde); }
 body:not(.kid, .light-theme) #onboarding[data-open] ~ .bandeja--flotante[data-kp-flotante="codigo"] { --fk-ini-hoja: var(--fk-noche-teclas); }
+
+/* ── EL SELLO FINKO (ADR 398 D8 a D10) ───────────────────────────
+   En los documentos y "Lo que aceptas", el título es una casilla más: del verde de los
+   botones, con el logo. Todas miden igual, no tocan los lados y encajan. Sin líneas. */
+.sello-finko { position: absolute; top: 50%; left: 18px; width: 26px; height: 30px; transform: translateY(-50%); filter: var(--fk-emblema-sombra); }
+body:not(.kid) #modal-legal .modal, body:not(.kid) #aceptacion-legal .modal, body:not(.kid) .pu-hoja.pu-hoja.pu-hoja--leer { background: var(--fondo, var(--fk-emblema-fondo)); }
+body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal { padding-top: 10px; box-shadow: var(--fk-hoja-luz); }
+body:not(.kid) :is(#modal-legal .modal__header.modal__header, .acepta__cabeza) { position: relative; justify-content: center; min-height: 62px; margin: 0 10px; padding: 6px var(--fk-esquina-ancho); border: 0; border-radius: 24px 24px 0 0; background: var(--fk-emblema-alto); }
+body:not(.kid) #modal-legal .modal__title, body:not(.kid) #onboarding-leer-titulo, body:not(.kid) #aceptacion-legal-titulo { padding-bottom: 0.1em; background: var(--fk-emblema-oro); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: min(1.6875rem, 7vw); text-align: center; max-width: none; filter: var(--fk-emblema-sombra); }
+body:not(.kid) #modal-legal .modal__header > .modal__close:not([hidden]) { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 24px 0 var(--fk-esquina-curva); background: var(--fk-emblema-hueco); box-shadow: var(--fk-aceptar-hondo); color: var(--fk-emblema-tinta); }
+body:not(.kid) :is(#modal-legal, #aceptacion-legal) .modal__body { padding: 0 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.legal-doc .legal-doc__resumen { margin: 0 0 6px; padding: 4px 10px 16px; border-radius: 0 0 7px 7px; background: var(--fk-emblema-bajo); color: var(--fk-emblema-tinta); }
+.legal-doc .legal-doc__resumen + div > details:first-child { border-radius: 7px; }
+.legal-doc :is(li, p) { text-wrap: pretty; }
+.legal-doc__resumen li::before { background: var(--fk-emblema-punto); }
+body:not(.kid) #modal-legal .legal-doc details { box-shadow: var(--fk-emblema-pieza); }
+body:not(.kid) #modal-legal .legal-doc details[open] > summary { border-radius: 7px 7px 0 0; background: var(--fk-emblema-solo); color: var(--fk-emblema-tinta); }
+body:not(.kid) #modal-legal .legal-doc details[open] > summary::after { border-color: var(--fk-emblema-punto); }
+body:not(.kid) #modal-legal .legal-doc details[open] > div { padding-top: 14px; }
+body:not(.kid) #modal-legal .modal::before { position: absolute; top: 3px; left: calc(50% - 20px); margin: 0; }
+body:not(.kid) .pu-hoja.pu-hoja.pu-hoja--leer { gap: 6px; padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
+body:not(.kid) .pu-hoja--leer > .pu-hoja__cabeza.pu-hoja__cabeza { position: relative; justify-content: center; min-height: 72px; margin: 0; padding: 4px var(--fk-esquina-ancho); border-radius: 24px 24px 7px 7px; background: var(--fk-emblema-solo); }
+body:not(.kid) .pu-hoja--leer > .pu-leer-doc.pu-leer-doc { border-radius: 7px; box-shadow: var(--fk-emblema-pieza); }
+body:not(.kid) .pu-hoja--leer > .pu-leer-doc.pu-leer-doc:last-child { border-radius: 7px 7px 24px 24px; }
+body:not(.kid) .pu-hoja.pu-hoja--leer .pu-hoja__cerrar.pu-hoja__cerrar.pu-hoja__cerrar { position: absolute; top: 0; right: 0; width: var(--fk-esquina-ancho); height: 54px; border-radius: 0 24px 0 var(--fk-esquina-curva); background: var(--fk-emblema-hueco); box-shadow: var(--fk-aceptar-hondo); color: var(--fk-emblema-tinta); }
+#onboarding-leer-titulo:focus-visible, #aceptacion-legal-titulo:focus-visible { outline: none; }
+/* "Lo que cambió": quien ya usa Finko acepta de nuevo, con las mismas piezas (ADR 398 D11). */
+.acepta { --pu-punta: 7px; --pu-curva: 24px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+body:not(.kid) #form-aceptacion-legal > .acepta__cabeza.acepta__cabeza { display: flex; align-items: center; margin: 0 0 -6px; }
+#aceptacion-legal-titulo { margin: 0; font-weight: var(--fk-font-extrabold); line-height: 1.15; }
+.acepta__cambios { display: grid; gap: 12px; margin: 0; padding: 16px 14px 18px; border-radius: 0 0 7px 7px; background: var(--fk-metal-plata); box-shadow: var(--fk-emblema-pieza); color: var(--fk-metal-plata-tinta); font-size: 1.0625rem; font-weight: var(--fk-font-medium); line-height: 1.3; list-style: none; }
+.acepta__cambios > li { display: flex; align-items: center; gap: 14px; text-wrap: balance; }
+.acepta__icono { display: inline-flex; flex: none; --fk-icon-size: 28px; }
+.acepta__icono > .icon { stroke-width: 2.1; }
+.acepta__docs { display: grid; grid-template-columns: 1.22fr 1fr; gap: 6px; }
+body:not(.kid) :is(.acepta__docs, .pu-hoja--leer) > .pu-leer-doc { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.acepta__docs > .pu-leer-doc.pu-leer-doc { padding-inline: 4px; border-radius: 7px; box-shadow: var(--fk-emblema-pieza); font-size: min(1.0625rem, 4.5vw); }
+.pu-leer-doc > .acepta__icono { --fk-icon-size: 24px; }
+.acepta .pu-casilla > .pu-aceptar.pu-aceptar { gap: 12px; padding: 8px 12px; background: var(--fk-metal-plata); box-shadow: var(--fk-emblema-pieza); font-weight: var(--fk-font-medium); }
+.acepta .pu-aceptar__texto { text-align: left; }
+.acepta .pu-casilla__marca { position: relative; flex: none; width: 44px; height: 44px; overflow: hidden; border-radius: 14px; background: var(--fk-nom-marca); box-shadow: var(--fk-nom-marca-honda); }
+.acepta :checked + .pu-casilla__marca { background: var(--fk-nom-aceptada); box-shadow: var(--fk-nom-aceptada-luz); }
+.acepta .pu-casilla--falta :not(:checked) + .pu-casilla__marca { background: var(--fk-nom-falta); box-shadow: var(--fk-nom-falta-filo); }
+.acepta .pu-casilla--falta :not(:checked) + .pu-casilla__marca::before { width: 33px; height: 37px; }
+body:not(.kid) .acepta > .pu-boton { border-radius: 7px 7px 24px 24px; background: var(--fk-nom-seguir); box-shadow: var(--fk-nom-seguir-luz); color: var(--fk-nom-seguir-letra); font-size: min(1.25rem, 5.6vw); font-weight: var(--fk-font-extrabold); text-shadow: none; }
+/* Acostado, lo que cambió a un lado y lo que se toca al otro: todo a la vista. */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  body #aceptacion-legal .modal { max-width: 720px; }
+  #form-aceptacion-legal .acepta__docs .acepta__icono { display: none; }
+  #form-aceptacion-legal { display: grid; grid-template: auto 1fr 1fr / 1.15fr 1fr; }
+  body:not(.kid) #form-aceptacion-legal > .acepta__cabeza.acepta__cabeza { border-radius: 24px 7px 0 0; }
+  #form-aceptacion-legal .acepta__cambios { grid-area: 2 / 1 / 4; align-content: center; padding-block: 12px; border-radius: 0 0 7px 24px; }
+  #form-aceptacion-legal .acepta__docs > :last-child.pu-leer-doc.pu-leer-doc { border-radius: 7px 24px 7px 7px; }
+  #form-aceptacion-legal .pu-casilla { display: grid; }
+  #form-aceptacion-legal .pu-boton { border-radius: 7px 7px 24px; }
+}
+body:not(.kid) #aceptacion-legal .modal::before { display: none; }
+@media (min-width: 1024px) {
+  body:not(.kid) #modal-legal .modal, body:not(.kid) #aceptacion-legal .modal, body:not(.kid) .pu-hoja.pu-hoja.pu-hoja--leer { border-radius: 32px; }
+  body:not(.kid, .light-theme) :is(.pu-hoja--leer, .acepta) { --fk-metal-plata: var(--fk-noche-piedra); --fk-metal-plata-tinta: var(--fk-noche-tinta); }
+}

@@ -1325,10 +1325,7 @@ export function htmlResumenBorrado(resumen) {
 /**
  * Centro Legal (LEG.1): lista los documentos de `docs/legal/`, cada uno se
  * abre en un modal genérico (`modal-legal`) que trae el texto con `fetch`
- * y lo convierte con `infra/markdown.js`. Ver `config/legal.js` y `index.js`.
- *
- * B9: los dos documentos que la gente busca de verdad quedan arriba; los
- * otros ocho, a un toque dentro de un `<details>`.
+ * y lo muestra por preguntas (ADR 398). Ver `config/legal.js` y `index.js`.
  */
 function _renderLegal() {
   const item = (doc) => `
@@ -1339,27 +1336,13 @@ function _renderLegal() {
       </button>
     </li>`;
 
-  const destacados = DOCUMENTOS_LEGALES.filter(d => d.destacado === true);
-  const resto      = DOCUMENTOS_LEGALES.filter(d => d.destacado !== true);
-
   return `
     <section class="config-section" aria-labelledby="config-legal-title">
       <h2 class="config-section__title" id="config-legal-title">Centro Legal</h2>
-      <p class="config-section__desc">
-        Aplican al modelo actual: tus datos solo en este dispositivo.
-      </p>
+      <p class="config-section__desc">Qué guarda Finko, qué sale de tu celular y cuáles son tus derechos</p>
       <ul class="legal-lista" role="list">
-        ${destacados.map(item).join('')}
+        ${DOCUMENTOS_LEGALES.map(item).join('')}
       </ul>
-      <details class="config-desplegable">
-        <summary>
-          Más documentos (${resto.length})
-          ${icon('chevron-right', 'icon icon--sm')}
-        </summary>
-        <ul class="legal-lista" role="list">
-          ${resto.map(item).join('')}
-        </ul>
-      </details>
     </section>`;
 }
 

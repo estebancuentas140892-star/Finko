@@ -212,12 +212,12 @@ test.describe('primer uso (ADR 271)', () => {
     await page.locator('#onboarding-nombre').fill('Camila');
     const encima = () => page.evaluate(() => document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2)?.closest('.modal-overlay')?.id);
     await onb(page).getByRole('button', { name: 'Leer lo que aceptas' }).click();
-    for (const [id, titulo] of [['terminos-y-condiciones', 'Términos'], ['tratamiento-de-datos-personales', 'Tratamiento'], ['politica-de-privacidad', 'Política']]) {
+    for (const [id, titulo] of [['terminos', 'Términos de uso'], ['tus-datos', 'Tus datos']]) {
       await onb(page).locator(`.pu-hoja--leer [data-doc="${id}"]`).click();
       await expect(page.locator('#modal-legal-title')).toContainText(titulo);
-      await expect(page.locator('#modal-legal-body h1, #modal-legal-body h2, #modal-legal-body h3').first()).toBeVisible();
+      await expect(page.locator('#modal-legal-body summary').first()).toBeVisible();
       await expect.poll(encima).toBe('modal-legal');
-      if (id.startsWith('politica')) await page.keyboard.press('Escape');
+      if (id === 'tus-datos') await page.keyboard.press('Escape');
       else await page.locator('#modal-legal [data-action="modal-close"]').click();
       await expect(page.locator('#modal-legal[data-open]')).toHaveCount(0);
       await expect.poll(encima).toBe('onboarding');
@@ -230,19 +230,19 @@ test.describe('primer uso (ADR 271)', () => {
     await expect(page.locator('#onboarding-nombre')).toHaveValue('Camila');
   });
 
-  test('con el celular acostado los tres documentos quedan a la vista, sin "Leer" (ADR 394 D22)', async ({ page }) => {
+  test('con el celular acostado los dos documentos quedan a la vista, sin "Leer" (ADR 394 D22)', async ({ page }) => {
     await page.setViewportSize({ width: 780, height: 360 });
     await page.goto('/');
     const leer = onb(page).getByRole('button', { name: 'Leer lo que aceptas' });
     await expect(leer).toBeHidden();
-    await expect(onb(page).locator('.pu-docs > button')).toHaveCount(3);
+    await expect(onb(page).locator('.pu-docs > button')).toHaveCount(2);
     // El paisaje termina redondo arriba y abajo, y la X del documento es la esquina de su ventana (D21 y D23).
     await expect(onb(page).locator('.pu-llegada')).toHaveCSS('border-top-right-radius', '28px');
-    await onb(page).locator('.pu-docs [data-doc="politica-de-privacidad"]').click();
-    await expect(page.locator('#modal-legal-title')).toContainText('Política');
+    await onb(page).locator('.pu-docs [data-doc="tus-datos"]').click();
+    await expect(page.locator('#modal-legal-title')).toHaveText('Tus datos');
     await expect(page.locator('#modal-legal .modal__close')).toHaveCSS('position', 'absolute');
     await page.keyboard.press('Escape');
-    await expect(onb(page).locator('.pu-docs [data-doc="politica-de-privacidad"]')).toBeFocused();
+    await expect(onb(page).locator('.pu-docs [data-doc="tus-datos"]')).toBeFocused();
     // Parado, o muy pequeño, sigue "Leer".
     await page.setViewportSize({ width: 393, height: 873 });
     await expect(leer).toBeVisible();

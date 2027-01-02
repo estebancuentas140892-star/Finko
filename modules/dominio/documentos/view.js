@@ -862,7 +862,7 @@ export function htmlGuardado({ ficha }) {
     <div class="escaner escaner--guardado" data-escaner-estado="guardado">
       <div class="escaner__tino">${htmlTinoSol('reserva', { tamano: 80 })}</div>
       <p class="escaner__lead"><strong>Guardado en tu teléfono</strong></p>
-      <p class="escaner__nota">${esc(nombreDelDocumento(ficha))} queda en Tus documentos. Solo está en este teléfono: no se envía a ninguna parte.</p>
+      <p class="escaner__nota">${esc(nombreDelDocumento(ficha))} queda en Tus documentos. Se guarda solo en este teléfono, no en la nube.</p>
       <div class="escaner__acciones">
         <button class="btn btn-primary escaner__boton" type="button" data-action="escanear-documentos">
           ${icon('archive')}<span>Ver tus documentos</span>
