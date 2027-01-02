@@ -61,9 +61,11 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 ## 5. Cómo se ve
 
-**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg). Tino acompaña, paisaje, solo con su logo; pocas palabras.
+**Mirar antes** el [manual](marca/README.md) y el ejemplo, ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg). Tino, paisaje, logo solo; pocas palabras.
 
-**Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). Un dibujo puede tener otro color de noche.
+**Composición de experto, sello Finko** (Astrid, 2027-01-02).
+
+**Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). De noche puede cambiar.
 
 **En común** ([301](DECISIONS/301-el-estilo-nuevo.md)): Onest ([factura](DECISIONS/347-la-factura-de-papel-termico.md), de impresora), [barra](relevo/barra-de-abajo/README.md) y lo que significa cada color.
 
@@ -83,9 +85,9 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 - **Teclas** en relieve; llena, solo aceptar (408 D11)
 - **Lo de abajo, sin línea** (405 D3): parado, curvo sobre el paisaje, sombra suave; acostado, 9 px.
 - **Todo flota:** relieve, brillo, sombra; contorno, solo foco. Ninguna línea notoria.
-- **Logos** en metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
+- **Logos** de metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
 - **Tino:** al final. Siempre con carriel, visible si cabe, sin forzar; lápiz en la oreja, si no lo usa. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. La información manda. Lo mejorado, en todos. [Lo dibuja el usuario](relevo/dibujos-de-tino.md).
-- **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
+- **No va:** vidrio, brillo (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos, lecciones.
 
 ---
 

@@ -16,13 +16,13 @@
 | [**DISENO**](DISENO.md) | Cómo se ve, habla y se comporta Finko |
 | [**RELEVO**](RELEVO.md) | Qué está haciendo cada cuenta y qué falta |
 
-[`CLAUDE.md`](../CLAUDE.md) las trae en cada sesión. **Mandan estas:** al usuario no se le pide pegar reglas.
+[`CLAUDE.md`](../CLAUDE.md) las trae en cada sesión. **Mandan estas.**
 
 ---
 
 ## 2. Al abrir una sesión
 
-1. Correr **`pnpm run relevo`**: en qué sección vamos, qué hace cada cuenta, [qué te pidió otra](RELEVO.md) y qué se cruza.
+1. Correr **`pnpm run relevo`**: la sección, cada cuenta, [qué te pidió otra](RELEVO.md) y qué se cruza.
 2. Leer [OBJETIVO](OBJETIVO.md), la ventana en [APROBADO](APROBADO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Buscar la pantalla en el [**MAPA**](MAPA.md) y después su ficha en [`contexto/`](contexto/README.md).
 4. **No pedirle que repita nada.** Se busca en los PR y en el historial; si falta, se pregunta una vez y se escribe (sección 6).
@@ -44,17 +44,17 @@
 | 8. Publicar | Unir el PR a `main`: eso lo lleva a la app | Vercel terminó bien y salió del lienzo | [OPERACION](OPERACION.md) |
 | 9. Cerrar | Documentos al día y bloque del relevo borrado | otra cuenta puede seguir sin preguntar | skill `cerrar-tarea` |
 
-Un arreglo pequeño salta el paso 3; los documentos, también el 7.
+Un arreglo pequeño salta el 3; los documentos, el 7.
 
 **La regla estricta de todo diseño** (2026-12-29; [cómo](relevo/lienzo-al-dia.md)). **Sin saltar ni adelantar pasos:**
 
 1. **Una sola ventana por sección en el lienzo,** numerada, sin 1.1 ni 1.2. Adentro, cada función con su paso a paso y todos sus casos. Se llena usando la app: eso no son "las pruebas".
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
 3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y se borra la de la app de hoy (2026-12-31). Sin versiones ni "antes". Toda muestra parte de ahí.
-4. **Mientras se diseña no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que el usuario pida publicar ya.
-5. **Cada cuenta o compañero dice cuándo aprueba,** al revisar uno por uno y quedar satisfecho. **Nunca se le pide, en ningún hilo** (Astrid, 2027-01-02). Se programa, se prueba todo, se publica y sale del lienzo. Si dice "publica", se aclara si el lienzo o la app.
+4. **Diseñando no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que pida publicar ya.
+5. **Cada cuenta o compañero dice cuándo aprueba,** al revisar uno por uno y quedar satisfecho. **Nunca se le pide, en ningún hilo** (Astrid, 2027-01-02). Se programa, prueba, publica y sale del lienzo. Si dice "publica", se aclara si el lienzo o la app.
 
-**Una sección a la vez, hasta que quede lista** (2026-12-28). Las cuatro cuentas, la misma, en el orden de [DISENO](DISENO.md), 7. Lo abierto en otra se termina; nada nuevo se abre, salvo un error que daña datos o una cifra de dinero, o un valor legal con fecha. Está lista cuando:
+**Una sección a la vez, hasta que quede lista** (2026-12-28). Las cuatro cuentas, la misma, en el orden de [DISENO](DISENO.md), 7. Lo abierto en otra se termina; nada nuevo, salvo un error que dañe datos o cifras, o un valor legal con fecha. Está lista cuando:
 
 1. Se tocó **todo** lo de su tabla del [MAPA](MAPA.md), en los tres niveles y con los casos extremos.
 2. Cada dato que anota se vio cambiar en las demás pantallas (MAPA, sección 10).
@@ -63,7 +63,7 @@ Un arreglo pequeño salta el paso 3; los documentos, también el 7.
 
 **En cada sección se proponen las [funciones nuevas](relevo/funciones-nuevas.md) que quepan** (Astrid, 2027-01-02).
 
-**Nada queda desactualizado ni sobrando** (2026-12-28 y 29):
+**Nada queda desactualizado ni sobrando:**
 
 1. **Al cambiar algo,** en ese mismo cambio se corrige todo lo que hable de eso: otras pantallas, ayudas, privacidad y términos, README, documentos, relevo y lienzo. `pnpm run al-dia` dice qué leer.
 2. **Lo que ya no se usa se elimina** (2026-12-30): regla, función, estilo, dibujo, texto y prueba. `pnpm run sin-uso` dice qué quedó suelto. Lo que otra pantalla o un dato guardado usa, no.
@@ -83,6 +83,8 @@ Un arreglo pequeño salta el paso 3; los documentos, también el 7.
 
 - **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar un ADR, borrar y unir a `main` (su visto lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, documentos y arreglar lo que rompió.
+
+**Modelo** (Astrid, 2027-01-02): bocetos, Sonnet; publicar y probar, Opus.
 
 **Claude Code dibuja y programa** (Esteban, 2026-12-30):
 
