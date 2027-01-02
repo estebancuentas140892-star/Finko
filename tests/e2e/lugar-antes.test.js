@@ -25,11 +25,20 @@ const TARJETA = { id: 't', tipo: 'deuda-entidad', descripcion: 'Tarjeta Bancolom
 const onb = page => page.locator('#onboarding[data-open]');
 const mano = page => page.locator('#modal-mano[data-open]');
 const registrar = page => page.click('.nav-item--registrar');
-const abrirLugar = (page, id) => onb(page).locator(`[data-action="lugar-abrir"][data-lugar="${id}"]`).click();
-/** "Listo" guarda las teclas de Finko y deja ver el botón (ADR 408). */
+const listo = page => page.locator('.bandeja--flotante .kp__accion');
+/** Dos toques seguidos en el mismo sitio cuentan como uno (ADR 378 D2). */
+const pausa = page => page.waitForTimeout(410);
+/** Abre un lugar desde "Ver todos", para escribir cuánto hay (ADR 411). */
+async function abrirLugar(page, id) {
+  await pausa(page);
+  await onb(page).locator('[data-action="lugar-todos"]').click();
+  await pausa(page);
+  await onb(page).locator(`.tl-todo[data-lugar="${id}"]`).click();
+}
+/** La tecla grande guarda y deja ver el botón. */
 async function seguir(page) {
-  const listo = page.locator('.bandeja--flotante .kp__accion');
-  if (await listo.isVisible()) await listo.click();
+  await listo(page).click();
+  await pausa(page);
   await page.locator('#form-lugares [type="submit"]').click();
 }
 const guardado = async (page) => { const s = await leerEstado(page); return { cuentas: s.cuentas.map(c => [c.nombre, c.saldo]), gastos: s.gastos.map(g => [g.monto, s.cuentas.find(c => c.id === g.cuentaId)?.nombre ?? null]) }; };
@@ -52,7 +61,8 @@ for (const nivel of NIVELES) {
   test(`${nivel}: el + pide el lugar, sigue a la factura y descuenta`, async ({ page }) => {
     await abrir(page, { config: { nivel } });
     await registrar(page);
-    await expect(onb(page).locator('.pu-globo')).toHaveText(/Antes de anotar, Laura.*¿De dónde descuento lo que gastas\?/);
+    await expect(onb(page).locator('.pu-globo')).toHaveText('Antes de anotar, Laura');
+    await expect(page.locator('#lugares-titulo')).toHaveText('¿De dónde descuento lo que gastas?');
     await expect(onb(page).locator('.pu-despues')).toHaveCount(0);
     await abrirLugar(page, 'nequi');
     await expect(page.locator('#lugar-nota')).toHaveText('Un valor aproximado sirve');
@@ -75,7 +85,8 @@ for (const nivel of NIVELES) {
     await accion(page, 'mensaje-compartido', { texto: 'Bancolombia: Compraste $18.500,00 en RAPPI COLOMBIA con tu T.Deb *1234, el 28/12/2026 a las 09:30.' });
     await expect(page.locator('#anotar-si')).toContainText('Falta cuánto tienes en Bancolombia.');
     await page.click('#anotar-pie [data-action="anotar-guardar"]');
-    await expect(page.locator('#lugares-titulo')).toHaveText('¿Cuánto te queda en Bancolombia?');
+    await expect(onb(page).locator('.pu-globo')).toHaveText('¿Cuánto te queda en');
+    await expect(page.locator('#lugares-titulo')).toHaveText('Bancolombia?');
     await expect(page.locator('#lugar-nota')).toHaveText('Lo que ves hoy en tu banco');
     // Volver conserva lo leído.
     await page.click('.pu__volver');
@@ -109,8 +120,9 @@ test('con cero avisa, y con varios lugares todos quedan', async ({ page }) => {
   await expect(page.locator('#lugar-nota')).toContainText('Con $0 no hay de dónde descontar');
   await page.fill('#lugar-monto', '50000');
   await expect(page.locator('#lugar-nota')).toHaveText('Un valor aproximado sirve');
-  await page.locator('#lugar-monto').blur(); // con el teclado abierto no se ve
-  await page.click('[data-action="lugar-agregar"]');
+  await listo(page).click();
+  await pausa(page);
+  await onb(page).locator('[data-action="lugar-todos"]').click(); // vuelve a las tarjetas
   await abrirLugar(page, 'nequi');
   await page.fill('#lugar-monto', '20000');
   await seguir(page);
@@ -134,7 +146,7 @@ for (const [que, dato, action, monto] of [['un fijo', ARRIENDO, 'fijo-pagar', 90
   test(`pagar ${que} lo pide, y el pago sale de ahí`, async ({ page }) => {
     await abrir(page, { compromisos: [dato] }, '#compromisos');
     await accion(page, action, { id: dato.id });
-    await expect(onb(page).locator('.pu-globo')).toContainText('anoto tu pago');
+    await expect(page.locator('#lugares-titulo')).toHaveText('Dime cuánto te queda y anoto tu pago');
     await abrirLugar(page, 'nequi');
     await page.fill('#lugar-monto', '10000');
     await seguir(page);
@@ -148,7 +160,7 @@ test('guardar en el fondo lo pide, y no descuenta nada', async ({ page }) => {
   await page.click('#modal-anotar [data-action="mano-abrir"]');
   await page.fill('#mano-monto', '40000');
   await page.click('#mano-pie [data-action="mano-guardar"]');
-  await expect(onb(page).locator('.pu-globo')).toContainText('Dime dónde lo guardas');
+  await expect(page.locator('#lugares-titulo')).toHaveText('Dime dónde lo guardas y cuánto hay');
   await abrirLugar(page, 'nequi');
   await page.fill('#lugar-monto', '90000');
   await seguir(page);

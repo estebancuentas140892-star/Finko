@@ -128,7 +128,7 @@ test('en la primera vez, sin Ajustes a la mano: se escribe sin ver las teclas y 
   await page.locator('#form-onboarding [type="submit"]').click();
   await expect(page.locator('#lugares-titulo')).toBeVisible();
   await page.waitForTimeout(410); // dos toques seguidos cuentan como uno
-  await page.locator('#onboarding [data-lugar="nequi"]').press('Enter');
+  await page.locator('#onboarding .tl-tarjeta[data-tarjeta="nequi"] .tl-cara').press('Enter');
   const campo = page.locator('#lugar-monto');
   await campo.focus();
   const bandeja = page.locator('.bandeja--flotante');
@@ -142,6 +142,7 @@ test('en la primera vez, sin Ajustes a la mano: se escribe sin ver las teclas y 
   await expect(campo).toBeFocused();
   await expect(campo).toHaveAttribute('inputmode', /numeric|decimal/);
   await campo.fill('420000');
+  await campo.press('Enter');
   await page.locator('#form-lugares [type="submit"]').press('Enter');
   await expect.poll(async () => (await datos(page)).cuentas.map(c => c.saldo)).toEqual([420_000]);
 });

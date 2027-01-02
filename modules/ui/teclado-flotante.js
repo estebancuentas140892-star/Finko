@@ -120,6 +120,17 @@ export function rotularListo(campo, { texto, tono, icono }) {
   boton.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-${icono}"/></svg>${texto}`;
 }
 
+/** Dice a la página cuánto ocupan las teclas y devuelve el alto que queda libre. */
+function _hacerCampo(bandeja) {
+  const alto = Math.round(bandeja.getBoundingClientRect().height);
+  const libre = Math.max(0, window.innerHeight - alto);
+  const { style } = document.documentElement;
+  style.setProperty('--fk-vv-alto', `${libre}px`);
+  style.setProperty('--fk-vv-arriba', '0px');
+  style.setProperty('--fk-kp-flotante', `${alto}px`);
+  return libre;
+}
+
 /**
  * Abre la bandeja del campo, pega la hoja encima y sube el campo a la vista.
  * @param {HTMLInputElement} campo
@@ -132,13 +143,8 @@ export function abrirTecladoFlotante(campo) {
   delete bandeja.dataset.recogida;
   document.body.append(bandeja);
   _abierta = { campo, bandeja, cerrarCuenta, valor: campo.value };
-  const raiz = document.documentElement;
-  const alto = Math.round(bandeja.getBoundingClientRect().height);
-  const libre = Math.max(0, window.innerHeight - alto);
-  raiz.style.setProperty('--fk-vv-alto', `${libre}px`);
-  raiz.style.setProperty('--fk-vv-arriba', '0px');
-  raiz.style.setProperty('--fk-kp-flotante', `${alto}px`);
-  raiz.dataset[_marca(campo)] = 'finko';
+  const libre = _hacerCampo(bandeja);
+  document.documentElement.dataset[_marca(campo)] = 'finko';
   requestAnimationFrame(() => {
     if (_abierta?.campo !== campo) return;
     if (llevarCampoALaVista(campo, { height: libre, offsetTop: 0 })) return;
@@ -202,6 +208,8 @@ export function initTecladoFlotante() {
       if (_abierta && foco !== _abierta.campo && !_abierta.bandeja.contains(foco)) cerrarTecladoFlotante();
     }, 0);
   });
+  // Al girar el celular las teclas miden otra cosa.
+  window.addEventListener('resize', () => { if (_abierta) _hacerCampo(_abierta.bandeja); });
   // Tocar fuera cierra (un toque, no un desplazamiento: ese no da `click`).
   document.addEventListener('click', (e) => {
     if (!_abierta) {
@@ -211,7 +219,8 @@ export function initTecladoFlotante() {
       return;
     }
     const dentro = (el) => Boolean(el?.nodeType) && (el === _abierta.campo || _abierta.bandeja.contains(el) || Boolean(el.closest?.(CAMPO_FLOTANTE)));
-    if (dentro(e.target) || dentro(inicio)) return;
+    // Con `data-al-listo` su pantalla decide qué hace un toque afuera (ADR 411).
+    if (dentro(e.target) || dentro(inicio) || _abierta.campo.hasAttribute('data-al-listo')) return;
     cerrarTecladoFlotante({ soltar: true });
   }, true);
 }
