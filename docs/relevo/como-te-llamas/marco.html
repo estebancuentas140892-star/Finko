@@ -23,6 +23,63 @@
 .nueva #onboarding #form-onboarding.pu--saludo > .pu-cuadro > .pu__salidas{justify-content:center;background:none;box-shadow:none;padding:min(6px,.8vh) 10px max(min(8px,1vh),env(safe-area-inset-bottom,0px))}
 .nueva #onboarding #form-onboarding.pu--saludo .pu__salidas > .pu-enlace{flex:0 1 auto;min-height:48px;padding:4px 12px;border:0;color:var(--suave);font-weight:500;font-size:min(.9375rem,3.9vw);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 @media(prefers-reduced-motion:reduce){.nueva *,.nueva *::before,.nueva *::after{animation:none!important;transition:none!important}}
+/* ── EL ESPACIO DE ABAJO: tres ideas. Las dos salidas de hoy son para un niño. ── */
+.metal{width:var(--mide,40px);height:var(--mide,40px);flex:none;overflow:visible;stroke:none;filter:drop-shadow(0 1px 0 var(--canto)) drop-shadow(0 2px 2px rgb(0 0 0/.25))}
+.metal--familia{--canto:var(--fk-ruta-familia-5);fill:url("#ruta-familia-metal") var(--fk-ruta-familia-2)}
+.metal--telefono{--canto:var(--fk-ruta-telefono-5);fill:url("#ruta-telefono-metal") var(--fk-ruta-telefono-2)}
+.abajo{display:none;box-sizing:border-box;width:100%;padding-bottom:env(safe-area-inset-bottom,0px);color:var(--fk-nom-letra);font-family:var(--fk-font-display)}
+.abajo button,.puerta button{border:0;margin:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.idea .pu__salidas{display:none!important}
+html[data-teclado] .abajo{display:none!important}
+/* 1. La frase que se completa. */
+.idea1 .abajo--1{display:flex;align-items:center;justify-content:center;gap:9px;min-height:min(72px,10vh);font-size:min(1.0625rem,4.5vw);font-weight:500}
+.abajo--1 button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:min(132px,35vw);padding:0 14px;border-radius:16px;background:var(--pieza);box-shadow:var(--pieza-luz);font-weight:800}
+.abajo--1 button:active{scale:.96}
+.abajo--1 button>span{display:inline-block}
+.abajo--1 button>svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.abajo--1 button.cambia>span{animation:tablero .34s ease-out}
+@keyframes tablero{0%{transform:perspective(220px) rotateX(-90deg);opacity:0}}
+body{--pieza:linear-gradient(#22374f,#1a2c42);--pieza-luz:inset 0 1.5px 0 rgb(165 198 228/.3),0 3px 7px rgb(0 4 12/.55)}
+body.light-theme{--pieza:linear-gradient(#fffaf0,#f6e8cf);--pieza-luz:inset 0 1.5px 0 #fff,0 3px 7px rgb(92 54 18/.32)}
+/* El código, en la misma casilla del nombre: aparecen sus ocho lugares. */
+.ocho{display:none}
+.encodigo .ocho{display:grid;grid-area:1/1;grid-template-columns:repeat(4,1fr) 6px repeat(4,1fr);gap:4px;pointer-events:none;margin:0 -10px}
+.ocho>i{display:grid;place-items:center;height:min(52px,8vh);border-radius:10px;background:rgb(92 54 18/.2);font:800 min(1.5rem,6.4vw)/1 var(--fk-font-display)}
+body:not(.light-theme) .ocho>i{background:rgb(165 198 228/.14)}
+.ocho.ocho.ocho>i[data-sigue]{background:var(--fk-nom-falta)}
+.ocho>b{display:block}
+.encodigo #onboarding-nombre{opacity:0}
+.encodigo .pu-casilla>*{display:none!important}
+.encodigo .pu-casilla::before{content:"Pídelo a quien ya usa Finko";flex:1;text-align:center;font-weight:600;font-size:min(1rem,4.1vw)}
+.pista{display:none}
+.nino.idea1 .pista{display:block;position:absolute;left:0;right:0;top:calc(100% + 3px);margin:0;text-align:center;font:600 min(.875rem,3.7vw)/1.3 var(--fk-font-display);color:var(--fk-nom-letra)}
+.nino.idea1.encodigo .pista{display:none}
+.nino.idea1 #form-onboarding .pu-casilla{margin-top:20px}
+/* 2. Una sola puerta. */
+.idea2 .abajo--2{display:flex;align-items:center;justify-content:center;min-height:min(72px,10vh)}
+.abajo--2>button{display:flex;align-items:center;gap:11px;min-height:52px;padding:0 16px;border-radius:18px;font-size:min(1.0625rem,4.5vw);font-weight:700}
+.abajo--2>button:active{background:var(--fk-nom-linea)}
+.abajo--2>button::after{width:8px;height:8px;border:solid currentColor;border-width:2.3px 2.3px 0 0;border-radius:1px;rotate:45deg;opacity:.7;content:""}
+.pu-cuadro{position:relative}
+.puerta{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;box-sizing:border-box;padding:0 var(--lado) min(22px,2.4vh);border-radius:28px 28px 0 0;background:var(--fondo,var(--fk-nom-suelo));color:var(--fk-nom-letra);font-family:var(--fk-font-display);transition:translate .38s cubic-bezier(.2,.9,.3,1),visibility .38s}
+.puerta:not([data-abierta]){translate:0 102%;visibility:hidden}
+.pu--paisaje > .pu-cuadro{overflow:hidden}
+.puerta__volver{position:absolute;top:0;left:0;display:grid;place-items:center;width:62px;height:54px;border-radius:28px 0 34px!important;background:var(--fk-nom-esquina)!important;box-shadow:var(--fk-nom-esquina-honda)}
+.puerta__volver::before{width:11px;height:11px;margin-left:5px;border:solid currentColor;border-width:0 0 3.4px 3.4px;border-radius:1px;rotate:45deg;content:""}
+.puerta h3{display:grid;place-items:center;height:54px;margin:0 50px;font-size:min(1.25rem,5.3vw);font-weight:800;text-align:center}
+.puerta__dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;margin-top:min(10px,1.2vh)}
+.puerta__dos>button{--mide:min(68px,10vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 6px;background:var(--pieza);box-shadow:var(--pieza-luz);line-height:1.25}
+.puerta__dos>button:first-child{border-radius:28px 10px 10px 28px}.puerta__dos>button:last-child{border-radius:10px 28px 28px 10px}
+.puerta__dos>button:active{scale:.97}
+.puerta__dos b{font-size:min(1.125rem,4.8vw);font-weight:800}.puerta__dos span{font-size:min(.9375rem,3.9vw);font-weight:500}
+/* 3. Dos tarjetas que se asoman por debajo, como de un bolsillo. */
+.idea3 .abajo--3{display:flex;gap:10px;height:min(78px,10.6vh);padding:min(12px,1.4vh) var(--lado) 0;overflow:hidden}
+.abajo--3>button{--mide:min(34px,5vh);flex:1;display:flex;align-items:flex-start;justify-content:center;gap:8px;height:130px;padding:min(13px,1.5vh) 8px 0;border-radius:20px 20px 0 0;color:#fff;font-size:min(1rem,4.1vw);line-height:min(34px,5vh);font-weight:700;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.4),0 -2px 8px rgb(0 0 0/.28);transition:translate .25s cubic-bezier(.2,1.5,.4,1)}
+.abajo--3>button:is(:active,:hover){translate:0 -7px}
+.abajo--3>button:first-child{background:linear-gradient(135deg,#a33a6b,#74204a)}.abajo--3>button:last-child{background:linear-gradient(135deg,#28668f,#173f5f)}
+.abajo--3 .metal{fill:#fff;--canto:rgb(0 0 0/.35)}
+.nueva .abajo button:focus-visible,.puerta button:focus-visible{outline:3px solid var(--fk-nom-raya);outline-offset:-3px}
+@media (orientation:landscape) and (max-height:520px){.puerta{border-radius:28px 0 0 28px}.puerta h3{height:46px}.puerta__volver{height:46px}.nino.idea1 #form-onboarding .pu-casilla.pu-casilla{margin-top:27px}.nino.idea1 .pista{top:calc(100% + 1px)}}
 /* Solo de la muestra: qué pasaría en la app. */
 #dice{position:fixed;left:14px;right:14px;top:72px;z-index:9999;margin:0;padding:14px 18px;border-radius:20px;background:#fffaf0;color:#173c2d;box-shadow:0 8px 22px rgba(0,0,0,.35);font:600 16px/1.3 Onest,sans-serif;text-align:center}
 #dice[hidden]{display:none}
@@ -44,7 +101,7 @@
           <label for="onboarding-nombre">¿Cómo te llamas?</label>
           
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="60" placeholder="Tu nombre" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-required="true" ></textarea>
-          <span class="pu-nombre__ejemplo" aria-hidden="true">Tu nombre</span>
+          <span class="pu-nombre__ejemplo" aria-hidden="true">Tu nombre</span><span class="ocho" aria-hidden="true"></span><p class="pista">¿Tiene código? Escríbelo ahí mismo</p>
         </section>
         <section class="pu-casilla">
           <label class="pu-aceptar">
@@ -64,6 +121,12 @@
         <button type="button" class="pu-enlace pu-enlace--suave" data-action="onboarding-nino">Es para un niño</button>
         <button type="button" class="pu-enlace pu-enlace--suave" data-action="nube-codigo-nino">Tengo un código familiar</button>
       </div>
+      <div class="abajo abajo--1"><span id="frase">Este Finko es para</span><button type="button" id="para" aria-describedby="frase"><span>mí</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button></div>
+      <div class="abajo abajo--2"><button type="button" id="abre" aria-haspopup="true"><svg class="metal metal--familia" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruta-familia"></use></svg>Es para un niño</button></div>
+      <div class="abajo abajo--3"><button type="button" data-action="onboarding-nino"><svg class="metal metal--familia" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruta-familia"></use></svg>Un niño</button><button type="button" data-action="nube-codigo-nino"><svg class="metal metal--telefono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruta-telefono"></use></svg>Un código</button></div>
+      <section class="puerta" aria-labelledby="puerta-t"><button type="button" class="puerta__volver" aria-label="Volver"></button><h3 id="puerta-t">¿Ya tiene código?</h3>
+        <div class="puerta__dos"><button type="button" data-action="onboarding-nino"><svg class="metal metal--familia" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruta-familia"></use></svg><b>No, es nuevo</b><span>Crea su Finko aquí</span></button><button type="button" data-action="nube-codigo-nino"><svg class="metal metal--telefono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruta-telefono"></use></svg><b>Sí, lo tiene</b><span>Entra con su familia</span></button></div></section>
+      
       </div>
     </form>
     <div id="onboarding-hoja"></div></div>
@@ -73,8 +136,11 @@
 <script>{
 /*nombre-persona*/
 const $ = s => document.querySelector(s), form = $('#form-onboarding'), campo = $('#onboarding-nombre'), acepto = $('#onboarding-acepto');
-const nueva = location.hash === '#nueva', saludo = $('#onboarding-saludo'), titulo = $('#onboarding-titulo'), casilla = $('.pu-casilla');
+const idea = Number(location.hash.match(/idea(\d)/)?.[1] ?? 0), nueva = location.hash !== '#hoy', saludo = $('#onboarding-saludo'), titulo = $('#onboarding-titulo'), casilla = $('.pu-casilla');
 document.body.classList.toggle('nueva', nueva);
+if (idea) document.body.classList.add('idea', `idea${idea}`);
+let nino = false;
+const numeros = () => idea === 1 && /^[\d\s-]{2,}$/.test(campo.value) ? campo.value.replace(/\D/g, '').slice(0, 8) : '';
 const ICONO = '<svg class="icon" aria-hidden="true"><use href="#i-aviso-sombrero"></use></svg>';
 const NO_ES = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.', mensaje: 'Es un mensaje.' };
 const valido = () => campo.value.trim() && !noEsNombre(campo.value);
@@ -100,15 +166,24 @@ function acomodar() {
   if (!cabe()) { el.textContent = nueva ? '¡Mucho gusto!' : '¡Hola!'; el.style.fontSize = ''; }
 }
 function responder() {
-  const n = primero();
+  const n = primero() + (nino ? '|' : '') + (numeros() ? '#' : '');
   if (n === contesto) return;
   contesto = n;
-  titulo.textContent = n ? `¡Mucho gusto, ${n}!` : '¿Cómo te llamas?';
+  { const n = primero();   titulo.textContent = numeros() ? (nino ? 'Su código familiar' : 'Tu código familiar') : n ? (nino ? `¡Hola, ${n}!` : `¡Mucho gusto, ${n}!`) : nino ? '¿Cómo se llama?' : '¿Cómo te llamas?';
   form.removeAttribute('data-contesta');
   if (n) { void form.offsetWidth; form.setAttribute('data-contesta', ''); }
+  }
   acomodar();
 }
 function revisar() {
+  const cod = numeros(), hay = !!cod;
+  if (hay !== document.body.classList.contains('encodigo')) {
+    document.body.classList.toggle('encodigo', hay); $('.pu-boton').textContent = hay ? 'Entrar' : 'Continuar'; responder();
+  }
+  if (hay) {
+    $('.ocho').innerHTML = Array.from({ length: 8 }, (_, i) => `${i === 4 ? '<b></b>' : ''}<i${i === cod.length ? ' data-sigue' : ''}>${cod[i] ?? ''}</i>`).join('');
+    form.toggleAttribute('data-listo', cod.length === 8); quitarNombre(); quitarCasilla(); return;
+  }
   form.toggleAttribute('data-listo', !!valido() && acepto.checked);
   if (valido()) quitarNombre();
   if (acepto.checked) quitarCasilla();
@@ -127,10 +202,12 @@ campo.addEventListener('input', () => {
   acomodar(); revisar();
 });
 campo.addEventListener('blur', () => { if (nueva) { clearTimeout(reloj); responder(); } });
+if (idea === 1) campo.addEventListener('focus', () => campo.setSelectionRange(campo.value.length, campo.value.length));
 campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); campo.blur(); } });
 acepto.addEventListener('change', revisar);
 form.addEventListener('submit', e => {
   e.preventDefault();
+  if (numeros()) { const c = numeros().length; decir(c === 8 ? 'Aquí entra con su familia' : `Son 8 números, y escribiste ${c}`); return; }
   const otro = noEsNombre(campo.value), malo = !valido(), sin = !acepto.checked;
   campo.value = conMayuscula(campo.value.replace(/\s+/g, ' ').trim());
   if (nueva) responder();
@@ -146,6 +223,24 @@ form.addEventListener('submit', e => {
     $('.pu-aceptar').insertAdjacentHTML('beforeend', '<span class="pu-aceptar__texto" id="onboarding-falta-casilla" role="alert">Toca aquí para aceptar los términos</span>');
   }
 });
+/* 1: la frase cambia a toda la ventana. Quien acepta cambia, así que la casilla se marca de nuevo (como en la app). */
+function para(n) {
+  nino = n; document.body.classList.toggle('nino', n); acepto.checked = false; quitarNombre(); quitarCasilla();
+  const b = $('#para'); b.firstElementChild.textContent = n ? 'un niño' : 'mí'; b.classList.remove('cambia'); void b.offsetWidth; b.classList.add('cambia');
+  $('.pu-aceptar__texto').textContent = n ? 'Soy quien lo cuida y acepto los términos y el tratamiento de sus datos' : 'Acepto los términos y el tratamiento de mis datos';
+  $('.pu-nombre__ejemplo').textContent = n ? 'Su nombre' : 'Tu nombre'; $('.pu-nombre label').textContent = n ? '¿Cómo se llama?' : '¿Cómo te llamas?';
+  responder(); revisar();
+}
+$('#para').addEventListener('click', () => para(!nino));
+/* 2: la puerta se abre en el mismo cuadro. */
+function puerta(si) {
+  $('.puerta').toggleAttribute('data-abierta', si);
+  for (const e of $('.pu-cuadro').children) if (!e.matches('.puerta')) e.inert = si;
+  (si ? $('.puerta__volver') : $('#abre')).focus({ preventScroll: true });
+}
+$('#abre').addEventListener('click', () => puerta(true));
+$('.puerta__volver').addEventListener('click', () => puerta(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('.puerta').hasAttribute('data-abierta')) puerta(false); });
 const OTROS = { 'onboarding-leer': 'Aquí se abren los términos', 'onboarding-nino': 'Aquí se pregunta el nombre del niño', 'nube-codigo-nino': 'Aquí se escribe el código familiar', 'abrir-legal': 'Aquí se abre ese documento' };
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-action]')?.dataset.action;
@@ -160,11 +255,10 @@ addEventListener('message', ({ data: d }) => {
     acomodar();
   }
   if (d.momento) {
-    campo.blur(); clearTimeout(reloj); quitarNombre(); quitarCasilla(); $('#dice').hidden = true;
-    campo.value = d.momento === 'vacia' ? '' : 'Laura'; acepto.checked = d.momento === 'lista';
-    if (nueva) { contesto = d.momento === 'vacia' ? 'x' : ''; responder(); } else saludo.textContent = primero() ? `¡Hola, ${primero()}!` : '¡Hola! Soy Tino';
-    acomodar(); revisar();
-    if (d.momento === 'falta') form.requestSubmit();
+    clearTimeout(reloj); quitarNombre(); quitarCasilla(); $('#dice').hidden = true;
+    if (idea === 2) puerta(d.momento !== 'vacia');
+    if (idea === 1) para(d.momento !== 'vacia');
+    campo.value = idea === 1 && d.momento === 'codigo' ? '48271' : ''; contesto = 'x'; revisar(); responder(); document.activeElement?.blur();
   }
 });
 addEventListener('resize', acomodar);

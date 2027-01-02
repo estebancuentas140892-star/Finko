@@ -37,7 +37,8 @@ with open(f'{SALE}/app.css', 'w', encoding='utf-8') as f:
     f.write(css)
 
 indice = lee('index.html')
-simbolos = ''.join(re.search(rf'<symbol id="{i}".*?</symbol>', indice, re.S)[0] for i in ('i-check', 'i-aviso-sombrero', 'id-isotipo-metal'))
+simbolos = ''.join(re.search(rf'<symbol id="{i}".*?</symbol>', indice, re.S)[0] for i in ('i-check', 'i-aviso-sombrero', 'id-isotipo-metal', 'i-ruta-familia', 'i-ruta-telefono'))
+simbolos += ''.join(re.search(rf'<linearGradient id="ruta-{i}-metal".*?</linearGradient>', indice, re.S)[0] for i in ('familia', 'telefono'))
 logica = re.sub(r'/\*\*.*?\*/', '', lee('modules/infra/nombre-persona.js'), flags=re.S).replace('export ', '')
 marco = lee(f'{AQUI}/marco.html').replace('<!--simbolos-->', simbolos).replace('/*nombre-persona*/', logica)
 with open(f'{SALE}/marco.html', 'w', encoding='utf-8') as f:
