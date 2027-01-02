@@ -10,3 +10,11 @@
 - **Le gusta "El viaje"** (2027-01-02) y pidió mejorar su diseño: [tres formas](viaje.jpg) (1 el camino, recomendada; 2 por dentro; 3 tiquetes), con `node viaje.mjs <salida>`.
 - Prefirió **el primer "El viaje"** (la A de las ideas distintas) y pidió cambiar su diseño: [tres aspectos](aspecto.jpg) (A color, recomendada; B cielo; C una sola pieza), con `node viaje-aspecto.mjs <salida>`.
 - **Falta:** que escoja. Después, "No hay internet" con la misma forma.
+
+## Muestra para tocar (2027-01-02)
+
+A Astrid le gusta el sistema de El viaje, pero no veía que se pareciera a Finko ni que fuera novedoso.
+
+- `muestra.mjs` arma una página que se toca, con piezas aprobadas. Imagen: `muestra.jpg`.
+- Formas: **1. Anota** (recomendada: la de "Anota dónde está tu dinero"), **2. Tarjetas** (como "Otro lugar") y **3. Charla** (como Gasté).
+- Falta: que escoja. Después, "No hay internet" con la misma forma.
