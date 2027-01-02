@@ -14,7 +14,12 @@
 - **Una sola pantalla:** "me gustó mucho". Se lee como que reemplaza la de los seis lugares.
 - **Los colores aprobados en Mis cuentas** ([tarjeta mate](https://github.com/estebancuentas140892-star/finko/blob/main/docs/relevo/tarjetas-ideas/README.md)), sin el brillo que se movía: molestaba a la vista.
 - **Efectivo** es la billetera de Mis cuentas, de cuero y con su surco hundido, sin puntadas amarillas. Adentro van nuestros billetes acostados, el verde adelante: así se entiende que es dinero. Al anotar, suben. Un billete parado no se reconoce. Dibujo: [`tarjetas-y-billete.mjs`](billete/tarjetas-y-billete.mjs).
-- **Sin "Cambiar de lugar":** no le convence. Mientras se escribe, los vecinos se asoman a los lados; tocarlos o deslizar lleva a ese lugar, listo para escribir, y lo escrito queda guardado. La flecha de arriba o tocar la tarjeta vuelve a las demás. Falta su visto.
+- **Sin "Cambiar de lugar":** no le convence. Mientras se escribe, los vecinos se asoman a los lados; tocarlos o deslizar lleva a ese lugar, listo para escribir, y lo escrito queda guardado. Falta su visto.
+
+- **La pregunta va arriba,** sobre el paisaje: "¿Cuánto tienes en" y el nombre en grande, hasta en dos renglones. En la tarjeta, el logo y el valor. Astrid lo pidió porque un nombre largo se montaba sobre la cifra.
+- **Volver a las tarjetas:** solo tocando la tarjeta no se adivina. La tecla grande siempre saca de ahí: "Volver" sin valor, "Listo" con valor. También sirven la flecha, tocar el paisaje y tocar la tarjeta; lo escrito queda guardado. Falta su visto.
+
+![La pregunta arriba, el logo en la tarjeta y la tecla que cambia](pregunta-arriba.jpg)
 
 - **Sin Tino, propuesto:** Astrid dijo que acá ya no cumple ninguna función y preguntó si se adapta o se quita. Claude recomienda quitarlo: las tarjetas crecen 20 % y las teclas también. Falta que escoja. Con el que ya existe, apoyado en la tarjeta, quita ese espacio y tapa el paisaje.
 
@@ -36,7 +41,7 @@
 
 ![Nombre, quitar, letra grande y acostado](los-demas-casos.jpg)
 
-- **Otro lugar:** se voltea y pregunta "¿Cómo se llama?"; después, cuánto hay. Queda con su inicial y un color propio, y nace otra tarjeta vacía de "Otro lugar". Tocar el nombre, con su lápiz, lo corrige.
+- **Otro lugar:** se voltea y pregunta "¿Cómo se llama?"; después, cuánto hay. Queda con su inicial y un color propio, y nace otra tarjeta vacía de "Otro lugar". "Cambiar el nombre", con su lápiz, lo corrige.
 - **Si escribe un banco que ya tiene tarjeta,** se abre esa: no quedan dos iguales.
 - **Quitar:** al borrar todo el valor de un lugar anotado, "Listo" pasa a "Quitar", en rojo. Sale "Quitaste Nequi" con "Deshacer".
 - **Letra al 130 %, celular de 360 x 640 y acostado:** dibujados y probados, de día y de noche.
