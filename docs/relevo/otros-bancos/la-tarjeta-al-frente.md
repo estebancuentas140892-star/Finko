@@ -100,3 +100,4 @@
 - Sobre la ventana con montañas, el paisaje del aviso se pierde. Recomendado: el aviso sin paisaje (aviso-sobre-ventana.jpg, opción 2). Falta que escoja.
 - Escogió el aviso CON paisaje. Se quitó el brillo blanco de los bordes (nada de líneas).
 - 2027-01-02: Astrid lo aprobó en el chat y pidió el lienzo. Ya está en "Toda la app · Los avisos". Los otros cuatro avisos siguen con la forma anterior.
+- 2027-01-02: la muestra usa los billetes de Mis cuentas (billetes.mjs, uno según el valor). Reemplaza el "sin margen ni hilo" de antes. Lo pidió Astrid.
