@@ -110,14 +110,9 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 ## 7. El lienzo, y pedirle algo a Claude Design
 
-Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, si él lo quiere, en [`relevo/`](relevo/), con:
+**Toda idea, moderna y viva** (Astrid, 2027-01-02): nunca una página estática. Cada cosa con su propósito y su función, acorde con Finko y que no se vea como las demás apps ([cómo](relevo/ideas-que-destacan.md), [ejemplo](aprobado/otros-bancos.jpg)).
 
-1. El enlace y "Lee completa la página Contexto".
-2. Qué quiere y para qué.
-3. Reglas nuevas, para "Contexto".
-4. Casos extremos, error, vencido y deshacer.
-5. Cómo revisar.
-6. "Borra lo que reemplaces. Actualiza Contexto. Dime qué cambia en las demás ventanas y qué se repite. Detente ahí."
+Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido a Claude Design, solo si él lo quiere: [qué lleva](relevo/pedir-a-claude-design.md).
 
 **El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana", **una sola página**:
 
