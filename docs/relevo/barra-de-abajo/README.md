@@ -17,14 +17,14 @@
 
 ## Más formas, para comparar (2027-01-02)
 
-Esteban descartó cinco: flotante, + en su nido, tecla en relieve, cuero con costura y lomas. **Falta que escoja** entre estas. Las dibuja [`mas-formas.mjs`](mas-formas.mjs):
+A Esteban no lo convencieron las 2 a 12. Estas salen de pantallas que ya aprobó. **Falta que escoja.** Las dibuja [`mas-formas.mjs`](mas-formas.mjs):
 
-- **7. Dos piezas:** dos a cada lado y el + encajado en el centro.
-- **8. Cinco teclas:** cada lugar en su tecla; la abierta, verde llena. La recomendada.
-- **9. Un color por lugar:** barra de marfil y cada dibujo con su color.
-- **10. Botón que se abre:** el lugar abierto crece con su nombre. Corre un poco los demás.
-- **11. Verde claro, burbuja:** el dibujo abierto sube en un círculo.
-- **12. El + aparte:** los cuatro lugares juntos y el + a la derecha. Le cambia el sitio.
+- **13. Franja recta:** la misma de "Lo hago después". La recomendada.
+- **14. Como el teclado:** teclas en relieve, y la abierta en el verde de "Listo".
+- **15. Dibujos grandes:** en metal de color, como los logos de los bancos.
+- **16. Dos esquinas:** como la esquina de Volver, con el + en el centro.
+- **17. Sin barra:** los dibujos sobre el fondo.
+- **18. Pestaña:** el lugar abierto queda unido a la pantalla.
 
 ## Qué se descartó
 
@@ -33,6 +33,7 @@ Esteban descartó cinco: flotante, + en su nido, tecla en relieve, cuero con cos
 | La verde con luz dorada, la de hoy (ADR 330 y 352) | No combina con las ventanas nuevas |
 | Arena con lo abierto hundido y el + verde | Lo hundido es solo para escribir, y el dorado es del + |
 | Flotante, + en su nido, tecla en relieve, cuero con costura y lomas (2027-01-02) | No le gustaron |
+| Dos piezas, cinco teclas blancas, un color por lugar, botón que se abre, verde claro con burbuja y el + a la derecha (2027-01-02) | No lo convencieron |
 | Un verde más claro | Sigue siendo un bloque de color aparte |
 
 ## Para programarla, con su "aprobado"
