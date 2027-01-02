@@ -20,12 +20,12 @@ const nada = async () => {};
 const FILAS = [
   ['Abre Finko y escribe su nombre', [
     ['abre', 'Así abre', '“Continuar” está apagado: todavía falta el nombre.', nada],
-    ['laura', 'Escribe su nombre', 'Tino le responde, en el lugar de la pregunta.', pone('Laura')],
+    ['laura', 'Escribe su nombre', 'Tino le responde y “Continuar” se llena a la mitad.', pone('Laura')],
     ['dos', 'Pone nombres y apellidos', 'Se leen completos. Tino responde con el primero.', pone('María del Pilar Rodríguez Santamaría')],
     ['largo', 'Un nombre larguísimo', 'La letra baja de tamaño y se ve todo.', pone('Maximiliano Bartolomé Hernández de la Santísima Trinidad')],
   ]],
   ['Acepta y toca “Continuar”', [
-    ['listo', 'Con nombre y aceptado', '“Continuar” se llena de verde.', haz(pone('Laura'), acepta)],
+    ['listo', 'Con nombre y aceptado', '“Continuar” se llena del todo.', haz(pone('Laura'), acepta)],
     ['faltan', 'Lo toca sin llenar nada', 'Le dice qué falta. No marca nada por la persona.', sigue],
     ['faltanombre', 'Aceptó, pero sin nombre', 'Pide solo el nombre.', haz(acepta, sigue)],
     ['faltaacepta', 'Puso el nombre, pero no aceptó', 'Pide solo eso. El nombre no se borra.', haz(pone('Laura'), sigue)],
