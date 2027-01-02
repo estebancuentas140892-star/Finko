@@ -74,3 +74,7 @@
 ![Lo anotado](lo-anotado.jpg)
 
 ![Ver todos](ver-todos.jpg)
+
+- Acostado, al escribir: el monto arriba, los números debajo y, a la derecha, los signos, Borrar y Listo. Lo pidió Astrid. No se ven las tarjetas vecinas: se vuelve para escoger otra. El teclado es el mismo de toda la app (ADR 387): al programarlo se decide si acostado cambia en todas partes.
+
+![Acostado: antes y propuesta](acostado.jpg)
