@@ -4,7 +4,7 @@
 > Muestra para tocar: [`la-tarjeta-al-frente.html`](la-tarjeta-al-frente.html). No está en la app ni en el lienzo.
 > Revisado: 2027-01-02.
 
-![Una sola pantalla: de día y de noche, con los colores aprobados y Efectivo en verde](una-sola-pantalla.jpg)
+![Una sola pantalla: de día y de noche, con los colores aprobados y la billetera](una-sola-pantalla.jpg)
 
 ## Lo que decidió Astrid, 2027-01-02
 
@@ -13,10 +13,14 @@
 - **Descartado:** la billetera (parece de computador), el abanico, el mazo, el carrete, la ronda, el logo solo, el fondo del color del banco y sin caja.
 - **Una sola pantalla:** "me gustó mucho". Se lee como que reemplaza la de los seis lugares.
 - **Los colores aprobados en Mis cuentas** ([tarjeta mate](https://github.com/estebancuentas140892-star/finko/blob/main/docs/relevo/tarjetas-ideas/README.md)), sin el brillo que se movía: molestaba a la vista.
-- **Efectivo, del mismo material que las tarjetas.** La billetera de cuero con los billetes dibujados "parece una caricatura en medio de algo real": tenía textura, filo oscuro y muchos dibujos, y las tarjetas son lisas. Tres formas, falta que escoja: tarjeta verde con billetes de metal (recomendada, ya en la muestra), billetera lisa o fajo con su banda. Al escribir, un billete verde liso. Dibujo: [`efectivo-mismo-material.mjs`](billete/efectivo-mismo-material.mjs). Un billete parado no se reconoce. En Mis cuentas habría que hacerlo igual, en su turno.
+- **Efectivo es nuestra billetera, con nuestros billetes,** pero más real: parecía "una caricatura en medio de algo real". Una tarjeta verde, una billetera lisa y un fajo no le gustaron. Ahora el cuero tiene grano y luz, el surco es fino, los billetes van sin margen blanco, doblez ni hilo, y la silueta es la de una tarjeta. Tres formas, falta que escoja: sin respaldo, cuero café con respaldo (recomendada, ya en la muestra) o cuero verde. Al anotar, los billetes suben. Dibujo: [`efectivo-cuero.mjs`](billete/efectivo-cuero.mjs). En Mis cuentas habría que llevarla igual, en su turno.
 - **Los logos de los lados respiran:** la tarjeta del frente es un poco más angosta y cada vecino muestra su logo completo, con espacio a ambos lados, como en el celular pequeño.
 
-![Efectivo: la de antes y tres formas del mismo material](efectivo-mismo-material.jpg)
+- **Un nombre largo va en dos renglones,** centrado, y el logo sube y se achica un poco para darle lugar. Solo si aun así no cabe, baja de tamaño la letra. Nunca se corta: probado hasta 30 letras, también sin espacios.
+
+![Efectivo: la de antes y tres formas](efectivo-cuero.jpg)
+
+![Nombres largos](nombres-largos.jpg)
 
 - **Sin "Cambiar de lugar":** no le convence. Mientras se escribe, los vecinos se asoman a los lados; tocarlos o deslizar lleva a ese lugar, listo para escribir, y lo escrito queda guardado. Falta su visto.
 
