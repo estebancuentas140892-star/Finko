@@ -4,7 +4,7 @@
 > Se trabaja desde cuatro cuentas de Claude: Esteban, Astrid, Carlos Mario y Linay. **Lo que no queda acá, las demás no lo saben.**
 > Qué se busca está en [OBJETIVO](OBJETIVO.md); cómo trabajamos, en [METODO](METODO.md); cómo se diseña, en [DISENO](DISENO.md).
 > NO contiene: tareas sin empezar ([BOARD](BOARD.md)), tareas cerradas ([CHANGELOG](CHANGELOG.md)) ni el porqué de una decisión ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2027-01-01.
+> Revisado: 2027-01-02.
 
 ---
 
@@ -86,7 +86,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Adjuntar la foto o el documento** (PR 122, ADR 296, [pedido](relevo/adjuntos.md)): solo está el aviso. **Siguiente paso:** dibujarla, después de Mis cuentas.
 
 ### Poner al día lo viejo (cuenta de Astrid)
-- Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. Seis hojas ya salieron. **Se espera:** su visto a privacidad y términos.
+- Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. Lo de `domain.css` (PR 294) ya va en el PR 303: no repetirlo. Seis hojas ya salieron. **Se espera:** su visto a privacidad y términos.
 
 ### Cómo se distribuye el texto (Astrid)
 - [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.

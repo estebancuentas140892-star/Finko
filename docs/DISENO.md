@@ -2,20 +2,18 @@
 
 > Rige el teléfono; el computador, [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 > NO contiene: qué se busca y qué se descartó ([OBJETIVO](OBJETIVO.md)), los valores exactos y las piezas (DESIGN_SYSTEM), dónde está cada pantalla ([MAPA](MAPA.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 10 KB.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-02.
 
 ---
 
 ## 1. Quién manda si algo no coincide
 
-| Sobre... | Manda | Por qué |
-|---|---|---|
-| las reglas de diseño | **este archivo** | "Contexto", en el lienzo, es su copia |
-| una pantalla en la app | **la app y su ADR** | es lo que se usa |
-| una aprobada sin programar | **el lienzo** | es lo último aprobado |
-| un color, tamaño o espacio | **`tokens.css` y `themes.css`** | con pruebas |
-
-**Para que sigan iguales:**
+| Sobre... | Manda |
+|---|---|
+| las reglas de diseño | **este archivo** |
+| una pantalla en la app | **la app y su ADR** |
+| una aprobada sin programar | **el lienzo** |
+| un color, tamaño o espacio | **`tokens.css` y `themes.css`** |
 
 1. **Lo acordado se aplica en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
 2. Regla nueva: acá y en "Contexto", el mismo día. Si chocan, él decide.
@@ -73,17 +71,18 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 - **Un color por parte** ([272](DECISIONS/272-un-color-para-cada-parte.md)), con su nombre.
 - **Íconos:** [una sola familia](DECISIONS/396-una-sola-familia-de-iconos.md), **siempre sueltos, nunca en un cuadro,** sin líneas negras, en el color que se lea sobre su fondo. Claro en pequeño, de Colombia y distinto. Uno nuevo, [entre varios](relevo/iconos-una-familia/README.md).
 - **[Un color, una idea](DECISIONS/365-un-color-una-sola-idea.md).** El dorado nunca avisa. **Rojo,** vencido (o un logo); **naranja o ámbar,** cuidado; **verde,** entra o va bien, no lo que falta pagar. **Cada apartado, lo suyo:** nada se lleva a otro si ahí significa otra cosa.
-- **Las puntas se acomodan al lugar:** juntas, redondas afuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia.** Sola, redonda; con opciones, punta abajo. [En cuadrícula](DECISIONS/397-las-puntas-en-cuadricula.md): esquina, curva afuera y en la contraria; lados, dos puntas afuera; el medio, curva. En una lista, el primer ícono, como el logo; el último, espejo.
+- **Las puntas se acomodan al lugar:** juntas, redondas afuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia, distintas del fondo y sin tocar los lados.** Sola, redonda; con opciones, punta abajo. [En cuadrícula](DECISIONS/397-las-puntas-en-cuadricula.md): esquina, curva afuera y en la contraria; lados, dos puntas afuera; el medio, curva. En una lista, el primer ícono, como el logo; el último, espejo.
 - **Avisos:** sello solo en el grande. **Lo hundido es solo para escribir** (Esteban, 2026-12-31). En ámbar al corregir.
 - **Detalle,** por celular ([313](DECISIONS/313-completo-y-sencillo.md)).
 - **Botones:** solo, redondo; dos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; el de "¿Cómo te llamas?", deshacer; oro, el +; luz dorada, dónde estás; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** de su banco.
 - **Pocas cajas,** por color. La cifra manda.
+- **Todo, en claro y oscuro** (Astrid, 2026-12-30): **tema claro, cosas claras; oscuro, oscuras.** El color distingue, no rellena.
 - **Claro:** [crema con durazno, y tarjetas de marfil](DECISIONS/406-el-fondo-de-dia.md), sin gris ni negro. El papel, solo la factura.
 - **Oscuro:** [fondo azul, tarjetas piedra](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
 - **Teclas** en relieve; llenas, aceptar y borrar (408)
 - **Lo de abajo, sin línea** (405 D3): parado, curvo sobre el paisaje, sombra suave; acostado, 9 px.
-- **Todo flota:** relieve, brillo, sombra; contorno, solo foco.
+- **Todo flota:** relieve, brillo, sombra; contorno, solo foco. Ninguna línea notoria.
 - **Logos** en metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
 - **Tino:** al final. Siempre con carriel, visible si cabe, sin forzar; lápiz en la oreja, si no lo usa. Uno por pantalla, [detrás del cuadro](DECISIONS/328-tino-detras-del-cuadro.md), o a ras. La información manda. Lo mejorado, en todos. [Lo dibuja el usuario](relevo/dibujos-de-tino.md).
 - **No va:** vidrio borroso, brillos (salvo barra, íconos y luz), videos, animación sin fin, rachas, puntos ni lecciones.
@@ -122,7 +121,7 @@ Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, si él lo quiere, en [`r
 
 **El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana", **una sola página**:
 
-- **El orden:** el de [APROBADO](APROBADO.md), de la 1 a la 18. "Contexto", al final.
+- **El orden:** el de [APROBADO](APROBADO.md). "Contexto", al final.
 - **Adentro:** el **recorrido** en la app de hoy, cada función con su paso a paso y todos sus casos, en claro y oscuro; al final, **"Qué encontré"**. [Una sola ventana](relevo/lienzo-al-dia.md).
 
 ---
@@ -131,4 +130,4 @@ Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido, si él lo quiere, en [`r
 
 1. Compararlo, en todos sus casos, con la app y este archivo. Decir qué choca.
 2. Usar lo que hay; lo nuevo, a [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
-3. Escribir el ADR: qué se apartó del lienzo y por qué. Desde ahí manda.
+3. Escribir el ADR: qué se apartó del lienzo y por qué.
