@@ -80,7 +80,7 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 - **Todo, en claro y oscuro** (Astrid, 2026-12-30): **tema claro, cosas claras; oscuro, oscuras.** El color distingue, no rellena.
 - **Claro:** [crema con durazno, y tarjetas de marfil](DECISIONS/406-el-fondo-de-dia.md), sin gris ni negro. El papel, solo la factura.
 - **Oscuro:** [fondo azul, tarjetas piedra](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md).
-- **Teclas** en relieve; llenas, aceptar y borrar (408)
+- **Teclas** en relieve; llena, solo aceptar (408 D11)
 - **Lo de abajo, sin línea** (405 D3): parado, curvo sobre el paisaje, sombra suave; acostado, 9 px.
 - **Todo flota:** relieve, brillo, sombra; contorno, solo foco. Ninguna línea notoria.
 - **Logos** en metal ([281](DECISIONS/281-el-logo-de-la-empresa.md)); en claro, con borde y sombra de su propio color ([349](DECISIONS/349-el-aviso-de-un-pago-y-los-logos-en-claro.md)). O iniciales.
