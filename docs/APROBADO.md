@@ -56,7 +56,7 @@
 - **Aprobado:**
   - 2026-12-28. "En total tienes", primer renglón ([imagen](aprobado/primera-impresion-total.jpg), [383](DECISIONS/383-el-total-es-el-primer-renglon.md)).
   - 2026-12-29. [Segunda ronda](DECISIONS/385-la-primera-vez-para-todos.md), en la app. Casillas sin línea dorada: se hunden, y en ámbar al corregir ([imagen](aprobado/primera-impresion-casillas.jpg)). Sello ámbar, solo en el aviso grande ([imagen](aprobado/primera-impresion-avisos.jpg)).
-  - 2026-12-30. [Privacidad](aprobado/privacidad-por-preguntas.jpg) ([sin publicar](relevo/privacidad-y-terminos.md), [identidad](relevo/identidad-terminos/README.md): le gusta "El viaje").
+  - 2026-12-30. [Privacidad](aprobado/privacidad-por-preguntas.jpg) ([sin publicar](relevo/privacidad-y-terminos.md); [identidad](relevo/identidad-terminos/README.md), "El viaje").
   - Volver es la punta. [El sol o la luna](aprobado/sol-y-luna.jpg), solo en el nombre, en la app.
   - Tino ([imagen](aprobado/primera-impresion-tino.jpg)) y [en pequeños](aprobado/primera-impresion-tino-pequenos.jpg) (386).
   - 2026-12-31. "Decir tu nombre" ([imagen](aprobado/primera-impresion-franjas.jpg)), en la app ([407](DECISIONS/407-decir-tu-nombre-en-la-app.md)). 2027-01-02: [cambia](relevo/como-te-llamas/README.md) ([imagen](aprobado/como-te-llamas.jpg)). Falta su visto.
@@ -77,7 +77,7 @@
 - **Aprobado, falta en la app** ([imagen](aprobado/inicio-dos-casos.jpg)). Programados en `feda4f04`; sus reglas: `git show feda4f04:docs/DECISIONS/377-los-tres-casos-de-inicio.md`, D2 y D3.
   - "¿Todavía tienes eso?", desde el quinto día sin anotar: "Sí, sigue igual" o "No, cambió". Las dos se deshacen.
   - "Estás al día" y "¿Gastaste algo hoy?", para quien no tiene fijos ni deudas.
-- **Sigue:** cuando Primera impresión quede `lista`, traerlos y probar la ventana completa.
+- **Sigue:** con Primera impresión `lista`, traerlos y probar la ventana.
 
 ## 3. Registrar (el +)
 
@@ -92,7 +92,7 @@
   - 2026-12-29. Volver y cerrar, como la caneca de Nequi, hundidos y sin línea dorada en la barra ([imagen](aprobado/registrar-volver.jpg), [cómo](relevo/factura-al-final/barra-sin-linea.md)).
   - La parte verde también termina curva a los lados; sin línea dorada desde el 2026-12-31 (405).
 - **Descartado:** casillas arriba para ir escogiendo, tres tonos de azul, el dibujo en una moneda blanca, llenar sobre el papel, qué y cómo en la misma pantalla, casillas blancas, de color vivo o suave, que el micrófono se encienda solo (381 D12), y volver o cerrar abajo.
-- **Sigue:** tras Primera impresión, programar esa conversación; después, los otros cuatro. Cada Tino, primero al lienzo. Lo que falta en el + (PR 243, ADR 376), después.
+- **Sigue:** tras Primera impresión, programar esa conversación; después, los otros cuatro. Cada Tino, al lienzo. Lo que falta en el + (PR 243, ADR 376), después.
 
 ## 4. Gastos: Día a día
 
