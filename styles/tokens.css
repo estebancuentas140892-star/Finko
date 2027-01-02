@@ -561,9 +561,11 @@
   --fk-val-tecla-honda: inset 3px 3px 6px rgba(0, 4, 14, 0.7), inset -2px -2px 5px rgba(122, 160, 210, 0.28);
   --fk-val-signo: #8fdcb6;
   --fk-val-toque: rgba(0, 4, 12, 0.34);
-  --fk-val-borrar: linear-gradient(135deg, #4b74a3, #345680);
-  --fk-val-borrar-letra: #ffffff;
   --fk-val-apagado: #9fb1c4;
+  /* Las tarjetas de los lugares (ADR 411). */
+  --fk-tar-quitar: linear-gradient(100deg, #b3261e, #c8392f);
+  --fk-tar-caja: rgba(150, 184, 226, 0.14);
+  --fk-tar-caja-sombra: inset 0 1px 0 rgba(165, 198, 228, 0.22), 0 4px 9px -3px rgba(0, 4, 12, 0.6);
   /* El cielo que se ve mientras Finko abre por primera vez (ADR 392 D15). */
   --fk-llegada-dia: linear-gradient(180deg, #d8ecf3, #eff5ee 45%, #cce7d9);
   --fk-llegada-noche: linear-gradient(180deg, #152436, #233447 45%, #142f21);

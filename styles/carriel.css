@@ -2,11 +2,23 @@
    FINKO - INICIO SIN CUENTAS: "¿DÓNDE TIENES TU DINERO?" (ADR 410)
    Sale tras "Lo hago después", en el teléfono. Arriba, el paisaje con el saludo, la
    pregunta y Tino, que sacude el carriel vacío; abajo, los seis lugares, solo con su
-   logo (.pu-sitios, en anota.css). La letra va en px y vw: no crece, como allá.
+   logo (.pu-sitios, al principio). La letra va en px y vw: no crece, como allá.
    ============================================================ */
 
 #hero-lugares { --tino-cuerpo: url("../assets/tino/tino-donde-noche.webp"); --tino-mano: url("../assets/tino/tino-donde-f-noche.webp"); }
 .light-theme #hero-lugares { --tino-cuerpo: url("../assets/tino/tino-donde-dia.webp"); --tino-mano: url("../assets/tino/tino-donde-f-dia.webp"); }
+
+/* ── LOS LUGARES ──────────────────────────────────────────────────
+   Sin casilla. Lo que se toca es todo el espacio de cada uno. */
+.pu-sitios { --logo: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pu-sitio { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 8px 0; border: 0; border-radius: 20px; background: none; color: inherit; font: var(--fk-font-semibold) 1rem/1.25 var(--fk-font-display); cursor: pointer; }
+.pu-sitio > .logo-suelto { width: var(--logo); height: var(--logo); }
+/* El de Daviplata trae más aire adentro. */
+.pu-sitio[data-lugar="daviplata"] > .logo-suelto { scale: 1.1; }
+.pu .pu-sitio:active { box-shadow: var(--fk-nom-apretada); }
+.pu-sitio:active > * { translate: 0 1.5px; }
+
+@media (min-width: 1024px) { .pu-sitio:is(:hover, :focus-visible) { background: var(--fk-val-toque); } }
 
 @media (max-width: 1023px) {
   /* La franja de la hora, del color del cielo: acá y en la primera vez (ADR 342). */

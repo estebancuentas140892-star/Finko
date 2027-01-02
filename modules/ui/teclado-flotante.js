@@ -92,8 +92,8 @@ function _bandejaDe(campo) {
     // Con una cuenta que no da, "Listo" no la borra: arriba dice por qué.
     if (e.target.closest('[data-kp-listo]')) {
       if (bandeja.querySelector('.kp--mal')) return;
-      // Cuánto hay en una cuenta: sin nada, son $0 (ADR 408 D3).
-      if ('conCero' in campo.dataset && !campo.value) { campo.value = '0'; campo.dispatchEvent(new Event('input', { bubbles: true })); }
+      // Donde la tecla también vuelve o quita, decide la pantalla (ADR 411).
+      if ('alListo' in campo.dataset) { campo.dispatchEvent(new Event('teclado:listo', { bubbles: true })); return; }
       cerrarTecladoFlotante({ soltar: true });
     }
     // Eligió el teclado del teléfono: la bandeja se va y el campo lo abre.
@@ -105,6 +105,19 @@ function _bandejaDe(campo) {
   const nueva = { bandeja, cerrarCuenta: teclado.cerrar };
   _bandejas.set(campo, nueva);
   return nueva;
+}
+
+/**
+ * Cambia lo que dice la tecla grande de un campo: lo que dice es lo que hace
+ * (ADR 411). El campo lleva `data-al-listo` y oye `teclado:listo`.
+ * @param {HTMLInputElement} campo
+ * @param {{ texto: string, tono: string, icono: string }} tecla
+ */
+export function rotularListo(campo, { texto, tono, icono }) {
+  const boton = _bandejas.get(campo)?.bandeja.querySelector('[data-kp-listo]');
+  if (!boton || (boton.dataset.tono === tono && boton.textContent === texto)) return;
+  boton.dataset.tono = tono;
+  boton.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-${icono}"/></svg>${texto}`;
 }
 
 /**

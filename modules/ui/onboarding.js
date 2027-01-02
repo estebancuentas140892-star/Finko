@@ -7,8 +7,8 @@
  *    niño" pregunta por el niño, y quien lo cuida acepta por él; sigue en
  *    onboarding-nino.js. "Tengo un código de mi familia" abre la hoja de
  *    config/nube.js (NUBE.3).
- * 2. "¿Dónde tienes tu dinero?" (ui/lugares.js), que se puede dejar para
- *    después.
+ * 2. "Anota dónde está tu dinero" (ui/lugares.js y ui/tarjetas-lugares.js),
+ *    que se puede dejar para después.
  *
  * Contrato:
  * - Aceptar en la primera pantalla es lo que guarda el perfil y
@@ -35,12 +35,13 @@ import { toggleTheme } from './shell.js';
 import { mostrarToast } from './toast.js';
 import { vigilarHoja } from './hojas.js';
 import { DIGITOS_MAX } from './calculadora.js';
-import { cerrarTecladoFlotante } from './teclado-flotante.js';
+import { cerrarTecladoFlotante, rotularListo } from './teclado-flotante.js';
 import { registrarAceptacion } from './aceptacion-legal.js';
 import { empezarCaminoNino, manejarFormNino } from './onboarding-nino.js';
 import {
-  abrirLugar, bancoDelLugar, dudaEnBorrador, dudaEnLugar, elQuePaga, faltaEnBorrador, guardarLugares, htmlFalta, htmlOtrosLugares, htmlPasoLugares, largoDelMonto, largoDelSaludo, leerBorrador, letrasDeLaPregunta, lugarDelBanco, nombreDelLugar, notaDelMonto, preguntaDelLugar, quitarLugar, responderDuda, saludo,
+  abrirLugar, anotados, bancoDelLugar, dudaEnLugar, elQuePaga, enOrden, guardarLugares, htmlFalta, htmlPasoLugares, largoDelSaludo, leerBorrador, letrasDelMonto, lugarAbierto, lugarConEseNombre, lugarDelBanco, nombrarLugar, nombreDelLugar, notaDelMonto, OTRO_NUEVO, quitarLugar, responderDuda, saludo, teclaGrande,
 } from './lugares.js';
+import { elQueFalta, irALaTarjeta, lugarDelFrente, montarTarjetas, ponerAlDia, seguirLuego } from './tarjetas-lugares.js';
 
 const _overlay = () => document.getElementById('onboarding');
 const _cuerpo = () => document.querySelector('#onboarding #onboarding-body');
@@ -73,18 +74,24 @@ export function initOnboarding() {
     if (el?.closest('#onboarding')) _tocarLugar(id);
     else _abrirDesdeInicio(id);
   });
-  registrarAccion('lugar-otros', (el) => {
-    if (el?.closest('#onboarding')) _abrirOtros();
-    else _abrirDesdeInicio();
+  registrarAccion('lugar-otros', () => _abrirDesdeInicio());
+  registrarAccion('lugar-tarjeta', (el, e) => _tocarTarjeta(el.dataset.lugar, e?.target));
+  registrarAccion('lugar-fuera', () => {
+    if (_nombra) _volver();
+    else if (_escribiendo() !== null && !_duda) _terminar();
   });
-  registrarAccion('lugar-otros-cerrar', _cerrarOtros);
-  registrarAccion('lugar-agregar', _agregarOtro);
+  registrarAccion('lugar-todos', () => _verComo(_vista === 'tarjetas' ? 'todos' : 'tarjetas'));
+  registrarAccion('lugar-lista', () => _verComo(_vista === 'lista' ? 'tarjetas' : 'lista'));
+  registrarAccion('lugar-nombrar', () => { _nombra = _borrador().abierto; _ponerLugares('#lugar-nombre'); });
+  registrarAccion('lugar-listo', _listo);
   registrarAccion('lugar-son-mil', () => _responder(true));
   registrarAccion('lugar-seguro', () => _responder());
   registrarAccion('lugar-corregir', () => {
-    _pintarLugares();
+    _duda = null;
+    _ponerLugares('#lugar-monto');
     document.getElementById('lugar-monto').select();
   });
+  document.addEventListener('teclado:listo', _listo);
   document.addEventListener('click', _soltarDobleToque, { capture: true });
   document.addEventListener('input', _alEscribir);
   // Con ratón, soltar el foco al apretar baja el teclado: el botón se corría y el clic caía por fuera.
@@ -94,6 +101,12 @@ export function initOnboarding() {
   // El nombre va en un <textarea> para que baje de renglón: Enter continúa.
   // Se mira antes de que nadie la cierre: un documento legal se cierra solo, sin llevarse la hoja de abajo.
   document.addEventListener('keydown', () => { _arriba = document.querySelector('#modal-legal[data-open]') ?? [...document.querySelectorAll('.modal-overlay[data-open]')].at(-1); }, { capture: true });
+  // Enter en una tarjeta hace lo que dice su botón. Va antes que ui/teclado.js, que solo cerraría las teclas.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.isComposing || !e.target?.matches?.('#lugar-monto, #lugar-nombre')) return;
+    e.preventDefault();
+    _listo();
+  }, { capture: true });
   document.addEventListener('keydown', (e) => {
     document.querySelector('.pu-aceptar[data-con-dedo]')?.removeAttribute('data-con-dedo');
     if (e.key === 'Escape') { _atras(e); return; }
@@ -114,7 +127,6 @@ export function initOnboarding() {
     _pintarNombre();
   } else if (sinCuentas && S.config?.primerUso && !S.config.primerUso.despues) {
     _abrir();
-    _recordarElAbierto();
     _pintarLugares();
   }
   _quitarCielo();
@@ -188,33 +200,10 @@ function _atras(e) {
   e.preventDefault();
   if (overlay.querySelector('#form-nube-codigo-nino')) cerrarHojaCodigo();
   else if (overlay.querySelector('.pu-hoja--leer')) _cerrarLeer();
-  else if (overlay.querySelector('.pu-otros')) _cerrarOtros();
   else if (overlay.querySelector('#form-lugares, #form-onboarding-nino')) _volver();
   else return;
   permitirAtras();
 }
-
-/**
- * Un paso atrás. Con un lugar abierto, a los lugares; lo que quedó sin terminar no se guarda
- * (ADR 378 D3). Borrar el valor y volver es como se quita un lugar: se dice y se deshace (ADR 408 D5).
- */
-function _volver() {
-  const b = _borrador();
-  if (document.getElementById('form-lugares') && _vuelveALosLugares(b)) {
-    const quedaFuera = faltaEnBorrador(b) !== null;
-    _anotarBorrador(quedaFuera ? quitarLugar(b, b.abierto) : { ...b, abierto: null });
-    _pintarLugares();
-    if (quedaFuera && _comoEstaba) _ofrecerDeshacer(_comoEstaba);
-  } else if (_desdeInicio) _dejarParaDespues();
-  else {
-    // Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó.
-    if (S.onboarded) _paso1 = { nombre: S.perfil?.nombre ?? '', acepto: true, nino: false };
-    _pintarNombre();
-  }
-}
-
-/** Quien tocó un solo lugar en Inicio, o lo abrió para registrar algo, vuelve allá. */
-const _vuelveALosLugares = (b) => b.abierto !== null && (!_desdeInicio || b.lugares.length > 1);
 
 /** Un vigía del atrás sirve una sola vez: se arma en cada paso que tenga uno anterior. */
 export function permitirAtras() {
@@ -362,6 +351,7 @@ function _enviarNombre() {
   }
   save();
   renderAll();
+  _empezarLugares();
   _pintarLugares();
 }
 
@@ -400,10 +390,10 @@ function _acomodarSaludo(b, corto = '¡Hola!') {
 
 /** El de los lugares, igual; al girar el celular vuelve a probar con el nombre (ADR 409 D3). */
 function _acomodarGusto() {
-  const b = document.querySelector('#onboarding .pu--anota .pu-globo > b');
+  const b = document.querySelector('#onboarding .pu--tarjetas .pu-globo > b');
   if (!b) return;
   b.textContent = b.dataset.completo ??= b.textContent;
-  _acomodarSaludo(b, '¡Mucho gusto!');
+  _acomodarSaludo(b, b.textContent.replace(/,.*$/, '!').replace(/^([^¡].*)!$/, '$1'));
 }
 
 /** El campo crece con el nombre, hasta cuatro renglones, y la letra baja si es largo. */
@@ -467,123 +457,250 @@ function _anotarBorrador(b) {
   save();
 }
 
-/** El lugar abierto, con el valor que ya traía, o null si es nuevo. */
-let _comoEstaba = null;
-
-function _recordarElAbierto() {
-  const b = _borrador();
-  _comoEstaba = b.lugares.find(l => l.id === b.abierto && l.monto !== null) ?? null;
-}
-
-function _abrirLugar(id) {
-  _anotarBorrador(abrirLugar(_borrador(), id));
-  _recordarElAbierto();
-}
-
-/** Termina el lugar abierto, o pregunta lo que falta. `sigue`: lo que se quería hacer. */
-function _terminado(sigue) {
-  let b = _borrador();
-  // No tener nada es normal: no hay que escribir el 0 (ADR 408 D3).
-  if (faltaEnBorrador(b) === 'monto') {
-    b = { ...b, lugares: b.lugares.map(l => (l.id === b.abierto ? { ...l, monto: 0 } : l)) };
-    _anotarBorrador(b);
-  }
-  const falta = faltaEnBorrador(b) ?? dudaEnBorrador(b);
-  if (!falta) return true;
-  _alResponder = sigue;
-  _pintarLugares({ falta });
-  return false;
-}
-
+/** Qué se ve: las tarjetas, todos los logos o lo anotado. */
+let _vista = 'tarjetas';
+/** El lugar al que se le pone nombre, o null. */
+let _nombra = null;
+/** El valor abierto hay que revisarlo: 'poco', 'mucho' o null. */
+let _duda = null;
+/** El celular no pudo guardar. */
+let _fallo = false;
 /** Lo que se quería hacer cuando Finko preguntó por un valor raro. */
 let _alResponder = null;
+/** El lugar abierto, como estaba antes de tocarlo, o null si es nuevo. */
+let _comoEstaba = null;
+/** Lo que se abrió desde afuera: al volver sin anotar nada, se regresa de una vez. */
+let _directo = null;
+
+const _formLugares = () => document.getElementById('form-lugares');
+const _escribiendo = () => _nombra ?? _borrador().abierto;
+
+function _momento() {
+  const adentro = _vista !== 'tarjetas' || _escribiendo() !== null;
+  return {
+    nombre: S.perfil?.nombre, pedido: _pedido, vista: _vista, nombra: _nombra, duda: _duda, fallo: _fallo,
+    volver: adentro && !_vuelveDeUna() ? 'Los lugares' : _pedido?.volver ?? (_desdeInicio ? 'Inicio' : 'Tu nombre'),
+  };
+}
+
+const _vuelveDeUna = () => _directo !== null && _directo === (_escribiendo() ?? _vista) && !anotados(_borrador()).some(l => l.id !== _directo);
+
+/** Pinta la pantalla desde cero. */
+function _pintarLugares() {
+  const b = _borrador();
+  _pintar(htmlPasoLugares(b, _momento()), '#lugares-titulo');
+  montarTarjetas(_formLugares(), { frente: b.abierto ?? elQueFalta(b), asomar: !b.lugares.length, alPasar: _pasar });
+  _ponerLugares(b.abierto && '#lugar-monto');
+}
+
+/** Pone al día lo que cambió, sin volver a pintar: las tarjetas se voltean. */
+function _ponerLugares(foco = '#lugares-titulo') {
+  const b = _borrador();
+  if (!b.abierto || _nombra || _duda) {
+    cerrarTecladoFlotante({ soltar: true });
+    const activo = document.activeElement;
+    if (activo?.matches?.('#form-lugares input')) activo.blur();
+  }
+  ponerAlDia(_formLugares(), b, _momento());
+  _cambioLaPantalla();
+  permitirAtras();
+  _acomodarGusto();
+  if (foco) document.querySelector(foco)?.focus({ preventScroll: true });
+  _rotularTecla();
+}
+
+/** La tecla grande dice lo que va a hacer: volver, quitar o guardar. */
+function _rotularTecla() {
+  const campo = document.getElementById('lugar-monto');
+  if (!campo || _nombra || _duda) return;
+  const t = teclaGrande(lugarAbierto(_borrador()), { tenia: _comoEstaba !== null, mal: _malaCuenta() });
+  rotularListo(campo, t);
+  const boton = document.querySelector('.tl-hace__boton');
+  boton.innerHTML = `${icon(t.icono)}${t.texto}`;
+  boton.dataset.tono = t.tono;
+}
+
+/** Una cuenta que no da, como dividir entre cero: la tarjeta dice por qué. */
+const _malaCuenta = () => document.querySelector('#form-lugares .kp-cuenta__mal') !== null;
+
+function _abrirLugar(id) {
+  const b = _borrador();
+  _comoEstaba = b.lugares.find(l => l.id === id) ?? null;
+  _fallo = false;
+  _anotarBorrador(abrirLugar(b, id));
+}
+
+/**
+ * Deja el lugar abierto como quedó. Si se borró el valor y no se quitó, vuelve el que
+ * tenía. Un valor raro se pregunta antes: entonces `sigue` espera la respuesta.
+ * @returns {boolean} si ya se puede seguir
+ */
+function _dejar(sigue = null) {
+  _nombra = null;
+  let b = _borrador();
+  let l = lugarAbierto(b);
+  if (!l) return true;
+  if (l.monto === null && _comoEstaba) {
+    l = { ..._comoEstaba, nombre: l.nombre };
+    b = { ...b, lugares: b.lugares.map(x => (x.id === l.id ? l : x)) };
+  }
+  const duda = sigue && dudaEnLugar(l);
+  if (duda) {
+    _anotarBorrador(b);
+    _duda = duda;
+    _alResponder = sigue;
+    _ponerLugares('#lugar-duda');
+    return false;
+  }
+  _duda = null;
+  _anotarBorrador({ lugares: b.lugares.filter(x => x.monto !== null || x.nombre.trim()), abierto: null });
+  return true;
+}
 
 function _responder(mil) {
   _anotarBorrador(responderDuda(_borrador(), mil));
+  _dejar();
   _alResponder?.();
 }
 
-function _pintarLugares({ falta = null, fallo = false } = {}) {
-  const b = _borrador();
-  const duda = falta === 'poco' || falta === 'mucho';
-  const campo = b.abierto && (duda ? 'duda' : falta ?? (b.abierto.startsWith('otro') && !b.lugares.find(l => l.id === b.abierto).nombre ? 'nombre' : 'monto'));
-  _pintar(
-    htmlPasoLugares(b, { nombre: S.perfil?.nombre, volver: _vuelveALosLugares(b) ? 'Los lugares' : _pedido?.volver ?? (_desdeInicio ? 'Inicio' : 'Tu nombre'), falta, fallo, pedido: _pedido }),
-    campo && !fallo ? `#lugar-${campo}` : '#lugares-titulo',
-  );
-}
-
-/** Lo que se empezó a escribir y quedó sin nombre o sin monto se termina antes de seguir. */
-function _quedaAMedias(sigue) {
-  const b = _borrador();
-  const abierto = b.lugares.find(l => l.id === b.abierto);
-  if (!abierto || (abierto.monto === null && !abierto.nombre.trim())) return false;
-  return !_terminado(sigue);
-}
-
+/** Abre un lugar. Lo que se estaba escribiendo en otro queda guardado. */
 function _tocarLugar(id) {
-  if (_quedaAMedias(() => _tocarLugar(id))) return;
-  _abrirLugar(id);
-  _pintarLugares();
+  if (!_dejar(() => _tocarLugar(id))) return;
+  _directo = null;
+  if (id === OTRO_NUEVO) _nombra = id;
+  else _abrirLugar(id);
+  _ponerLugares(_nombra ? '#lugar-nombre' : '#lugar-monto');
+}
+
+/** Tocar una tarjeta: la del lado pasa al frente; la del frente se abre; la abierta se guarda. */
+function _tocarTarjeta(id, toque) {
+  const abierta = _escribiendo();
+  if (id === abierta) {
+    if (toque?.closest?.('.pu-monto')) document.getElementById('lugar-monto').focus();
+    else if (!_nombra && !_duda) _terminar();
+  } else if (abierta || id === lugarDelFrente()) _tocarLugar(id);
+  else irALaTarjeta(id);
+}
+
+/** Deslizar mientras se escribe: guarda y abre la que sigue. */
+function _pasar(lado) {
+  const ids = enOrden(_borrador());
+  const id = ids[ids.indexOf(_escribiendo()) + lado];
+  if (id) _tocarLugar(id);
+}
+
+/** Guarda lo escrito, vuelve a las tarjetas y trae la que sigue. */
+function _terminar() {
+  const { abierto } = _borrador();
+  const cerrar = () => {
+    _ponerLugares();
+    const b = _borrador();
+    if (_vista === 'tarjetas' && !_pedido?.sale && b.lugares.find(l => l.id === abierto)?.monto != null) seguirLuego(elQueFalta(b, abierto));
+  };
+  if (_dejar(cerrar)) cerrar();
+}
+
+/** La tecla grande: lo que dice es lo que hace. */
+function _listo() {
+  if (!_formLugares()) return;
+  if (_nombra) { _ponerNombre(); return; }
+  const l = lugarAbierto(_borrador());
+  if (!l || _duda || _malaCuenta()) return;
+  if (l.monto === null && _comoEstaba) _quitar(_comoEstaba);
+  else _terminar();
+}
+
+/** Con el nombre puesto sigue el valor. Si ya había uno con ese nombre, se abre ese. */
+function _ponerNombre() {
+  const nombre = document.getElementById('lugar-nombre').value.replace(/\s+/g, ' ').trim();
+  if (!nombre) return;
+  const b = _borrador();
+  const ya = _nombra === OTRO_NUEVO ? lugarConEseNombre(b, nombre) : null;
+  if (ya) { _tocarLugar(ya); return; }
+  if (_nombra === OTRO_NUEVO) _comoEstaba = null;
+  _anotarBorrador(nombrarLugar(b, _nombra, nombre));
+  _nombra = null;
+  _ponerLugares('#lugar-monto');
 }
 
 /** Quitar un lugar se deshace (ADR 385 D3). */
-function _ofrecerDeshacer(l) {
-  // Mientras dura, el saludo y la frase que quedan debajo no se ven a medias (ADR 409 D8).
+function _quitar(l) {
+  _nombra = null;
+  _anotarBorrador(quitarLugar(_borrador(), l.id));
+  _ponerLugares();
+  if (_vista === 'lista' && !anotados(_borrador()).length) _verComo('tarjetas');
+  // Mientras dura, lo que queda debajo del aviso no se ve a medias (ADR 409 D8).
   const avisa = (si) => _overlay()?.toggleAttribute('data-avisa', si);
   avisa(true);
   mostrarToast({
     alCerrar: () => avisa(false),
-    titulo: `Quitaste ${nombreDelLugar(l)}`, lugar: { banco: bancoDelLugar(l) }, detalle: `Tenía ${f(l.monto)}`,
+    titulo: `Quitaste ${nombreDelLugar(l)}`, lugar: { banco: bancoDelLugar(l) }, ...(l.monto !== null && { detalle: `Tenía ${f(l.monto)}` }),
     accion: { texto: 'Deshacer', alTocar: () => {
       const b = _borrador();
-      if (!document.getElementById('form-lugares') || b.lugares.some(x => x.id === l.id)) return;
+      if (!_formLugares() || b.lugares.some(x => x.id === l.id)) return;
       _anotarBorrador({ ...b, lugares: [...b.lugares, l] });
-      _pintarLugares();
+      _ponerLugares(null);
+      if (!b.abierto) irALaTarjeta(l.id);
     } },
   });
 }
 
-/** Termina el lugar abierto y vuelve a mostrar los demás. */
-function _agregarOtro() {
-  if (!_terminado(_agregarOtro)) return;
-  _anotarBorrador({ ..._borrador(), abierto: null });
-  _pintarLugares();
+/** Cambia entre las tarjetas, todos los logos y lo anotado. */
+function _verComo(vista) {
+  _vista = vista;
+  _directo = null;
+  _ponerLugares();
 }
 
-/** "Otro lugar": más bancos en una hoja, sobre la misma pantalla. */
-function _abrirOtros() {
-  if (_quedaAMedias(_abrirOtros)) return;
-  document.getElementById('onboarding-hoja').innerHTML = htmlOtrosLugares(_borrador().lugares);
-  document.getElementById('form-lugares').setAttribute('inert', '');
-  _cambioLaPantalla();
-  document.getElementById('otros-titulo').focus();
+/**
+ * Un paso atrás: de escribir, a los lugares, con lo escrito guardado; de los logos o la
+ * lista, a las tarjetas; y de ahí, a donde se venía.
+ */
+function _volver() {
+  if (!_formLugares()) { _volverAlNombre(); return; }
+  const deUna = _vuelveDeUna();
+  const b = _borrador();
+  if (_nombra && b.abierto) { _nombra = null; _ponerLugares('#lugar-monto'); return; }
+  if (_escribiendo() !== null) {
+    _dejar();
+    if (!deUna || anotados(_borrador()).length) { _ponerLugares(); return; }
+  } else if (_vista !== 'tarjetas' && !deUna) { _verComo('tarjetas'); return; }
+  if (_desdeInicio) _dejarParaDespues();
+  else _volverAlNombre();
 }
 
-function _cerrarOtros() {
-  document.getElementById('onboarding-hoja').innerHTML = '';
-  _cambioLaPantalla();
-  document.getElementById('form-lugares').removeAttribute('inert');
-  document.querySelector('#onboarding [data-action="lugar-otros"]')?.focus();
+/** Quien ya aceptó y vuelve ve su nombre y la casilla como los dejó. */
+function _volverAlNombre() {
+  if (S.onboarded) _paso1 = { nombre: S.perfil?.nombre ?? '', acepto: true, nino: false };
+  _pintarNombre();
 }
 
-/** Desde los lugares de Inicio: la misma pantalla, con el que se tocó abierto, o la hoja de los demás. */
+/** La pantalla empieza limpia: sin nada abierto de la vez pasada. */
+function _empezarLugares({ directo = null, vista = 'tarjetas' } = {}) {
+  _vista = vista;
+  _nombra = null;
+  _duda = null;
+  _fallo = false;
+  _comoEstaba = null;
+  _directo = directo;
+  if (directo && directo !== vista) _abrirLugar(directo);
+  else _anotarBorrador({ ..._borrador(), abierto: null });
+}
+
+/** Desde los lugares de Inicio: la misma pantalla, con el que se tocó abierto, o con todos a la vista. */
 function _abrirDesdeInicio(id) {
   _desdeInicio = true;
-  if (id) _abrirLugar(id);
+  _empezarLugares(id ? { directo: id } : { directo: 'todos', vista: 'todos' });
   _abrir();
   _pintarLugares();
-  if (!id) _abrirOtros();
 }
 
 /** Lo mismo, porque se va a registrar algo: al guardar sigue con eso, y la flecha vuelve a donde estaba. */
 export function abrirParaRegistrar(pedido) {
   _desdeInicio = true;
   _pedido = pedido;
-  const id = lugarDelBanco(pedido.banco);
-  // El de siempre empieza por la pregunta; lo que se dejó escrito sigue en la lista.
-  if (id) _abrirLugar(id);
-  else _anotarBorrador({ ..._borrador(), abierto: null });
+  // El de siempre empieza por la pregunta; lo que se dejó escrito sigue en su tarjeta.
+  _empezarLugares({ directo: lugarDelBanco(pedido.banco) });
   _abrir();
   _pintarLugares();
 }
@@ -607,51 +724,51 @@ function _alEscribir(e) {
     _acomodarNombre(campo);
     return;
   }
-  if (campo.id !== 'lugar-monto' && campo.id !== 'lugar-nombre') return;
-  // Un lugar no arranca debiendo: el menos que trae un valor pegado se quita.
-  if (campo.id === 'lugar-monto' && campo.value.includes('-')) campo.value = campo.value.replace(/-/g, '');
-  // Un número larguísimo no pasa de lo que cabe (ADR 382 D5).
-  const digitos = campo.id === 'lugar-monto' ? miles(campo.value).split(',')[0].replace(/\D/g, '') : '';
-  if (digitos.length > DIGITOS_MAX) campo.value = miles(digitos.slice(0, DIGITOS_MAX));
-  if (campo.id === 'lugar-monto' && document.getElementById('lugar-duda')) {
-    document.getElementById('lugar-duda').remove();
-    _quitarFalta(campo);
+  if (campo.id === 'lugar-nombre') {
+    document.querySelector('.tl-hace__boton').disabled = !campo.value.trim();
+    return;
   }
-  if (campo.hasAttribute('aria-invalid') && campo.value.trim()) _quitarFalta(campo);
-  const b = _borrador();
-  const lugar = b.lugares.find(l => l.id === b.abierto);
-  if (!lugar) return;
-  if (campo.id === 'lugar-nombre') lugar.nombre = campo.value;
-  else lugar.monto = desdeMiles(campo.value);
-  _anotarBorrador(b);
+  if (campo.id === 'lugar-monto') _alEscribirMonto(campo);
+}
 
+function _alEscribirMonto(campo) {
+  // Un lugar no arranca debiendo: el menos que trae un valor pegado se quita.
+  if (campo.value.includes('-')) campo.value = campo.value.replace(/-/g, '');
+  // Un número larguísimo no pasa de lo que cabe (ADR 382 D5).
+  const digitos = miles(campo.value).split(',')[0].replace(/\D/g, '');
+  if (digitos.length > DIGITOS_MAX) campo.value = miles(digitos.slice(0, DIGITOS_MAX));
+  const b = _borrador();
+  const lugar = lugarAbierto(b);
+  if (!lugar) return;
+  lugar.monto = desdeMiles(campo.value);
+  _anotarBorrador(b);
   // Solo lo que depende de lo escrito: repintar todo cerraría el teclado.
-  campo.closest('.pu-monto')?.setAttribute('data-largo', largoDelMonto(lugar.monto));
-  const nota = document.getElementById('lugar-nota');
-  nota.innerHTML = notaDelMonto(b, lugar.id, _pedido);
-  nota.hidden = !nota.textContent;
-  if (campo.id !== 'lugar-nombre') return;
-  const pregunta = preguntaDelLugar(b, lugar.id, _pedido);
-  const titulo = document.getElementById('lugares-titulo');
-  titulo.textContent = pregunta;
-  titulo.style.setProperty('--letras', letrasDeLaPregunta(pregunta));
-  document.querySelector('.pu-valor__pregunta').textContent = pregunta;
+  campo.closest('.pu-monto').style.setProperty('--letras', letrasDelMonto(campo.value));
+  document.getElementById('lugar-nota').textContent = notaDelMonto(b, lugar.id, _pedido);
+  _rotularTecla();
 }
 
 function _enviarLugares() {
-  if (!_terminado(_enviarLugares)) return;
+  if (_escribiendo() !== null) { _listo(); return; }
   const b = _borrador();
-  // Un lugar cerrado siempre está completo salvo que venga de un borrador viejo o de volver sin contestar.
-  const pendiente = b.lugares.find(l => l.monto === null || dudaEnLugar(l));
-  if (pendiente) {
-    _tocarLugar(pendiente.id);
-    if (pendiente.monto !== null) _terminado(_enviarLugares);
+  const van = anotados(b);
+  if (!van.length) return;
+  // Quien volvió sin contestar si el valor estaba bien lo contesta ahora.
+  const raro = van.find(dudaEnLugar);
+  if (raro) {
+    _abrirLugar(raro.id);
+    _dejar(_enviarLugares);
     return;
   }
   const antes = new Set((S.cuentas ?? []).map(c => c.id));
-  if (!guardarLugares({ ...b, abierto: null }, _pedido)) { _pintarLugares({ fallo: true }); return; }
+  if (!guardarLugares(b, _pedido)) {
+    _fallo = true;
+    _ponerLugares();
+    announce('A tu celular le falta espacio. No se guardó tu dinero.');
+    return;
+  }
   const nuevas = S.cuentas.filter(c => !antes.has(c.id));
-  const paga = b.lugares.findIndex(l => l.id === elQuePaga(b, _pedido));
+  const paga = van.findIndex(l => l.id === elQuePaga(b, _pedido));
   _entrar(alListo => alListo(nuevas[paga].id));
 }
 
