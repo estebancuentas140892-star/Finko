@@ -101,3 +101,4 @@
 - Escogió el aviso CON paisaje. Se quitó el brillo blanco de los bordes (nada de líneas).
 - 2027-01-02: Astrid lo aprobó en el chat y pidió el lienzo. Ya está en "Toda la app · Los avisos". Los otros cuatro avisos siguen con la forma anterior.
 - 2027-01-02: la muestra usa los billetes de Mis cuentas (billetes.mjs, uno según el valor). Reemplaza el "sin margen ni hilo" de antes. Lo pidió Astrid.
+- 2027-01-02: teclado acostado: valor a la izquierda con Volver, teclas a la derecha (acostado.jpg). Reemplaza monto arriba. Lo pidió Astrid. En el lienzo.
