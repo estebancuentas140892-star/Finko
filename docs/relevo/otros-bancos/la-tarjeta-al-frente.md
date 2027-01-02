@@ -4,7 +4,7 @@
 > Muestra para tocar: [`la-tarjeta-al-frente.html`](la-tarjeta-al-frente.html). No está en la app ni en el lienzo.
 > Revisado: 2027-01-02.
 
-![Una sola pantalla: de día y de noche, con los colores aprobados y el billete](una-sola-pantalla.jpg)
+![Una sola pantalla: de día y de noche, con los colores aprobados y la billetera](una-sola-pantalla.jpg)
 
 ## Lo que decidió Astrid, 2027-01-02
 
@@ -13,10 +13,12 @@
 - **Descartado:** la billetera (parece de computador), el abanico, el mazo, el carrete, la ronda, el logo solo, el fondo del color del banco y sin caja.
 - **Una sola pantalla:** "me gustó mucho". Se lee como que reemplaza la de los seis lugares.
 - **Los colores aprobados en Mis cuentas** ([tarjeta mate](https://github.com/estebancuentas140892-star/finko/blob/main/docs/relevo/tarjetas-ideas/README.md)), sin el brillo que se movía: molestaba a la vista.
-- **Efectivo** se tiene que reconocer como billete: siempre verde, no cambia con el valor. El billete parado con las palmas no se entiende. Tres formas, falta que escoja: billetes sueltos, fajo parado o billetera con billetes (recomendada). Dibujo: [`tarjetas-y-billete.mjs`](billete/tarjetas-y-billete.mjs).
+- **Efectivo** es la billetera de Mis cuentas, de cuero y con su surco hundido, sin puntadas amarillas. Adentro van nuestros billetes acostados, el verde adelante: así se entiende que es dinero. Al anotar, suben. Un billete parado no se reconoce. Dibujo: [`tarjetas-y-billete.mjs`](billete/tarjetas-y-billete.mjs).
 - **Sin "Cambiar de lugar":** no le convence. Mientras se escribe, los vecinos se asoman a los lados; tocarlos o deslizar lleva a ese lugar, listo para escribir, y lo escrito queda guardado. La flecha de arriba o tocar la tarjeta vuelve a las demás. Falta su visto.
 
-![Efectivo de tres formas](efectivo-tres-formas.jpg)
+- **Sin Tino, propuesto:** Astrid dijo que acá ya no cumple ninguna función y preguntó si se adapta o se quita. Claude recomienda quitarlo: las tarjetas crecen 20 % y las teclas también. Falta que escoja. Con el que ya existe, apoyado en la tarjeta, quita ese espacio y tapa el paisaje.
+
+![La de antes, sin Tino y con Tino adaptado](con-y-sin-tino.jpg)
 
 ## Una sola pantalla
 
@@ -26,7 +28,7 @@
 4. "Ver todos" muestra todos los logos, con el valor de los anotados. Tocar uno anotado lo corrige.
 
 - Cambia lo publicado: [ADR 409](https://github.com/estebancuentas140892-star/finko/blob/main/docs/DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md), y los lugares de Inicio si se quiere igual (410).
-- **Las teclas,** como escogió Astrid en el hilo del teclado: "Borrar" sin relleno, como los números; "Listo", con su color de hoy.
+- **Las teclas** son las de la app ([ADR 387](../../DECISIONS/387-el-teclado-hace-cuentas.md)): suman, restan, multiplican, dividen y sacan porcentajes. "Borrar" es una tecla más y "Listo" va en verde claro. La cuenta se ve en la tarjeta.
 - **Ojo:** en otro hilo Astrid mira una propuesta para "¿Cómo te llamas?" que ya dice "¡Mucho gusto, Laura!". Si queda, acá no se repite.
 - **Sigue:** que Astrid la pruebe hasta quedar del todo satisfecha. Solo entonces va al lienzo ("Agregar otro lugar"); nadie le pide la aprobación.
 
