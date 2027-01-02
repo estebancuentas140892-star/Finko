@@ -26,6 +26,7 @@
 - **Lo aprobado se cambia en todo el lienzo** (Astrid, 2027-01-02). Una pieza que usan todos (la barra, un ícono, un color) va en todos los cuadros donde sale, también en los de otras cuentas.
   - **Se ve quién cambió qué:** una línea en "Cómo van" de cada página tocada.
   - **Se puede volver:** antes de cambiar, la anterior se guarda en el lienzo, en `project/antes/<nombre>/`, sin mostrarla. Quien lo revise sugiere, y quien decide la aprueba o vuelve. Se borra cuando ya está en la app.
+- **El resultado final queda en el lienzo** (Astrid, 2027-01-02). Cuando la cuenta queda totalmente satisfecha, su hilo lo cambia ahí, sin pedir aprobación: las demás ven el final y no trabajan en lo mismo.
 - **Sus imágenes también se borran,** apenas ninguna pantalla las usa. Al lienzo le caben 512 archivos: lleno, no deja subir nada. Se guarda copia antes, y **la copia se borra cuando el diseño ya está en la app** (Esteban, 2026-12-31).
 
 **Escoger una opción o decir "me encanta" no es aprobar:** es el paso 2. Si pide publicar solo una parte, sale esa, sin arrastrar lo demás.
