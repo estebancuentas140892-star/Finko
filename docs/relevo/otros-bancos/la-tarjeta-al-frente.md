@@ -13,7 +13,10 @@
 - **Descartado:** la billetera (parece de computador), el abanico, el mazo, el carrete, la ronda, el logo solo, el fondo del color del banco y sin caja.
 - **Una sola pantalla:** "me gustó mucho". Se lee como que reemplaza la de los seis lugares.
 - **Los colores aprobados en Mis cuentas** ([tarjeta mate](https://github.com/estebancuentas140892-star/finko/blob/main/docs/relevo/tarjetas-ideas/README.md)), sin el brillo que se movía: molestaba a la vista.
-- **Efectivo** ya no es una tarjeta verde: es [el billete aprobado](https://github.com/estebancuentas140892-star/finko/blob/main/docs/relevo/billete/billetes.mjs), parado, y cambia con el valor mientras se escribe. Falta su visto. Cómo se hizo: [`tarjetas-y-billete.mjs`](billete/tarjetas-y-billete.mjs).
+- **Efectivo** se tiene que reconocer como billete: siempre verde, no cambia con el valor. El billete parado con las palmas no se entiende. Tres formas, falta que escoja: billetes sueltos, fajo parado o billetera con billetes (recomendada). Dibujo: [`tarjetas-y-billete.mjs`](billete/tarjetas-y-billete.mjs).
+- **Sin "Cambiar de lugar":** no le convence. Mientras se escribe, los vecinos se asoman a los lados; tocarlos o deslizar lleva a ese lugar, listo para escribir, y lo escrito queda guardado. La flecha de arriba o tocar la tarjeta vuelve a las demás. Falta su visto.
+
+![Efectivo de tres formas](efectivo-tres-formas.jpg)
 
 ## Una sola pantalla
 
@@ -31,7 +34,7 @@
 
 ![Nombre, quitar, letra grande y acostado](los-demas-casos.jpg)
 
-- **Otro lugar:** se voltea y pregunta "¿Cómo se llama?"; después, cuánto hay. Queda con su inicial y un color propio, y nace otra tarjeta vacía de "Otro lugar". "Cambiar nombre" lo corrige.
+- **Otro lugar:** se voltea y pregunta "¿Cómo se llama?"; después, cuánto hay. Queda con su inicial y un color propio, y nace otra tarjeta vacía de "Otro lugar". Tocar el nombre, con su lápiz, lo corrige.
 - **Si escribe un banco que ya tiene tarjeta,** se abre esa: no quedan dos iguales.
 - **Quitar:** al borrar todo el valor de un lugar anotado, "Listo" pasa a "Quitar", en rojo. Sale "Quitaste Nequi" con "Deshacer".
 - **Letra al 130 %, celular de 360 x 640 y acostado:** dibujados y probados, de día y de noche.
