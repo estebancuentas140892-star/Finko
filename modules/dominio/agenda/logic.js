@@ -100,7 +100,7 @@ export function eventosIngresosDelMes(ingresos, year, month) {
  * fechas concretas generadas y regeneradas por el dominio Metas, así que acá
  * solo se filtran las que caen en el mes visible. Cada evento queda marcado
  * con `tipo: 'meta'` para que la vista lo distinga de un compromiso o un
- * ingreso, y `totalDia`/`totalesDelMes` no lo sumen como dinero a pagar (un
+ * ingreso, y `totalDia` no lo sume como dinero a pagar (un
  * aporte a una meta propia no es una obligación con un tercero).
  *
  * @param {import('../../core/state.js').Meta[]} metas
@@ -173,18 +173,6 @@ export function tiposPresentesEnMes(eventos) {
 }
 
 /**
- * Devuelve los compromisos que caen hoy según la lógica de frecuencia.
- *
- * @param {import('../../core/state.js').Compromiso[]} compromisos
- * @returns {Array<import('../../core/state.js').Compromiso & {dia:number}>}
- */
-export function eventosDeHoy(compromisos) {
-  const hoy = new Date();
-  const eventos = eventosDelMes(compromisos, hoy.getFullYear(), hoy.getMonth());
-  return eventos[hoy.getDate()] ?? [];
-}
-
-/**
  * Suma cuánto hay que pagar en un día del calendario: `monto` para gastos
  * fijos, `cuotaMensual` para deudas (mismo criterio que usa el render de
  * cada item individual y que `sumarMontos` de compromisos/logic.js, AUD.1).
@@ -212,80 +200,17 @@ export function totalDia(evs) {
 }
 
 /**
- * Totales financieros del mes visible para el hero (CAL.4a, ADR 037 D1).
- *
- * - `total`: suma de cada aparición de compromiso en el mes (`monto` para
- *   fijos, la cuota de ese mes para deudas, `cuotaDelMes`): un
- *   quincenal cuenta dos veces. Los días de ingreso no son dinero a pagar
- *   (ADR 021) y las apariciones sin monto positivo (ej. fiado sin cuota
- *   fija, D.13) no suman.
- * - `pagado`: cruza `gastos` por `compromisoId` + prefijo de mes, sin las
- *   compras con la tarjeta (`consumoTC`, BUG-037) (mismo
- *   criterio que `calcularAbonosDelMes` de compromisos/logic.js; duplicado
- *   intencional y no una importación cruzada, ADN #10, misma nota que
- *   `totalDia`), con tope en lo adeudado por compromiso: pagar de más no
- *   infla el progreso del mes.
- *
- * @param {ReturnType<typeof eventosDelMes>} eventos  Mapa día → eventos del
- *   mes visible, ya mergeado (compromisos + ingresos) por la vista.
- * @param {Array<{compromisoId?:string, fecha?:string, monto?:number}>} gastos
- * @param {string} prefijoMes 'YYYY-MM' del mes visible.
- * @returns {{ total:number, pagado:number }} Montos en COP.
- */
-export function totalesDelMes(eventos, gastos, prefijoMes) {
-  const out = { total: 0, pagado: 0 };
-  if (!eventos || typeof eventos !== 'object') return out;
-
-  /** @type {Record<string, number>} Adeudado del mes por compromiso. */
-  const adeudado = {};
-  for (const evs of Object.values(eventos)) {
-    if (!Array.isArray(evs)) continue;
-    for (const c of evs) {
-      if (!c || typeof c !== 'object') continue;
-      if (c.tipo === 'ingreso' || c.tipo === 'meta') continue;
-      const raw = c.tipo === 'fijo' ? c.monto : cuotaDelMes(c, gastos, prefijoMes);
-      const n = Number(raw);
-      if (!Number.isFinite(n) || n <= 0) continue;
-      out.total += n;
-      if (c.id) adeudado[c.id] = (adeudado[c.id] ?? 0) + n;
-    }
-  }
-
-  if (out.total === 0 || !Array.isArray(gastos) ||
-      typeof prefijoMes !== 'string' || prefijoMes === '') {
-    return out;
-  }
-
-  /** @type {Record<string, number>} Abonado en el mes por compromiso. */
-  const abonos = {};
-  for (const g of gastos) {
-    if (!g || typeof g !== 'object') continue;
-    const id = g.compromisoId;
-    if (!id || !(id in adeudado)) continue;
-    if (g.consumoTC) continue; // una compra con la tarjeta no la paga (BUG-037)
-    if (typeof g.fecha !== 'string' || !g.fecha.startsWith(prefijoMes)) continue;
-    const n = Number(g.monto);
-    if (Number.isFinite(n) && n > 0) abonos[id] = (abonos[id] ?? 0) + n;
-  }
-
-  for (const [id, deuda] of Object.entries(adeudado)) {
-    out.pagado += Math.min(abonos[id] ?? 0, deuda);
-  }
-  return out;
-}
-
-/**
  * El mes entero sobre la misma línea de tiempo: lo que entra, lo que sale, lo
  * que queda, y en qué día cae lo primero de cada lado (K1 y K4, ficha 08).
  *
- * El defecto que corrige: el hero sumaba solo salidas con `totalesDelMes()`
+ * El defecto que corrige: el hero sumaba solo salidas
  * mientras la grilla pintaba también los ingresos con `eventosIngresosDelMes()`.
  * La cifra que encabezaba la pantalla no incluía nada de lo verde, así que el
  * resumen respondía a la misma pregunta que "Por pagar" y la respondía peor,
  * porque no traía la lista. Las dos cifras ya se calculaban: acá se dejan de
  * ignorar.
  *
- * Las metas quedan fuera de las dos sumas, igual que en `totalesDelMes()`: un
+ * Las metas quedan fuera de las dos sumas: un
  * aporte planeado es un recordatorio, no dinero que se movió.
  *
  * `queda` puede ser negativo, y eso es información, no un error: significa que
@@ -361,7 +286,7 @@ export function flujoDelMes(eventos, atraso = 0) {
  *
  * El cruce "ya cubierto este mes" se hace aquí y no vía `estadoPagoMes` de
  * Compromisos: `agenda/logic.js` no importa de otro dominio (ADN #10), mismo
- * duplicado intencional y por la misma razón que `totalesDelMes` y `totalDia`.
+ * duplicado intencional y por la misma razón que `totalDia`.
  * El criterio es el mismo que el de `estadoPagoMes`: para un fijo, cualquier
  * gasto vinculado; para una deuda, abonos que alcancen la cuota del mes. Una
  * compra con la tarjeta (`consumoTC`) no es un abono (BUG-037).
@@ -410,8 +335,7 @@ export function pendientesDePagoDelMes(eventos, gastos, prefijoMes, hoyISO) {
       if (tipo !== 'fijo' && !deuda) continue;
       if (!c.id) continue;
 
-      // Lo que vence este mes: el monto del fijo, la cuota de la deuda
-      // (mismo criterio que `totalesDelMes`).
+      // Lo que vence este mes: el monto del fijo, la cuota de la deuda.
       const monto = Number(deuda ? cuotaDelMes(c, gastos, prefijoMes) : c.monto);
       if (!Number.isFinite(monto) || monto <= 0) continue;
 
@@ -925,31 +849,4 @@ export function creditosAutomaticosVencidos(ingresos, ingresosPuntuales, hoyISO,
     }
   }
   return out;
-}
-
-/**
- * Busca el primer día con compromisos dentro de los próximos `diasMax` días
- * (sin incluir hoy). Útil para el mensaje "próximo vencimiento" cuando hoy
- * no tiene eventos.
- *
- * @param {import('../../core/state.js').Compromiso[]} compromisos
- * @param {number} [diasMax=14] Ventana de búsqueda en días.
- * @returns {{ diasRestantes: number, fecha: Date,
- *             eventos: Array<import('../../core/state.js').Compromiso & {dia:number}> } | null}
- */
-export function eventosEnProximos(compromisos, diasMax = 14) {
-  const hoy = new Date();
-
-  for (let i = 1; i <= diasMax; i++) {
-    const proxima = new Date(hoy);
-    proxima.setDate(hoy.getDate() + i);
-
-    const mapa = eventosDelMes(compromisos, proxima.getFullYear(), proxima.getMonth());
-    const diaEventos = mapa[proxima.getDate()] ?? [];
-
-    if (diaEventos.length > 0) {
-      return { diasRestantes: i, fecha: proxima, eventos: diaEventos };
-    }
-  }
-  return null;
 }

@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S, createInitialState } from '../../modules/core/state.js';
 import { avisosDeHoy, avisosQueInterrumpen, recolectarAvisos, TIPOS_AVISO } from '../../modules/infra/avisos.js';
 import { nombreDeInversion, yaVencio } from '../../modules/dominio/inversiones/logic.js';
-import { datoFilaInversion, datoInversion, htmlDetalleInversion } from '../../modules/dominio/inversiones/detalle.js';
+import { datoFilaInversion, htmlDetalleInversion } from '../../modules/dominio/inversiones/detalle.js';
 import { avisosDelMes, hayVencimientos } from '../../modules/dominio/agenda/recordatorios.js';
 import { htmlRecordatorioDelDia, htmlRecordatorioDelDiaEscritorio } from '../../modules/dominio/agenda/hoja-recordatorio.js';
 import { gruposAtencionHoy, pendientesDeGrupo } from '../../modules/ui/atencion-hoy.js';
@@ -46,7 +46,6 @@ describe('Inversión', () => {
   it('la fila dice "venció", y la que sigue viva, "vence"', () => {
     expect(datoFilaInversion(CDT)).toContain('venció el 18 de dic');
     expect(datoFilaInversion(VIVA)).toContain('vence el 18 de abr');
-    expect(datoInversion(CDT)).toContain('venció en dic');
   });
 
   it('la ficha dice cuándo venció y qué se puede hacer', () => {

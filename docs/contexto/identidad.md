@@ -54,7 +54,7 @@
 
 | Pieza | Archivo | Ancla | Línea |
 |---|---|---|---|
-| Los veinte dibujos originales (más la hamaca) | `assets/tino/` | `tino-<pose>.svg` | - |
+| Los veinte dibujos originales | `assets/tino/` | `tino-<pose>.svg` | - |
 | La imagen que muestra la app, sacada de cada SVG (ADR 325) | `scripts/tino.mjs`, `scripts/tino-luz.py` | `tino-<pose>.webp` | - |
 | Tino sobre su sol (HTML) | `modules/infra/ilustraciones.js` | `htmlTinoSol()`, `TINO_ORIGINAL` | ~86 |
 | Encaje de los dibujos anchos | `modules/infra/ilustraciones.js` | `encajeTinoSol()` | ~138 |

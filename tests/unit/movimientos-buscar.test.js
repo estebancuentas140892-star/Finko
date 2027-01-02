@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  sumaDeMovimientos, categoriasFrecuentes, anotarBusquedaReciente, BUSQUEDAS_RECIENTES_MAX,
+  sumaDeMovimientos, anotarBusquedaReciente, BUSQUEDAS_RECIENTES_MAX,
 } from '../../modules/dominio/movimientos/logic.js';
 
 const mov = (o) => ({ id: o.id ?? 'x', fecha: '2026-10-27', monto: 0, direccion: 'egreso', tipo: 'gasto', ...o });
@@ -24,24 +24,6 @@ describe('sumaDeMovimientos()', () => {
 
   it('sin movimientos todo es cero', () => {
     expect(sumaDeMovimientos([])).toEqual({ sale: 0, entra: 0, neto: 0 });
-  });
-});
-
-describe('categoriasFrecuentes()', () => {
-  it('las más usadas primero, sin repetir, hasta el tope', () => {
-    const movs = [
-      ...Array.from({ length: 3 }, (_, i) => mov({ id: `m${i}`, categoria: 'Mercado' })),
-      ...Array.from({ length: 5 }, (_, i) => mov({ id: `r${i}`, categoria: 'Restaurantes' })),
-      mov({ id: 't', categoria: 'Transporte' }),
-      mov({ id: 'n', categoria: null }),
-    ];
-    expect(categoriasFrecuentes(movs, 2)).toEqual(['Restaurantes', 'Mercado']);
-    expect(categoriasFrecuentes(movs)).toEqual(['Restaurantes', 'Mercado', 'Transporte']);
-  });
-
-  it('a igual uso, en orden alfabético', () => {
-    const movs = [mov({ id: 'a', categoria: 'Ropa' }), mov({ id: 'b', categoria: 'Café' })];
-    expect(categoriasFrecuentes(movs)).toEqual(['Café', 'Ropa']);
   });
 });
 

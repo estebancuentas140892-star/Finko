@@ -30,7 +30,7 @@ import {
   vencidosSinPagar,
   compromisosProximos,
 } from '../../modules/dominio/compromisos/logic.js';
-import { eventosDelMes, pendientesDePagoDelMes, totalesDelMes } from '../../modules/dominio/agenda/logic.js';
+import { eventosDelMes, pendientesDePagoDelMes } from '../../modules/dominio/agenda/logic.js';
 import { normalizarGasto } from '../../modules/dominio/gastos/logic.js';
 import { recolectarAvisos } from '../../modules/infra/avisos.js';
 import { obligacionesYAportesDelCobro } from '../../modules/infra/vencimientos.js';
@@ -235,7 +235,6 @@ describe('BUG-037 - con solo compras el vencimiento de la tarjeta sigue en todas
     const eventos = eventosDe([tc], '2026-02');
     expect(pendientesDePagoDelMes(eventos, [g], '2026-02', '2026-02-18'))
       .toEqual([expect.objectContaining({ id: 'tc', monto: 300_000, parcial: false })]);
-    expect(totalesDelMes(eventos, [g], '2026-02')).toEqual({ total: 300_000, pagado: 0 });
   });
 
   it('Calendario: con compra y abono de $50.000 cuenta solo el abono', () => {
@@ -243,7 +242,6 @@ describe('BUG-037 - con solo compras el vencimiento de la tarjeta sigue en todas
     const eventos = eventosDe([tc], '2026-02');
     expect(pendientesDePagoDelMes(eventos, gastos, '2026-02', '2026-02-18'))
       .toEqual([expect.objectContaining({ id: 'tc', monto: 250_000, parcial: true })]);
-    expect(totalesDelMes(eventos, gastos, '2026-02').pagado).toBe(50_000);
   });
 
   it('Distribuir: una compra dentro de la ventana no cuenta como lo pagado de la tarjeta', () => {
@@ -274,7 +272,6 @@ describe('BUG-037 - los pagos reales siguen contando', () => {
     expect(estadoPagoMes(gastos, c, '2026-02')).toBe('completo');
     const eventos = eventosDe([c], '2026-02');
     expect(pendientesDePagoDelMes(eventos, gastos, '2026-02', '2026-02-18')).toEqual([]);
-    expect(totalesDelMes(eventos, gastos, '2026-02')).toEqual({ total: 1_200_000, pagado: 1_200_000 });
   });
 
   it('una deuda pagada no avisa aunque la tarjeta del mismo usuario solo tenga compras', () => {

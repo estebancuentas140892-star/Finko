@@ -131,7 +131,7 @@
 | Lista de bancos de la banda | `modules/infra/render.js` | `_filasCuentas` (`.hero-inicio__cuenta--fila`) |
 | Fila de límite, "Sin límite" y la tarjeta de Límites | `modules/dominio/presupuesto/view.js` | `_renderFilaEstado` (`.lim-par`), `_renderHeroLimites` |
 | Tu plan sin datos (solo teléfono) | `modules/dominio/presupuesto/view.js` | `_renderFranjaPlan` (`.plan-franja__vacio`) |
-| Ficha del gasto | `modules/dominio/gastos/telefono.js` | `_fechaLargaGasto`, `.ficha__pista`, "Pagado con" (`.recibo__tipo`) |
+| Ficha del gasto | `modules/dominio/gastos/telefono.js` | `_fechaLargaGasto`, `.ficha__pista`, "Pagado con" |
 | Vacíos de Inicio | `modules/ui/atencion-hoy.js`, `dashboard.js`, `index.html`, `infra/fila-pago.js` | `.atencion-hoy__ok--fila`, `_htmlSemanaSinPagos`, `.hero-guia__bienvenida--fila`, `diaDelProximo` |
 | Tejas de Fijos la primera vez | `compromisos/views/lista.js` | `data-tejas=".fijos-vacio__nombre"`, `vigilarTejas` |
 

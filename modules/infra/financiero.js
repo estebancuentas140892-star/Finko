@@ -5,9 +5,8 @@
  * Movido desde dominio/calculadoras/logic.js (v8.1) para que cualquier
  * dominio pueda importarlo sin violar la regla "ningún dominio importa a otro".
  *
- * Fórmulas disponibles: CDT, crédito (sistema francés), interés compuesto,
- * regla del 72, rentabilidad real (Fisher), proyección de ingreso mensual,
- * validarCampos.
+ * Fórmulas disponibles: CDT, interés compuesto, regla del 72, rentabilidad
+ * real (Fisher) y proyección de ingreso mensual.
  * Las fórmulas laborales (prima, PILA, aportes, cesantías) se eliminaron
  * en L.1 junto con el simulador laboral (2026-06-07).
  */
@@ -45,46 +44,6 @@ export function calcularCDT(principal, tasaEA, plazo) {
     retencion:        Math.round(retencion),
     rendimientoNeto:  Math.round(rendimientoNeto),
     totalNeto:        Math.round(totalNeto),
-  };
-}
-
-// ── CRÉDITO (cuota fija - sistema francés) ────────────────────────
-
-/**
- * Calcula la cuota mensual fija de un crédito (sistema francés / amortización constante).
- *
- * Conversión EA → mensual: `i_m = (1 + i_EA)^(1/12) - 1`
- * Cuota: `C = P × i_m × (1 + i_m)^n / ((1 + i_m)^n - 1)`
- *
- * @param {number} principal   - Monto del crédito en COP.
- * @param {number} tasaEA      - Tasa efectiva anual como decimal.
- * @param {number} plazoMeses  - Número de cuotas mensuales.
- * @returns {{
- *   cuotaMensual: number,
- *   totalPagado: number,
- *   totalIntereses: number,
- *   tasaMensual: number,
- * }}
- */
-export function calcularCredito(principal, tasaEA, plazoMeses) {
-  const tasaMensual = Math.pow(1 + tasaEA, 1 / 12) - 1;
-
-  let cuotaMensual;
-  if (tasaMensual === 0) {
-    cuotaMensual = principal / plazoMeses;
-  } else {
-    const factor = Math.pow(1 + tasaMensual, plazoMeses);
-    cuotaMensual = principal * (tasaMensual * factor) / (factor - 1);
-  }
-
-  const totalPagado    = cuotaMensual * plazoMeses;
-  const totalIntereses = totalPagado - principal;
-
-  return {
-    cuotaMensual:   Math.round(cuotaMensual),
-    totalPagado:    Math.round(totalPagado),
-    totalIntereses: Math.round(totalIntereses),
-    tasaMensual:    Number((tasaMensual * 100).toFixed(4)),  // % con 4 decimales
   };
 }
 
@@ -277,33 +236,4 @@ export function estimarIngresoAnual(ingresos) {
   return (ingresos ?? [])
     .filter(i => i.activo !== false)
     .reduce((acc, i) => acc + (i.monto ?? 0) * (FACTOR_ANUAL_INGRESO[i.frecuencia] ?? 0), 0);
-}
-
-// ── VALIDADORES ───────────────────────────────────────────────────
-
-/**
- * Valida los campos numéricos de cualquier calculadora.
- * @param {Record<string, string>} campos - { nombre: valor_string }.
- * @param {Record<string, { min?: number, max?: number, entero?: boolean }>} reglas
- * @returns {string[]} Mensajes de error.
- */
-export function validarCampos(campos, reglas) {
-  const errores = [];
-  for (const [nombre, regla] of Object.entries(reglas)) {
-    const val = Number(campos[nombre]);
-    if (isNaN(val)) {
-      errores.push(`"${nombre}" debe ser un número.`);
-      continue;
-    }
-    if (regla.min !== undefined && val < regla.min) {
-      errores.push(`"${nombre}" debe ser al menos ${regla.min}.`);
-    }
-    if (regla.max !== undefined && val > regla.max) {
-      errores.push(`"${nombre}" debe ser como máximo ${regla.max}.`);
-    }
-    if (regla.entero && !Number.isInteger(val)) {
-      errores.push(`"${nombre}" debe ser un número entero.`);
-    }
-  }
-  return errores;
 }

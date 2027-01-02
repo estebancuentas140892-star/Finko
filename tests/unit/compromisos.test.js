@@ -22,17 +22,13 @@ import {
   compararEstrategias,
   recomendarEstrategia,
   recomendarPalanca,
-  detectarFijosSinPagarEsteMes,
   detectarVencidosCompletos,
   vencidosSinPagar,
   agruparPorDiasRestantes,
   sumarMontos,
-  aplicarAbonoASaldo,
-  revertirAbonoDeSaldo,
   ajustarMontoAbono,
   consecuenciaDeAbono,
   validarAbono,
-  deltasSaldoCompromisoPorEdicionGasto,
   detectarDeudaCreciente,
   calcularAbonosDelMes,
   fechaUltimoAbono,
@@ -1640,98 +1636,6 @@ describe('nivelAlertaMora()', () => {
 
 // ── detectarFijosSinPagarEsteMes ──────────────────────────────────
 
-describe('detectarFijosSinPagarEsteMes', () => {
-  const fijo = (overrides = {}) => ({
-    id: 'c1', descripcion: 'Arriendo', monto: 1_500_000,
-    tipo: 'fijo', activo: true, diaPago: 1, frecuencia: 'Mensual',
-    ...overrides,
-  });
-
-  it('devuelve [] con lista vacia', () => {
-    expect(detectarFijosSinPagarEsteMes([], '2026-05-15')).toEqual([]);
-  });
-
-  it('devuelve [] si hoyISO es invalido', () => {
-    expect(detectarFijosSinPagarEsteMes([fijo()], 'no-date')).toEqual([]);
-    expect(detectarFijosSinPagarEsteMes([fijo()], null)).toEqual([]);
-  });
-
-  it('detecta fijo cuyo dia de pago ya paso', () => {
-    // diaPago=5, hoy=15 → diasAtraso=10
-    const result = detectarFijosSinPagarEsteMes([fijo({ diaPago: 5 })], '2026-05-15');
-    expect(result).toHaveLength(1);
-    expect(result[0].diasAtraso).toBe(10);
-    expect(result[0].severidad).toBe('moderada');
-  });
-
-  it('no incluye fijo cuyo dia de pago aun no llego', () => {
-    // diaPago=20, hoy=15 → diasAtraso=-5, no incluye
-    const result = detectarFijosSinPagarEsteMes([fijo({ diaPago: 20 })], '2026-05-15');
-    expect(result).toHaveLength(0);
-  });
-
-  it('detecta fijo con diaPago igual a hoy (diasAtraso=0)', () => {
-    const result = detectarFijosSinPagarEsteMes([fijo({ diaPago: 15 })], '2026-05-15');
-    expect(result).toHaveLength(1);
-    expect(result[0].diasAtraso).toBe(0);
-    expect(result[0].severidad).toBe('leve');
-  });
-
-  it('asigna severidad correctamente', () => {
-    const hoy = '2026-05-20';
-    // diasAtraso=1 → leve, 8 → moderada, 15 → urgente
-    const r1 = detectarFijosSinPagarEsteMes([fijo({ diaPago: 19 })], hoy);
-    const r2 = detectarFijosSinPagarEsteMes([fijo({ diaPago: 12 })], hoy);
-    const r3 = detectarFijosSinPagarEsteMes([fijo({ diaPago: 5  })], hoy);
-    expect(r1[0].severidad).toBe('leve');
-    expect(r2[0].severidad).toBe('moderada');
-    expect(r3[0].severidad).toBe('urgente');
-  });
-
-  it('ignora compromisos inactivos', () => {
-    const result = detectarFijosSinPagarEsteMes(
-      [fijo({ activo: false, diaPago: 1 })], '2026-05-15'
-    );
-    expect(result).toHaveLength(0);
-  });
-
-  it('ignora compromisos que no son fijo', () => {
-    const result = detectarFijosSinPagarEsteMes(
-      [fijo({ tipo: 'deuda-entidad', diaPago: 1 }), fijo({ tipo: 'deuda-personal', diaPago: 1 })],
-      '2026-05-15'
-    );
-    expect(result).toHaveLength(0);
-  });
-
-  it('ordena por mayor atraso primero', () => {
-    const compromisos = [
-      fijo({ id: 'c1', descripcion: 'A', diaPago: 10 }),  // diasAtraso=5
-      fijo({ id: 'c2', descripcion: 'B', diaPago: 1  }),  // diasAtraso=14
-      fijo({ id: 'c3', descripcion: 'C', diaPago: 14 }),  // diasAtraso=1
-    ];
-    const result = detectarFijosSinPagarEsteMes(compromisos, '2026-05-15');
-    expect(result[0].id).toBe('c2'); // mayor atraso primero
-    expect(result[2].id).toBe('c3'); // menor atraso ultimo
-  });
-
-  it('respeta umbralDiasAtraso', () => {
-    // diaPago=13, hoy=15 → diasAtraso=2. Con umbral=3, no incluye.
-    const result = detectarFijosSinPagarEsteMes(
-      [fijo({ diaPago: 13 })], '2026-05-15', { umbralDiasAtraso: 3 }
-    );
-    expect(result).toHaveLength(0);
-  });
-
-  it('no marca como vencido un fijo recién creado este mes después de su día de pago', () => {
-    // Creado el 26 mayo con diaPago=15. Hoy 26. NO debe contar.
-    const result = detectarFijosSinPagarEsteMes(
-      [fijo({ diaPago: 15, fechaCreacion: '2026-05-26T10:00:00.000Z' })],
-      '2026-05-26'
-    );
-    expect(result).toHaveLength(0);
-  });
-});
-
 // ── detectarVencidosCompletos ─────────────────────────────────────
 
 describe('detectarVencidosCompletos', () => {
@@ -1976,54 +1880,7 @@ describe('sumarMontos', () => {
 
 // ── aplicarAbonoASaldo() (ADR 002) ───────────────────────────────
 
-describe('aplicarAbonoASaldo()', () => {
-  it('resta el monto del saldo', () => {
-    expect(aplicarAbonoASaldo(1_000_000, 200_000)).toBe(800_000);
-  });
-
-  it('monto > saldo: devuelve 0 (no negativo)', () => {
-    expect(aplicarAbonoASaldo(100_000, 500_000)).toBe(0);
-  });
-
-  it('monto = saldo: devuelve 0 exacto', () => {
-    expect(aplicarAbonoASaldo(500_000, 500_000)).toBe(0);
-  });
-
-  it('monto = 0: devuelve saldo intacto', () => {
-    expect(aplicarAbonoASaldo(800_000, 0)).toBe(800_000);
-  });
-
-  it('saldo NaN: devuelve 0', () => {
-    expect(aplicarAbonoASaldo(NaN, 100_000)).toBe(0);
-    expect(aplicarAbonoASaldo(undefined, 100_000)).toBe(0);
-  });
-
-  it('monto NaN: devuelve 0 (resultado seguro, no propaga NaN)', () => {
-    expect(aplicarAbonoASaldo(500_000, NaN)).toBe(0);
-    expect(aplicarAbonoASaldo(500_000, undefined)).toBe(0);
-  });
-});
-
 // ── revertirAbonoDeSaldo() ───────────────────────────────────────
-
-describe('revertirAbonoDeSaldo()', () => {
-  it('suma monto al saldo', () => {
-    expect(revertirAbonoDeSaldo(300_000, 200_000)).toBe(500_000);
-  });
-
-  it('saldo 0: devuelve el monto restaurado', () => {
-    expect(revertirAbonoDeSaldo(0, 500_000)).toBe(500_000);
-  });
-
-  it('saldo NaN: devuelve el monto', () => {
-    expect(revertirAbonoDeSaldo(NaN, 200_000)).toBe(200_000);
-    expect(revertirAbonoDeSaldo(undefined, 200_000)).toBe(200_000);
-  });
-
-  it('monto NaN: devuelve el saldo intacto', () => {
-    expect(revertirAbonoDeSaldo(500_000, NaN)).toBe(500_000);
-  });
-});
 
 // ── ajustarMontoAbono() ──────────────────────────────────────────
 
@@ -3741,85 +3598,6 @@ describe('renderPanelVencidos() - "Lo que tienes que pagar" en escritorio (DSK.1
   });
 });
 
-describe('deltasSaldoCompromisoPorEdicionGasto()', () => {
-  it('crear gasto con compromisoId: delta negativo (saldo deuda baja)', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(
-      null,
-      { compromisoId: 'd1', monto: 200_000 }
-    );
-    expect(deltas).toEqual({ d1: -200_000 });
-  });
-
-  it('eliminar gasto con compromisoId: delta positivo (saldo deuda sube)', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(
-      { compromisoId: 'd1', monto: 200_000 },
-      null
-    );
-    expect(deltas).toEqual({ d1: 200_000 });
-  });
-
-  it('editar solo el monto, mismo compromiso: delta = monto_antes - monto_después', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(
-      { compromisoId: 'd1', monto: 200_000 },
-      { compromisoId: 'd1', monto: 300_000 }
-    );
-    expect(deltas).toEqual({ d1: -100_000 });
-  });
-
-  it('editar bajando el monto: delta positivo (revertir parte del abono)', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(
-      { compromisoId: 'd1', monto: 300_000 },
-      { compromisoId: 'd1', monto: 100_000 }
-    );
-    expect(deltas).toEqual({ d1: 200_000 });
-  });
-
-  it('cambiar de un compromiso a otro: revierte el viejo, aplica el nuevo', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(
-      { compromisoId: 'd1', monto: 200_000 },
-      { compromisoId: 'd2', monto: 300_000 }
-    );
-    expect(deltas).toEqual({ d1: 200_000, d2: -300_000 });
-  });
-
-  it('desvincular (compromisoId pasa a null): revierte el viejo', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(
-      { compromisoId: 'd1', monto: 200_000 },
-      { compromisoId: null, monto: 200_000 }
-    );
-    expect(deltas).toEqual({ d1: 200_000 });
-  });
-
-  it('vincular (gasto previo sin compromisoId): aplica al nuevo', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(
-      { compromisoId: null, monto: 200_000 },
-      { compromisoId: 'd1', monto: 200_000 }
-    );
-    expect(deltas).toEqual({ d1: -200_000 });
-  });
-
-  it('mismo compromiso, mismo monto: delta vacío (no hay nada que hacer)', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(
-      { compromisoId: 'd1', monto: 200_000 },
-      { compromisoId: 'd1', monto: 200_000 }
-    );
-    expect(deltas).toEqual({});
-  });
-
-  it('ambos null: delta vacío', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(null, null);
-    expect(deltas).toEqual({});
-  });
-
-  it('ambos sin compromisoId: delta vacío', () => {
-    const deltas = deltasSaldoCompromisoPorEdicionGasto(
-      { compromisoId: null, monto: 100_000 },
-      { compromisoId: null, monto: 200_000 }
-    );
-    expect(deltas).toEqual({});
-  });
-});
-
 // ── detectarDeudaCreciente() ─────────────────────────────────────
 
 describe('detectarDeudaCreciente()', () => {
@@ -3934,9 +3712,6 @@ describe('integración: flujo completo de abono a deuda', () => {
     const { montoAjustado, saldaDeuda } = ajustarMontoAbono(200_000, 500_000);
     expect(montoAjustado).toBe(200_000);
     expect(saldaDeuda).toBe(false);
-
-    const nuevoSaldo = aplicarAbonoASaldo(500_000, montoAjustado);
-    expect(nuevoSaldo).toBe(300_000);
   });
 
   it('abono que salda: monto mayor al saldo se ajusta y deja saldo en 0', () => {
@@ -3949,20 +3724,6 @@ describe('integración: flujo completo de abono a deuda', () => {
     const { montoAjustado, saldaDeuda } = ajustarMontoAbono(150_000, 100_000);
     expect(montoAjustado).toBe(100_000);
     expect(saldaDeuda).toBe(true);
-
-    const nuevoSaldo = aplicarAbonoASaldo(100_000, montoAjustado);
-    expect(nuevoSaldo).toBe(0);
-  });
-
-  it('revertir abono al eliminar gasto-abono restaura el saldo original', () => {
-    const saldoOriginal  = 500_000;
-    const montoAbono     = 200_000;
-
-    const saldoTrasAbono = aplicarAbonoASaldo(saldoOriginal, montoAbono);
-    expect(saldoTrasAbono).toBe(300_000);
-
-    const saldoRestaurado = revertirAbonoDeSaldo(saldoTrasAbono, montoAbono);
-    expect(saldoRestaurado).toBe(500_000);
   });
 });
 

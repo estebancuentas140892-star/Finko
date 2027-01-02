@@ -141,30 +141,6 @@ const MESES = [
   'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
 ];
 
-/**
- * "Agosto 2026". Un solo sitio para el rótulo, que ahora lo pintan el
- * encabezado del bloque y el hero de la lente.
- * @returns {string}
- */
-export function etiquetaMesBloque() {
-  const { anio, mes } = mesBloque();
-  return `${MESES[mes]} ${anio}`;
-}
-
-/**
- * El rótulo de la pastilla del mes en el encabezado del bloque (GAS.4a,
- * ADR 157 D1). En el año corriente basta el mes ("Noviembre"); otro año
- * lleva el mes corto y el año ("Nov 2025"), así la pastilla cabe a 360px en
- * la misma fila que el título, la lupa y el ojo.
- *
- * @param {Date} [hoyDate=new Date()]
- * @returns {string}
- */
-export function etiquetaCortaMesBloque(hoyDate = new Date()) {
-  const { anio, mes } = mesBloque();
-  return anio === hoyDate.getFullYear() ? MESES[mes] : `${MESES[mes].slice(0, 3)} ${anio}`;
-}
-
 /** True si el mes visible es el corriente. */
 /** Bajo 1024px, donde el bloque Gastos tiene pestañas (ADR 069). */
 const MQ_TELEFONO = '(max-width: 1023.98px)';
@@ -226,9 +202,3 @@ export const htmlOpcionMes = ({ accion, anio, mes, dato, elegido }) => `
 
 /** @param {string[]} opciones Lo que devuelve `htmlOpcionMes`. */
 export const htmlMeses = opciones => `<ul class="dia-meses juntas casillas" role="list">${opciones.join('')}</ul>`;
-
-export function esMesActualBloque() {
-  const hoyDate = new Date();
-  const { anio, mes } = mesBloque();
-  return anio === hoyDate.getFullYear() && mes === hoyDate.getMonth();
-}

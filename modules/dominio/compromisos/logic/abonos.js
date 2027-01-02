@@ -23,36 +23,6 @@ import { f } from '../../../infra/utils.js';
 // se lee como "lo pagado" de un compromiso la excluye siempre (BUG-037).
 
 /**
- * Resta `monto` del saldo de una deuda sin permitir resultado negativo.
- *
- * @param {number} saldoActual COP. Saldo antes del abono.
- * @param {number} monto       COP del abono.
- * @returns {number} Nuevo saldo (siempre >= 0).
- */
-export function aplicarAbonoASaldo(saldoActual, monto) {
-  const s = Number(saldoActual);
-  const m = Number(monto);
-  if (!Number.isFinite(s) || !Number.isFinite(m)) return 0;
-  return Math.max(0, s - m);
-}
-
-/**
- * Suma `monto` al saldo de una deuda (revierte un abono previo).
- * Usado al eliminar o editar un gasto con `compromisoId`.
- *
- * @param {number} saldoActual COP.
- * @param {number} monto       COP que se va a revertir.
- * @returns {number} Nuevo saldo.
- */
-export function revertirAbonoDeSaldo(saldoActual, monto) {
-  const s = Number(saldoActual);
-  const m = Number(monto);
-  if (!Number.isFinite(s)) return Number.isFinite(m) ? m : 0;
-  if (!Number.isFinite(m)) return s;
-  return s + m;
-}
-
-/**
  * Caps `monto` al saldo de la deuda. Si el usuario intentó abonar más de lo
  * que debe, devuelve el monto exacto necesario para saldar la deuda.
  *
@@ -238,55 +208,4 @@ export function estadoPagoMes(gastos, compromiso, prefijoMes) {
   const cuota = cuotaDelMes(compromiso, gastos, prefijoMes);
   if (cuota <= 0) return 'completo';
   return totalAbonado >= cuota ? 'completo' : 'parcial';
-}
-
-/**
- * Calcula el delta a aplicar al `saldoTotal` de uno o dos compromisos cuando
- * un gasto se edita o crea o elimina.
- *
- * Las tres operaciones se modelan con `antes` y `después` así:
- *   - Crear: antes = null, después = el nuevo gasto.
- *   - Editar: antes = gasto previo, después = gasto editado.
- *   - Eliminar: antes = el gasto, después = null.
- *
- * Regla:
- *   - Si un gasto pasa de tener `compromisoId=X` y monto=A
- *     a tener `compromisoId=X` y monto=B: delta sobre X = A - B
- *     (positivo si el monto bajó: el saldo de la deuda sube).
- *   - Si cambia el compromiso (vinculado a otra deuda): el saldo del primero
- *     sube en A (revierte el abono), el del nuevo baja en B (aplica el abono).
- *   - Si solo el de antes tiene compromisoId (se desvinculó): el saldo sube en A.
- *   - Si solo el de después tiene compromisoId (se vinculó): el saldo baja en B.
- *
- * Devuelve un mapa { compromisoId → delta a sumar al saldoTotal }.
- * Un delta positivo significa "el saldo de la deuda sube" (revertir abono);
- * negativo significa "el saldo de la deuda baja" (aplicar abono).
- *
- * @param {{ compromisoId?: string|null, monto?: number } | null | undefined} antes
- * @param {{ compromisoId?: string|null, monto?: number } | null | undefined} despues
- * @returns {Record<string, number>}
- */
-export function deltasSaldoCompromisoPorEdicionGasto(antes, despues) {
-  const deltas = {};
-  const compAntes  = antes?.compromisoId   ?? null;
-  const compDesp   = despues?.compromisoId ?? null;
-  const montoAntes = Number(antes?.monto   ?? 0);
-  const montoDesp  = Number(despues?.monto ?? 0);
-
-  if (compAntes === compDesp) {
-    if (compAntes !== null) {
-      // Mismo compromiso: solo aplica la diferencia de monto.
-      // Si el nuevo monto es mayor, el saldo de la deuda baja más → delta negativo.
-      const delta = montoAntes - montoDesp;
-      if (delta !== 0) deltas[compAntes] = delta;
-    }
-    return deltas;
-  }
-
-  // Compromisos distintos (incluye desvincular o vincular): revierte en el viejo,
-  // aplica en el nuevo.
-  if (compAntes !== null) deltas[compAntes] = (deltas[compAntes] ?? 0) + montoAntes;
-  if (compDesp  !== null) deltas[compDesp]  = (deltas[compDesp]  ?? 0) - montoDesp;
-
-  return deltas;
 }

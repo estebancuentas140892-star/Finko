@@ -15,7 +15,6 @@ import { S, createInitialState } from '../../modules/core/state.js';
 import {
   movimientosCompletos, filasDelMesParaExcel, csvDelMesParaExcel, sumaDeMovimientos, COLUMNAS_EXCEL,
 } from '../../modules/dominio/movimientos/logic.js';
-import { parsearCSV } from '../../modules/infra/csv.js';
 import { renderMovimientosCompletos, ponerFiltrosMovimientos, limpiarFiltrosMovimientos } from '../../modules/dominio/movimientos/view.js';
 
 const setFiltroTexto = (texto) => ponerFiltrosMovimientos({ texto });
@@ -84,7 +83,8 @@ describe('csvDelMesParaExcel() (REV.3a)', () => {
   });
 
   it('vuelve a leerse con las mismas columnas', () => {
-    const { headers, filas: rows } = parsearCSV(csvDelMesParaExcel(filasDelMesParaExcel(movs(), '2026-11', CUENTAS)), { separador: ';' });
+    const [headers, ...rows] = csvDelMesParaExcel(filasDelMesParaExcel(movs(), '2026-11', CUENTAS))
+      .replace(/^\uFEFF/, '').split('\n').map(l => l.split(/;(?=(?:[^"]*"[^"]*")*[^"]*$)/));
     expect(headers).toEqual(COLUMNAS_EXCEL);
     expect(rows).toHaveLength(4);
     expect(rows.every(f => f.length === 6)).toBe(true);

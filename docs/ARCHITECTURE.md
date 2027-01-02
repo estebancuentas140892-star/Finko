@@ -70,7 +70,7 @@ Utilidades transversales sin dependencias de dominio.
 | `a11y.js` | `announce()` para lectores de pantalla, `trapFocus()`/`releaseFocus()` para modales |
 | `crud.js` | Helper genérico: `guardar()`/`editar()`/`eliminar()` sobre `S`, emite `state:change` |
 | `router.js` | Hash routing con hashes abreviados que no coinciden con la sección (`#dash`, `#gast`; tabla `SECTIONS`) |
-| `financiero.js` | Fórmulas financieras puras compartidas: `calcularCDT`, `calcularCredito` (sistema francés), `calcularInteresCompuesto`, `calcularRegla72`, `calcularRentabilidadReal`, `validarCampos` |
+| `financiero.js` | Fórmulas financieras puras compartidas: `calcularCDT`, `calcularInteresCompuesto`, `calcularRegla72`, `calcularRentabilidadReal` |
 | `cuenta-helper.js` | Patrón compartido "0/1/varias cuentas": `renderSelectorCuenta()` + `resolverPagoConPreferida()`, usado por Gastos, Deudas, Apartados y Metas |
 | `distribuir-pago.js` | `distribuirPago()`: reparte un monto entre varias cuentas cuando ninguna alcanza sola |
 | `icons.js` | `icon(id)` y `emptyArt(id)`: helpers que referencian el sprite SVG inline de `index.html` |
@@ -167,9 +167,7 @@ Los barrels mantienen la API estable: tests y consumidores siguen importando de 
 | `compromisos/` | Gastos fijos + deudas (Avalancha/Bola de nieve) + pago en lote (sección visible "Por pagar") | `view.js` partido en `views/` (dashboard, estrategia, estrategia-impacto, formularios, lista, lote); `logic.js` partido en `logic/` (modelo, alertas, estrategia, abonos), ambos con barrel |
 | `documentos/` | Lector de recibos (ADR 228) | `imagen.js` y `logic.js` puros; `motor.js` llega con `import()` |
 | `config/` | Ajustes, perfil, exportar/importar backup completo | sin `logic.js` propio; suma `bloqueo.js` (candado con PIN) y `legal.js` (aceptación versionada) |
-| `export/` | Serialización de gastos a CSV (`gastosACSV`) | solo `logic.js`, sin UI propia (se invoca desde `config`) |
 | `gastos/` | Gastos variables, categorías, detector de hormigas | |
-| `import/` | Importación de gastos desde CSV con preview y detección de duplicados | |
 | `informes/` | "Tu informe": un periodo en PDF o Excel ([ADR 233](DECISIONS/233-informes-en-excel-y-pdf.md)); PDF tipo extracto (ADR 240) | `extracto.js`, `excel.js` y `pdf.js` puros, con `import()`; sobre `infra/zip.js`, `xlsx.js` y `pdf.js` |
 | `inversiones/` | Portafolio real (CDT, fondo, cripto, acciones) | |
 | `logros/` | Sistema de logros y rachas (gamificación) | se guardan en silencio, sin pantalla (ADR 101) |
@@ -338,7 +336,7 @@ document.addEventListener('click', e => {
 | `a11y` | `prefers-reduced-motion`, alto contraste, `forced-colors` |
 | `responsive` | Breakpoints: 1680px / 1440px / 1024px / 768px / 540px / 360px |
 | `inicio` | Teléfono: `inicio.css` (ADR 270), `primer-uso.css` (271), `ubicarse.css` (273) |
-| `utils` | `.sr-only`, `.visually-hidden`, helpers de display |
+| `utils` | `.sr-only`, helpers de display |
 
 ### 8.1 Sistema de íconos SVG
 
@@ -460,7 +458,7 @@ Las capas base llevan el nombre de su archivo: ver [`styles/main.css`](../styles
 | El banco no se detecta o el logo no aparece | `infra/bancos.js`, `infra/marcas.js` |
 | Un formulario no valida o no muestra el error | `infra/form-errors.js` |
 | Falta una notificación de compromiso próximo | `infra/notificaciones.js` |
-| El CSV de gastos no importa/exporta bien | `infra/csv.js`, `dominio/import/`, `dominio/export/` |
+| El archivo del mes para Excel sale mal | `infra/csv.js`, `dominio/movimientos/logic.js` |
 | Algo se ve mal visualmente | usar la tabla de 13.4 para ubicar el archivo CSS, luego buscar la clase por nombre (`grep -n "\.clase-buscada" styles/components/*.css`) |
 | El Service Worker sirve una versión vieja | `service-worker.js`, revisar el número de versión de cache (runbook 3 de [`OPERACION.md`](OPERACION.md)) |
 

@@ -84,9 +84,6 @@ export {
   construirPlanInversiones,
   construirFilasTransferenciaCuentas,
   cuentaIngresoPrincipal,
-  montoYaAcreditadoDelCobro,
-  cobrosQueAcreditaLaDistribucion,
-  acumularCobrosDistribuidos,
   claveOcurrencia,
   ocurrenciasPorDistribuir,
   resolverCobroDistribuido,
@@ -97,8 +94,6 @@ export {
 export {
   validarTransferencia,
   saldoSuficiente,
-  costoGMFRetiro,
-  origenSujetoAGMF,
   normalizarTransferencia,
   calcularTransferencia,
   notaTransferencia,

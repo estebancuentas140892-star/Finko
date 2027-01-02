@@ -16,7 +16,6 @@
  * lleva el banco). Sin GMF (`costoGMF` ausente o 0), el traslado es solo `monto`.
  */
 
-import { GMF } from '../../../core/constants.js';
 import { bancoClase } from '../../../infra/bancos.js';
 
 // ── LA NOTA DEL FORMULARIO (ADR 135 D5, REV.2c) ─────────────────
@@ -183,36 +182,6 @@ export function saldoSuficiente(cuentas, cuentaOrigenId, monto) {
   return (Number(origen.saldo) || 0) >= (Number(monto) || 0);
 }
 
-// ── GMF DEL RETIRO (4x1000, MC.17d) ──────────────────────────────
-
-/**
- * Costo del 4x1000 (GMF) de un retiro por `monto`, redondeado al peso. Puro y
- * monto-based (mismo criterio de redondeo que `calcularCostoGMF` de
- * `logic/cuentas.js`). El caller decide SI aplica: solo cuando la cuenta de
- * origen no está exenta (`aplica4x1000`) y el usuario opta por descontarlo.
- *
- * @param {number} monto
- * @returns {number}
- */
-export function costoGMFRetiro(monto) {
-  const m = Number(monto) || 0;
-  return m > 0 ? Math.round(m * GMF) : 0;
-}
-
-/**
- * Indica si una cuenta está sujeta al GMF (no exenta del 4x1000). El efectivo y
- * las cuentas exentas devuelven `false`; solo `aplica4x1000 === true` cuenta.
- * Lo usa la UI (MC.17d) para decidir si ofrece descontar el gravamen del retiro.
- *
- * @param {import('../../../core/state.js').Cuenta[]} cuentas
- * @param {string} cuentaOrigenId
- * @returns {boolean}
- */
-export function origenSujetoAGMF(cuentas, cuentaOrigenId) {
-  const origen = (Array.isArray(cuentas) ? cuentas : []).find(c => c?.id === cuentaOrigenId);
-  return origen?.aplica4x1000 === true;
-}
-
 // ── TRANSFORMACIÓN ───────────────────────────────────────────────
 
 /**
@@ -221,7 +190,7 @@ export function origenSujetoAGMF(cuentas, cuentaOrigenId) {
  * viene vacía tras recortar espacios (no guardar `nota: ''` inútil, mismo
  * criterio que `parseDatosTransferencia`). `costoGMF` se agrega solo cuando es
  * positivo (campo opcional `undefined`-safe, sin migración): el caller lo
- * calcula con `costoGMFRetiro()` cuando el origen no está exento y el usuario
+ * calcula cuando el origen no está exento y el usuario
  * eligió descontarlo, y pasa 0 en cualquier otro caso.
  *
  * MC.20a (ADR 171 D4): `comision`, lo que cobró el cajero, se agrega igual:

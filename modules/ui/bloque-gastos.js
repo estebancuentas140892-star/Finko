@@ -36,10 +36,9 @@ import {
 
 export { primerMesFinko };
 import { mesTopeGastos, navegarMesGastos } from '../dominio/gastos/view.js';
-import { totalesDiaADiaDelAnio, esDelDiaADia, repartoPorCategoria } from '../dominio/gastos/logic.js';
-import { CATEGORIA_AGENDA_ICONO, CATEGORIA_DEUDA_ICONO, iconoDeCategoriaGasto, tonoDeCategoria } from '../core/constants.js';
+import { totalesDiaADiaDelAnio } from '../dominio/gastos/logic.js';
 import { vencidosSinPagar, totalesPagadosDelAnio, esDeuda, compromisosActivos, calcularCompromisoMensual } from '../dominio/compromisos/logic.js';
-import { alertasLimites, totalesLimitesDelAnio, presupuestosActivos, resumenLimitesDelMes } from '../dominio/presupuesto/logic.js';
+import { alertasLimites, totalesLimitesDelAnio, resumenLimitesDelMes } from '../dominio/presupuesto/logic.js';
 import { montosOcultos, ojoDePorPagar, alternarMontosOcultos, repintarConElOjo } from '../infra/privacidad.js';
 
 /**
@@ -267,97 +266,6 @@ export function totalesDeLaLente(lente, { gastos = [], compromisos = [], presupu
   if (lente === 'deudas') return totalesPagadosDelAnio(gastos, compromisos, anio, 'deuda');
   if (lente === 'presupuesto') return totalesLimitesDelAnio(presupuestos, gastos, anio);
   return totalesDiaADiaDelAnio(gastos, anio);
-}
-
-/**
- * Las filas de la hoja para `anio`: del mes más reciente navegable al
- * primero de Finko, con el total de la pestaña, su barra contra el mes más
- * alto del año y sus marcas. Pura: recibe el estado y los límites.
- *
- * @param {number} anio
- * @param {{ gastos?: object[], compromisos?: object[], presupuestos?: object[],
- *           lente?: 'gast'|'fijos'|'deudas'|'presupuesto',
- *           tope: {anio:number, mes:number},
- *           primero: {anio:number, mes:number}, visto: {anio:number, mes:number},
- *           hoyDate?: Date }} datos
- * @returns {Array<{ mes:number, total:number, pct:number, esActual:boolean,
- *                   esPrimero:boolean, esVisto:boolean }>}
- */
-export function filasHojaMeses(anio, { gastos = [], compromisos = [], presupuestos = [], lente = 'gast', tope, primero, visto, hoyDate = new Date() }) {
-  if (anio > tope.anio || anio < primero.anio) return [];
-  const totales = totalesDeLaLente(lente, { gastos, compromisos, presupuestos }, anio);
-  const desde = anio === tope.anio ? tope.mes : 11;
-  const hasta = anio === primero.anio ? primero.mes : 0;
-  const max = Math.max(0, ...totales.slice(hasta, desde + 1));
-  const filas = [];
-  for (let m = desde; m >= hasta; m--) {
-    filas.push({
-      mes: m,
-      total: totales[m],
-      pct: max > 0 ? Math.round((totales[m] / max) * 100) : 0,
-      esActual: anio === hoyDate.getFullYear() && m === hoyDate.getMonth(),
-      esPrimero: anio === primero.anio && m === primero.mes,
-      esVisto: anio === visto.anio && m === visto.mes,
-    });
-  }
-  return filas;
-}
-
-/** El apartado de Movimientos de cada pestaña (GAS.13d y 13e). */
-export const DOMINIO_DE_LA_LENTE = Object.freeze({ gast: 'gastos', fijos: 'fijos', deudas: 'deudas', presupuesto: 'gastos' });
-
-/**
- * GAS.13e (ADR 188 D5): lo que hizo el total de un mes en una pestaña, de
- * mayor a menor. Día a día y Límites, por categoría (Límites, solo las que
- * tienen límite); Fijos y Deudas, por pago o por deuda. Pura.
- *
- * @param {'gast'|'fijos'|'deudas'|'presupuesto'} lente
- * @param {{ gastos?: object[], compromisos?: object[], presupuestos?: object[], categoriasPersonalizadas?: object[] }} state
- * @param {number} anio
- * @param {number} mes 0-11
- * @returns {Array<{ nombre: string, total: number, pct: number, icono: string, tono: string, categoria: string|null }>}
- */
-export function partesDelMes(lente, { gastos = [], compromisos = [], presupuestos = [], categoriasPersonalizadas = [] }, anio, mes) {
-  const prefijo = `${anio}-${String(mes + 1).padStart(2, '0')}-`;
-  const delMes = (gastos ?? []).filter(g => typeof g?.fecha === 'string' && g.fecha.startsWith(prefijo));
-  if (lente === 'gast' || lente === 'presupuesto') {
-    const limites = new Map(presupuestosActivos(presupuestos).flatMap(p => [p.categoria, ...(p.tambien ?? [])].map(c => [c, p])));
-    // GAS.14c (ADR 189 D3): un límite de "Solo una parte" cuenta solo esas
-    // partes, como su tarjeta.
-    const cuentaEnLimite = (g) => {
-      const p = limites.get(g.categoria);
-      if (!p) return false;
-      const partes = p.soloParte && p.subcategorias && typeof p.subcategorias === 'object' ? Object.keys(p.subcategorias) : null;
-      return !partes || partes.includes(g.subcategoriaId);
-    };
-    const propios = delMes.filter(g => esDelDiaADia(g) && (lente === 'gast' || cuentaEnLimite(g)));
-    return repartoPorCategoria(propios).map(r => ({
-      nombre: r.categoria, total: r.total, pct: r.pct,
-      icono: iconoDeCategoriaGasto(r.categoria, categoriasPersonalizadas), tono: tonoDeCategoria(r.categoria), categoria: r.categoria,
-    }));
-  }
-  const porId = new Map((compromisos ?? []).map(c => [c?.id, c]));
-  const quiere = lente === 'fijos' ? (c, g) => (c ? c.tipo === 'fijo' : g.categoria === 'Gastos fijos')
-    : (c, g) => (c ? esDeuda(c.tipo) : g.categoria === 'Deudas');
-  const grupos = new Map();
-  for (const g of delMes) {
-    if (!g?.compromisoId || g.consumoTC) continue;
-    const c = porId.get(g.compromisoId);
-    if (!quiere(c, g)) continue;
-    const clave = c?.id ?? g.compromisoId;
-    const previo = grupos.get(clave) ?? {
-      nombre: c?.descripcion || g.descripcion || (lente === 'fijos' ? 'Gasto fijo' : 'Deuda'),
-      total: 0,
-      icono: (lente === 'fijos' ? CATEGORIA_AGENDA_ICONO : CATEGORIA_DEUDA_ICONO)[c?.categoria] ?? (lente === 'fijos' ? 'c-otros' : 'i-deudas'),
-      tono: 'servicios',
-      categoria: null,
-    };
-    previo.total += Number(g.monto) || 0;
-    grupos.set(clave, previo);
-  }
-  const lista = [...grupos.values()].filter(p => p.total > 0).sort((a, b) => b.total - a.total || a.nombre.localeCompare(b.nombre, 'es'));
-  const suma = lista.reduce((a, p) => a + p.total, 0);
-  return lista.map(p => ({ ...p, pct: suma > 0 ? Math.round((p.total / suma) * 100) : 0 }));
 }
 
 /**

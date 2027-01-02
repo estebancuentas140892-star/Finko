@@ -122,56 +122,6 @@ export function calcularPendiente(prestamo, fechaRef = new Date()) {
 }
 
 /**
- * Días transcurridos desde el evento más reciente de la relación.
- * Sirve para calcular antigüedad y clasificar la "incomodidad" del cobro.
- *
- * La antigüedad NO se cuenta siempre desde el préstamo original: un abono
- * parcial ("Me pagaron") reinicia el reloj de incomodidad, y una fecha
- * pactada de devolución manda sobre la fecha del préstamo. Tomamos la fecha
- * más reciente entre {fecha, fechaLimite, ultimoPago}; si la más reciente
- * está en el futuro (ej. plazo aún vigente), el Math.max final la lleva a 0.
- *
- * @param {Personal} prestamo
- * @param {Date|string} [fechaRef] default: ahora.
- * @returns {number} días (≥ 0).
- */
-export function calcularDias(prestamo, fechaRef = new Date()) {
-  if (!prestamo?.fecha && !prestamo?.fechaLimite) return 0;
-  const ref = fechaRef instanceof Date ? new Date(fechaRef) : new Date(fechaRef);
-  ref.setHours(0, 0, 0, 0);
-
-  // Orden lexicográfico de fechas ISO = orden cronológico: la última es la
-  // más reciente. Así un abono posterior a la fecha pactada reinicia el reloj.
-  const base = [prestamo.fecha, prestamo.fechaLimite, prestamo.ultimoPago]
-    .filter(Boolean)
-    .sort()
-    .pop();
-  const fBase = new Date(base + 'T12:00:00');
-  fBase.setHours(0, 0, 0, 0);
-  const dias = Math.floor((ref - fBase) / 86_400_000);
-  return Math.max(0, dias);
-}
-
-/**
- * Clasifica la antigüedad de un préstamo pendiente para el tono UX.
- *
- * - `reciente` : 0-14 días - no hace falta presionar.
- * - `mediano`  : 15-60 días - recordatorio sugerido.
- * - `viejo`    : 61+ días - incomodidad real, hay que hablar.
- *
- * Cortes culturales, no legales - entre amigos/familia colombianos
- * la deuda > 2 meses genera tensión.
- *
- * @param {number} dias
- * @returns {'reciente' | 'mediano' | 'viejo'}
- */
-export function clasificarAntiguedad(dias) {
-  if (dias <= 14) return 'reciente';
-  if (dias <= 60) return 'mediano';
-  return 'viejo';
-}
-
-/**
  * Porcentaje pagado (0-100). Util para barras de progreso.
  * Con tasa mide la recuperación del capital (el interés cobrado no cuenta:
  * la barra representa cuánto de lo prestado ya volvió).
@@ -191,8 +141,7 @@ export function porcentajePagado(prestamo) {
 /**
  * Estado de seguimiento de un préstamo para la UI.
  *
- * A diferencia de `clasificarAntiguedad` (que solo mide incomodidad por días),
- * este estado mira la relación completa: si hay fecha pactada manda esa fecha
+ * Mira la relación completa, no solo los días: si hay fecha pactada manda esa fecha
  * (próximo / hoy / ya pasó); si no, el último abono o la fecha del préstamo.
  *
  * Tipos y significado de `dias`:
@@ -727,7 +676,7 @@ export function desglosarPago(prestamo, montoPago, fechaPago = _hoyISO()) {
  *
  * Registra `ultimoPago` con la fecha del abono SOLO si efectivamente entró
  * dinero: un pago rechazado (0 o inválido) no debe reiniciar el reloj de
- * antigüedad que usa `calcularDias`, ni mover el ancla de devengo.
+ * antigüedad ni mover el ancla de devengo.
  *
  * PE.6b: el mismo abono se anexa al historial (`abonos`), con su desglose ya
  * calculado y la cuenta donde entró el dinero. Se guarda el desglose y no solo

@@ -260,7 +260,6 @@
     color: inherit;
   }
   /* La fila deja a cada palabra su ancho y baja el monto; un enlace sí se parte. */
-  .ini-nombre--enlace { overflow-wrap: anywhere; }
   .ini-cifra {
     flex: none;
     margin-left: auto;

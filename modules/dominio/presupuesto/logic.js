@@ -23,9 +23,6 @@ import { resumenHormigaMes, topeHormiga, limiteHormiga, aprendidosDe, TOPE_HORMI
 export const UMBRAL_ALERTA   = 0.80;
 export const UMBRAL_EXCEDIDO = 1.00;
 
-/** Estados posibles del progreso de un envelope. */
-export const ESTADOS_PROGRESO = /** @type {const} */ (['ok', 'alerta', 'excedido']);
-
 // ── CONSULTAS ────────────────────────────────────────────────────
 
 /**
@@ -420,87 +417,6 @@ export function desgloseNecesidadesDelMes(compromisos, gastos, anio, mes) {
   });
 }
 
-/**
- * Desglose de Ahorro por destino: fondo de emergencia, metas, apartados e
- * inversiones (ADR 017, decisión 1 y 4).
- *
- * Solo el fondo tiene aportes fechados (`ahorro.aportes`), así que solo él
- * reporta `aportadoEsteMes`; metas, apartados e inversiones no guardan un
- * historial de aportes con fecha (mismo límite que `ejecutadoPorGrupoDelMes`),
- * así que muestran su acumulado a la fecha (`acumulado`/`objetivo`), no un
- * corte mensual. La vista debe ser honesta sobre esta diferencia.
- *
- * Pura: recibe los arrays/objeto ya extraídos de S; no importa otros dominios.
- *
- * @param {import('../../core/state.js').Ahorro|null|undefined} ahorro
- * @param {import('../../core/state.js').Meta[]} metas
- * @param {import('../../core/state.js').Apartado[]} apartados
- * @param {import('../../core/state.js').Inversion[]} inversiones
- * @param {number} anio
- * @param {number} mes - 1-12
- * @returns {Array<{
- *   id: string,
- *   nombre: string,
- *   tipo: 'fondo'|'meta'|'apartado'|'inversion',
- *   acumulado: number,
- *   objetivo: number|null,
- *   aportadoEsteMes: number|null,
- * }>}
- */
-export function desgloseAhorroDelMes(ahorro, metas, apartados, inversiones, anio, mes) {
-  const prefijo = `${anio}-${String(mes).padStart(2, '0')}`;
-  const items = [];
-
-  const fondo = ahorro?.fondoEmergencia;
-  if (fondo?.activo) {
-    const aportes       = ahorro?.aportes ?? [];
-    const aportesTotal  = aportes.reduce((acc, a) => acc + (Number(a.monto) || 0), 0);
-    const aportadoEsteMes = aportes
-      .filter(a => typeof a?.fecha === 'string' && a.fecha.startsWith(prefijo))
-      .reduce((acc, a) => acc + (Number(a.monto) || 0), 0);
-
-    items.push({
-      id:              'fondo',
-      nombre:          'Fondo de emergencia',
-      tipo:            'fondo',
-      acumulado:       (Number(fondo.montoActual) || 0) + aportesTotal,
-      objetivo:        null,
-      aportadoEsteMes,
-    });
-  }
-
-  for (const m of (metas ?? [])) {
-    if (m.completada === true) continue;
-    items.push({
-      id: m.id, nombre: m.nombre, tipo: 'meta',
-      acumulado:       Number(m.montoActual)   || 0,
-      objetivo:        Number(m.montoObjetivo) || 0,
-      aportadoEsteMes: null,
-    });
-  }
-
-  for (const a of (apartados ?? [])) {
-    if (a.completado === true) continue;
-    items.push({
-      id: a.id, nombre: a.nombre, tipo: 'apartado',
-      acumulado:       Number(a.montoActual)   || 0,
-      objetivo:        Number(a.montoObjetivo) || 0,
-      aportadoEsteMes: null,
-    });
-  }
-
-  for (const inv of (inversiones ?? [])) {
-    items.push({
-      id: inv.id, nombre: inv.nombre, tipo: 'inversion',
-      acumulado:       Number(inv.monto) || 0,
-      objetivo:        null,
-      aportadoEsteMes: null,
-    });
-  }
-
-  return items;
-}
-
 // ── MENSAJES POR ROL (MC.5d + MC.8a, ADR 017 y ADR 019) ───────────
 
 /**
@@ -743,21 +659,6 @@ export function sinLimiteDelMes(presupuestos, gastos, anio, mes) {
   return [...por.values()].sort((a, b) => b.gastado - a.gastado);
 }
 
-/**
- * GAS.8f (ADR 182 D6): la categoría que la sugerencia de Límites propone, la
- * que más gastos tiene en el mes (a igual cantidad, la que más suma). Desde
- * tres gastos: con menos, un límite todavía no dice nada.
- *
- * @param {Array<{categoria:string, gastado:number, cantidad:number}>} sinLimite
- * @param {number} [minimo=3]
- * @returns {{categoria:string, gastado:number, cantidad:number} | null}
- */
-export function categoriaParaSugerirLimite(sinLimite, minimo = 3) {
-  const candidatas = (sinLimite ?? []).filter(s => s.cantidad >= minimo);
-  if (candidatas.length === 0) return null;
-  return [...candidatas].sort((a, b) => b.cantidad - a.cantidad || b.gastado - a.gastado)[0];
-}
-
 /** GAS.9e (ADR 183 D5): desde cuántos gastos del mes una categoría pide límite. */
 export const MINIMO_GASTOS_SUGERIR_LIMITE = 3;
 
@@ -827,26 +728,6 @@ export function sugerenciaDeLimiteAlRegistrar({
     gastadoParte = mayor[1];
   }
   return { categoria, parte, cantidad: delMes.length, gastado, gastadoParte, clave };
-}
-
-/**
- * GAS.8f (ADR 182 D6): el límite de la alerta de Límites. Uno solo: el más
- * cerca de pasarse (el de mayor porcentaje entre los que están en alerta);
- * si no hay uno cerca, el que más se pasó.
- *
- * @param {import('../../core/state.js').Presupuesto[]} presupuestos
- * @param {import('../../core/state.js').Gasto[]} gastos
- * @param {number} anio
- * @param {number} mes - 1-12
- * @returns {{ presupuesto: object, progreso: ReturnType<typeof calcularProgreso> } | null}
- */
-export function limiteDeLaAlerta(presupuestos, gastos, anio, mes) {
-  const todos = presupuestosActivos(presupuestos)
-    .map(p => ({ presupuesto: p, progreso: calcularProgreso(p, gastos ?? [], anio, mes) }));
-  const porPct = (a, b) => b.progreso.porcentaje - a.progreso.porcentaje;
-  const cerca = todos.filter(x => x.progreso.estado === 'alerta').sort(porPct)[0];
-  if (cerca) return cerca;
-  return todos.filter(x => x.progreso.estado === 'excedido').sort(porPct)[0] ?? null;
 }
 
 /**

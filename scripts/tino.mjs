@@ -31,10 +31,9 @@ const GRANDES = new Set(['tino-saluda', 'tino-anota', 'tino-asomado', 'tino-fest
 const ANCHO_CATEGORIA = 500;
 const CATEGORIAS = new Set(['tino-melena', 'tino-mercado', 'tino-restaurante', 'tino-cafe', 'tino-antojo', 'tino-bus']);
 
-/** La hamaca no la pide ninguna pantalla (LIM.1). */
 const pedidas = process.argv.slice(2).map(p => (p === 'tino' ? p : `tino-${p}`));
 const dibujos = pedidas.length ? pedidas
-  : readdirSync(CARPETA).filter(a => a.endsWith('.svg') && a !== 'tino-hamaca.svg').map(a => a.slice(0, -4));
+  : readdirSync(CARPETA).filter(a => a.endsWith('.svg')).map(a => a.slice(0, -4));
 
 const temporal = mkdtempSync(join(tmpdir(), 'tino-'));
 const navegador = await chromium.launch({ executablePath: process.env.FK_CHROMIUM || undefined });
