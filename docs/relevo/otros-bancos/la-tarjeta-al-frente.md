@@ -103,3 +103,12 @@
 - 2027-01-02: la muestra usa los billetes de Mis cuentas (billetes.mjs, uno según el valor). Reemplaza el "sin margen ni hilo" de antes. Lo pidió Astrid.
 - 2027-01-02: teclado acostado: valor a la izquierda con Volver, teclas a la derecha (acostado.jpg). Reemplaza monto arriba. Lo pidió Astrid. En el lienzo.
 - 2027-01-02: sin botones ovalados (Seguir y Continuar van de borde a borde) y más aire entre el total y Continuar. Astrid.
+
+## Mis cuentas con el cuero y el aviso nuevos (2 de enero, 6 a. m.)
+
+Astrid: "la billetera se sigue viendo igual" y "incluso el aviso que acabamos de corregir". Es diseño de Esteban y el cambio ya está en el lienzo (22 imágenes de `project/cobros/`).
+
+- Cuero: el de la muestra (`cuero-mis-cuentas.diff`, sobre `mis-cuentas-orden/orden.js` de main).
+- Aviso: billetera, paisaje y Deshacer en la esquina; con Repartirlo, dos botones (`aviso-mis-cuentas.diff`, sobre `cobros-diseno/tablero.mjs`). Lee `av.json` y `tj2.json`, sacados de `aviso-tres.html` y la muestra.
+- Quien vuelva a dibujar Mis cuentas desde main debe aplicar los dos, o se pierden.
+

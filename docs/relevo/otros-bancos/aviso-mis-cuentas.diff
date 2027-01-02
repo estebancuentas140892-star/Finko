@@ -1,0 +1,52 @@
+diff --git a/docs/relevo/cobros-diseno/tablero.mjs b/docs/relevo/cobros-diseno/tablero.mjs
+index 0e7f71742..990831598 100644
+--- a/docs/relevo/cobros-diseno/tablero.mjs
++++ b/docs/relevo/cobros-diseno/tablero.mjs
+@@ -260,6 +260,39 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g,
+ /* El tema de noche escogido, "Azul y piedra", mientras no esté en la app: FK_NOCHE es su hoja (styles/oscuro.css, del PR 333, dentro de @layer aspecto). */
+ const NOCHE = process.env.FK_NOCHE ? await readFile(process.env.FK_NOCHE, 'utf8') : '';
+ 
++const AV = JSON.parse(await readFile('av.json', 'utf8'));
++const TJ = JSON.parse(await readFile('tj2.json', 'utf8'));
++for (const k of ['nequi', 'bancolombia']) AV[k] = TJ[k];
++/* El aviso aprobado: la billetera, el paisaje y Deshacer en la esquina. */
++function ponerAviso([AV, [titulo, detalle, banco, enlace], noche]) {
++  const t = [...document.querySelectorAll('.fk-toast')].at(-1);
++  if (!t) throw new Error('sin aviso');
++  const r = t.getBoundingClientRect();
++  t.style.visibility = 'hidden';
++  let verbo = titulo, nombre = '';
++  const m = titulo.match(/^(Dejaste de usar|Corregiste|Pasaste|Sacaste|Te llegaron) (.+)$/);
++  if (m) [, verbo, nombre] = m;
++  if (titulo === 'Te llegó el sueldo') [verbo, nombre] = ['Te llegó', 'El sueldo'];
++  const plata = detalle.match(/^(Ahora hay|El cajero cobró) (.+)$/);
++  const marca = /Bancolombia/.test(banco || titulo) && !/^Pas/.test(titulo) ? AV.bancolombia : AV.nequi;
++  const h = document.createElement('div');
++  h.style.cssText = `position:fixed;z-index:99999;left:${r.left}px;width:${r.width}px;bottom:${innerHeight - r.bottom}px`;
++  const s = h.attachShadow({ mode: 'open' });
++  s.innerHTML = `<style>${AV.css}:host{font-family:Onest,sans-serif;line-height:normal;letter-spacing:normal;text-align:left}.w.r.f2 .tx small.t{margin-top:0}</style><div class="${noche ? 'n' : ''}"><div class="w r f2">${AV.monte}${AV.x}<div class="escena"><img class="cuero c0" src="${AV.cap[0]}" alt=""><div class="mini" style="${marca.st};background:linear-gradient(140deg,var(--tj-alto),var(--tj-bajo))"><img class="lg" src="${marca.lg.replaceAll('"', '&quot;')}" alt=""></div><img class="cuero c2" src="${AV.cap[2]}" alt=""></div><div class="tx"><small>${verbo}</small><b>${nombre}</b>${plata ? `<small class="t">${plata[1]}</small><strong>${plata[2]}</strong>` : `<small class="t">${detalle}</small>`}</div><button class="ac">${AV.u}Deshacer</button></div></div>`;
++  if (enlace) {
++    const ac = s.querySelector('.ac'), dos = document.createElement('div');
++    dos.style.cssText = 'grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;margin-left:-16px';
++    ac.before(dos); dos.append(ac);
++    ac.style.borderRadius = '0';
++    const sig = document.createElement('button');
++    sig.textContent = enlace;
++    sig.style.cssText = 'font:800 19px Onest,sans-serif;border:0;border-radius:24px 0 0 0;color:#fff;background:linear-gradient(165deg,#1f7a4f,#0d4a30);box-shadow:inset 0 2px 0 rgb(255 255 255/.25)';
++    dos.append(sig);
++    s.querySelector('.escena').style.gridRow = '1';
++  }
++  document.body.append(h);
++}
++
+ /* Las preguntas que salen sobre las cuentas y no sobre las tarjetas. */
+ const CUENTAS = ['recibe', 'exenta', 'tienesobregiro', 'llave', 'gmf', 'sobregiro', 'manejo'];
+ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 100, dos = false, bancos = false, baja = false, cerrada = false, vencida = false, cuenta = -1, llaves = 0, toca = '', cara = 0, abre = 0, corte = 20, vence = true, corriente = null, gmf, recibe, nivel = 'intermedio', v = '', aCorriente = false, efectivo = 80000, afuera = false, pago = {}, archivadas = 0, sinTarjetas = false, ahorros = 1350000, nequi = 420000, aviso = null, vacia = false, una = false, muchas = false, soloBanco = false, avanzado = false, fondo = false, ingresos = vacia || una ? null : 'dia' } = {}]) {
+@@ -300,6 +333,7 @@ async function foto(tema, [id, , , { cuota = 32900, w = 393, h = 852, letra = 10
+   if (cara) await p.evaluate(() => document.querySelector('.tj-bot button:last-child').click());
+   if (id === 'otro') await p.evaluate(() => document.querySelector('.tj .cuenta-card__pide').click());
+   if (aviso) await p.evaluate(async ([titulo, detalle, banco, enlace]) => (await import('/modules/ui/toast.js')).mostrarToast({ titulo, detalle, lugar: banco ? { banco } : null, accion: { texto: 'Deshacer', alTocar() {} }, enlace: enlace ? { texto: enlace, alTocar() {} } : null }), aviso);
++  if (aviso && !process.env.FK_ANTES) { await p.waitForTimeout(700); await p.evaluate(ponerAviso, [AV, aviso, tema === 'dark']); }
+   if (toca) await p.evaluate((s) => document.querySelector(s).click(), toca);
+   await p.waitForTimeout(id === 'otro' || toca || aviso ? 1300 : 350);
+   const src = `data:image/png;base64,${(await p.screenshot()).toString('base64')}`;
