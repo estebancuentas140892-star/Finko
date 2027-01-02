@@ -17,14 +17,14 @@
 
 ## Más formas, para comparar (2027-01-02)
 
-A Esteban le gustó y pidió ver otras. **Falta que escoja.** Las dibuja [`mas-formas.mjs`](mas-formas.mjs), con los mismos colores:
+Esteban descartó cinco: flotante, + en su nido, tecla en relieve, cuero con costura y lomas. **Falta que escoja** entre estas. Las dibuja [`mas-formas.mjs`](mas-formas.mjs):
 
-1. **La que le gustó.**
-2. **Flotante:** separada de los bordes. En un celular de 320 px queda justa abajo.
-3. **El + en su nido:** redondo, en una curva de la barra.
-4. **Tecla en relieve:** donde estás es una tecla levantada. La recomendada.
-5. **Cuero con costura:** de día es más oscura que lo demás.
-6. **Lomas:** el borde de arriba, como el paisaje.
+- **7. Dos piezas:** dos a cada lado y el + encajado en el centro.
+- **8. Cinco teclas:** cada lugar en su tecla; la abierta, verde llena. La recomendada.
+- **9. Un color por lugar:** barra de marfil y cada dibujo con su color.
+- **10. Botón que se abre:** el lugar abierto crece con su nombre. Corre un poco los demás.
+- **11. Verde claro, burbuja:** el dibujo abierto sube en un círculo.
+- **12. El + aparte:** los cuatro lugares juntos y el + a la derecha. Le cambia el sitio.
 
 ## Qué se descartó
 
@@ -32,6 +32,7 @@ A Esteban le gustó y pidió ver otras. **Falta que escoja.** Las dibuja [`mas-f
 |---|---|
 | La verde con luz dorada, la de hoy (ADR 330 y 352) | No combina con las ventanas nuevas |
 | Arena con lo abierto hundido y el + verde | Lo hundido es solo para escribir, y el dorado es del + |
+| Flotante, + en su nido, tecla en relieve, cuero con costura y lomas (2027-01-02) | No le gustaron |
 | Un verde más claro | Sigue siendo un bloque de color aparte |
 
 ## Para programarla, con su "aprobado"
