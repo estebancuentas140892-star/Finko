@@ -54,3 +54,8 @@ Astrid escogió **Con Tino** y pidió: Tino con identidad según el lugar, o no 
 - Astrid: va mejorando, pero le faltan cosas para convencerse del todo, y el fondo blanco cansa.
 - Quedó: cuadro en crema, sin blanco (el marfil del 406 es la tarjeta de toda la app; aquí, que se lee largo, va crema: si lo quiere en toda la app, es regla para todos). Lista en tres grupos con su pieza y su color.
 - Se le preguntó qué falta: Tino según el lugar (dibujos suyos), tocar para ver qué viaja, o descargar y borrar desde "Tú mandas".
+
+### En el lienzo (2027-01-02)
+
+- Astrid pidió llevarlo. Está en "1 Primera impresión · Leer lo que aceptas", de día y de noche. Lo de Términos quedó rotulado "diseño anterior". La anterior, guardada en `project/antes/leer-lo-que-aceptas/`.
+- Falta su visto. Nada está en la app.
