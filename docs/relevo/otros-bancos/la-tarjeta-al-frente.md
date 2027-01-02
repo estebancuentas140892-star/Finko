@@ -29,7 +29,7 @@
 
 - Cambia lo publicado: [ADR 409](https://github.com/estebancuentas140892-star/finko/blob/main/docs/DECISIONS/409-anota-donde-esta-tu-dinero-en-la-app.md), y los lugares de Inicio si se quiere igual (410).
 - **Las teclas** son las de la app ([ADR 387](../../DECISIONS/387-el-teclado-hace-cuentas.md)): suman, restan, multiplican, dividen y sacan porcentajes. "Borrar" es una tecla más y "Listo" va en verde claro. La cuenta se ve en la tarjeta.
-- **Ojo:** en otro hilo Astrid mira una propuesta para "¿Cómo te llamas?" que ya dice "¡Mucho gusto, Laura!". Si queda, acá no se repite.
+- **Ojo:** "¿Cómo te llamas?" ya dice "¡Mucho gusto, Laura!" (Astrid lo escogió el 2027-01-02, PR 402, y está en el lienzo). Propuesta: acá, al empezar, queda solo la pregunta. Falta que Astrid decida. Antes de guardar en el lienzo, leer de nuevo su índice: cambió.
 - **Sigue:** que Astrid la pruebe hasta quedar del todo satisfecha. Solo entonces va al lienzo ("Agregar otro lugar"); nadie le pide la aprobación.
 
 ## Los demás casos
