@@ -52,7 +52,7 @@ Un arreglo pequeño salta el 3; los documentos, el 7.
 2. **Lo que falla o confunde va al final de su función,** en "Qué encontré", con su propuesta.
 3. **Lo que se acuerda se aplica en esa misma pantalla, apenas lo escoge,** y se borra la de la app de hoy (2026-12-31). Sin versiones ni "antes". Toda muestra parte de ahí.
 4. **Diseñando no se hacen las pruebas completas ni se publica,** salvo un error que dañe datos o dinero, o lo que pida publicar ya.
-5. **Cada cuenta o compañero dice cuándo aprueba,** al revisar uno por uno y quedar satisfecho. **Nunca se le pide, en ningún hilo** (Astrid, 2027-01-02). Se programa, prueba, publica y sale del lienzo. Si dice "publica", se aclara si el lienzo o la app.
+5. **Cada cuenta o compañero dice cuándo aprueba,** **No se le pide ni se le habla de aprobar o publicar: al terminar un hilo, se aplica en el lienzo y se cierra** (Astrid, 2027-01-02). Se programa, prueba, publica y sale del lienzo. Si dice "publica", se aclara si el lienzo o la app.
 
 **Una sección a la vez, hasta que quede lista** (2026-12-28). Las cuatro cuentas, la misma, en el orden de [DISENO](DISENO.md), 7. Lo abierto en otra se termina; nada nuevo, salvo un error que dañe datos o cifras, o un valor legal con fecha. Está lista cuando:
 

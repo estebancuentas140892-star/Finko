@@ -18,7 +18,7 @@
 | 2. Amanecer | El claro sube desde abajo; el oscuro baja desde arriba |
 | 3. Penumbra | Un velo cubre, cambia y se retira. No depende del fundido del navegador |
 
-**Escogido (Astrid, 2027-01-02): 1. Poco a poco.** Falta su visto. Se respeta "reducir movimiento". Publicar, con Opus.
+**Escogido (Astrid, 2027-01-02): 1. Poco a poco.** Puesto en el lienzo: "1 Primera impresión", "Escoger el tema", "Toca el sol". Se respeta "reducir movimiento". Publicar, con Opus.
 
 **Al programar:** el fundido pasa de 220 a 900 ms, `ease-in-out`. Sin fundido del navegador, la muestra usa el velo de la opción 3.
 

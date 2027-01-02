@@ -117,7 +117,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - En la app: día ([406](DECISIONS/406-el-fondo-de-dia.md)) y oscuro ([405](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md)). **Al traer `main`,** se queda su `styles/claro.css`. **Astrid (PR 309) y Carlos Mario (PR 308 y 281):** [qué toma cada PR](relevo/tema-oscuro/README.md).
 
 ### El paso de claro a oscuro (cuenta de Astrid)
-- Rama `claude/project-thread-e9jnb8`. [Muestra](relevo/tema-transicion/README.md). Escogió poco a poco. **Se espera** su visto.
+- [Poco a poco](relevo/tema-transicion/README.md), puesto en el lienzo ("Escoger el tema"). Falta programarlo.
 
 ### La barra de abajo (cuenta de Esteban)
 - Rama `claude/project-thread-5qbbga`. Escogida, el + como moneda. **Se espera** su visto en el lienzo; después, [programarla](relevo/barra-de-abajo/README.md).
