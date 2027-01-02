@@ -446,7 +446,7 @@ export function cuentaDelExtracto(extracto, cuentas = []) {
 
 /**
  * Lo que se guarda por cada movimiento marcado. Nada mueve el saldo de la
- * cuenta (`sinEfectoSaldo`, como el importador CSV, ADR 091 P4): el banco ya
+ * cuenta (`sinEfectoSaldo`, ADR 091 P4): el banco ya
  * lo descontó o lo sumó, y el saldo que la persona ve en Finko ya lo trae.
  *
  * @param {MovimientoExtracto[]} marcados

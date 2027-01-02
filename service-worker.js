@@ -14,7 +14,7 @@
  *     o los usuarios seguirán viendo la versión vieja.
  */
 
-const CACHE_NAME = 'finko-v1203';
+const CACHE_NAME = 'finko-v1204';
 
 // ── Qué cambió entre versiones (PERF.18) ──────────────────────────────────
 // `huellas.js` trae `self.HUELLAS`: ruta → huella del contenido. Cada caché
@@ -282,12 +282,10 @@ const CORE_ASSETS = [
   './modules/ui/miles.js',
   './modules/ui/detalle-fila.js',
   './modules/ui/atencion-hoy.js',
-  './modules/ui/hamaca.js',
   './modules/ui/por-completar.js',
   './modules/ui/primeros-pasos.js',
   './modules/ui/regreso.js',
   './modules/ui/semana.js',
-  './modules/ui/inicio-avanzado.js',
   './modules/ui/inicio-cuidado.js',
   './modules/ui/inicio-mes.js',
   './modules/ui/inicio-grupos.js',
@@ -431,10 +429,6 @@ const CORE_ASSETS = [
   './docs/legal/terminos.md',
   './docs/legal/marcas-y-licencias.md',
   './docs/legal/historial-de-cambios.md',
-  './modules/dominio/import/logic.js',
-  './modules/dominio/import/view.js',
-  './modules/dominio/import/index.js',
-  './modules/dominio/export/logic.js',
   './modules/dominio/presupuesto/limites-mes.js',
   './modules/dominio/presupuesto/telefono.js',
   './modules/dominio/presupuesto/logic.js',

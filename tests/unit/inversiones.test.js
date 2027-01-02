@@ -13,8 +13,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { S } from '../../modules/core/state.js';
 import { renderFormInversion, renderInversion } from '../../modules/dominio/inversiones/view.js';
-import {
-  datoInversion, htmlDetalleInversion,
+import { htmlDetalleInversion,
   TEJAS_INVERSION, nombreCuentaInversion, htmlOrigenesInversion, vivaNuevaInversion, avisoInversion,
 } from '../../modules/dominio/inversiones/detalle.js';
 import {
@@ -1190,11 +1189,6 @@ describe('renderInversion() en el teléfono (ADR 133 D6)', () => {
 
 describe('datoInversion() y htmlDetalleInversion() (ADR 133 D6)', () => {
   beforeEach(() => { S.config = {}; S.cuentas = [{ id: 'c1', nombre: 'Nequi' }]; });
-
-  it('una de las que suben o bajan dice su rasgo y desde cuándo', () => {
-    expect(datoInversion({ tipo: 'Cripto', monto: 2_480_000, tasaEA: 0, plazoMeses: 0, fechaInicio: '2025-01-15' }))
-      .toMatch(/^<strong>\$2\.480\.000<\/strong> · Cripto · sube o baja · desde ene de 2025$/);
-  });
 
   it('la hoja dice lo que tendrías al vencer, la tasa, el plazo y el origen', () => {
     const div = document.createElement('div');

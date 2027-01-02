@@ -60,4 +60,4 @@ Solo "Compartir": la hoja del sistema deja elegir dónde (WhatsApp, correo, lo q
 ## Consecuencias
 
 - Ajustes en el teléfono pasa de 13 a 11 filas (10 en Principiante, 12 con categorías propias).
-- El código de importar y exportar CSV (`dominio/import`, `exportar-gastos-csv`) y el de categorías quedan sin entrada en Ajustes para lo primero; si se decide borrar el CSV, es un cambio aparte.
+- El código de importar y exportar CSV (`dominio/import`, `exportar-gastos-csv`) y el de categorías quedan sin entrada en Ajustes para lo primero; si se decide borrar el CSV, es un cambio aparte. **Se borró el 2026-12-29** (LIM.1): el respaldo lleva todo y el lector lee el extracto. Los gastos que alguien importó antes se conservan y siguen sin tocar el saldo.

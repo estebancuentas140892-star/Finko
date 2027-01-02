@@ -138,7 +138,6 @@
 /* Tamaños */
 .modal--sm  { max-width: 380px; }
 .modal--lg  { max-width: 680px; }
-.modal--xl  { max-width: 880px; }
 .modal--mas { max-width: 560px; }
 /* Wizard centrado de una columna (bienvenida): no es un formulario de
    campos, así que INT.1f no lo ensancha. */
@@ -211,7 +210,6 @@
 }
 .modal-overlay--sheet[data-open] .modal--sheet { transform: translateY(0); }
 
-.mas-sheet { position: relative; }
 .mas-sheet__handle {
   display: block;
   flex-shrink: 0;

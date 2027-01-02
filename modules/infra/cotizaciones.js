@@ -39,9 +39,7 @@ import { S } from '../core/state.js';
 import { save } from '../core/storage.js';
 import { MONEDA_BASE, esCodigoMoneda } from './monedas.js';
 import { fechaLegible, hoy } from './utils.js';
-import { FUENTES, pedirFuente, puedeConsultar } from './fuentes.js';
-
-export const URL_COTIZACIONES = FUENTES.tasas.url;
+import { pedirFuente, puedeConsultar } from './fuentes.js';
 
 /** El conjunto de la Superfinanciera en datos.gov.co: "Tasa de Cambio Representativa del Mercado (TRM)". */
 const CONJUNTO_TRM = '32sa-8pi3';
@@ -318,17 +316,6 @@ export function cotizacionEnFecha(codigo, fechaISO) {
   const previas = historialDe(codigo).filter(c => c.fecha <= fechaISO);
   const c = previas[previas.length - 1];
   return c && diasEntre(c.fecha, fechaISO) <= DIAS_DESACTUALIZADA ? c : null;
-}
-
-/**
- * La tasa que escribió la persona (sin red, o porque su banco cobra otra):
- * queda como la última de esa moneda, con fecha de hoy y fuente "usuario".
- * @param {string} codigo
- * @param {number} tasa
- * @returns {boolean}
- */
-export function guardarTasaEscrita(codigo, tasa) {
-  return guardarCotizacion(codigo, { tasa, fecha: hoy(), consultada: new Date().toISOString(), fuente: 'usuario', indirecta: false });
 }
 
 /**

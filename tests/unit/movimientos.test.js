@@ -19,7 +19,6 @@ import {
   movimientosRecientes,
   movimientosCompletos,
   descripcionMovimiento,
-  filtrarMovimientos,
 } from '../../modules/dominio/movimientos/logic.js';
 import { renderMovimientosCompletos, cargarMasMovimientos,
   renderFiltrosMovimientos, limpiarFiltrosMovimientos, precalentarMovimientos,
@@ -330,132 +329,7 @@ describe('descripcionMovimiento()', () => {
 
 // ── filtrarMovimientos() (MOV.2) ───────────────────────────────────
 
-describe('filtrarMovimientos()', () => {
-  const set = () => [
-    ...movimientosDesdeGastos([gasto({ id: 'g1', descripcion: 'Mercado', fecha: '2026-07-04' })]),
-    ...movimientosDesdeGastos([gasto({ id: 'g2', descripcion: 'Abono: Préstamo', categoria: 'Deudas', fecha: '2026-07-10' })]),
-    ...movimientosDesdeIngresosPuntuales([ingresoPuntual({ id: 'ip1', descripcion: 'Venta bici', fecha: '2026-07-03' })]),
-    ...movimientosDesdeAportes([aporte({ id: 'a1', fecha: '2026-07-02' })]),
-    ...movimientosDesdeTransferencias([transferencia({ id: 't1', cuentaOrigenId: 'c1', cuentaDestinoId: 'c2', fecha: '2026-07-06' })]),
-  ];
-  const cuentasFixture = [cuenta('c1', 'Nequi'), cuenta('c2', 'Bancolombia')];
-
-  it('sin filtros devuelve todo intacto', () => {
-    expect(filtrarMovimientos(set())).toHaveLength(5);
-    expect(filtrarMovimientos(set(), {})).toHaveLength(5);
-  });
-
-  // ── G5: el quinto filtro (ficha 07, ADR 069 D8) ──
-
-  it('filtra por categoría exacta', () => {
-    const r = filtrarMovimientos(set(), { categoria: 'Mercado' });
-    expect(r.map(m => m.id)).toEqual(['g1']);
-  });
-
-  it('con categoría puesta, las fuentes que no la tienen quedan fuera', () => {
-    // Un aporte, un ingreso puntual y una transferencia no tienen categoría de
-    // gasto: el filtro los descarta a propósito, no por descuido.
-    const r = filtrarMovimientos(set(), { categoria: 'Deudas' });
-    expect(r.map(m => m.id)).toEqual(['g2']);
-  });
-
-  it('la categoría se cruza con el rango de fechas', () => {
-    expect(filtrarMovimientos(set(), { categoria: 'Mercado', desde: '2026-07-05' })).toHaveLength(0);
-    expect(filtrarMovimientos(set(), { categoria: 'Mercado', desde: '2026-07-01' })).toHaveLength(1);
-  });
-
-  it('filtra por texto en la descripcion, sin distinguir mayúsculas', () => {
-    const r = filtrarMovimientos(set(), { texto: 'mercado' });
-    expect(r.map(m => m.id)).toEqual(['g1']);
-  });
-
-  it('el texto tambien busca contra la descripcion resuelta de una transferencia', () => {
-    const r = filtrarMovimientos(set(), { texto: 'bancolombia', cuentas: cuentasFixture });
-    expect(r.map(m => m.id)).toEqual(['t1']);
-  });
-
-  it('texto vacío o solo espacios no filtra nada', () => {
-    expect(filtrarMovimientos(set(), { texto: '' })).toHaveLength(5);
-    expect(filtrarMovimientos(set(), { texto: '   ' })).toHaveLength(5);
-  });
-
-  it('filtra por clase exacta (GAS.11a: el pago de una deuda es "deudas")', () => {
-    const r = filtrarMovimientos(set(), { dominio: 'deudas' });
-    expect(r.map(m => m.id)).toEqual(['g2']);
-  });
-
-  it('dominio null o vacío no filtra nada', () => {
-    expect(filtrarMovimientos(set(), { dominio: null })).toHaveLength(5);
-    expect(filtrarMovimientos(set(), { dominio: '' })).toHaveLength(5);
-  });
-
-  it('filtra por rango de fechas inclusive', () => {
-    const r = filtrarMovimientos(set(), { desde: '2026-07-04', hasta: '2026-07-06' });
-    expect(r.map(m => m.id).sort()).toEqual(['g1', 't1']);
-  });
-
-  it('solo "desde" filtra sin techo', () => {
-    const r = filtrarMovimientos(set(), { desde: '2026-07-06' });
-    expect(r.map(m => m.id).sort()).toEqual(['g2', 't1']);
-  });
-
-  it('solo "hasta" filtra sin piso', () => {
-    const r = filtrarMovimientos(set(), { hasta: '2026-07-03' });
-    expect(r.map(m => m.id).sort()).toEqual(['a1', 'ip1']);
-  });
-
-  it('combina texto + dominio + fechas con AND', () => {
-    const r = filtrarMovimientos(set(), { dominio: 'gastos', desde: '2026-07-01', hasta: '2026-07-05' });
-    expect(r.map(m => m.id)).toEqual(['g1']);
-  });
-
-  it('sin coincidencias devuelve []', () => {
-    expect(filtrarMovimientos(set(), { texto: 'no existe esto' })).toEqual([]);
-  });
-
-  it('entrada no-array no rompe', () => {
-    expect(filtrarMovimientos(null)).toEqual([]);
-    expect(filtrarMovimientos(undefined, { texto: 'x' })).toEqual([]);
-  });
-});
-
 // ── movimientosRecientes() ────────────────────────────────────────
-
-describe('filtrarMovimientos() - por cuenta (ficha 15, M3)', () => {
-  const todos = () => movimientosCompletos({
-    gastos:            [gasto({ id: 'g1', cuentaId: 'c1', fecha: '2026-08-01' })],
-    ingresosPuntuales: [ingresoPuntual({ id: 'ip1', cuentaId: 'c2', fecha: '2026-08-02' })],
-    aportes:           [aporte({ id: 'ap1', fecha: '2026-08-03' })],
-    transferencias:    [transferencia({ id: 't1', cuentaOrigenId: 'c1', cuentaDestinoId: 'c2', fecha: '2026-08-04' })],
-    personales:        [prestamo({ abonos: [{ fecha: '2026-08-05', monto: 10_000, aCapital: 10_000, aInteres: 0, cuentaId: 'c2' }] })],
-  });
-
-  it('deja lo que salio o entro por esa cuenta', () => {
-    const ids = filtrarMovimientos(todos(), { cuentaId: 'c1' }).map(m => m.id);
-    expect(ids).toEqual(['t1', 'g1']);
-  });
-
-  it('una transferencia cuenta para sus DOS cuentas', () => {
-    for (const id of ['c1', 'c2']) {
-      expect(filtrarMovimientos(todos(), { cuentaId: id }).map(m => m.id)).toContain('t1');
-    }
-  });
-
-  it('el aporte al fondo queda fuera: no movio ninguna cuenta', () => {
-    const ids = filtrarMovimientos(todos(), { cuentaId: 'c2' }).map(m => m.id);
-    expect(ids).not.toContain('ap1');
-    expect(ids).toEqual(['p1:abono-0', 't1', 'ip1']);
-  });
-
-  it('sin cuentaId no filtra nada', () => {
-    expect(filtrarMovimientos(todos(), {})).toHaveLength(5);
-  });
-
-  it('se combina con los otros filtros', () => {
-    const ids = filtrarMovimientos(todos(), { cuentaId: 'c2', dominio: 'personales' }).map(m => m.id);
-    expect(ids).toEqual(['p1:abono-0']);
-  });
-});
 
 describe('movimientosRecientes()', () => {
   it('combina las 4 fuentes ordenadas por fecha descendente', () => {
@@ -1086,7 +960,6 @@ describe('renderMovimientosCompletos() - acciones por fila (MOV.1)', () => {
 
   // El panel compacto de Inicio se retiro con el ADR 087, asi que ya no hay dos
   // renderizadores que distinguir: queda uno, y este es el que tiene acciones.
-
 });
 
 // ── MOV.5 (ADR 204): en el teléfono, la fila de Día a día ─────────────────

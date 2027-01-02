@@ -98,17 +98,6 @@ export const PLANTILLAS_APARTADO_FRECUENTES = [
 /** Icono por defecto cuando el usuario no elige uno. */
 export const ICONO_APARTADO_DEFAULT = '📦';
 
-/**
- * Presets de periodo de recurrencia (cada cuántos meses se repite el gasto).
- * El SOAT y los impuestos suelen ser anuales; el mercado, mensual.
- */
-export const PERIODOS_RECURRENCIA = [
-  { meses: 1,  etiqueta: 'Cada mes' },
-  { meses: 3,  etiqueta: 'Cada 3 meses' },
-  { meses: 6,  etiqueta: 'Cada 6 meses' },
-  { meses: 12, etiqueta: 'Cada año' },
-];
-
 /** Periodo por defecto para un apartado recurrente (anual: SOAT, impuestos). */
 export const PERIODO_RECURRENCIA_DEFAULT = 12;
 

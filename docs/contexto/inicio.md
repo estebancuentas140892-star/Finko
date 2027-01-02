@@ -30,7 +30,7 @@
 - **El ojo** tapa todo: cifras, anchos de "Libre" y "Tu fondo", y la barra del límite.
 - **Si no alcanza (D8):** `ui/inicio-plan.js` es la hoja `#modal-inicio-plan`; las cuentas y los textos, `infra/plan-pagos.js`. Un plan que ya no sirve no se borra: `planVigente()` lo ignora. Cada opción es un botón y con tocarla queda ([ADR 357](../DECISIONS/357-el-tema-claro-con-luz-y-la-ventana-de-un-valor.md)).
 - **El fondo que no está a la mano cuenta en el total (308 D3, cambia el D9):** su ficha dice dónde está y abre la pregunta (`inicio-fondo-acceso`). Nunca cuenta en `libre` ni en `queda`.
-- **Avanzado:** lo del D10 salió con el ADR 287; `ui/inicio-avanzado.js` quedó sin uso (LIM.1).
+- **Avanzado:** lo del D10 salió con el ADR 287; `ui/inicio-avanzado.js` se borró (LIM.1).
 - **La llegada (INI.10, [ADR 271](../DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)):** `llegada()` (`ui/primeros-pasos.js`) lee los datos y pone `data-llegada` en `#sec-dash`; `inicio.css` sección 10 esconde lo demás. Sin cuentas se ve `htmlLugaresDeInicio()` ([ADR 410](../DECISIONS/410-donde-tienes-tu-dinero-en-inicio.md), `carriel.css`). Los lugares (`ui/lugares.js`) son los mismos en Inicio y en la segunda pantalla del primer uso (`ui/onboarding.js`), con el borrador en `config.primerUso`. Quien agregue una colección a `S` la suma a `llegada()`, o Inicio seguirá en modo llegada.
 - **La tarjeta "Pendientes del mes" de móvil (IN.8e) ya no se ve en ningún ancho**, pero `renderPanelVencidos()` la sigue pintando oculta bajo 1024px. Su E2E (`smoke.test.js`, IN.8e) verifica el mismo caso en la lista y la hoja. Retirar ese código es limpieza pendiente, sin tarjeta.
 - **El avatar de móvil es otro elemento** (`#perfil-boton`, MV2.15c, D6): el de escritorio (`#perfil-avatar`) sigue decorativo y verde, y el CSS decide cuál se ve. `updSaludo()` llena los dos. La hoja (`ui/hoja-perfil.js`) no trae lógica: el paso al niño es `entrarComo`, y cada fila baja a su bloque de Ajustes con un `hashchange` de una vez que corre detrás del de `volver.js`. El engranaje del saludo ya no existe en el DOM (D7).
@@ -94,7 +94,7 @@
 | Dominio nuevo: derivación de movimientos (TX.8a) | `modules/dominio/movimientos/logic.js` | `movimientosDesdeGastos()`, `movimientosDesdeIngresosPuntuales()`, `movimientosDesdeAportes()`, `movimientosRecientes()` | |
 | Panel "Actividad reciente" (render, header simplificado desde IN.8g) | `modules/dominio/movimientos/view.js` | `renderActividadReciente()` | ~40 |
 | Orquestador de movimientos (registrarRender, state:change) | `modules/dominio/movimientos/index.js` | `initMovimientos()` | |
-| Fusión con Accesos rápidos en un solo bento__cell, acotada a móvil desde IN.9d (IN.8g, ADR 034 D7 + ADR 057 D4) | `index.html` / `styles/components/domain.css` | `#accesos-actividad-movil`, `.accesos-actividad__seccion(--actividad)`, `.accesos-actividad__header`, `.accesos-actividad__label` | ~494 |
+| Fusión con Accesos rápidos en un solo bento__cell, acotada a móvil desde IN.9d (IN.8g, ADR 034 D7 + ADR 057 D4) | `index.html` / `styles/components/domain.css` | `#accesos-actividad-movil`, `.accesos-actividad__seccion(--actividad)` | ~494 |
 | Elemento del panel de actividad en el DOM (dentro del bloque fusionado, solo móvil) | `index.html` | `#panel-actividad-reciente` | ~500 |
 | Cierre de Inicio según el ancho: fusión móvil visible, Resumen semanal fuera de escritorio (DSK.1a, ADR 070 D2) | `modules/infra/render.js` | `_repartoCierreInicio()`, `_enEscritorio()` | ~287 |
 | Banda de contexto: envoltorio del hero + cuentas, `display: contents` bajo 1024px (DSK.1b, ADR 070 D6) | `index.html` / `styles/components/domain.css` | `.banda-inicio` | ~540 |
@@ -124,7 +124,6 @@
 | Sección y ruta `#movimientos` (sin ícono fijo en la barra) | `index.html` / `modules/infra/router.js` | `#sec-movimientos` / `SECTIONS.get('movimientos')` | |
 | Link "Ver todo" del panel compacto, solo con más historial del que cabe (ficha 02, ADR 069) | `modules/dominio/movimientos/view.js` | `.actividad-reciente__ver-todo`, `hayMas` (se pide `limite + 1`) | |
 | Salidas de "Pendientes del mes" hacia la lente "Por pagar" (ficha 02, ADR 069) | `modules/dominio/compromisos/views/dashboard.js` | `.vencidos-card__link` ("Ver todos"), `.vencidos-card__ver-mas` ("Ver los N"), ambas a `#compromisos` | ~140, ~160 |
-| Alcance declarado del resumen semanal (ficha 02, ADR 069) | `modules/dominio/resumen/view.js` / `styles/components/domain.css` | `.resumen-semana__label` ("Todo lo que salió esta semana"), `.resumen-semana__alcance` | |
 | Gastos deja de listar categorías internas (TX.8b) | `modules/dominio/gastos/view.js` | `_CATEGORIAS_INTERNAS`, `_sinInternas()` (usado en `renderListaGastos()` y `renderFiltrosGastos()`) | |
 | Preferencia del usuario (bump v23) | `modules/core/state.js` / `modules/core/storage.js` | `S.config.accesosInicio` / migración v22→v23 | |
 

@@ -81,15 +81,15 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 
 ### En pausa, para quien siga
-- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. **Siguiente paso:** traer `main` (choca en `atencion-hoy.js`), mostrarlo y, aprobado, pasar todas las pruebas y publicarlo.
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. Sigue sirviendo, pero va **después** de la conversación del PR 281, que cambia las mismas pantallas. Revisado el 2027-01-02: choca en `atencion-hoy.js`, `mano-datos.js` y `responsive.css`.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
 - **Adjuntar la foto o el documento** (PR 122, ADR 296, [pedido](relevo/adjuntos.md)): solo está el aviso. **Siguiente paso:** dibujarla, después de Mis cuentas.
 
 ### Poner al día lo viejo (cuenta de Astrid)
-- Rama `claude/project-thread-vyxl18`. **Sigue:** quitar lo que no se usa, por partes, sin los PR abiertos. `domain.css` (PR 294) va en el 303. Seis hojas ya salieron. **Se espera:** su visto a privacidad y términos.
+- **La limpieza,** en la app (PR 394, continúa el 294). **Siguiente paso:** las 248 piezas que quedan, cuando se unan los PR que las tocan.
 
 ### Cómo se distribuye el texto (Astrid)
-- [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en la ventana 1 (PR 302) y en "Contexto", en el lienzo.
+- [ADR 400](DECISIONS/400-como-se-distribuye-el-texto.md). **Siguiente paso:** aplicarla en lo que falta de la ventana 1 y en "Contexto", en el lienzo.
 
 ### Las ventanas de consejos (cuenta de Linay)
 - En la app: las siete (374) y Registrar sin deslizar (375).

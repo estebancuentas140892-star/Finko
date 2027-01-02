@@ -23,7 +23,6 @@ import {
   compromisosProximos,
   proximoVencimiento,
   vencidosSinPagar,
-  detectarFijosSinPagarEsteMes,
 } from '../../modules/dominio/compromisos/logic.js';
 import { eventosDelMes, pendientesDePagoDelMes } from '../../modules/dominio/agenda/logic.js';
 
@@ -234,7 +233,6 @@ describe('HF.0e - vencimientos anteriores al alta', () => {
     zona('Europe/Madrid');
     const fijo = compromiso({ frecuencia: 'Mensual', diaPago: 9, fechaCreacion: '2026-08-09T22:30:00.000Z' });
     expect(vencidosSinPagar([fijo], [], '2026-08-12')).toEqual([]);
-    expect(detectarFijosSinPagarEsteMes([fijo], '2026-08-12')).toEqual([]);
   });
 
   it('creado el 9 de agosto por la noche en Colombia con día de pago 9: ese día sí venció', () => {
@@ -242,7 +240,6 @@ describe('HF.0e - vencimientos anteriores al alta', () => {
     zona('America/Bogota');
     const fijo = compromiso({ frecuencia: 'Mensual', diaPago: 9, fechaCreacion: '2026-08-10T01:00:00.000Z' });
     expect(vencidosSinPagar([fijo], [], '2026-08-12').map(v => v.diasAtraso)).toEqual([3]);
-    expect(detectarFijosSinPagarEsteMes([fijo], '2026-08-12').map(v => v.diasAtraso)).toEqual([3]);
   });
 });
 

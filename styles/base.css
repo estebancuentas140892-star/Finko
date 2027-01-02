@@ -38,7 +38,6 @@ p {
 }
 
 /* Texto en mono para valores monetarios */
-.mono,
 [data-type="monto"],
 [data-type="valor"] {
   font-family: var(--fk-font-mono);
@@ -56,20 +55,16 @@ p {
 .bento__value,
 .list-item__amount,
 .list-item__value,
-.list-item__progress-label,
 .progress-ring__label,
 .patri-card__valor,
 .patri-card__col-valor,
-.proyeccion-card__valor,
 .renta-criterio__valor,
 .catg-card__monto,
 .catg-card__total,
 .comparacion__fila-monto,
 .patron__factor,
 .tend-card__stat-valor,
-.chart-axis__label,
-.gastos-resumen__total,
-.sidebar__saldo-value {
+.chart-axis__label {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
 }

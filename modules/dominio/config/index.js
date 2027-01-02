@@ -7,7 +7,7 @@
  * - No usa EventBus (las mutaciones se manejan directamente aquí).
  */
 
-import { descargarCSV, entregarArchivo } from '../../infra/csv.js';
+import { entregarArchivo } from '../../infra/csv.js';
 import { vencimientosParaCalendario, generarICS, nombreArchivoICS, HORA_AVISO } from '../../infra/calendario-ics.js';
 import { montosOcultos } from '../../infra/privacidad.js';
 import { esIOS } from '../../ui/install-prompt.js';
@@ -38,7 +38,6 @@ import { mostrarErroresForm } from '../../infra/form-errors.js';
 import { mostrarToast } from '../../ui/toast.js';
 import { hayNinos } from '../../infra/perfiles.js';
 import { elegirNivel, datosNivel } from '../../infra/nivel.js';
-import { gastosACSV } from '../export/logic.js';
 import { initFamilia } from './familia.js';
 import { initCategorias } from './categorias.js';
 import { initNube } from './nube.js';
@@ -772,27 +771,6 @@ function _inyectarPanel() {
   _pintarVersion();
 }
 
-/**
- * Exportar los gastos a CSV. ADR 265: ya no tiene botón en Ajustes (el
- * respaldo lleva todo); la acción y sus pruebas quedan hasta decidir si el
- * CSV se borra del todo.
- */
-function _exportarGastosCSV() {
-  const csv = gastosACSV(S.gastos ?? [], S.cuentas ?? []);
-  if (!csv) {
-    announce('No hay gastos para exportar.', 'assertive');
-    return;
-  }
-  try {
-    descargarCSV(`finko-gastos-${hoy()}.csv`, csv);
-    const n = S.gastos?.length ?? 0;
-    announce(`${n} gasto${n === 1 ? '' : 's'} exportado${n === 1 ? '' : 's'} a CSV.`);
-  } catch (err) {
-    console.error('[config] exportarGastosCSV falló:', err);
-    announce('No se pudo exportar. Intenta de nuevo.', 'assertive');
-  }
-}
-
 // ── ACTUALIZAR APP (UPD.3) ───────────────────────────────────────
 
 /** Copy de cada resultado de `buscarActualizacion()` que deja al usuario en Ajustes. */
@@ -974,7 +952,6 @@ export function initConfig() {
   initCategorias({ repintar: () => renderSmart(_inyectarPanel, 'config') });
   registrarAccion('exportar-datos',         _exportarDatos);
   registrarAccion('importar-datos',         _abrirImportadorDatos);
-  registrarAccion('exportar-gastos-csv',    _exportarGastosCSV);
   registrarAccion('calendario-pagos',       _llevarAlCalendario);
   registrarAccion('resetear-app',           _resetearApp);
   registrarAccion('proteger-datos',         _protegerDatos);

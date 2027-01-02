@@ -1,6 +1,6 @@
 # Changelog - Finko Claude
 
-> Revisado: 2027-01-01.
+> Revisado: 2027-01-02.
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versiones en [Semantic Versioning](https://semver.org/lang/es/).
@@ -11,6 +11,14 @@ Versiones en [Semantic Versioning](https://semver.org/lang/es/).
 ---
 
 ## Mes corriente (2027-01)
+
+### chore(limpieza): fuera los estilos, archivos y funciones que nadie usa · 2027-01-02
+
+SW v1203. Aprobada por Astrid el 2026-12-29 (PR 294) y puesta al día sobre el SW v1202. Nada cambia en pantalla.
+
+- Salen los estilos sin uso que quedaban, `ui/hamaca.js`, `ui/inicio-avanzado.js`, el dibujo de la hamaca y unas 50 funciones que solo usaban sus propias pruebas.
+- "Importar gastos desde CSV" y su descarga, que ningún botón abría desde el [ADR 265](DECISIONS/265-ajustes-solo-lo-que-sirve.md). Lo ya importado se conserva. El Excel del mes, en Movimientos, sigue igual.
+- Quedan 248 piezas: las tocan los PR abiertos y esperan a que se unan.
 
 ### feat(primera-impresion): PI.10, "¿Dónde tienes tu dinero?" en Inicio, nueva · 2027-01-01
 

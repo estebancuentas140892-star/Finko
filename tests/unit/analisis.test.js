@@ -4,8 +4,6 @@ import {
   calcularActivos,
   calcularPasivos,
   calcularPatrimonioNeto,
-  proyectarPatrimonio,
-  proyeccionMultiHorizonte,
   serieGastosMensual,
   seriePorCategoria,
   calcularVolatilidad,
@@ -27,7 +25,6 @@ import {
   lecturaCategorias,
   lecturaComparacion,
 } from '../../modules/dominio/analisis/logic.js';
-import { descuentaSaldo } from '../../modules/infra/bolsas.js';
 import { UVT, TOPES_RENTA_UVT, topesRentaUVT } from '../../modules/core/constants.js';
 import { renderAnalisis, precalentarAnalisis } from '../../modules/dominio/analisis/view.js';
 import { S } from '../../modules/core/state.js';
@@ -349,26 +346,11 @@ describe('calcularActivos()', () => {
   // hecha código, no una entrada nueva de este cálculo (I4: la regla de suma
   // no se toca de forma retroactiva).
 
-  it('metas y apartados siempre descuentan saldo: por eso su bucket entra completo', () => {
-    expect(descuentaSaldo('metas')).toBe(true);
-    expect(descuentaSaldo('apartados')).toBe(true);
-  });
-
-  it('el fondo nunca descuenta saldo (ADR 020): por eso no tiene bucket propio acá', () => {
-    expect(descuentaSaldo('fondo')).toBe(false);
-  });
-
-  it('una inversión descuenta saldo solo si declaró cuenta de origen (INV.1)', () => {
-    expect(descuentaSaldo('inversion', inversion({ cuentaId: 'cu1' }))).toBe(true);
-    expect(descuentaSaldo('inversion', inversion({ cuentaId: undefined }))).toBe(false);
-  });
-
   it('brecha aceptada (ADR 053 I4): una inversión sin cuenta de origen igual suma a activos', () => {
     // No es un bug: sin backfill de procedencia (I4), calcularActivos no puede
     // distinguir esta inversión de una que sí descontó una cuenta real.
     const sinOrigen = inversion({ cuentaId: undefined });
     const r = calcularActivos([], [], [], [sinOrigen]);
-    expect(descuentaSaldo('inversion', sinOrigen)).toBe(false);
     expect(r.totalInversiones).toBe(sinOrigen.monto);
   });
 });
@@ -489,66 +471,7 @@ describe('calcularPatrimonioNeto()', () => {
 
 // ── proyectarPatrimonio() ─────────────────────────────────────────
 
-describe('proyectarPatrimonio()', () => {
-  it('aplica ahorro mensual lineal en N meses', () => {
-    // patrimonio 1M, ahorro 500k/mes, 6 meses → 1M + 3M = 4M
-    expect(proyectarPatrimonio(1_000_000, 500_000, 6)).toBe(4_000_000);
-  });
-
-  it('proyecta hacia abajo con ahorro negativo (déficit)', () => {
-    expect(proyectarPatrimonio(5_000_000, -200_000, 12)).toBe(2_600_000);
-  });
-
-  it('devuelve patrimonio actual si meses=0', () => {
-    expect(proyectarPatrimonio(1_000_000, 500_000, 0)).toBe(1_000_000);
-  });
-
-  it('protege contra meses negativos devolviendo el patrimonio actual', () => {
-    expect(proyectarPatrimonio(1_000_000, 500_000, -3)).toBe(1_000_000);
-  });
-
-  it('protege contra meses no finitos devolviendo el patrimonio actual', () => {
-    expect(proyectarPatrimonio(1_000_000, 500_000, NaN)).toBe(1_000_000);
-    expect(proyectarPatrimonio(1_000_000, 500_000, Infinity)).toBe(1_000_000);
-  });
-
-  it('acepta patrimonio inicial negativo', () => {
-    // Deuda neta -2M, ahorro 500k/mes, 6 meses → -2M + 3M = 1M
-    expect(proyectarPatrimonio(-2_000_000, 500_000, 6)).toBe(1_000_000);
-  });
-});
-
 // ── proyeccionMultiHorizonte() ────────────────────────────────────
-
-describe('proyeccionMultiHorizonte()', () => {
-  it('proyecta a 6, 12 y 24 meses con ahorro positivo', () => {
-    const p = proyeccionMultiHorizonte(0, 1_000_000);
-    expect(p.seisMeses).toBe(6_000_000);
-    expect(p.doceMeses).toBe(12_000_000);
-    expect(p.veinticuatroMeses).toBe(24_000_000);
-  });
-
-  it('proyecta hacia abajo con déficit mensual', () => {
-    const p = proyeccionMultiHorizonte(10_000_000, -500_000);
-    expect(p.seisMeses).toBe(7_000_000);
-    expect(p.doceMeses).toBe(4_000_000);
-    expect(p.veinticuatroMeses).toBe(-2_000_000);
-  });
-
-  it('mantiene el patrimonio constante si ahorro=0', () => {
-    const p = proyeccionMultiHorizonte(3_500_000, 0);
-    expect(p.seisMeses).toBe(3_500_000);
-    expect(p.doceMeses).toBe(3_500_000);
-    expect(p.veinticuatroMeses).toBe(3_500_000);
-  });
-
-  it('devuelve las 3 claves esperadas', () => {
-    const p = proyeccionMultiHorizonte(0, 0);
-    expect(p).toHaveProperty('seisMeses');
-    expect(p).toHaveProperty('doceMeses');
-    expect(p).toHaveProperty('veinticuatroMeses');
-  });
-});
 
 // ── serieGastosMensual() ──────────────────────────────────────────
 

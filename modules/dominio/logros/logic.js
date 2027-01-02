@@ -49,9 +49,8 @@ import { UMBRAL_GASTO_HORMIGA, topeHormiga, gastosHormiga, aprendidosDe } from '
 /**
  * Cuántas semanas distintas de cada mes tienen al menos un gasto registrado.
  * Semana = bloque de 7 días desde el día 1 (el bloque final corto del mes
- * cuenta como semana propia). Un solo pase O(gastos), reutilizado tanto por
- * `mesCompleto()` como por `rachaMesesCompletos()` para no recorrer el
- * historial una vez por mes consultado.
+ * cuenta como semana propia). Un solo pase O(gastos), para que
+ * `rachaMesesCompletos()` no recorra el historial una vez por mes consultado.
  *
  * @param {import('../../core/state.js').Gasto[]} gastos
  * @returns {Map<string, number>} mesISO ('YYYY-MM') → nº de semanas distintas
@@ -71,20 +70,6 @@ function _semanasPorMes(gastos) {
   const resultado = new Map();
   for (const [mes, set] of semanas) resultado.set(mes, set.size);
   return resultado;
-}
-
-/**
- * ¿El mes `mesISO` es "completo de registro" (D3, ADR 032)? Al menos 3
- * semanas distintas de ese mes con gasto registrado (de ~4.4 semanas):
- * deliberadamente laxo, premia el hábito sin castigar una semana de vacaciones.
- *
- * @param {import('../../core/state.js').Gasto[]} gastos
- * @param {string} mesISO - `YYYY-MM` (o un ISO completo, se usa el prefijo).
- * @returns {boolean}
- */
-export function mesCompleto(gastos, mesISO) {
-  if (typeof mesISO !== 'string' || mesISO.length < 7) return false;
-  return (_semanasPorMes(gastos).get(mesISO.slice(0, 7)) ?? 0) >= 3;
 }
 
 /**
@@ -177,20 +162,6 @@ function _hormigaPorMes(gastos, tope = UMBRAL_GASTO_HORMIGA, personalizadas = []
     totales.set(mesISO, (totales.get(mesISO) ?? 0) + Number(g.monto));
   }
   return totales;
-}
-
-/**
- * Gasto hormiga de un mes calendario.
- *
- * @param {import('../../core/state.js').Gasto[]} gastos
- * @param {string} mesISO - `YYYY-MM` (o un ISO completo, se usa el prefijo).
- * @param {number} [tope=UMBRAL_GASTO_HORMIGA]
- * @param {ReadonlyArray<{ nombre: string, caracter?: string|null }>} [personalizadas]
- * @returns {number} COP.
- */
-export function gastoHormigaMes(gastos, mesISO, tope = UMBRAL_GASTO_HORMIGA, personalizadas = []) {
-  if (typeof mesISO !== 'string' || mesISO.length < 7) return 0;
-  return _hormigaPorMes(gastos, tope, personalizadas).get(mesISO.slice(0, 7)) ?? 0;
 }
 
 /**
