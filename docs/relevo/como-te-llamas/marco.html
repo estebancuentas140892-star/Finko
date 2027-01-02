@@ -24,16 +24,13 @@
 .nueva #onboarding #form-onboarding.pu--saludo .pu__salidas > .pu-enlace{flex:0 1 auto;min-height:48px;padding:4px 12px;border:0;color:var(--suave);font-weight:500;font-size:min(.9375rem,3.9vw);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 @media(prefers-reduced-motion:reduce){.nueva *,.nueva *::before,.nueva *::after{animation:none!important;transition:none!important}}
 /* ── EL ESPACIO DE ABAJO ── */
-/* La misma franja hundida de hoy, con las tres a la vista. La luz dorada, la de la barra de la app, dice cuál es. */
+/* La misma franja hundida de hoy. Quien ya está en una ve "Para mí" en su lugar: siempre son dos. */
 .abajo{display:none}
 .idea .pu__salidas{display:none!important}
 html[data-teclado] .abajo{display:none!important}
 .idea .abajo{position:relative;display:flex;box-sizing:border-box;width:100%;padding:0 6px env(safe-area-inset-bottom,0px);overflow:hidden;background:var(--fk-nom-franja);box-shadow:var(--fk-nom-franja-honda);font-family:var(--fk-font-display)}
-.abajo>button{position:relative;flex:1 1 auto;min-height:max(44px,min(72px,10vh));margin:0;padding:0 4px;border:0;background:none;color:var(--fk-nom-letra);font:500 min(.9375rem,4.5vw)/1.2 var(--fk-font-display);text-align:center;white-space:nowrap;cursor:pointer;opacity:.86;transition:opacity .25s;-webkit-tap-highlight-color:transparent}
-.abajo>button[aria-pressed=true]{opacity:1;font-weight:700}
+.abajo>button{position:relative;flex:1 1 0;min-height:max(44px,min(72px,10vh));margin:0;padding:0 4px;border:0;background:none;color:var(--fk-nom-letra);font:500 min(.9375rem,4.5vw)/1.2 var(--fk-font-display);text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .abajo>button:focus-visible{outline:3px solid var(--fk-nom-raya);outline-offset:-6px}
-.abajo>i{position:absolute;left:0;bottom:0;width:var(--ancho,90px);height:30px;translate:var(--donde,0) 0;background:radial-gradient(52% 100% at 50% 100%,var(--luz),transparent);transition:translate .36s cubic-bezier(.3,.8,.3,1),width .36s;pointer-events:none}
-body{--luz:rgb(246 207 98/.55)}body.light-theme{--luz:rgb(222 150 20/.4)}
 /* El código, en la misma casilla del nombre: aparecen sus ocho lugares. */
 .ocho{display:none}
 .encodigo .ocho{display:grid;grid-area:1/1;grid-template-columns:repeat(4,1fr) 6px repeat(4,1fr);gap:4px;pointer-events:none;margin:0 -10px}
@@ -90,7 +87,7 @@ body:not(.light-theme) .ocho>i{background:rgb(165 198 228/.14)}
         <button type="button" class="pu-enlace pu-enlace--suave" data-action="onboarding-nino">Es para un niño</button>
         <button type="button" class="pu-enlace pu-enlace--suave" data-action="nube-codigo-nino">Tengo un código familiar</button>
       </div>
-      <div class="abajo" role="group" aria-label="Para quién es"><i></i><button type="button" data-modo="mi" aria-pressed="true">Para mí</button><button type="button" data-modo="nino" aria-pressed="false">Para un niño</button><button type="button" data-modo="codigo" aria-pressed="false">Código familiar</button></div>
+      <div class="abajo"><button type="button" data-modo="nino">Para un niño</button><button type="button" data-modo="codigo">Código familiar</button></div>
       
       </div>
     </form>
@@ -196,18 +193,14 @@ function para(m) {
   acepto.checked = false; quitarNombre(); quitarCasilla();
   document.body.classList.toggle('encodigo', c);
   campo.value = c ? '' : nombre; campo.inputMode = c ? 'numeric' : 'text';
-  for (const b of document.querySelectorAll('.abajo>button')) b.setAttribute('aria-pressed', b.dataset.modo === m);
+  for (const [b, suyo, dice] of [[$('.abajo>:first-child'), 'nino', 'Para un niño'], [$('.abajo>:last-child'), 'codigo', 'Código familiar']]) { b.dataset.modo = m === suyo ? 'mi' : suyo; b.textContent = m === suyo ? 'Para mí' : dice; }
   $('.pu-aceptar__texto').textContent = n ? 'Soy quien lo cuida y acepto los términos y el tratamiento de sus datos' : 'Acepto los términos y el tratamiento de mis datos';
   $('.pu-nombre__ejemplo').textContent = n ? 'Su nombre' : 'Tu nombre'; $('.pu-nombre label').textContent = c ? 'Código familiar, 8 números' : n ? '¿Cómo se llama?' : '¿Cómo te llamas?';
   $('.pu-boton').textContent = c ? 'Entrar' : 'Continuar';
   if (c) ocho();
-  responder(); acomodar(); revisar(); luz();
+  responder(); acomodar(); revisar();
 }
-function luz() {
-  const b = $('.abajo>[aria-pressed=true]'), l = $('.abajo>i');
-  l.style.setProperty('--ancho', `${b.offsetWidth}px`); l.style.setProperty('--donde', `${b.offsetLeft}px`);
-}
-for (const b of document.querySelectorAll('.abajo>button')) b.addEventListener('click', () => { para(b.dataset.modo); if (b.dataset.modo === 'codigo') campo.focus({ preventScroll: true }); });
+for (const b of document.querySelectorAll('.abajo>button')) b.addEventListener('click', () => { para(b.dataset.modo); if (modo === 'codigo') campo.focus({ preventScroll: true }); });
 const OTROS = { 'onboarding-leer': 'Aquí se abren los términos', 'onboarding-nino': 'Aquí se pregunta el nombre del niño', 'nube-codigo-nino': 'Aquí se escribe el código familiar', 'abrir-legal': 'Aquí se abre ese documento' };
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-action]')?.dataset.action;
@@ -229,6 +222,6 @@ addEventListener('message', ({ data: d }) => {
     contesto = ''; responder(); acomodar(); revisar(); if (modo === 'codigo') ocho(); document.activeElement?.blur();
   }
 });
-addEventListener('resize', () => { acomodar(); if (idea) luz(); });
-document.fonts.ready.then(() => { acomodar(); if (idea) luz(); parent.postMessage({ lista: location.hash }, '*'); });
+addEventListener('resize', () => { acomodar(); });
+document.fonts.ready.then(() => { acomodar(); parent.postMessage({ lista: location.hash }, '*'); });
 }</script></body></html>

@@ -11,7 +11,7 @@
 
 ## Falta escoger: el espacio de abajo
 
-**Propuesta:** la misma franja hundida de hoy, con las tres a la vista: **"Para mí", "Para un niño" y "Código familiar"**. La luz dorada de la barra de la app dice cuál es. Al tocar otra no se abre otra ventana: cambia la pregunta en la misma casilla.
+**Propuesta:** la misma franja hundida de hoy, con dos a la vista: **"Para un niño" y "Código familiar"**. Al tocar una no se abre otra ventana: cambia la pregunta en la misma casilla, y en el lugar de la que se tocó queda "Para mí", para volver.
 
 - **Para un niño:** "¿Cómo se llama?", y acepta quien lo cuida.
 - **Código familiar:** la casilla muestra sus ocho lugares, dice dónde se saca y el botón pasa a "Entrar". Un código escrito donde va el nombre se reconoce solo.
@@ -22,10 +22,11 @@
 - Dos enlaces subrayados: "es lo mismo de todas las apps".
 - La frase "Este Finko es para mí" con una tecla clara, una entrada con dos tarjetas grandes, y dos tarjetas de color que se asoman: "llaman demasiado la atención", quitan la vista de lo principal y pierden la identidad de la app.
 - Una sola franja "Es para un niño", y la ruana en la esquina: no gustó ninguna, y no se veía dónde va el código familiar. **El código va siempre a la vista.**
+- "Para mí" desde el principio, con luz dorada en la escogida: sobra, la ventana ya es para quien la abre.
 
 ## Con qué choca
 
-- **[ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md) D8,** de Esteban: se conserva la franja hundida; cambia que son tres, sin línea entre ellas y con la luz dorada.
+- **[ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md) D8,** de Esteban: se conserva la franja hundida con dos; cambian las palabras y se quita la línea entre ellas.
 - **"Anota dónde está tu dinero"** ya saluda con "¡Mucho gusto, Laura!": ahí se quitaría.
 - **Reemplaza** la ventana del niño y la hoja "Entra con tu familia" ([394](../../DECISIONS/394-la-primera-vez-con-paisaje.md)), y acorta el texto que acepta quien lo cuida: revisarlo antes de programar. Las teclas de "Pegar" del código se conservarían.
 
