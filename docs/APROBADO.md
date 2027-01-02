@@ -5,7 +5,7 @@
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), lo descartado para toda la app ([OBJETIVO](OBJETIVO.md), sección 4), quién trabaja en qué ([RELEVO](RELEVO.md)) ni el porqué ([DECISIONS](DECISIONS/README.md)). Techo: 14 KB.
 > Revisado: 2027-01-02.
 
-**Cómo se lee.** El estado, en orden:
+**Cómo se lee:**
 
 | Estado | Qué significa | Qué se hace |
 |---|---|---|
@@ -15,7 +15,7 @@
 | `en la app` | Publicado | Falta que diga que quedó satisfecho |
 | `lista` | Dijo que quedó satisfecho | No se toca sin que lo pida |
 
-**Cómo se escribe.** Cada aprobación es una viñeta con fecha, en su ventana. Lo que cambia se corrige, no se apila. Su imagen se copia en [`aprobado/`](aprobado/), con datos inventados. Al quedar `lista`, baja a dos líneas y se borra su imagen.
+**Cómo se escribe.** Una viñeta con fecha por aprobación, en su ventana. Lo que cambia se corrige, no se apila. Su imagen va en [`aprobado/`](aprobado/), con datos inventados. Al quedar `lista`, baja a dos líneas y se borra su imagen.
 
 ---
 
@@ -31,8 +31,7 @@
   - 2026-12-29. [Los colores no se confunden](aprobado/colores.jpg) ([395](DECISIONS/395-los-colores-no-se-confunden.md)). Falta su visto.
   - El teclado hace cuentas (387), sin el de letras. [Teclas en relieve](relevo/dime-cuanto-hay/README.md): faltan en lo demás
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
-  - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación (405). Claro, crema con durazno (406), en la app
-  - 2027-01-02. Claro y oscuro, [poco a poco](relevo/tema-transicion/README.md) (900 ms). Falta su visto.
+  - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación (405). Claro, crema (406), en la app. Cambian [poco a poco](relevo/tema-transicion/README.md), sin visto
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). Hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una a la vez
 
@@ -74,7 +73,7 @@
 ## 2. Inicio
 
 - **Estado:** en la app
-- **Aprobado, falta en la app** ([imagen](aprobado/inicio-dos-casos.jpg)). Programados y probados en el commit `feda4f04`; sus reglas: `git show feda4f04:docs/DECISIONS/377-los-tres-casos-de-inicio.md`, D2 y D3.
+- **Aprobado, falta en la app** ([imagen](aprobado/inicio-dos-casos.jpg)). Programados y probados; sus reglas: `git show feda4f04:docs/DECISIONS/377-los-tres-casos-de-inicio.md`, D2 y D3.
   - "¿Todavía tienes eso?", desde el quinto día sin anotar: "Sí, sigue igual" o "No, cambió". Las dos se deshacen.
   - "Estás al día" y "¿Gastaste algo hoy?", para quien no tiene fijos ni deudas.
 - **Sigue:** cuando Primera impresión quede `lista`, traerlos y probar la ventana completa.
