@@ -78,3 +78,7 @@
 - Acostado, al escribir: el monto arriba, los números debajo y, a la derecha, los signos, Borrar y Listo. Lo pidió Astrid. No se ven las tarjetas vecinas: se vuelve para escoger otra. El teclado es el mismo de toda la app (ADR 387): al programarlo se decide si acostado cambia en todas partes.
 
 ![Acostado: antes y propuesta](acostado.jpg)
+- Regla de Astrid (2027-01-02): en cada ventana todo respira, con sangrado a los lados; nada pegado a un borde. Al escribir se dio más aire a la pregunta, a la tarjeta y a las teclas; acostado, 14 de margen en todo y el logo a 22.
+
+![Márgenes al escribir](margenes.jpg)
+
