@@ -11,26 +11,26 @@
 
 ## Falta escoger: el espacio de abajo
 
-Hoy "Es para un niño" y "Tengo un código familiar" llevan a lo mismo: el teléfono de un niño. Una lo crea ahí y la otra lo une a su familia. Por eso queda una sola entrada, y el código se escribe en la casilla del nombre: al ver números, muestra sus ocho lugares y "Entrar".
+**Propuesta:** la misma franja hundida de hoy, con las tres a la vista: **"Para mí", "Para un niño" y "Código familiar"**. La luz dorada de la barra de la app dice cuál es. Al tocar otra no se abre otra ventana: cambia la pregunta en la misma casilla.
 
-| Idea | Cómo es | En contra |
-|---|---|---|
-| **1. Una sola franja** (recomendada) | la misma de "Lo hago después", que sale en la ventana siguiente: hundida, de un color, con la ruana | ocupa 72 px |
-| 2. Abajo, solo "Continuar" | la entrada es la ruana en la esquina, pareja con el sol | el dibujo solo no dice qué es, y quita el logo |
+- **Para un niño:** "¿Cómo se llama?", y acepta quien lo cuida.
+- **Código familiar:** la casilla muestra sus ocho lugares, dice dónde se saca y el botón pasa a "Entrar". Un código escrito donde va el nombre se reconoce solo.
+- Al volver a "Para mí", el nombre ya escrito sigue ahí.
 
 **Descartado por Astrid** (2027-01-02):
 
 - Dos enlaces subrayados: "es lo mismo de todas las apps".
 - La frase "Este Finko es para mí" con una tecla clara, una entrada con dos tarjetas grandes, y dos tarjetas de color que se asoman: "llaman demasiado la atención", quitan la vista de lo principal y pierden la identidad de la app.
+- Una sola franja "Es para un niño", y la ruana en la esquina: no gustó ninguna, y no se veía dónde va el código familiar. **El código va siempre a la vista.**
 
 ## Con qué choca
 
-- **[ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md) D8,** de Esteban: la idea 1 la conserva, con una opción en vez de dos. La 2 la quita.
+- **[ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md) D8,** de Esteban: se conserva la franja hundida; cambia que son tres, sin línea entre ellas y con la luz dorada.
 - **"Anota dónde está tu dinero"** ya saluda con "¡Mucho gusto, Laura!": ahí se quitaría.
-- **Las dos** reemplazan la ventana del niño y la hoja "Entra con tu familia" ([394](../../DECISIONS/394-la-primera-vez-con-paisaje.md)), y acortan el texto que acepta quien lo cuida: revisarlo antes de programar. Las teclas de "Pegar" del código se conservarían.
+- **Reemplaza** la ventana del niño y la hoja "Entra con tu familia" ([394](../../DECISIONS/394-la-primera-vez-con-paisaje.md)), y acorta el texto que acepta quien lo cuida: revisarlo antes de programar. Las teclas de "Pegar" del código se conservarían.
 
 ## Cómo se ve
 
 `python3 docs/relevo/como-te-llamas/arma.py <carpeta>` arma la muestra con los estilos de la app; después, servir esa carpeta. Lo propuesto está en `marco.html`.
 
-**Se miró** simulado: 320x568, 360x640, 393x852 y 780x360, de día; de noche, en 393x852. **Falta:** que se note que ahí se escribe el código antes de tocar la franja, un celular de verdad, letra al 130 % y contraste alto.
+**Se miró** simulado: 320x568, 360x640, 393x852, 430x932 y 780x360, de día; de noche, en 320x568 y 393x852. **Falta:** un celular de verdad, letra al 130 % y contraste alto.

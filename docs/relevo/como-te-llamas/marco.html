@@ -24,23 +24,16 @@
 .nueva #onboarding #form-onboarding.pu--saludo .pu__salidas > .pu-enlace{flex:0 1 auto;min-height:48px;padding:4px 12px;border:0;color:var(--suave);font-weight:500;font-size:min(.9375rem,3.9vw);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 @media(prefers-reduced-motion:reduce){.nueva *,.nueva *::before,.nueva *::after{animation:none!important;transition:none!important}}
 /* ── EL ESPACIO DE ABAJO ── */
-.abajo,.esquina{display:none}
+/* La misma franja hundida de hoy, con las tres a la vista. La luz dorada, la de la barra de la app, dice cuál es. */
+.abajo{display:none}
 .idea .pu__salidas{display:none!important}
-html[data-teclado] :is(.abajo,.esquina){display:none!important}
-:is(.abajo,.esquina){border:0;margin:0;color:var(--fk-nom-letra);cursor:pointer;font-family:var(--fk-font-display);-webkit-tap-highlight-color:transparent}
-:is(.abajo,.esquina)>svg{flex:none;fill:currentColor;stroke:none}
-/* 1. La misma franja de "Lo hago después", la de la ventana siguiente (anota.css). */
-.idea1 .abajo{display:flex;align-items:center;justify-content:center;gap:11px;box-sizing:border-box;width:100%;min-height:max(44px,min(72px,10vh));padding:0 12px env(safe-area-inset-bottom,0px);background:var(--fk-nom-franja);box-shadow:var(--fk-nom-franja-honda);font-size:min(1.0625rem,4.6vw);font-weight:600}
-.abajo>svg{width:clamp(22px,4.4vh,28px);height:clamp(22px,4.4vh,28px)}
-.abajo::after{width:8px;height:8px;margin-left:-2px;border:solid currentColor;border-width:2.3px 2.3px 0 0;border-radius:1px;opacity:.75;rotate:45deg;content:""}
-.abajo:active{box-shadow:var(--fk-nom-apretada)}
-/* 2. Abajo, solo "Continuar". La entrada del niño va en la esquina, pareja con la del sol. */
-.idea2 .esquina{position:absolute;top:0;left:0;z-index:3;display:grid;place-items:center;box-sizing:border-box;width:66px;height:calc(59px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 0 0;border-radius:0 0 34px;background:var(--fk-nom-esquina);box-shadow:var(--fk-nom-esquina-honda);color:var(--fk-nom-tinta)}
-.esquina>svg{width:32px;height:32px}
-.esquina:active{box-shadow:var(--fk-nom-apretada)}
-.idea2 .pu-llegada__marca{display:none!important}
-.idea2 #onboarding #form-onboarding.pu--saludo > .pu-cuadro > .pu__pie > .pu-boton{min-height:max(52px,min(80px,11vh));padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
-:is(.abajo,.esquina):focus-visible{outline:3px solid var(--fk-nom-raya);outline-offset:-5px}
+html[data-teclado] .abajo{display:none!important}
+.idea .abajo{position:relative;display:flex;box-sizing:border-box;width:100%;padding:0 6px env(safe-area-inset-bottom,0px);overflow:hidden;background:var(--fk-nom-franja);box-shadow:var(--fk-nom-franja-honda);font-family:var(--fk-font-display)}
+.abajo>button{position:relative;flex:1 1 auto;min-height:max(44px,min(72px,10vh));margin:0;padding:0 4px;border:0;background:none;color:var(--fk-nom-letra);font:500 min(.9375rem,4.5vw)/1.2 var(--fk-font-display);text-align:center;white-space:nowrap;cursor:pointer;opacity:.86;transition:opacity .25s;-webkit-tap-highlight-color:transparent}
+.abajo>button[aria-pressed=true]{opacity:1;font-weight:700}
+.abajo>button:focus-visible{outline:3px solid var(--fk-nom-raya);outline-offset:-6px}
+.abajo>i{position:absolute;left:0;bottom:0;width:var(--ancho,90px);height:30px;translate:var(--donde,0) 0;background:radial-gradient(52% 100% at 50% 100%,var(--luz),transparent);transition:translate .36s cubic-bezier(.3,.8,.3,1),width .36s;pointer-events:none}
+body{--luz:rgb(246 207 98/.55)}body.light-theme{--luz:rgb(222 150 20/.4)}
 /* El código, en la misma casilla del nombre: aparecen sus ocho lugares. */
 .ocho{display:none}
 .encodigo .ocho{display:grid;grid-area:1/1;grid-template-columns:repeat(4,1fr) 6px repeat(4,1fr);gap:4px;pointer-events:none;margin:0 -10px}
@@ -49,13 +42,13 @@ body:not(.light-theme) .ocho>i{background:rgb(165 198 228/.14)}
 .ocho.ocho.ocho>i[data-sigue]{background:var(--fk-nom-falta)}
 .ocho>b{display:block}
 .encodigo #onboarding-nombre{opacity:0}
+.encodigo .pu-nombre__ejemplo{display:none!important}
+.encodigo .ocho>i{animation:sale .3s calc(var(--n)*28ms) backwards cubic-bezier(.2,1.3,.4,1)}
+.encodigo .ocho[data-quieto]>i{animation:none}
+@keyframes sale{0%{opacity:0;transform:scale(.7)}}
 .encodigo .pu-casilla>*{display:none!important}
-.encodigo .pu-casilla::before{content:"Pídelo a quien ya usa Finko";flex:1;text-align:center;font-weight:600;font-size:min(1rem,4.1vw)}
-.pista{display:none}
-.nino.idea .pista{display:block;position:absolute;left:0;right:0;top:calc(100% + 3px);margin:0;text-align:center;font:600 min(.875rem,3.7vw)/1.3 var(--fk-font-display);color:var(--fk-nom-letra)}
-.nino.idea.encodigo .pista{display:none}
-.nino.idea #form-onboarding .pu-casilla{margin-top:20px}
-@media (orientation:landscape) and (max-height:520px){.nino.idea #form-onboarding .pu-casilla.pu-casilla{margin-top:27px}.nino.idea .pista{top:calc(100% + 1px)}}
+.encodigo .pu-casilla>.donde{display:block!important;flex:1;text-align:center;font:600 min(1rem,4.1vw)/1.3 var(--fk-font-display)}
+.donde{display:none;margin:0}.donde span{display:block;font-weight:500;font-size:min(.9375rem,3.85vw)}
 /* Solo de la muestra: qué pasaría en la app. */
 #dice{position:fixed;left:14px;right:14px;top:72px;z-index:9999;margin:0;padding:14px 18px;border-radius:20px;background:#fffaf0;color:#173c2d;box-shadow:0 8px 22px rgba(0,0,0,.35);font:600 16px/1.3 Onest,sans-serif;text-align:center}
 #dice[hidden]{display:none}
@@ -69,7 +62,7 @@ body:not(.light-theme) .ocho>i{background:rgb(165 198 228/.14)}
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true"><svg class="marca-isotipo" viewBox="0 0 799.26 940.9" aria-hidden="true" focusable="false"><use href="#id-isotipo-metal"></use></svg></span><b>Finko</b></p>
         <p class="pu-globo"><b id="onboarding-saludo" data-largo="corto">¡Hola! Soy Tino</b><span>Te ayudo con tu dinero</span></p>
-        <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">¿Cómo te llamas?</h2><span class="pu__tino" data-pose="balcon" aria-hidden="true"><i></i><i></i></span><button type="button" class="esquina" aria-label="Es para un niño"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruta-familia"></use></svg></button><button type="button" class="pu__tema" data-action="onboarding-tema"><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-sol" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#fff0b8"></stop><stop offset="0.3" stop-color="#f6c945"></stop><stop offset="0.5" stop-color="#cf9414"></stop><stop offset="0.7" stop-color="#f3c13c"></stop><stop offset="1" stop-color="#cf9414"></stop></linearGradient></defs><g fill="url(#m-sol)" stroke="#7a4d00" stroke-width="1.15" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="12" r="5.7"></circle><path d="M10.23 5.33L11.29 0.52Q12.00 0.15 12.71 0.52L13.77 5.33Q12.00 4.85 10.23 5.33ZM15.47 6.03L18.69 4.43Q19.39 4.61 19.57 5.31L17.97 8.53Q17.06 6.94 15.47 6.03ZM18.67 10.23L23.48 11.29Q23.85 12.00 23.48 12.71L18.67 13.77Q19.15 12.00 18.67 10.23ZM17.97 15.47L19.57 18.69Q19.39 19.39 18.69 19.57L15.47 17.97Q17.06 17.06 17.97 15.47ZM13.77 18.67L12.71 23.48Q12.00 23.85 11.29 23.48L10.23 18.67Q12.00 19.15 13.77 18.67ZM8.53 17.97L5.31 19.57Q4.61 19.39 4.43 18.69L6.03 15.47Q6.94 17.06 8.53 17.97ZM5.33 13.77L0.52 12.71Q0.15 12.00 0.52 11.29L5.33 10.23Q4.85 12.00 5.33 13.77ZM6.03 8.53L4.43 5.31Q4.61 4.61 5.31 4.43L8.53 6.03Q6.94 6.94 6.03 8.53Z"></path></g></svg><span class="sr-only">Cambiar a tema oscuro</span></span><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-luna" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.3" stop-color="#cfd7de"></stop><stop offset="0.5" stop-color="#98a4af"></stop><stop offset="0.7" stop-color="#dfe5ea"></stop><stop offset="1" stop-color="#98a4af"></stop></linearGradient></defs><g fill="url(#m-luna)"><path d="M10.3 2.1a.8.8 0 0 1 .8 1.25A8 8 0 0 0 20.9 14.9a.8.8 0 0 1 1.15.95A10.2 10.2 0 1 1 10.3 2.1Z"></path><path d="M17.6 3.2l1 2.35 2.35 1-2.35 1-1 2.35-1-2.35-2.35-1 2.35-1z"></path></g></svg><span class="sr-only">Cambiar a tema claro</span></span></button>
+        <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">¿Cómo te llamas?</h2><span class="pu__tino" data-pose="balcon" aria-hidden="true"><i></i><i></i></span><button type="button" class="pu__tema" data-action="onboarding-tema"><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-sol" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#fff0b8"></stop><stop offset="0.3" stop-color="#f6c945"></stop><stop offset="0.5" stop-color="#cf9414"></stop><stop offset="0.7" stop-color="#f3c13c"></stop><stop offset="1" stop-color="#cf9414"></stop></linearGradient></defs><g fill="url(#m-sol)" stroke="#7a4d00" stroke-width="1.15" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="12" r="5.7"></circle><path d="M10.23 5.33L11.29 0.52Q12.00 0.15 12.71 0.52L13.77 5.33Q12.00 4.85 10.23 5.33ZM15.47 6.03L18.69 4.43Q19.39 4.61 19.57 5.31L17.97 8.53Q17.06 6.94 15.47 6.03ZM18.67 10.23L23.48 11.29Q23.85 12.00 23.48 12.71L18.67 13.77Q19.15 12.00 18.67 10.23ZM17.97 15.47L19.57 18.69Q19.39 19.39 18.69 19.57L15.47 17.97Q17.06 17.06 17.97 15.47ZM13.77 18.67L12.71 23.48Q12.00 23.85 11.29 23.48L10.23 18.67Q12.00 19.15 13.77 18.67ZM8.53 17.97L5.31 19.57Q4.61 19.39 4.43 18.69L6.03 15.47Q6.94 17.06 8.53 17.97ZM5.33 13.77L0.52 12.71Q0.15 12.00 0.52 11.29L5.33 10.23Q4.85 12.00 5.33 13.77ZM6.03 8.53L4.43 5.31Q4.61 4.61 5.31 4.43L8.53 6.03Q6.94 6.94 6.03 8.53Z"></path></g></svg><span class="sr-only">Cambiar a tema oscuro</span></span><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-luna" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.3" stop-color="#cfd7de"></stop><stop offset="0.5" stop-color="#98a4af"></stop><stop offset="0.7" stop-color="#dfe5ea"></stop><stop offset="1" stop-color="#98a4af"></stop></linearGradient></defs><g fill="url(#m-luna)"><path d="M10.3 2.1a.8.8 0 0 1 .8 1.25A8 8 0 0 0 20.9 14.9a.8.8 0 0 1 1.15.95A10.2 10.2 0 1 1 10.3 2.1Z"></path><path d="M17.6 3.2l1 2.35 2.35 1-2.35 1-1 2.35-1-2.35-2.35-1 2.35-1z"></path></g></svg><span class="sr-only">Cambiar a tema claro</span></span></button>
       </div>
       <div class="pu-cuadro">
         
@@ -77,9 +70,9 @@ body:not(.light-theme) .ocho>i{background:rgb(165 198 228/.14)}
           <label for="onboarding-nombre">¿Cómo te llamas?</label>
           
           <textarea id="onboarding-nombre" name="nombre" rows="1" maxlength="60" placeholder="Tu nombre" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-required="true" ></textarea>
-          <span class="pu-nombre__ejemplo" aria-hidden="true">Tu nombre</span><span class="ocho" aria-hidden="true"></span><p class="pista">¿Tiene código? Escríbelo ahí mismo</p>
+          <span class="pu-nombre__ejemplo" aria-hidden="true">Tu nombre</span><span class="ocho" aria-hidden="true"></span>
         </section>
-        <section class="pu-casilla">
+        <section class="pu-casilla"><p class="donde">Pídelo a quien ya usa Finko<span>Ajustes, Familia, Su teléfono</span></p>
           <label class="pu-aceptar">
             <input type="checkbox" class="sr-only" name="acepto" id="onboarding-acepto" aria-required="true">
             <span class="pu-casilla__marca" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
@@ -97,7 +90,7 @@ body:not(.light-theme) .ocho>i{background:rgb(165 198 228/.14)}
         <button type="button" class="pu-enlace pu-enlace--suave" data-action="onboarding-nino">Es para un niño</button>
         <button type="button" class="pu-enlace pu-enlace--suave" data-action="nube-codigo-nino">Tengo un código familiar</button>
       </div>
-      <button type="button" class="abajo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruta-familia"></use></svg><span>Es para un niño</span></button>
+      <div class="abajo" role="group" aria-label="Para quién es"><i></i><button type="button" data-modo="mi" aria-pressed="true">Para mí</button><button type="button" data-modo="nino" aria-pressed="false">Para un niño</button><button type="button" data-modo="codigo" aria-pressed="false">Código familiar</button></div>
       
       </div>
     </form>
@@ -111,8 +104,8 @@ const $ = s => document.querySelector(s), form = $('#form-onboarding'), campo = 
 const idea = Number(location.hash.match(/idea(\d)/)?.[1] ?? 0), nueva = location.hash !== '#hoy', saludo = $('#onboarding-saludo'), titulo = $('#onboarding-titulo'), casilla = $('.pu-casilla');
 document.body.classList.toggle('nueva', nueva);
 if (idea) document.body.classList.add('idea', `idea${idea}`);
-let nino = false;
-const numeros = () => idea && /^[\d\s-]{2,}$/.test(campo.value) ? campo.value.replace(/\D/g, '').slice(0, 8) : '';
+let modo = 'mi', nombre = '';
+const numeros = () => campo.value.replace(/\D/g, '').slice(0, 8);
 const ICONO = '<svg class="icon" aria-hidden="true"><use href="#i-aviso-sombrero"></use></svg>';
 const NO_ES = { correo: 'Es un correo.', numero: 'Es un número.', letras: 'Ahí no hay letras.', mensaje: 'Es un mensaje.' };
 const valido = () => campo.value.trim() && !noEsNombre(campo.value);
@@ -139,24 +132,21 @@ function acomodar() {
 }
 function responder() {
   if (!nueva) return;
-  const n = primero() + (nino ? '|' : '') + (numeros() ? '#' : '');
-  if (n === contesto) return;
-  contesto = n;
-  { const n = primero();   titulo.textContent = numeros() ? (nino ? 'Su código familiar' : 'Tu código familiar') : n ? (nino ? `¡Hola, ${n}!` : `¡Mucho gusto, ${n}!`) : nino ? '¿Cómo se llama?' : '¿Cómo te llamas?';
+  const n = modo === 'codigo' ? '' : primero(), clave = `${modo} ${n}`;
+  if (clave === contesto) return;
+  contesto = clave;
+  titulo.textContent = modo === 'codigo' ? 'Escribe el código' : n ? (modo === 'nino' ? `¡Hola, ${n}!` : `¡Mucho gusto, ${n}!`) : modo === 'nino' ? '¿Cómo se llama?' : '¿Cómo te llamas?';
   form.removeAttribute('data-contesta');
   if (n) { void form.offsetWidth; form.setAttribute('data-contesta', ''); }
-  }
   acomodar();
 }
+function ocho(quieto) {
+  const c = numeros(), o = $('.ocho');
+  o.toggleAttribute('data-quieto', !!quieto);
+  o.innerHTML = Array.from({ length: 8 }, (_, i) => `${i === 4 ? '<b></b>' : ''}<i style="--n:${i}"${i === c.length ? ' data-sigue' : ''}>${c[i] ?? ''}</i>`).join('');
+}
 function revisar() {
-  const cod = numeros(), hay = !!cod;
-  if (hay !== document.body.classList.contains('encodigo')) {
-    document.body.classList.toggle('encodigo', hay); $('.pu-boton').textContent = hay ? 'Entrar' : 'Continuar'; responder();
-  }
-  if (hay) {
-    $('.ocho').innerHTML = Array.from({ length: 8 }, (_, i) => `${i === 4 ? '<b></b>' : ''}<i${i === cod.length ? ' data-sigue' : ''}>${cod[i] ?? ''}</i>`).join('');
-    form.toggleAttribute('data-listo', cod.length === 8); quitarNombre(); quitarCasilla(); return;
-  }
+  if (modo === 'codigo') { form.toggleAttribute('data-listo', numeros().length === 8); return; }
   form.toggleAttribute('data-listo', !!valido() && acepto.checked);
   if (valido()) quitarNombre();
   if (acepto.checked) quitarCasilla();
@@ -170,6 +160,9 @@ function decir(t) { const d = $('#dice'); d.textContent = t; d.hidden = false; c
 
 campo.addEventListener('input', () => {
   clearTimeout(reloj);
+  // Un código escrito donde va el nombre se reconoce solo.
+  if (idea && modo !== 'codigo' && /^\s*\d[\d\s-]{2,}$/.test(campo.value)) { const c = numeros(); campo.value = ''; para('codigo'); campo.value = c; }
+  if (modo === 'codigo') { campo.value = numeros(); ocho(true); revisar(); return; }
   if (nueva) reloj = setTimeout(responder, primero() ? 700 : 0);
   else saludo.textContent = primero() ? `¡Hola, ${primero()}!` : '¡Hola! Soy Tino';
   acomodar(); revisar();
@@ -180,7 +173,7 @@ campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefau
 acepto.addEventListener('change', revisar);
 form.addEventListener('submit', e => {
   e.preventDefault();
-  if (numeros()) { const c = numeros().length; decir(c === 8 ? 'Aquí entra con su familia' : `Son 8 números, y escribiste ${c}`); return; }
+  if (modo === 'codigo') { const c = numeros().length; decir(c === 8 ? 'Aquí entra con su familia' : c ? `Son 8 números, y escribiste ${c}` : 'Escribe el código para entrar'); return; }
   const otro = noEsNombre(campo.value), malo = !valido(), sin = !acepto.checked;
   campo.value = conMayuscula(campo.value.replace(/\s+/g, ' ').trim());
   if (nueva) responder();
@@ -197,14 +190,24 @@ form.addEventListener('submit', e => {
   }
 });
 /* La ventana es la misma y cambia la pregunta. Quien acepta cambia, así que la casilla se marca de nuevo (como en la app). */
-function para(n) {
-  nino = n; document.body.classList.toggle('nino', n); acepto.checked = false; quitarNombre(); quitarCasilla();
-  $('.abajo > span').textContent = n ? 'Es para mí' : 'Es para un niño'; $('.esquina').setAttribute('aria-label', n ? 'Es para mí' : 'Es para un niño');
+function para(m) {
+  if (modo !== 'codigo') nombre = campo.value;
+  modo = m; const n = m === 'nino', c = m === 'codigo';
+  acepto.checked = false; quitarNombre(); quitarCasilla();
+  document.body.classList.toggle('encodigo', c);
+  campo.value = c ? '' : nombre; campo.inputMode = c ? 'numeric' : 'text';
+  for (const b of document.querySelectorAll('.abajo>button')) b.setAttribute('aria-pressed', b.dataset.modo === m);
   $('.pu-aceptar__texto').textContent = n ? 'Soy quien lo cuida y acepto los términos y el tratamiento de sus datos' : 'Acepto los términos y el tratamiento de mis datos';
-  $('.pu-nombre__ejemplo').textContent = n ? 'Su nombre' : 'Tu nombre'; $('.pu-nombre label').textContent = n ? '¿Cómo se llama?' : '¿Cómo te llamas?';
-  responder(); revisar();
+  $('.pu-nombre__ejemplo').textContent = n ? 'Su nombre' : 'Tu nombre'; $('.pu-nombre label').textContent = c ? 'Código familiar, 8 números' : n ? '¿Cómo se llama?' : '¿Cómo te llamas?';
+  $('.pu-boton').textContent = c ? 'Entrar' : 'Continuar';
+  if (c) ocho();
+  responder(); acomodar(); revisar(); luz();
 }
-for (const e of document.querySelectorAll('.abajo, .esquina')) e.addEventListener('click', () => para(!nino));
+function luz() {
+  const b = $('.abajo>[aria-pressed=true]'), l = $('.abajo>i');
+  l.style.setProperty('--ancho', `${b.offsetWidth}px`); l.style.setProperty('--donde', `${b.offsetLeft}px`);
+}
+for (const b of document.querySelectorAll('.abajo>button')) b.addEventListener('click', () => { para(b.dataset.modo); if (b.dataset.modo === 'codigo') campo.focus({ preventScroll: true }); });
 const OTROS = { 'onboarding-leer': 'Aquí se abren los términos', 'onboarding-nino': 'Aquí se pregunta el nombre del niño', 'nube-codigo-nino': 'Aquí se escribe el código familiar', 'abrir-legal': 'Aquí se abre ese documento' };
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-action]')?.dataset.action;
@@ -220,10 +223,12 @@ addEventListener('message', ({ data: d }) => {
   }
   if (d.momento) {
     clearTimeout(reloj); quitarNombre(); quitarCasilla(); $('#dice').hidden = true;
-    if (idea) para(d.momento === 'nino' || d.momento === 'codigo');
-    campo.value = d.momento === 'nombre' ? 'Laura' : idea && d.momento === 'codigo' ? '48271' : ''; if (!nueva) { saludo.textContent = primero() ? `¡Hola, ${primero()}!` : '¡Hola! Soy Tino'; acomodar(); } contesto = 'x'; revisar(); responder(); document.activeElement?.blur();
+    nombre = ''; campo.value = ''; if (idea) para(d.momento === 'nino' || d.momento === 'codigo' ? d.momento : 'mi');
+    campo.value = d.momento === 'nombre' ? 'Laura' : idea && d.momento === 'codigo' ? '48271' : '';
+    if (!nueva) saludo.textContent = primero() ? `¡Hola, ${primero()}!` : '¡Hola! Soy Tino';
+    contesto = ''; responder(); acomodar(); revisar(); if (modo === 'codigo') ocho(); document.activeElement?.blur();
   }
 });
-addEventListener('resize', acomodar);
-document.fonts.ready.then(() => { acomodar(); parent.postMessage({ lista: location.hash }, '*'); });
+addEventListener('resize', () => { acomodar(); if (idea) luz(); });
+document.fonts.ready.then(() => { acomodar(); if (idea) luz(); parent.postMessage({ lista: location.hash }, '*'); });
 }</script></body></html>
