@@ -76,7 +76,7 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 - **Las puntas se acomodan al lugar:** juntas, redondas afuera y en punta entre ellas. **Un conjunto lo cierra su última pieza; todas, a la misma distancia, distintas del fondo y sin tocar los lados.** Sola, redonda; con opciones, punta abajo. [En cuadrícula](DECISIONS/397-las-puntas-en-cuadricula.md): esquina, curva afuera y en la contraria; lados, dos puntas afuera; el medio, curva. En una lista, el primer ícono, como el logo; el último, espejo.
 - **Avisos:** sello solo en el grande. **Lo hundido es solo para escribir** (Esteban, 2026-12-31). En ámbar al corregir.
 - **Detalle,** por celular ([313](DECISIONS/313-completo-y-sencillo.md)).
-- **Botones:** solo, redondo; dos encajan, curvos afuera y rectos al centro. Uno lleno por vista: [esmeralda](DECISIONS/350-piezas-de-color-y-botones-que-se-aprietan.md) acepta; azul noche, lo secundario; el de "¿Cómo te llamas?", deshacer; oro, el +; luz dorada, dónde estás; cobre corrige; acero cambia; rojo elimina. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
+- **Botones:** dos, curvos afuera. Uno lleno por vista: lo principal, [franja recta verde suave](DECISIONS/405-el-tema-oscuro-azul-y-piedra.md), **nunca pastilla con canto** (Astrid, 2027-01-02); azul, secundario; el de "¿Cómo te llamas?" deshace; oro, el +, luz dorada, dónde estás; cobre corrige, acero cambia, rojo quita. [Volver y X](DECISIONS/367-volver-y-cerrar.md).
 - **[Cuentas y tarjetas](DECISIONS/372-tarjetas-con-el-aspecto-de-su-banco.md):** de su banco.
 - **Pocas cajas,** por color. La cifra manda.
 - **Todo, en claro y oscuro** (Astrid, 2026-12-30): **tema claro, cosas claras; oscuro, oscuras.** El color distingue, no rellena.

@@ -73,10 +73,11 @@
 ## 2. Inicio
 
 - **Estado:** en la app
-- **Aprobado, falta en la app** ([imagen](aprobado/inicio-dos-casos.jpg)). Programados y probados; sus reglas: `git show feda4f04:docs/DECISIONS/377-los-tres-casos-de-inicio.md`, D2 y D3.
+- **Aprobado, falta en la app** ([imagen](aprobado/inicio-dos-casos.jpg)). Programado; reglas: `git show feda4f04:docs/DECISIONS/377-los-tres-casos-de-inicio.md`, D2 y D3.
   - "¿Todavía tienes eso?", desde el quinto día sin anotar: "Sí, sigue igual" o "No, cambió". Las dos se deshacen.
   - "Estás al día" y "¿Gastaste algo hoy?", para quien no tiene fijos ni deudas.
-- **Sigue:** cuando Primera impresión quede `lista`, traerlos y probar la ventana completa.
+- 2027-01-02. **Va gustando** (Astrid): cifra y un aviso.
+- **Sigue:** cuando Primera impresión quede `lista`, traerlos y probar todo.
 
 ## 3. Registrar (el +)
 
@@ -98,7 +99,7 @@
 - **Estado:** en la app
 - **Aprobado:** los dos cuadros, Historial y En qué se va ([317](DECISIONS/317-dia-a-dia-en-dos-cuadros.md)), sobre el borde de la portada ([327](DECISIONS/327-la-barra-de-metal-y-los-cuadros-sobre-el-borde.md)).
 - **Falta su visto,** 2026-12-29: esos cuadros, más bajitos: el nombre y, debajo, el ícono con la cantidad. También los tres de Inicio ([imagen](aprobado/dia-a-dia-cuadros.jpg)).
-- **Sigue:** su turno, con el formulario de Registrar.
+- **Sigue:** su turno, con Registrar.
 
 ## 5. Gastos: Fijos
 
@@ -135,7 +136,7 @@
 ## 12. Más y el buscador
 
 - **Estado:** sin dibujo
-- **Aprobado:** los dibujos de Más.
+- **Aprobado:** sus dibujos.
 - **Sigue:** su turno.
 
 ## 13. Mis cuentas
