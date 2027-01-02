@@ -73,7 +73,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Se espera:** responsable y correo de los textos legales.
 
 ### Los valores legales de 2027 (cuenta de Astrid)
-- **Siguiente paso:** en `LEGAL_POR_ANIO[2027]`, la fuente de la UVT: Resolución DIAN 000045 del 23-12-2026, $55.673. El 8 de enero, el IPC.
+- PR 392. Ya en la app. **Siguiente paso:** leer la Resolución DIAN 000045 del 23-12-2026 y citarla en `LEGAL_POR_ANIO[2027]`. El 8 de enero, el IPC.
 
 ### El manual de marca y los íconos nuevos, publicados (cuenta de Carlos Mario)
 - En la app ([396](DECISIONS/396-una-sola-familia-de-iconos.md)). **Todo diseño mira antes el [manual](marca/README.md).** **Se espera:** que lo revise.
