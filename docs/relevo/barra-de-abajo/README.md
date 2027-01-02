@@ -15,14 +15,16 @@
 - **Los demás:** los mismos dibujos, en cuero de día y en plata de noche.
 - **La letra:** contraste de 7 a 1 o más, de día y de noche.
 
-## "Abrazan el +", la base (2027-01-02)
+## "Abrazan el +" con relieve, la base (2027-01-02)
 
-A Esteban le gustó mucho: dos piezas que siguen la forma redonda del + a la misma distancia. **Siente que le falta algo.** Cuatro propuestas, **falta que escoja.** Las dibuja [`mas-formas.mjs`](mas-formas.mjs):
+Esteban dijo que va mejorando mucho y que **le falta algo.** Lo que ya le gusta: dos piezas que siguen la forma redonda del + a la misma distancia, con luz en el filo, y los dibujos en metal, del mismo color, con el abierto en verde.
 
-- **A1. Con relieve y luz:** luz en el filo, grueso y un reflejo suave del +.
-- **A2. Dibujos a color:** más grandes y en metal, como los logos de los bancos. La recomendada.
-- **A3. Lugar lleno de verde:** el lugar abierto, en el verde de "Continuar".
-- **A4. Relieve y color:** A1 con los dibujos de A2.
+Cuatro remates, **falta que escoja.** Los dibuja [`mas-formas.mjs`](mas-formas.mjs):
+
+- **B1. El + como moneda:** canto estriado y un aro de luz en el hueco.
+- **B2. Luz donde estás:** una luz verde cae del borde sobre el lugar abierto, en vez de la raya.
+- **B3. Curvas afuera:** las esquinas de afuera también van redondas.
+- **B4. Las tres juntas.** La recomendada.
 
 En Principiante, con la palabra "Registrar", el + es más pequeño y las piezas bajan rectas.
 
@@ -36,6 +38,7 @@ En Principiante, con la palabra "Registrar", el + es más pequeño y las piezas 
 | Dos piezas, cinco teclas blancas, un color por lugar, botón que se abre, verde claro con burbuja y el + a la derecha (2027-01-02) | No lo convencieron |
 | Franja recta, como el teclado, dibujos grandes, sin barra y pestaña (2027-01-02) | Prefirió "Dos esquinas" |
 | Dos esquinas con curva larga, como hojas o con el lugar lleno hasta abajo (2027-01-02) | Prefirió "Abrazan el +" |
+| "Abrazan el +" con dibujos de varios colores o con el lugar lleno de verde (2027-01-02) | Prefirió el relieve, con los dibujos de un solo color |
 | Un verde más claro | Sigue siendo un bloque de color aparte |
 
 ## Para programarla, con su "aprobado"
