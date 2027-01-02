@@ -41,3 +41,10 @@ Astrid escogió **Con Tino** y pidió: Tino con identidad según el lugar, o no 
 - Astrid: mucho mejor y más Finko. Pidió paisaje que no distraiga, ordenar las piezas, sin cuadritos ni cápsulas, Sin y Con cuenta de colores distintos, y más información.
 - Quedó: paisaje tenue; piezas centradas con su nombre debajo; Sin cuenta cobre, Con cuenta azul y cada parada con el color de su cosa; un dato más y un consejo a la vista; parada final "Tú mandas"; "Leer todo" con las preguntas de `docs/legal/tus-datos.md`.
 - Falta su visto. "Leer todo" sin íconos: los de la app ya significan otra cosa; si los quiere, son diez nuevos.
+
+### Tercera vuelta (2027-01-02)
+
+- Astrid: el logo casi tocaba arriba, dudaba de los íconos y el fondo no era el escogido. Preguntó si cada pregunta tiene su camino.
+- Quedó: más aire arriba; fondo crema con durazno (406) y azul y piedra (405), sin paisaje; íconos de la familia (396): Celular, Guardar una copia, Leer documento, Hablar y Ajustes, cada parada con el color del suyo (Sin cuenta azul, Con cuenta verde); cada pregunta con "Siguiente pregunta", que se llena.
+- Leer documento y Hablar aún no están en la app: llegan con el PR 281.
+- Falta su visto.
