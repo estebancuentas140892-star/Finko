@@ -1,7 +1,7 @@
 # El lienzo: una sola ventana por sección
 
 > Regla estricta del usuario (2026-12-29), igual para las cuatro cuentas. "Finko · Rediseño" muestra **lo que todavía no está publicado,** y nada más.
-> Revisado: 2026-12-31.
+> Revisado: 2027-01-02.
 
 ## Para qué sirve este archivo
 
@@ -23,6 +23,9 @@
 - **Toda muestra, opción o comparación parte del lienzo,** no de la app publicada, también en íconos, colores y formas. Si hace falta mostrar lo publicado, se rotula "En la app hoy".
 - **Lo que todavía no tiene diseño nuevo** se muestra como está en la app y se rotula `DISEÑO ANTERIOR` o `LA APP DE HOY, SIN DISEÑO NUEVO`.
 - **Apenas se acuerda un diseño, queda ese y se borra lo que había ahí de la app** (Esteban, 2026-12-31). También en los fondos, en "Qué encontré" y en otros cuadros donde salga esa pantalla. El lienzo es para los cambios, no para mostrar la app.
+- **Lo aprobado se cambia en todo el lienzo** (Astrid, 2027-01-02). Una pieza que usan todos (la barra, un ícono, un color) va en todos los cuadros donde sale, también en los de otras cuentas.
+  - **Se ve quién cambió qué:** una línea en "Cómo van" de cada página tocada.
+  - **Se puede volver:** antes de cambiar, la anterior se guarda en el lienzo, en `project/antes/<nombre>/`, sin mostrarla. Quien lo revise sugiere, y quien decide la aprueba o vuelve. Se borra cuando ya está en la app.
 - **Sus imágenes también se borran,** apenas ninguna pantalla las usa. Al lienzo le caben 512 archivos: lleno, no deja subir nada. Se guarda copia antes, y **la copia se borra cuando el diseño ya está en la app** (Esteban, 2026-12-31).
 
 **Escoger una opción o decir "me encanta" no es aprobar:** es el paso 2. Si pide publicar solo una parte, sale esa, sin arrastrar lo demás.

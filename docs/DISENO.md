@@ -15,7 +15,7 @@
 | una aprobada sin programar | **el lienzo** |
 | un color, tamaño o espacio | **`tokens.css` y `themes.css`** |
 
-1. **Lo acordado se aplica en el lienzo ese día** ([cómo](relevo/lienzo-al-dia.md)).
+1. **Lo acordado se aplica ese día en todo el lienzo** ([cómo](relevo/lienzo-al-dia.md)).
 2. Regla nueva: acá y en "Contexto", el mismo día. Si chocan, él decide.
 
 ---
