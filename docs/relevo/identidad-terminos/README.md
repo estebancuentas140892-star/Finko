@@ -35,3 +35,9 @@ Astrid escogió **Con Tino** y pidió: Tino con identidad según el lugar, o no 
 - Logo, saludo y pregunta; paisaje con sol o luna; cuadro y franjas de borde a borde; "Seguir el viaje" se llena parada a parada.
 - Tino solo al empezar y al terminar, con la mano en el borde. En cada parada, la pieza del lugar viajando desde el celular.
 - Falta: su visto. Si quiere a Tino en cada parada, hacen falta dibujos nuevos (los hace ella). Después, "No hay internet".
+
+### Segunda vuelta (2027-01-02)
+
+- Astrid: mucho mejor y más Finko. Pidió paisaje que no distraiga, ordenar las piezas, sin cuadritos ni cápsulas, Sin y Con cuenta de colores distintos, y más información.
+- Quedó: paisaje tenue; piezas centradas con su nombre debajo; Sin cuenta cobre, Con cuenta azul y cada parada con el color de su cosa; un dato más y un consejo a la vista; parada final "Tú mandas"; "Leer todo" con las preguntas de `docs/legal/tus-datos.md`.
+- Falta su visto. "Leer todo" sin íconos: los de la app ya significan otra cosa; si los quiere, son diez nuevos.
