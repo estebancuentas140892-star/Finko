@@ -97,3 +97,4 @@
 - Escogió el camino de la 5. Reacomodada: el valor en grande, "Deshacer" (no "Devolverla") y en plata, porque el verde es para avanzar. Falta su visto.
 - No le gustó la plata blanca. Los colores por función ya existen (ADR 350); aviso con plata oscura sobre fondo claro y clara sobre oscuro. Falta su visto. Pendiente: "Continuar" y "Listo" de la muestra van en verde claro, no en esmeralda (que pidió antes ese Listo).
 - Aviso con paisaje y grano de Finko; el nombre largo baja de renglón sin chocar con la X y un valor enorme se achica. Probado a 320 y 360. Falta su visto.
+- Sobre la ventana con montañas, el paisaje del aviso se pierde. Recomendado: el aviso sin paisaje (aviso-sobre-ventana.jpg, opción 2). Falta que escoja.
