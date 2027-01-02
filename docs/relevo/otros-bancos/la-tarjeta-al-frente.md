@@ -118,3 +118,5 @@ Astrid: "la billetera se sigue viendo igual" y "incluso el aviso que acabamos de
 2 de enero: del lienzo salieron "Agregar otro lugar" y "¿Cuánto tienes?, el teclado" (guardados en `project/antes/tarjetas/`). El teclado acostado del lienzo es el aprobado (valor a la izquierda, teclas a la derecha). La muestra todavía lo tiene con el valor arriba: al programar manda el aprobado.
 
 2 de enero: en "Ver todos" el título casi tocaba los lugares. El encabezado sube y la hoja deja 14 px más (arreglo en `mu12.py`, clase `abre`). Ya está en el lienzo.
+
+2 de enero: Astrid escogió el **chulo de esmeralda** ([`chulo-esmeralda.svg`](chulo-esmeralda.svg)) para el visto de la tarjeta y el de los logos en "Ver todos". Va suelto, sin círculo blanco, con una sombra suave (`drop-shadow(0 2px 3px rgb(0 0 0/.35))`). En la tarjeta mide 42 px; en los logos, lo mismo que el visto anterior. Es igual de día y de noche.

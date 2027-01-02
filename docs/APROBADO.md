@@ -64,10 +64,10 @@
   - "Dime cuánto hay" ([imagen](aprobado/dime-cuanto-hay.jpg), 390): Tino anota.
   - El triángulo, del tamaño de la letra, en la app (394 D8). **"Entrar con tu familia"**, en la app ([imagen](aprobado/primera-impresion-codigo.jpg), [íconos](aprobado/primera-impresion-iconos.jpg)), con teclas [verde lomas](aprobado/teclado-lomas.jpg).
   - Espera su visto: dónde está tu dinero, [ejemplo para toda la app](aprobado/la-referencia.jpg).
-  - 2027-01-02. Anotar con tarjetas, claro y oscuro ([imagen](aprobado/primera-impresion-tarjetas.jpg)).
+  - 2027-01-02. Anotar con tarjetas, claro y oscuro ([imagen](aprobado/primera-impresion-tarjetas.jpg)), con [chulo de esmeralda](relevo/otros-bancos/chulo-esmeralda.svg).
 - **Descartado:** Volver en barra, el código en un renglón, el total sobre el verde, los lugares de a dos.
 - **Dónde está tu dinero:** la letra no crece; Inicio, con paisaje ([ver](relevo/lugares-que-se-acomodan/README.md)); [franja clara, verde lomas](relevo/para-astrid.md).
-- **Falta su visto:** las otras cuatro funciones, el sol, los colores (395), el triángulo en rojo. **Falta dibujo:** hijo y mamá.
+- **Falta su visto:** las otras cuatro funciones, el sol, los colores (395), el triángulo en rojo. **Falta dibujo:** el hijo.
 - **Sigue:** [lo que falta](relevo/primera-impresion.md).
 
 ## 2. Inicio
