@@ -81,7 +81,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - **Falta:** las casillas en cuadrícula ([397](DECISIONS/397-las-puntas-en-cuadricula.md)); los avisos de Inicio, en su turno.
 
 ### En pausa, para quien siga
-- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. Sigue sirviendo, pero va **después** de la conversación del PR 281, que cambia las mismas pantallas. Revisado el 2027-01-02: choca en `atencion-hoy.js`, `mano-datos.js` y `responsive.css`.
+- **Lo que falta en el +** (PR 243, ADR 376): aprobado y programado. Sigue sirviendo, pero va **después** de la conversación del PR 281, que cambia las mismas pantallas. Choca en `atencion-hoy.js`, `mano-datos.js` y `responsive.css`.
 - **Los otros dos casos de Inicio** (commit `feda4f04`): aprobados y programados. **Siguiente paso:** traerlos cuando Primera impresión quede lista ([APROBADO](APROBADO.md), ventana 2).
 - **Adjuntar la foto o el documento** (PR 122, ADR 296, [pedido](relevo/adjuntos.md)): solo está el aviso. **Siguiente paso:** dibujarla, después de Mis cuentas.
 
@@ -103,7 +103,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
 
 ### Privacidad y términos (cuenta de Astrid)
-- PR 303, rama `claude/project-thread-539ubl`. **En pausa** ([acá](relevo/privacidad-y-terminos.md)).
+- PR 303, rama `claude/project-thread-539ubl`. **En pausa** ([acá](relevo/privacidad-y-terminos.md)). [Identidad](relevo/identidad-terminos/README.md): escogiendo.
 
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
