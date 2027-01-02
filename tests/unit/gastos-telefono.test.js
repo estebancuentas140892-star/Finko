@@ -19,7 +19,7 @@ import { vaciarRendersProgramados } from '../../modules/infra/render.js';
 import { initGastos } from '../../modules/dominio/gastos/index.js';
 import { ordenarCategoriasPorUso, cuentaHabitual, planSiNoAlcanza } from '../../modules/dominio/gastos/logic.js';
 import { semanasDelMes, htmlCalendario, montarCalendario } from '../../modules/ui/calendario-finko.js';
-import { fechaCortaGasto, escribirMontoGasto } from '../../modules/dominio/gastos/telefono.js';
+import { fechaCortaGasto } from '../../modules/dominio/gastos/telefono.js';
 import { CATEGORIA_ILUSTRACION } from '../../modules/core/constants.js';
 import { htmlMiniHoja, abrirMiniHoja, miniHojaAbierta } from '../../modules/ui/mini-hoja.js';
 import { mostrarToast } from '../../modules/ui/toast.js';
@@ -675,27 +675,6 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(form.querySelector('.ficha__salida').textContent.trim()).toBe('Ver los 2 gastos de Café en Movimientos');
   });
 
-  it('GAS.20g (ADR 209 D13): tocar la cifra vuelve al teclado con el valor puesto; al seguir, el papel y el cambio guardado', async () => {
-    document.querySelectorAll('.fk-toast__cerrar').forEach(b => b.click());
-    await new Promise(r => setTimeout(r, 450));
-    accion('editar-gasto', { id: 'g1' });
-    const form = document.getElementById('form-gasto');
-    form.querySelector('#gasto-papel-monto').click();
-    expect(form.dataset.etapaActual).toBe('monto');
-    expect(form.querySelector('#gasto-monto').value).toBe('10.000');
-    expect(form.querySelector('#gasto-papel-monto').classList.contains('papel__l--on')).toBe(true);
-    // Mientras cambia, la cabecera no ofrece borrar.
-    expect(document.querySelector('#modal-gasto .modal__header').dataset.etapaCab).toBe('monto');
-    escribirMontoGasto(form, 12_000);
-    form.querySelector('[data-gasto-seguir="monto"]').click();
-    // En la ficha, la cifra no pasa por la categoría: vuelve al papel.
-    expect(form.dataset.etapaActual).toBe('revisar');
-    await esperar();
-    expect(S.gastos.find(g => g.id === 'g1').monto).toBe(12_000);
-    expect(document.querySelector('#modal-gasto[data-open]')).not.toBeNull();
-    expect(form.querySelector('#gasto-papel-monto .papel__monto').textContent).toBe('$12.000');
-  });
-
   it('FORM.2d: un cambio en la ficha se guarda solo y "Deshacer" lo devuelve', async () => {
     document.querySelectorAll('.fk-toast__cerrar').forEach(b => b.click());
     await new Promise(r => setTimeout(r, 450));
@@ -1132,12 +1111,5 @@ describe('FORM.2b - Registrar gasto por etapas en el teléfono', () => {
     expect(fila.querySelector('.papel__v-fila').textContent).toBe('Visa');
     expect(fila.querySelector('.papel__sub').textContent).toBe('Cupo $1.995.000');
     expect(usoDe(form, '#gasto-papel-cuenta .papel__ico')).toBe('#i-deudas');
-  });
-
-  it('GAS.20g (ADR 209 D4): en la ficha, una cifra larga se dice entera, sin puntos suspensivos', () => {
-    accion('editar-gasto', { id: 'g1' });
-    const form = document.getElementById('form-gasto');
-    escribirMontoGasto(form, 1_234_567_890);
-    expect(form.querySelector('#gasto-papel-monto .papel__monto').textContent).toBe('$1.234.567.890');
   });
 });

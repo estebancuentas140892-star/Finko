@@ -85,11 +85,6 @@ export function htmlFamilia(ninos, hoyISO = '') {
     </section>`;
 }
 
-/** Cuántas mesadas tocan y no se han entregado, para la fila de Ajustes. */
-export function mesadasPorEntregar(ninos, hoyISO) {
-  return ninos.filter(p => mesadaPendiente(p.mesada, hoyISO)).length;
-}
-
 /** El pie fijo de las hojas de Familia: una salida y la acción (ADR 123 D1). */
 function _pie(principal, salida = '<button type="button" class="btn btn-ghost" data-action="modal-close">Cancelar</button>') {
   return `
@@ -440,4 +435,3 @@ function _textoMovimiento(m) {
   if (m.tipo === 'meta') return `Compró su meta: ${esc(m.nota)}`;
   return Number(m.monto) < 0 ? `Sacó ${monto} de ${frasco}` : `Puso ${monto} en ${frasco}`;
 }
-

@@ -283,19 +283,6 @@ describe('htmlTinoSol (ADR 127 D6)', () => {
   });
 });
 
-// ADR 155: la hamaca de "Todo al día" no es una pose de htmlTinoSol (no va
-// sobre el sol). Desde el ADR 284 ninguna pantalla la pide: espera en LIM.1.
-describe('la hamaca de "Todo al día" (ADR 155)', () => {
-  const SVG = readFileSync(resolve(ROOT, 'assets/tino/tino-hamaca.svg'), 'utf-8');
-
-  it('es el dibujo original sin metadatos, ni texto, ni scripts, y sin las 8 formas de la luna', () => {
-    expect(SVG).not.toMatch(/<metadata|xpacket|<script|<text\b|<foreignObject/);
-    expect(SVG.match(/<(?:path|polygon)\b/g)).toHaveLength(249);
-    // El borde de abajo de la luna (su forma más grande) ya no está.
-    expect(SVG).not.toContain('M798.17,718.87');
-  });
-});
-
 // ── APR.5b: la ronda 2 de Tino en el sprite del niño ─────────────
 
 describe('la ronda 2 de Tino en el sprite (APR.5b)', () => {

@@ -10,8 +10,6 @@ import {
   normalizarGasto,
   compraDelGasto,
   horaDicha,
-  aplicarGastoASaldo,
-  revertirGastoDeSaldo,
   deltasPorEdicionDeGasto,
   filtrarGastos,
   iconoPorOrigen,
@@ -785,34 +783,7 @@ describe('tarjetasDeCredito()', () => {
 
 // ── aplicarGastoASaldo() ─────────────────────────────────────────
 
-describe('aplicarGastoASaldo()', () => {
-  it('descuenta el monto del saldo', () => {
-    expect(aplicarGastoASaldo(100_000, 30_000)).toBe(70_000);
-  });
-  it('permite saldo negativo (no impide sobregirar)', () => {
-    expect(aplicarGastoASaldo(10_000, 50_000)).toBe(-40_000);
-  });
-  it('trata saldo undefined como 0', () => {
-    expect(aplicarGastoASaldo(undefined, 25_000)).toBe(-25_000);
-  });
-  it('trata monto undefined como 0', () => {
-    expect(aplicarGastoASaldo(100_000, undefined)).toBe(100_000);
-  });
-});
-
 // ── revertirGastoDeSaldo() ───────────────────────────────────────
-
-describe('revertirGastoDeSaldo()', () => {
-  it('devuelve el monto al saldo', () => {
-    expect(revertirGastoDeSaldo(70_000, 30_000)).toBe(100_000);
-  });
-  it('aplicar + revertir es idempotente', () => {
-    const inicial = 250_000;
-    const monto   = 80_000;
-    const tras = revertirGastoDeSaldo(aplicarGastoASaldo(inicial, monto), monto);
-    expect(tras).toBe(inicial);
-  });
-});
 
 // ── deltasPorEdicionDeGasto() ────────────────────────────────────
 

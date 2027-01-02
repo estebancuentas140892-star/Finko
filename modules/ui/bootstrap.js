@@ -67,7 +67,6 @@ import { initPersonales } from '../dominio/personales/index.js';
 import { initPresupuesto } from '../dominio/presupuesto/index.js';
 import { initAnalisis } from '../dominio/analisis/index.js';
 import { initConfig } from '../dominio/config/index.js';
-import { initImport } from '../dominio/import/index.js';
 import { initLogros } from '../dominio/logros/index.js';
 import { initAprende } from '../dominio/aprende/index.js';
 import { initNino } from '../dominio/nino/index.js';
@@ -139,7 +138,6 @@ initPersonales();
 initPresupuesto();
 initAnalisis();
 initConfig();
-initImport();
 initAprende();
 initNino();
 // IND.1 (ADR 224): el dólar y los demás valores que cambian, una vez al día y

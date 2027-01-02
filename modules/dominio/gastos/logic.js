@@ -532,32 +532,6 @@ export { validarCategoriaPersonalizada } from '../../infra/categorias-propias.js
 // ── EFECTO SOBRE CUENTAS ─────────────────────────────────────────
 
 /**
- * Calcula el nuevo saldo de una cuenta tras aplicarle un gasto.
- * El saldo puede quedar negativo: la app no impide sobregirar (es
- * decisión del usuario y permite registrar movimientos sin importar
- * el orden de carga).
- *
- * @param {number} saldoActual
- * @param {number} monto
- * @returns {number} nuevo saldo
- */
-export function aplicarGastoASaldo(saldoActual, monto) {
-  return (saldoActual ?? 0) - (monto ?? 0);
-}
-
-/**
- * Calcula el nuevo saldo de una cuenta tras revertir un gasto previamente
- * descontado (al editar o eliminar).
- *
- * @param {number} saldoActual
- * @param {number} monto
- * @returns {number} nuevo saldo
- */
-export function revertirGastoDeSaldo(saldoActual, monto) {
-  return (saldoActual ?? 0) + (monto ?? 0);
-}
-
-/**
  * Calcula el delta que hay que aplicar al saldo de una cuenta cuando un
  * gasto se edita. Maneja tres casos:
  *   1. Cambia solo el monto: delta sobre la misma cuenta.

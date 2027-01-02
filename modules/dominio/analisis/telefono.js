@@ -92,11 +92,6 @@ const _PARTES = [
 /** @type {'gastos' | 'situacion'} */
 let _lente = 'gastos';
 
-/** La lente visible. Vive en memoria: al recargar vuelve a Tus gastos. */
-export function lenteAnalisis() {
-  return _lente;
-}
-
 /**
  * Cambia la lente. Un valor desconocido cae en Tus gastos, la de entrada.
  * @param {string} lente
@@ -1297,11 +1292,6 @@ export function htmlHojaHormiga(hoyISO) {
 
 /** @type {string|null} La categoría abierta en Tus gastos; `null` = el periodo. */
 let _categoria = null;
-
-/** La categoría abierta, o `null`. */
-export function categoriaAnalisis() {
-  return _categoria;
-}
 
 /**
  * Abre el detalle de una categoría (o vuelve al periodo con `null`). Con

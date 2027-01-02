@@ -256,7 +256,8 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                    Es dato del usuario porque no hay forma de
  *                                    deducirlo (la categoría del gasto no lo dice).
  * @property {boolean} [sinEfectoSaldo] HF.0c (ADR 091 P4, BUG-029). true: el gasto entró
- *                                    por el importador CSV y registra historia que el
+ *                                    por el extracto del banco (o por el importador
+ *                                    CSV, que ya no existe) y registra historia que el
  *                                    saldo tecleado de la cuenta ya refleja. Conserva
  *                                    `cuentaId` como dato, pero crearlo, editarlo o
  *                                    borrarlo no toca el saldo. Ausente en los gastos
@@ -575,9 +576,7 @@ import { SMMLV, ACCESOS_INICIO_DEFAULT, ultimaVersionNovedadesConocida } from '.
  *                                           `null` = todavía no se mostró ninguna.
  * @property {string|null} [ultimoRespaldoISO] - 'YYYY-MM-DD' del último respaldo completo
  *                                           (JSON) exportado (CFG.4b, ADR 043 D2.2, schema
- *                                           v42). `null` = nunca exportó uno. La exportación
- *                                           de solo gastos (CSV) no lo actualiza: no es un
- *                                           respaldo completo.
+ *                                           v42). `null` = nunca exportó uno.
  * @property {string|null} [primerUsoISO] - 'YYYY-MM-DD' en que el usuario terminó el
  *                                           onboarding (CFG.4b, schema v42). Referencia para
  *                                           el aviso de respaldo atrasado cuando nunca

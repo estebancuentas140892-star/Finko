@@ -138,7 +138,6 @@
 /* Tamaños */
 .modal--sm  { max-width: 380px; }
 .modal--lg  { max-width: 680px; }
-.modal--xl  { max-width: 880px; }
 .modal--mas { max-width: 560px; }
 /* Wizard centrado de una columna (bienvenida): no es un formulario de
    campos, así que INT.1f no lo ensancha. */
@@ -160,42 +159,11 @@
 /* ADR 136 D3: el aviso con su salida antes de confirmar. */
 .confirm__aviso { margin-top: var(--fk-space-4); }
 .confirm__aviso-accion { gap: var(--fk-space-2); margin-top: var(--fk-space-3); }
-.modal--full {
-  max-width: 100%;
-  max-height: 100dvh;
-  border-radius: 0;
-  margin: 0;
-}
 
 /* ── LAUNCHER .menu-mas__* (tiles verticales) ──────────────────
    La pantalla "Más" NO las usa (vive en ubicarse.css). Son el lenguaje
    de la hoja "Registrar" (NAV.A2) y de los accesos de Inicio (IN.4a). */
 
-.menu-mas__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--fk-space-3);
-  width: 100%;
-}
-
-@media (max-width: 640px) {
-  .menu-mas__grid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 360px) {
-  .menu-mas__grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-.menu-mas__icon {
-  font-size: 1.75rem;
-  line-height: 1;
-}
-/* Ícono SVG del menú "Más" (Parte 3C). Más grande que el del nav (es una
-   grilla tipo launcher). Aquí sí tintamos por dominio: el color ayuda al
-   reconocimiento en una grilla de tarjetas, a diferencia del nav vertical
-   monocromo donde el estado activo ya marca la posición. */
-.menu-mas__icon.icon {
-  --fk-icon-size: var(--fk-icon-xl);
-}
 /* Ajustes (config) no es un dominio financiero: queda monocromo. */
 
 .menu-mas__label {
@@ -244,7 +212,6 @@
 }
 .modal-overlay--sheet[data-open] .modal--sheet { transform: translateY(0); }
 
-.mas-sheet { position: relative; }
 .mas-sheet__handle {
   display: block;
   flex-shrink: 0;
@@ -500,11 +467,6 @@
 
 /* Edades del niño (ADR 100 D2): seis botones grandes en una fila, 44px. */
 .onboarding-edades { border: 0; margin: 0; padding: 0; }
-.onboarding-edades__fila {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--fk-space-2);
-}
 .onboarding-edad span {
   display: flex;
   align-items: center;
@@ -519,12 +481,8 @@
   cursor: pointer;
 }
 /* A 320 las seis columnas dejaban 38px de ancho: bajo el piso de 44 (R4). */
-@media (max-width: 359px) {
-  .onboarding-edades__fila { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 .onboarding-edad input:checked + span { border-color: var(--fk-accent); background: var(--fk-accent-subtle); color: var(--fk-text-accent); }
 .onboarding-edad input:focus-visible + span { outline: 2px solid var(--fk-border-focus); outline-offset: 2px; }
-.onboarding-nino__dibujo { margin: 0 auto var(--fk-space-3); }
 
 /* ── ESTRUCTURA INTERNA ─────────────────────────────────────── */
 
@@ -587,9 +545,6 @@
   padding: var(--fk-space-4) var(--fk-space-6);
   border-top: 1px solid var(--fk-border-subtle);
   flex-shrink: 0;
-}
-.modal__footer--spread {
-  justify-content: space-between;
 }
 
 /* Modal de novedades (UPD.1): un h3 + ul por versión pendiente de ver. */
@@ -754,7 +709,6 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.kprimera__enlace--acento { padding: 0 4px; color: var(--fk-kid-primary); font-weight: 700; }
 .kprimera__pie { margin-top: auto; display: flex; flex-direction: column; gap: var(--fk-space-2); padding-top: var(--fk-space-4); }
 .kdibujo--propio { border-radius: 20px; }
 .kdibujo--propio:has(input:checked) { border: 3px solid var(--d); background: color-mix(in srgb, var(--d) 14%, var(--fk-bg-elevated)); }

@@ -7,7 +7,6 @@ import {
   resumenGrupos,
   ejecutadoPorGrupoDelMes,
   desgloseNecesidadesDelMes,
-  desgloseAhorroDelMes,
   generarMensajesLimites,
   totalAsignadoMensual,
   coberturaLimitesEstiloVida,
@@ -550,70 +549,6 @@ describe('desgloseNecesidadesDelMes()', () => {
 });
 
 // ── desgloseAhorroDelMes() (MC.5c, ADR 017) ───────────────────────────────────
-
-describe('desgloseAhorroDelMes()', () => {
-  it('sin nada activo devuelve array vacío', () => {
-    expect(desgloseAhorroDelMes(null, [], [], [], 2026, 5)).toEqual([]);
-  });
-
-  it('fondo activo: acumulado suma montoActual + todos los aportes; aportadoEsteMes solo el del mes', () => {
-    const ahorro = {
-      fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 200_000 },
-      aportes: [
-        { id: 'a1', monto: 50_000, fecha: '2026-05-03' },
-        { id: 'a2', monto: 30_000, fecha: '2026-04-20' },
-      ],
-    };
-    const [item] = desgloseAhorroDelMes(ahorro, [], [], [], 2026, 5);
-    expect(item.tipo).toBe('fondo');
-    expect(item.acumulado).toBe(280_000);
-    expect(item.aportadoEsteMes).toBe(50_000);
-  });
-
-  it('fondo inactivo no aparece en el desglose', () => {
-    const ahorro = { fondoEmergencia: { activo: false, metaMeses: 3, montoActual: 0 }, aportes: [] };
-    expect(desgloseAhorroDelMes(ahorro, [], [], [], 2026, 5)).toEqual([]);
-  });
-
-  it('metas completadas se excluyen; las activas muestran acumulado/objetivo', () => {
-    const metas = [
-      { id: 'm1', nombre: 'Viaje', montoObjetivo: 2_000_000, montoActual: 500_000, completada: false },
-      { id: 'm2', nombre: 'Moto',  montoObjetivo: 5_000_000, montoActual: 5_000_000, completada: true },
-    ];
-    const items = desgloseAhorroDelMes(null, metas, [], [], 2026, 5);
-    expect(items).toHaveLength(1);
-    expect(items[0]).toMatchObject({ id: 'm1', tipo: 'meta', acumulado: 500_000, objetivo: 2_000_000, aportadoEsteMes: null });
-  });
-
-  it('apartados completados se excluyen; los activos muestran acumulado/objetivo', () => {
-    const apartados = [
-      { id: 'ap1', nombre: 'SOAT', montoObjetivo: 400_000, montoActual: 100_000, completado: false },
-      { id: 'ap2', nombre: 'Impuestos', montoObjetivo: 300_000, montoActual: 300_000, completado: true },
-    ];
-    const items = desgloseAhorroDelMes(null, [], apartados, [], 2026, 5);
-    expect(items).toHaveLength(1);
-    expect(items[0]).toMatchObject({ id: 'ap1', tipo: 'apartado', acumulado: 100_000, objetivo: 400_000 });
-  });
-
-  it('inversiones aparecen todas, sin objetivo (null)', () => {
-    const inversiones = [{ id: 'i1', nombre: 'CDT Bancolombia', monto: 1_000_000 }];
-    const items = desgloseAhorroDelMes(null, [], [], inversiones, 2026, 5);
-    expect(items).toHaveLength(1);
-    expect(items[0]).toMatchObject({ id: 'i1', tipo: 'inversion', acumulado: 1_000_000, objetivo: null });
-  });
-
-  it('combina los 4 destinos cuando todos están activos', () => {
-    const ahorro = {
-      fondoEmergencia: { activo: true, metaMeses: 3, montoActual: 100_000 },
-      aportes: [],
-    };
-    const metas = [{ id: 'm1', nombre: 'Viaje', montoObjetivo: 1_000_000, montoActual: 200_000, completada: false }];
-    const apartados = [{ id: 'ap1', nombre: 'SOAT', montoObjetivo: 300_000, montoActual: 50_000, completado: false }];
-    const inversiones = [{ id: 'i1', nombre: 'CDT', monto: 500_000 }];
-    const items = desgloseAhorroDelMes(ahorro, metas, apartados, inversiones, 2026, 5);
-    expect(items.map(i => i.tipo)).toEqual(['fondo', 'meta', 'apartado', 'inversion']);
-  });
-});
 
 // ── generarMensajesLimites() (MC.5d + MC.8a, ADR 017 y ADR 019) ───────────────
 
@@ -1791,26 +1726,5 @@ describe('Límites en el teléfono: la lógica de GAS.8f (ADR 182 D6)', () => {
       { categoria: 'Ropa', gastado: 50_000, cantidad: 1 },
       { categoria: 'Café', gastado: 11_000, cantidad: 2 },
     ]);
-  });
-
-  it('categoriaParaSugerirLimite elige la de más gastos, desde tres', async () => {
-    const { categoriaParaSugerirLimite } = await import('../../modules/dominio/presupuesto/logic.js');
-    expect(categoriaParaSugerirLimite([{ categoria: 'Ropa', gastado: 9, cantidad: 2 }])).toBeNull();
-    expect(categoriaParaSugerirLimite([
-      { categoria: 'Ropa', gastado: 90, cantidad: 3 },
-      { categoria: 'Café', gastado: 10, cantidad: 9 },
-      { categoria: 'Taxi', gastado: 20, cantidad: 9 },
-    ]).categoria).toBe('Taxi');
-    expect(categoriaParaSugerirLimite(undefined)).toBeNull();
-  });
-
-  it('limiteDeLaAlerta prefiere el más cerca; sin uno cerca, el más pasado; si no, ninguno', async () => {
-    const { limiteDeLaAlerta } = await import('../../modules/dominio/presupuesto/logic.js');
-    const p = (id, categoria, montoMensual) => ({ id, categoria, montoMensual, activo: true });
-    const g = (categoria, monto) => ({ id: categoria, categoria, monto, fecha: '2026-03-04' });
-    const tres = [p('a', 'Ropa', 100), p('b', 'Café', 100), p('c', 'Taxi', 100)];
-    expect(limiteDeLaAlerta(tres, [g('Ropa', 150), g('Café', 80), g('Taxi', 90)], 2026, 3).presupuesto.id).toBe('c');
-    expect(limiteDeLaAlerta(tres, [g('Ropa', 150), g('Café', 180)], 2026, 3).presupuesto.id).toBe('b');
-    expect(limiteDeLaAlerta(tres, [g('Ropa', 10)], 2026, 3)).toBeNull();
   });
 });

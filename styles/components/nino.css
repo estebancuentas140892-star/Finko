@@ -151,7 +151,6 @@ body.kid .fk-toast { bottom: calc(var(--fk-kid-target) + var(--fk-space-8) + env
   background: color-mix(in srgb, var(--d, var(--fk-accent)) 16%, var(--fk-bg-surface));
   border: 2px solid color-mix(in srgb, var(--d, var(--fk-accent)) 45%, transparent);
 }
-.kidav--sm { width: 3.25rem; height: 3.25rem; border-radius: var(--fk-radius-lg); }
 .kidav--agregar {
   background: transparent;
   border-style: dashed;
@@ -293,7 +292,6 @@ body.kid .fk-toast { bottom: calc(var(--fk-kid-target) + var(--fk-space-8) + env
 .knino-cabeza__hola { flex: 1; min-width: 0; font-size: var(--fk-kid-text-xl); line-height: 1.23; }
 .knino-titulo { display: flex; align-items: center; gap: var(--fk-space-2); font-size: var(--fk-kid-text-xl); line-height: 1.23; }
 .knino-titulo .icon { width: 32px; height: 32px; color: var(--fk-kid-primary); }
-.knino-total { font-variant-numeric: tabular-nums; }
 .knino-fila { display: flex; align-items: center; gap: var(--fk-space-3); }
 .knino-pila { display: flex; flex-direction: column; gap: var(--fk-space-1); flex: 1; min-width: 0; }
 .knino-teja {
@@ -334,10 +332,6 @@ body.kid .fk-toast { bottom: calc(var(--fk-kid-target) + var(--fk-space-8) + env
 }
 .knino-cambiar .icon { width: 22px; height: 22px; }
 
-.kcard--dom {
-  border-color: color-mix(in srgb, var(--d) 40%, transparent);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--d) 18%, transparent), transparent 60%), var(--fk-bg-surface);
-}
 .kchip {
   display: inline-flex;
   align-items: center;
@@ -352,8 +346,6 @@ body.kid .fk-toast { bottom: calc(var(--fk-kid-target) + var(--fk-space-8) + env
   font-weight: 700;
 }
 .kchip .icon { width: 18px; height: 18px; }
-.kchip--dom { background: color-mix(in srgb, var(--d) 14%, transparent); color: var(--dt, var(--fk-text-primary)); }
-.kchip--hecha { background: color-mix(in srgb, var(--fk-kid-ahorrar) 16%, transparent); color: var(--fk-kid-ahorrar-text); }
 
 /* Globo de lo que dice Tino: sin borde, con su piquito hacia él (ADR 124 D1). */
 .bubble {

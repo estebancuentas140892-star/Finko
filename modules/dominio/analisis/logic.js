@@ -169,42 +169,6 @@ export function calcularPatrimonioNeto(activos, pasivos) {
   return activos - pasivos;
 }
 
-/**
- * Proyección lineal del patrimonio neto a N meses.
- *
- * Asume que cada mes el ahorro disponible se suma al patrimonio. No incluye
- * rendimientos de inversión (sería opaco sin tasa explícita) ni amortización
- * automática de deudas (la cuota ya está incluida en el cálculo de gastos
- * mensuales que produce `ahorroMensual`).
- *
- * Fórmula: `patrimonio_futuro = patrimonio_actual + ahorro_mensual × meses`
- *
- * @param {number} patrimonioActual - Patrimonio neto hoy (puede ser negativo).
- * @param {number} ahorroMensual    - Ahorro promedio por mes (puede ser negativo).
- * @param {number} meses            - Horizonte de proyección (≥ 0).
- * @returns {number} Patrimonio proyectado.
- */
-export function proyectarPatrimonio(patrimonioActual, ahorroMensual, meses) {
-  if (!Number.isFinite(meses) || meses < 0) return patrimonioActual;
-  return patrimonioActual + ahorroMensual * meses;
-}
-
-/**
- * Proyección multi-horizonte: 6, 12 y 24 meses.
- * Atajo conveniente para la UI; usa `proyectarPatrimonio()` internamente.
- *
- * @param {number} patrimonioActual
- * @param {number} ahorroMensual
- * @returns {{ seisMeses: number, doceMeses: number, veinticuatroMeses: number }}
- */
-export function proyeccionMultiHorizonte(patrimonioActual, ahorroMensual) {
-  return {
-    seisMeses:         proyectarPatrimonio(patrimonioActual, ahorroMensual, 6),
-    doceMeses:         proyectarPatrimonio(patrimonioActual, ahorroMensual, 12),
-    veinticuatroMeses: proyectarPatrimonio(patrimonioActual, ahorroMensual, 24),
-  };
-}
-
 // ── RESUMEN CONSOLIDADO ──────────────────────────────────────────
 
 /**

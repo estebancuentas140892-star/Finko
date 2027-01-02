@@ -54,9 +54,6 @@ export function grupoMovimiento(m) {
   return c === 'metas' ? 'ahorro' : c;
 }
 
-/** Los criterios en el orden de la hoja y de la fila de activos (S1, 6). */
-export const CRITERIOS = Object.freeze(['periodo', 'tipos', 'categorias', 'estado', 'cuentas', 'empresas', 'personas', 'valor']);
-
 /** Los estados de un pago de fijo o deuda (D6). */
 export const ESTADOS = Object.freeze([
   ['a-tiempo', 'A tiempo'],

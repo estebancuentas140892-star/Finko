@@ -4,7 +4,7 @@
 
 > El informe de un periodo en PDF o en Excel, armado en el teléfono con lo que la persona registró. Etapa 5 de la nueva etapa de mejoras, [ADR 233](../DECISIONS/233-informes-en-excel-y-pdf.md). Reglas de uso y plantilla en [`README.md`](README.md).
 >
-> **Qué NO buscar acá:** el respaldo JSON y el CSV de gastos ([`configuracion.md`](configuracion.md)); el CSV de un mes y el historial unificado que el informe lee ([`movimientos.md`](movimientos.md)); el panel de Análisis ([`analisis.md`](analisis.md)).
+> **Qué NO buscar acá:** el respaldo JSON ([`configuracion.md`](configuracion.md)); el CSV de un mes y el historial unificado que el informe lee ([`movimientos.md`](movimientos.md)); el panel de Análisis ([`analisis.md`](analisis.md)).
 
 ---
 
@@ -25,7 +25,7 @@
 | La hoja (D1) | `modules/dominio/informes/view.js` | `htmlHojaInforme()`, `textoDelPeriodo()`, `textoDelBoton()`, `FORMATOS_INFORME` | CSS `.informe*` en `styles/components/domain.css` (bloque "TU INFORME") |
 | Abrir y descargar | `modules/dominio/informes/index.js` | acciones `informe-abrir` e `informe-pdf-mes` (el botón del mes en Movimientos, `data-mes`, ADR 240 D1); `change` y `submit` sobre `[data-informe-form]`; `_descargar()`, `_archivo()`, `_cargarLogo()` | carga `excel.js` y `pdf.js` con `import()` al abrir la hoja |
 | Las dos puertas | `index.html` / `modules/dominio/config/view.js` | `#modal-informe`, tarjeta `.informe-entrada` en `#sec-analisis`; fila `informe-abrir` primera en "Más opciones" de `_renderDatos()` | CSS `.informe-entrada*` en `styles/components/analysis.css` |
-| Los generadores | `modules/infra/zip.js` / `xlsx.js` / `pdf.js` | `armarZip()`, `crc32()`; `armarXlsx()`, `ESTILOS_XLSX`; `crearPdf()` (texto, `rect` con radio, `linea` punteada, `polilinea`, `circulo`, `jpeg`), `aWinAnsi()`, `anchoDeTexto()`, `recortarTexto()`, `partirEnRenglones()` | puros. ZIP sin comprimir (MEJ.7 lo reusa); PDF 1.4 con Helvetica en WinAnsi, sin fuentes incrustadas |
+| Los generadores | `modules/infra/zip.js` / `xlsx.js` / `pdf.js` | `armarZip()`, `crc32()`; `armarXlsx()`; `crearPdf()` (texto, `rect` con radio, `linea` punteada, `polilinea`, `circulo`, `jpeg`), `aWinAnsi()`, `anchoDeTexto()`, `recortarTexto()`, `partirEnRenglones()` | puros. ZIP sin comprimir (MEJ.7 lo reusa); PDF 1.4 con Helvetica en WinAnsi, sin fuentes incrustadas |
 | La descarga | `modules/infra/csv.js` | `descargarArchivo(nombre, contenido, tipo)` | `descargarCSV()` la usa |
 
 **Recursos**: modal `#modal-informe` (teja `i-doc`), ícono `i-download`; el isotipo `assets/icons/icon-192.png` para el logo del PDF; colores de marca escritos en `infra/xlsx.js` e `informes/pdf.js` con el token que citan (`--fk-brand-bosque`, `--fk-brand-crema`, texto del tema claro).

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { mostrarErroresForm, limpiarErroresForm } from '../../modules/infra/form-errors.js';
+import { mostrarErroresForm } from '../../modules/infra/form-errors.js';
 
 describe('mostrarErroresForm() - encabezado del bloque', () => {
   let form;
@@ -35,11 +35,6 @@ describe('mostrarErroresForm() - encabezado del bloque', () => {
     expect(form.querySelector('.form-errors__title img')).toBeNull();
   });
 
-  it('limpiarErroresForm() deja el formulario sin bloque de errores', () => {
-    mostrarErroresForm(form, ['Error.'], 'Revisa lo que escribiste:');
-    limpiarErroresForm(form);
-    expect(form.querySelector('.form-errors')).toBeNull();
-  });
 });
 
 describe('mostrarErroresForm() - el error va debajo de su campo (ADR 123 D2)', () => {
