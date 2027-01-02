@@ -32,6 +32,7 @@
   - El teclado hace cuentas (387), sin el de letras. [Teclas en relieve](relevo/dime-cuanto-hay/README.md): faltan en lo demás
   - 2026-12-30. [Cómo va el texto](aprobado/como-va-el-texto.jpg) ([400](DECISIONS/400-como-se-distribuye-el-texto.md)); falta en la app.
   - 2026-12-31. Oscuro, ["Azul y piedra"](aprobado/tema-oscuro.jpg), en la app. Falta la separación (405). Claro, crema con durazno (406), en la app
+  - 2027-01-02. Claro y oscuro, [poco a poco](relevo/tema-transicion/README.md) (900 ms). Falta su visto.
 - **Falta escoger:** las [frases que confunden](https://github.com/estebancuentas140892-star/Finko/blob/9d918951/docs/relevo/frases-que-confunden.md). Hasta el sueldo, y Metas y Reservas como el Fondo ([295](DECISIONS/295-errores-pequenos-de-la-revision.md)).
 - **Sigue:** una a la vez
 
