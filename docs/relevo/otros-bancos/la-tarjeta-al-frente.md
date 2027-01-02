@@ -95,3 +95,4 @@
 - Del aviso le gusta la billetera, sin botón en forma de píldora. Segunda ronda en aviso-tres.html (recomendada, la 1: el bolsillo es el botón). Falta que escoja.
 - Le quedó gustando la 2 (franja), con algo de la 3 (esquina). Tercera ronda en aviso-tres.html, opciones 4 a 7 (recomendada, la 5). Falta que escoja.
 - Escogió el camino de la 5. Reacomodada: el valor en grande, "Deshacer" (no "Devolverla") y en plata, porque el verde es para avanzar. Falta su visto.
+- No le gustó la plata blanca. Los colores por función ya existen (ADR 350); aviso con plata oscura sobre fondo claro y clara sobre oscuro. Falta su visto. Pendiente: "Continuar" y "Listo" de la muestra van en verde claro, no en esmeralda (que pidió antes ese Listo).
