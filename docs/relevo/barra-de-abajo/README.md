@@ -67,3 +67,8 @@ La carpeta de las piezas lleva lo que saca `piezas.mjs` y `viva.html` copiada co
 ```bash
 node docs/relevo/barra-de-abajo/piezas.mjs <carpeta>
 ```
+
+## En el lienzo
+
+- La barra nueva está puesta en todas las pantallas donde se ve, también en las de otras cuentas (2027-01-02). En las de Registrar, los íconos de la barra pasan a ser los que hoy tiene la app.
+- La de antes, para volver: `project/antes/barra/`, dentro del lienzo. Cada imagen va en la misma ruta, sin `antes/barra/`. Se borra cuando la barra esté en la app.
