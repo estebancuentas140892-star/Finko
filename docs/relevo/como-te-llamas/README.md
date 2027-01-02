@@ -24,6 +24,18 @@ La misma franja hundida de hoy, con dos a la vista: **"Para un niño" y "Código
 - Una sola franja "Es para un niño", y la ruana en la esquina: no gustó ninguna, y no se veía dónde va el código familiar. **El código va siempre a la vista.**
 - "Para mí" desde el principio, con luz dorada en la escogida: sobra, la ventana ya es para quien la abre.
 
+## Falta escoger: el texto de arriba
+
+Astrid preguntó el 2027-01-02 si está bien distribuido. Hoy son tres renglones casi del mismo tamaño (22, 16 y 28 px), pegados al borde, con un hueco antes de Tino. En las tres formas el saludo queda en un renglón, la pregunta sube a 36 px y el bloque va en la mitad del espacio libre:
+
+| Forma | Cómo es | En contra |
+|---|---|---|
+| **1. En dos niveles** (recomendada) | saludo pequeño y, debajo, la pregunta en grande | ninguna regla |
+| 2. A la izquierda | igual, en línea con la casilla | lo corto va centrado (ADR 400, D1) |
+| 3. La pregunta primero | el saludo queda debajo | pregunta antes de presentarse |
+
+En `marco.html`: `#idea1-texto1`, 2 y 3. Se miraron en 320, 360, 393 y 430 px, con nombre corto y largo. **Falta,** con la que escoja: acostado, con el teclado abierto y en el lienzo.
+
 ## Con qué choca, al programarlo
 
 - **[ADR 405](../../DECISIONS/405-el-tema-oscuro-azul-y-piedra.md) D8,** de Esteban: se conserva la franja hundida con dos; cambian las palabras y se quita la línea entre ellas.

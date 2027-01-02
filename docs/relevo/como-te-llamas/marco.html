@@ -23,6 +23,21 @@
 .nueva #onboarding #form-onboarding.pu--saludo > .pu-cuadro > .pu__salidas{justify-content:center;background:none;box-shadow:none;padding:min(6px,.8vh) 10px max(min(8px,1vh),env(safe-area-inset-bottom,0px))}
 .nueva #onboarding #form-onboarding.pu--saludo .pu__salidas > .pu-enlace{flex:0 1 auto;min-height:48px;padding:4px 12px;border:0;color:var(--suave);font-weight:500;font-size:min(.9375rem,3.9vw);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 @media(prefers-reduced-motion:reduce){.nueva *,.nueva *::before,.nueva *::after{animation:none!important;transition:none!important}}
+/* ── EL TEXTO DE ARRIBA, tres formas (celular parado, sin teclado). `#idea1-texto1`, 2 o 3. ── */
+.intro{display:none}
+@media(orientation:portrait){
+html:not([data-teclado]) .texto #onboarding .pu--paisaje > .pu-llegada{padding-top:calc(59px + env(safe-area-inset-top,0px))}
+html:not([data-teclado]) .texto .pu-globo.pu-globo.pu-globo.pu-globo{position:absolute;width:1px;min-height:0;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not([data-teclado]) .texto .intro{display:block;box-sizing:border-box;width:100%;margin:auto 0 0;padding:0 16px;color:var(--fk-nom-saludo);font:600 min(1rem,4.1vw)/1.3 var(--fk-font-display);text-align:center;white-space:nowrap}
+html:not([data-teclado]) .texto #onboarding .pu--paisaje .pu__titulo{margin:min(6px,.8vh) 0 auto;padding-inline:16px;font-size:min(2.25rem,9.1vw,6vh);line-height:1.1;letter-spacing:-.025em}
+/* Tino mide lo de siempre, y el aire que sobra queda parejo encima y debajo del texto. */
+html:not([data-teclado]) .texto #onboarding .pu--paisaje .pu__tino{flex:1000 1 0;max-height:calc(.947*min(322px,82vw))}
+html:not([data-teclado]) .texto2 .intro,html:not([data-teclado]) .texto2 #onboarding .pu--paisaje .pu__titulo{padding-inline:20px;text-align:left}
+html:not([data-teclado]) .texto3 .intro{order:2;margin:min(4px,.6vh) 0 auto}
+html:not([data-teclado]) .texto3 #onboarding .pu--paisaje .pu__titulo{order:1;margin:auto 0 0}
+html:not([data-teclado]) .texto3 .pu__tino{order:3}
+}
+@media(max-height:700px) and (orientation:portrait){html:not([data-teclado]) .texto #onboarding .pu--paisaje > .pu-llegada{background-position:5% calc(100% + 32px)}}
 /* ── EL ESPACIO DE ABAJO ── */
 /* La misma franja hundida de hoy. Quien ya está en una ve "Para mí" en su lugar: siempre son dos. */
 .abajo{display:none}
@@ -59,7 +74,7 @@ body:not(.light-theme) .ocho>i{background:rgb(165 198 228/.14)}
       <div class="pu-llegada">
         <p class="pu-llegada__marca"><span class="pu__marca" aria-hidden="true"><svg class="marca-isotipo" viewBox="0 0 799.26 940.9" aria-hidden="true" focusable="false"><use href="#id-isotipo-metal"></use></svg></span><b>Finko</b></p>
         <p class="pu-globo"><b id="onboarding-saludo" data-largo="corto">¡Hola! Soy Tino</b><span>Te ayudo con tu dinero</span></p>
-        <h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">¿Cómo te llamas?</h2><span class="pu__tino" data-pose="balcon" aria-hidden="true"><i></i><i></i></span><button type="button" class="pu__tema" data-action="onboarding-tema"><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-sol" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#fff0b8"></stop><stop offset="0.3" stop-color="#f6c945"></stop><stop offset="0.5" stop-color="#cf9414"></stop><stop offset="0.7" stop-color="#f3c13c"></stop><stop offset="1" stop-color="#cf9414"></stop></linearGradient></defs><g fill="url(#m-sol)" stroke="#7a4d00" stroke-width="1.15" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="12" r="5.7"></circle><path d="M10.23 5.33L11.29 0.52Q12.00 0.15 12.71 0.52L13.77 5.33Q12.00 4.85 10.23 5.33ZM15.47 6.03L18.69 4.43Q19.39 4.61 19.57 5.31L17.97 8.53Q17.06 6.94 15.47 6.03ZM18.67 10.23L23.48 11.29Q23.85 12.00 23.48 12.71L18.67 13.77Q19.15 12.00 18.67 10.23ZM17.97 15.47L19.57 18.69Q19.39 19.39 18.69 19.57L15.47 17.97Q17.06 17.06 17.97 15.47ZM13.77 18.67L12.71 23.48Q12.00 23.85 11.29 23.48L10.23 18.67Q12.00 19.15 13.77 18.67ZM8.53 17.97L5.31 19.57Q4.61 19.39 4.43 18.69L6.03 15.47Q6.94 17.06 8.53 17.97ZM5.33 13.77L0.52 12.71Q0.15 12.00 0.52 11.29L5.33 10.23Q4.85 12.00 5.33 13.77ZM6.03 8.53L4.43 5.31Q4.61 4.61 5.31 4.43L8.53 6.03Q6.94 6.94 6.03 8.53Z"></path></g></svg><span class="sr-only">Cambiar a tema oscuro</span></span><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-luna" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.3" stop-color="#cfd7de"></stop><stop offset="0.5" stop-color="#98a4af"></stop><stop offset="0.7" stop-color="#dfe5ea"></stop><stop offset="1" stop-color="#98a4af"></stop></linearGradient></defs><g fill="url(#m-luna)"><path d="M10.3 2.1a.8.8 0 0 1 .8 1.25A8 8 0 0 0 20.9 14.9a.8.8 0 0 1 1.15.95A10.2 10.2 0 1 1 10.3 2.1Z"></path><path d="M17.6 3.2l1 2.35 2.35 1-2.35 1-1 2.35-1-2.35-2.35-1 2.35-1z"></path></g></svg><span class="sr-only">Cambiar a tema claro</span></span></button>
+        <p class="intro" aria-hidden="true">¡Hola! Soy Tino y te ayudo con tu dinero</p><h2 class="pu__titulo" id="onboarding-titulo" tabindex="-1">¿Cómo te llamas?</h2><span class="pu__tino" data-pose="balcon" aria-hidden="true"><i></i><i></i></span><button type="button" class="pu__tema" data-action="onboarding-tema"><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-sol" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#fff0b8"></stop><stop offset="0.3" stop-color="#f6c945"></stop><stop offset="0.5" stop-color="#cf9414"></stop><stop offset="0.7" stop-color="#f3c13c"></stop><stop offset="1" stop-color="#cf9414"></stop></linearGradient></defs><g fill="url(#m-sol)" stroke="#7a4d00" stroke-width="1.15" stroke-linejoin="round" paint-order="stroke"><circle cx="12" cy="12" r="5.7"></circle><path d="M10.23 5.33L11.29 0.52Q12.00 0.15 12.71 0.52L13.77 5.33Q12.00 4.85 10.23 5.33ZM15.47 6.03L18.69 4.43Q19.39 4.61 19.57 5.31L17.97 8.53Q17.06 6.94 15.47 6.03ZM18.67 10.23L23.48 11.29Q23.85 12.00 23.48 12.71L18.67 13.77Q19.15 12.00 18.67 10.23ZM17.97 15.47L19.57 18.69Q19.39 19.39 18.69 19.57L15.47 17.97Q17.06 17.06 17.97 15.47ZM13.77 18.67L12.71 23.48Q12.00 23.85 11.29 23.48L10.23 18.67Q12.00 19.15 13.77 18.67ZM8.53 17.97L5.31 19.57Q4.61 19.39 4.43 18.69L6.03 15.47Q6.94 17.06 8.53 17.97ZM5.33 13.77L0.52 12.71Q0.15 12.00 0.52 11.29L5.33 10.23Q4.85 12.00 5.33 13.77ZM6.03 8.53L4.43 5.31Q4.61 4.61 5.31 4.43L8.53 6.03Q6.94 6.94 6.03 8.53Z"></path></g></svg><span class="sr-only">Cambiar a tema oscuro</span></span><span><svg viewBox="0 0 24 24"><defs><linearGradient id="m-luna" gradientUnits="userSpaceOnUse" x1="2.2" y1="1.5" x2="21.8" y2="22.5"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.3" stop-color="#cfd7de"></stop><stop offset="0.5" stop-color="#98a4af"></stop><stop offset="0.7" stop-color="#dfe5ea"></stop><stop offset="1" stop-color="#98a4af"></stop></linearGradient></defs><g fill="url(#m-luna)"><path d="M10.3 2.1a.8.8 0 0 1 .8 1.25A8 8 0 0 0 20.9 14.9a.8.8 0 0 1 1.15.95A10.2 10.2 0 1 1 10.3 2.1Z"></path><path d="M17.6 3.2l1 2.35 2.35 1-2.35 1-1 2.35-1-2.35-2.35-1 2.35-1z"></path></g></svg><span class="sr-only">Cambiar a tema claro</span></span></button>
       </div>
       <div class="pu-cuadro">
         
@@ -101,6 +116,8 @@ const $ = s => document.querySelector(s), form = $('#form-onboarding'), campo = 
 const idea = Number(location.hash.match(/idea(\d)/)?.[1] ?? 0), nueva = location.hash !== '#hoy', saludo = $('#onboarding-saludo'), titulo = $('#onboarding-titulo'), casilla = $('.pu-casilla');
 document.body.classList.toggle('nueva', nueva);
 if (idea) document.body.classList.add('idea', `idea${idea}`);
+const texto = location.hash.match(/texto(\d)/)?.[1];
+if (texto) document.body.classList.add('texto', `texto${texto}`);
 let modo = 'mi', nombre = '';
 const numeros = () => campo.value.replace(/\D/g, '').slice(0, 8);
 const ICONO = '<svg class="icon" aria-hidden="true"><use href="#i-aviso-sombrero"></use></svg>';
@@ -122,7 +139,7 @@ function acomodar() {
   achicar(campo, 20, px => uno = medir() < px * 1.8);
   if (!uno) achicar(campo, 16, px => px <= 22 && medir() <= caja);
   campo.style.height = `${alto}px`;
-  const el = nueva ? titulo : saludo, ancho = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+  const el = nueva ? titulo : saludo, ancho = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width * el.offsetWidth / (el.getBoundingClientRect().width || 1); };
   const cabe = () => { const s = getComputedStyle(el); return ancho() <= el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + 1; };
   achicar(el, nueva ? 17 : 14, cabe);
   if (!cabe()) { el.textContent = nueva ? '¡Mucho gusto!' : '¡Hola!'; el.style.fontSize = ''; }
@@ -217,7 +234,7 @@ addEventListener('message', ({ data: d }) => {
   if (d.momento) {
     clearTimeout(reloj); quitarNombre(); quitarCasilla(); $('#dice').hidden = true;
     nombre = ''; campo.value = ''; if (idea) para(d.momento === 'nino' || d.momento === 'codigo' ? d.momento : 'mi');
-    campo.value = d.momento === 'nombre' ? 'Laura' : idea && d.momento === 'codigo' ? '48271' : '';
+    campo.value = d.momento === 'nombre' ? 'Laura' : d.momento === 'largo' ? 'Maximiliano Rodríguez' : idea && d.momento === 'codigo' ? '48271' : '';
     if (!nueva) saludo.textContent = primero() ? `¡Hola, ${primero()}!` : '¡Hola! Soy Tino';
     contesto = ''; responder(); acomodar(); revisar(); if (modo === 'codigo') ocho(); document.activeElement?.blur();
   }
