@@ -91,3 +91,4 @@
 - Al escribir el nombre no hay "Volver" (ya está la flecha): solo "Seguir", apagado mientras esté vacío.
 - Regla suya: nada de líneas para señalar o separar. La casilla del nombre va hundida, sin borde.
 - Acostado, en el lienzo desde el 2 de enero (pedido suyo): monto arriba, números debajo, signos con "Borrar" y "Listo" a la derecha (acostado.jpg; el estilo usado, acostado-lienzo.css). La app todavía no lo tiene.
+- Pidió más identidad de Finko en el aviso de Deshacer: tres opciones en aviso-tres.html (recomendada, la 2). Falta que escoja. Cambiarlo afecta el aviso de toda la app (ADR 391).
