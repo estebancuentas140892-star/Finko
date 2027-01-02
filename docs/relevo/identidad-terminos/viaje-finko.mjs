@@ -43,7 +43,7 @@ const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta n
 body{font-family:Onest,system-ui,sans-serif;background:#d8d2c4;color:#222;padding:12px 8px 24px}body.o{background:#0b1119}b{font-weight:800}button{cursor:pointer;background:none}
 .mando{display:flex;justify-content:center;margin-bottom:12px}.mando button{min-height:44px;padding:0 20px;border-radius:22px;background:#fffaf1;color:#0d3327;font-weight:800;box-shadow:0 4px 8px -3px rgba(0,0,0,.3)}
 .marco{margin:0 auto;width:393px;height:812px}
-.tel{--fondo:var(--grano-dia),radial-gradient(130% 55% at 50% 0,rgba(255,252,245,.5),transparent),#eed8ba;--saludo:#0c5a3f;--tinta:#0f3d2b;--letra:#0f3d2b;--hoja:#fffaf3;--esquina:rgba(92,54,18,.1);--esquina-honda:inset 0 2px 5px rgba(92,54,18,.22),0 1px 0 rgba(255,255,255,.45);--sombra:0 -7px 16px -4px rgba(92,54,18,.4),0 -2px 4px rgba(92,54,18,.18);--linea:rgba(92,54,18,.24);--tecla:linear-gradient(#fffefb,#fbf0dd);--flota:0 5px 9px -3px rgba(92,54,18,.45),inset 0 1px 0 #fff;--arena:#f1ddbc;--arena-letra:#5a4a2b;--seguir:linear-gradient(100deg,#83c58a,#a9db98);--seguir-letra:#0c3a29;--franja:linear-gradient(#e6cba4,#eed8ba);--franja-honda:inset 0 6px 9px -4px rgba(92,54,18,.42);
+.tel{--fondo:var(--grano-dia),radial-gradient(130% 55% at 50% 0,rgba(255,252,245,.5),transparent),#eed8ba;--saludo:#0c5a3f;--tinta:#0f3d2b;--letra:#0f3d2b;--hoja:var(--grano-dia),linear-gradient(#f3dfbf,#eed6b1);--esquina:rgba(92,54,18,.1);--esquina-honda:inset 0 2px 5px rgba(92,54,18,.22),0 1px 0 rgba(255,255,255,.45);--sombra:0 -7px 16px -4px rgba(92,54,18,.4),0 -2px 4px rgba(92,54,18,.18);--linea:rgba(92,54,18,.24);--tecla:linear-gradient(#f8e8cc,#f0dab6);--flota:0 5px 9px -3px rgba(92,54,18,.45),inset 0 1px 0 #fff;--arena:#e4c89d;--arena-letra:#5a4a2b;--seguir:linear-gradient(100deg,#83c58a,#a9db98);--seguir-letra:#0c3a29;--franja:linear-gradient(#dcbd8e,#e4c89d);--franja-honda:inset 0 6px 9px -4px rgba(92,54,18,.42);
  width:393px;height:812px;overflow:hidden;position:relative;display:flex;flex-direction:column;border-radius:28px;color:var(--tinta);background:var(--fondo);user-select:none;transform-origin:top left}
 .o .tel{--fondo:var(--grano-noche),radial-gradient(110% 60% at 50% 0,#34506f,transparent 75%),linear-gradient(180deg,#22374f,#17273c 55%,#0e1927);--saludo:#f6cf62;--tinta:#fff;--letra:#f3f7f4;--hoja:#323b44;--esquina:rgba(8,18,30,.42);--esquina-honda:inset 0 6px 12px rgba(0,0,0,.5);--sombra:0 -8px 20px -2px rgba(0,4,8,.85);--linea:rgba(165,198,228,.26);--tecla:linear-gradient(#49545e,#3b454e);--flota:0 6px 11px -3px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.17);--arena:#3b454e;--arena-letra:#b6c5d5;--seguir:linear-gradient(100deg,#48a07a,#66bb92);--seguir-letra:#08281d;--franja:linear-gradient(#0d1828,#121f33);--franja-honda:inset 0 6px 9px -4px rgba(0,4,12,.85)}
 .cielo{flex:1 0 0;min-height:0;display:flex;flex-direction:column;margin-bottom:-34px;padding-bottom:34px;position:relative}
@@ -83,7 +83,7 @@ h1{text-align:center;font-size:32px;font-weight:800;letter-spacing:-.015em;line-
 .todo{flex:1;min-height:0;display:flex;flex-direction:column}.todo header{flex:none;position:relative;height:166px}.todo h1{margin-top:12px}
 .lista{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;background:var(--hoja);border-radius:28px 28px 0 0;box-shadow:var(--sombra);color:var(--letra)}
 .lista button{display:flex;align-items:center;gap:14px;width:100%;height:63.5px;padding:0 20px;text-align:left;font-size:17px;font-weight:700}.lista button+button{border-top:1.5px solid var(--linea)}.lista button svg{width:34px;height:34px;flex:none;fill:currentColor;color:var(--c)}.lista button span{flex:1;line-height:1.2}.lista button em{font-style:normal;font-size:22px;opacity:.6}
-.todo .banda{flex:none;margin:0;height:64px;background:var(--arena)}.todo .franja{flex:none;height:64px;color:var(--letra)}.todo .lista:has(.texto){box-shadow:var(--sombra)}.texto{padding:22px 22px 30px;font-size:16px;line-height:1.5;animation:entra .3s}.texto h2{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:12px}.texto p,.texto ul{margin-bottom:12px}.texto ul{padding-left:20px}.texto li{margin-bottom:6px}
+.todo .banda{flex:none;margin:0;height:64px;background:var(--arena)}.todo .franja{flex:none;height:64px;color:var(--letra)}.todo .lista:has(.texto){box-shadow:var(--sombra)}.grupos section+section{border-top:6px solid var(--arena)}.grupos h3{display:flex;align-items:center;gap:12px;height:54px;padding:4px 20px 0;font-size:19px;font-weight:800;color:var(--c)}.grupos h3 svg{width:32px;height:32px;filter:drop-shadow(0 2px 0 var(--canto))}.lista.grupos button{height:46px;padding:0 20px 0 64px;font-size:15.5px;font-weight:600}.lista.grupos button+button{border-top:1px solid var(--linea)}.grupos section:last-child{padding-bottom:10px}.texto{padding:22px 22px 30px;font-size:16px;line-height:1.5;animation:entra .3s}.texto h2{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:12px}.texto p,.texto ul{margin-bottom:12px}.texto ul{padding-left:20px}.texto li{margin-bottom:6px}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0">${defs}</svg>
 <div class="mando"><button id="tema"></button></div>
@@ -122,11 +122,14 @@ function parada(){
  return '<div class="parada '+x.k+'" style="display:contents">'+arriba('Parada '+(paso+1)+' de '+r.length,x.t,'suave')+escena(x)+'<main class="hoja"><div class="dato"><strong>'+x.w+'</strong>'+x.d.concat(x.quien?[x.quien()]:[]).map(t=>'<p>'+t+'</p>').join('')+'<p class="tip">'+x.tip+'</p></div>'+
  banda('seguir',ultima?'Terminar el viaje':'Seguir el viaje',antes,(paso+1)/r.length)+franja('parar','Hasta aquí')+'</main></div>';
 }
+const GRUPOS=[['cel','celular','Lo que se guarda',[0,1,9]],['voz','voz','Lo que sale y quién lo ve',[2,3,4,5]],['mandas','parte-config','Lo que tú decides',[6,7,8]]];
+const ORD=GRUPOS.flatMap(g=>g[3]);
 const ICS=[['p-parte-apartados','mandas'],['p-celular','cel'],['p-parte-copia','copia'],['p-parte-analisis','foto'],['p-parte-personales','voz'],['p-familia','foto'],['p-parte-fondo','mandas'],['p-seguros','copia'],['p-administracion','cel'],['p-parte-agenda','mandas']];
 function todo(){
- const cab='<div class="todo"><header><button class="esq volver" data-a="atras" aria-label="Volver">‹</button><button class="esq x" data-a="cerrar" aria-label="Cerrar">✕</button><svg class="logo" viewBox="0 0 799.26 940.9"><use href="#id-isotipo-metal"/></svg><h1>'+(abierta===null?'Todo sobre tus datos':'Pregunta '+(abierta+1)+' de '+SEC.length)+'</h1></header>';
- if(abierta!==null){const ult=abierta===SEC.length-1;return cab+'<div class="lista"><div class="texto"><h2>'+SEC[abierta].titulo+'</h2>'+SEC[abierta].cuerpo+'</div></div>'+banda(ult?'lista':'otra',ult?'Volver a las preguntas':'Siguiente pregunta',abierta/SEC.length,(abierta+1)/SEC.length)+'<div class="franja"><button data-a="lista">Todas las preguntas</button><button data-a="cerrar">Salir</button></div></div>';}
- return cab+'<div class="lista">'+SEC.map((s,n)=>'<button class="'+ICS[n%10][1]+'" data-s="'+n+'"><span>'+s.titulo+'</span><em>›</em></button>').join('')+'</div></div>';
+ const cab='<div class="todo"><header><button class="esq volver" data-a="atras" aria-label="Volver">‹</button><button class="esq x" data-a="cerrar" aria-label="Cerrar">✕</button><svg class="logo" viewBox="0 0 799.26 940.9"><use href="#id-isotipo-metal"/></svg><h1>'+(abierta===null?'Todo sobre tus datos':'Pregunta '+(ORD.indexOf(abierta)+1)+' de '+SEC.length)+'</h1></header>';
+ if(abierta!==null){const pos=ORD.indexOf(abierta),ult=pos===SEC.length-1;return cab+'<div class="lista"><div class="texto"><h2>'+SEC[abierta].titulo+'</h2>'+SEC[abierta].cuerpo+'</div></div>'+banda(ult?'lista':'otra',ult?'Volver a las preguntas':'Siguiente pregunta',pos/SEC.length,(pos+1)/SEC.length)+'<div class="franja"><button data-a="lista">Todas las preguntas</button><button data-a="cerrar">Salir</button></div></div>';}
+ const n=document.body.classList.contains('o')?'-noche':'';
+ return cab+'<div class="lista grupos">'+GRUPOS.map(g=>'<section class="'+g[0]+'"><h3><svg class="k-'+g[1]+'"><use href="#o-'+g[1]+n+'"/></svg>'+g[2]+'</h3>'+g[3].map(q=>'<button data-s="'+q+'"><span>'+SEC[q].titulo+'</span><em>›</em></button>').join('')+'</section>').join('')+'</div></div>';
 }
 function pinta(){
  const v=leer?todo():cuenta===null?inicio():(parado||paso>=ruta().length)?fin():parada();
@@ -139,7 +142,7 @@ tel.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
  if(b.dataset.s!==undefined)abierta=+b.dataset.s;
  else if(a==='leer'){leer=true;abierta=null}
- else if(a==='otra')abierta++;
+ else if(a==='otra')abierta=ORD[ORD.indexOf(abierta)+1];
  else if(a==='lista')abierta=null;
  else if(leer&&a==='atras'){if(abierta!==null)abierta=null;else leer=false}
  else if(a==='sin'||a==='con'){cuenta=a==='con';paso=0}

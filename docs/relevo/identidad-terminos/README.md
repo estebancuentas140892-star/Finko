@@ -48,3 +48,9 @@ Astrid escogió **Con Tino** y pidió: Tino con identidad según el lugar, o no 
 - Quedó: más aire arriba; fondo crema con durazno (406) y azul y piedra (405), sin paisaje; íconos de la familia (396): Celular, Guardar una copia, Leer documento, Hablar y Ajustes, cada parada con el color del suyo (Sin cuenta azul, Con cuenta verde); cada pregunta con "Siguiente pregunta", que se llena.
 - Leer documento y Hablar aún no están en la app: llegan con el PR 281.
 - Falta su visto.
+
+### Cuarta vuelta (2027-01-02)
+
+- Astrid: va mejorando, pero le faltan cosas para convencerse del todo, y el fondo blanco cansa.
+- Quedó: cuadro en crema, sin blanco (el marfil del 406 es la tarjeta de toda la app; aquí, que se lee largo, va crema: si lo quiere en toda la app, es regla para todos). Lista en tres grupos con su pieza y su color.
+- Se le preguntó qué falta: Tino según el lugar (dibujos suyos), tocar para ver qué viaja, o descargar y borrar desde "Tú mandas".
