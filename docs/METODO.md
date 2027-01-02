@@ -23,7 +23,7 @@
 ## 2. Al abrir una sesión
 
 1. Correr **`pnpm run relevo`**: la sección, cada cuenta, [qué te pidió otra](RELEVO.md) y qué se cruza.
-2. Leer [OBJETIVO](OBJETIVO.md), la ventana en [APROBADO](APROBADO.md) y esta página. Si la tarea cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
+2. Leer [OBJETIVO](OBJETIVO.md), la ventana en [APROBADO](APROBADO.md) y esta página. Si cambia lo que se ve, también [DISENO](DISENO.md) y las [capturas](capturas/README.md).
 3. Buscar la pantalla en el [**MAPA**](MAPA.md) y después su ficha en [`contexto/`](contexto/README.md).
 4. **No pedirle que repita nada.** Se busca en los PR y en el historial; si falta, se pregunta una vez y se escribe (sección 6).
 5. **Si dice "sigamos",** es la sección actual ([RELEVO](RELEVO.md), 2): primero lo que otra cuenta dejó a medias.
@@ -84,7 +84,7 @@ Un arreglo pequeño salta el 3; los documentos, el 7.
 - **El usuario decide:** qué se hace y en qué orden, si un diseño queda aprobado, cambiar un ADR, borrar y unir a `main` (su visto lo incluye).
 - **Claude hace sin preguntar:** ramas, commits, PR en borrador, pruebas, documentos y arreglar lo que rompió.
 
-**Modelo** (Astrid, 2027-01-02): bocetos, Sonnet; publicar y probar, Opus.
+**Modelo** (Astrid, 2027-01-02): sugerencias, bocetos y lienzo, Sonnet; publicar en la app, con sus pruebas, Opus.
 
 **Claude Code dibuja y programa** (Esteban, 2026-12-30):
 
@@ -174,7 +174,7 @@ Una sesión se queda sin uso **sin avisar**: **se sube cada vez que el usuario e
 
 **Cada hilo, una sola cosa** (Esteban, 2026-12-31), la de su título. Otro tema va en su propio hilo. **Abierto es pendiente:** si ya hizo lo suyo, o no se trabaja ni espera una fecha, se cierra solo (Astrid, 2027-01-02). Antes, lo que quede va al RELEVO.
 
-**Dos cuentas, en el mismo apartado, sí; en el mismo diseño, no** (2026-12-30). Si las dos llevan lo mismo, se para y **se le avisa al usuario**.
+**Dos cuentas, en el mismo apartado, sí; en el mismo diseño, no** (2026-12-30). **Se le avisa al usuario solo si es el mismo diseño,** y se para (Astrid, 2027-01-02).
 
 **Para seguir lo que dejó otra cuenta**
 

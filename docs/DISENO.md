@@ -16,7 +16,7 @@
 | un color, tamaño o espacio | **`tokens.css` y `themes.css`** |
 
 1. **Lo acordado se aplica ese día en todo el lienzo** ([cómo](relevo/lienzo-al-dia.md)).
-2. Regla nueva: acá y en "Contexto", el mismo día. Si chocan, él decide.
+2. Regla nueva: acá y en "Contexto", ese día. Si chocan, él decide.
 
 ---
 
@@ -63,7 +63,7 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 **Mirar antes** el [manual](marca/README.md) y el ejemplo, ["Anota dónde está tu dinero"](aprobado/la-referencia.jpg). Tino, paisaje, logo solo; pocas palabras.
 
-**Composición de experto, sello Finko** (Astrid, 2027-01-02).
+**Composición de experto, sello Finko** (Astrid, 2027-01-02). Se revisa tamaño, lugar y orden; se propone lo mejor. **Todo respira:** margen por los cuatro lados; nada pegado al borde. A ras, lo ya aprobado ([cómo](relevo/ideas-que-destacan.md)).
 
 **Cada espacio pide lo suyo** (Esteban, 2026-12-31): letra, color y forma, como el jean de Mis cuentas ([base](relevo/letra-y-color.md)). De noche puede cambiar.
 
@@ -110,16 +110,16 @@ Ver [298](DECISIONS/298-el-mas-solo-registra.md):
 
 ---
 
-## 7. El lienzo, y pedirle algo a Claude Design
+## 7. El lienzo y Claude Design
 
-**Toda idea, moderna y viva** (Astrid, 2027-01-02): nunca una página estática. Cada cosa con su propósito y su función, acorde con Finko y que no se vea como las demás apps ([cómo](relevo/ideas-que-destacan.md), [ejemplo](aprobado/otros-bancos.jpg)).
+**Toda idea, moderna y viva** (Astrid, 2027-01-02): nunca una página estática. Para el celular, con propósito y función, propia de Finko, distinta de las demás ([cómo](relevo/ideas-que-destacan.md), [ejemplo](aprobado/otros-bancos.jpg)).
 
-Dibuja Claude Code ([METODO](METODO.md), 4). Un pedido a Claude Design, solo si él lo quiere: [qué lleva](relevo/pedir-a-claude-design.md).
+Dibuja Claude Code. A Claude Design, solo si él lo pide: [qué lleva](relevo/pedir-a-claude-design.md).
 
-**El lienzo se ordena como la app,** una ventana a la vez. Cada "ventana", **una sola página**:
+**El lienzo se ordena como la app.** Cada ventana, **una sola página**:
 
 - **El orden:** el de [APROBADO](APROBADO.md). "Contexto", al final.
-- **Adentro:** el **recorrido** en la app de hoy, cada función con su paso a paso y todos sus casos, en claro y oscuro; al final, **"Qué encontré"**. [Una sola ventana](relevo/lienzo-al-dia.md).
+- **Adentro:** cada función, paso a paso, con todos sus casos ([cómo](relevo/lienzo-al-dia.md)).
 
 ---
 
