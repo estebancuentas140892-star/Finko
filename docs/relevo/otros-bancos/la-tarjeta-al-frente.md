@@ -16,6 +16,10 @@
 - **Efectivo es nuestra billetera, con nuestros billetes,** pero más real: parecía "una caricatura en medio de algo real". Una tarjeta verde, una billetera lisa y un fajo no le gustaron. Ahora el cuero tiene grano y luz, el surco es fino, los billetes van sin margen blanco, doblez ni hilo, y la silueta es la de una tarjeta. Tres formas, falta que escoja: sin respaldo, cuero café con respaldo (recomendada, ya en la muestra) o cuero verde. Al anotar, los billetes suben. Dibujo: [`efectivo-cuero.mjs`](billete/efectivo-cuero.mjs). En Mis cuentas habría que llevarla igual, en su turno.
 - **Los logos de los lados respiran:** la tarjeta del frente es un poco más angosta y cada vecino muestra su logo completo, con espacio a ambos lados, como en el celular pequeño.
 
+- **La billetera 2 (cuero café) le gustó mucho,** pero el espacio sobre "Efectivo" se veía estirado. Tres formas: más billetes, respaldo más bajo, o las dos (recomendada y puesta en la muestra): el bolsillo baja, hay cuatro billetes y el respaldo empieza más abajo. Falta que escoja.
+
+![La billetera sin el espacio estirado](billetera-sin-estirar.jpg)
+
 - **Un nombre largo va en dos renglones,** centrado, y el logo sube y se achica un poco para darle lugar. Solo si aun así no cabe, baja de tamaño la letra. Nunca se corta: probado hasta 30 letras, también sin espacios.
 
 ![Efectivo: la de antes y tres formas](efectivo-cuero.jpg)
