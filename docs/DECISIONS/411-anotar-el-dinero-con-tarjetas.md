@@ -23,7 +23,7 @@ Decir dónde está el dinero eran cuatro pantallas: seis lugares, la lista de lo
 ## Lo que se apartó del lienzo
 
 - **Las teclas son las de toda la app,** y el valor, un campo de verdad: sirven el teclado físico, el lector de pantalla y el del celular.
-- **Un valor de menos de $1.000 o desde $1.000 millones se pregunta** con dos teclas en lugar del teclado, como en el [382](382-las-cuentas-del-registro.md) D4.
+- **Un valor de menos de $1.000 o desde $1.000 millones se pregunta** con dos teclas en lugar del teclado, como en el [382](382-la-primera-vez-a-prueba-de-todo.md) D4.
 - **Al registrar sin cuentas,** el título dice para qué se pide, el botón dice qué sigue y no hay "Lo hago después".
 - **Lo anotado va sin caneca:** se quita borrando el valor, como en el 408. Se deshace con el aviso de la app.
 - **Borrar el valor y devolverse no lo quita:** vuelve el que había. Solo quita la tecla que lo dice.
