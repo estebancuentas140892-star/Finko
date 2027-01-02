@@ -18,3 +18,11 @@ A Astrid le gusta el sistema de El viaje, pero no veía que se pareciera a Finko
 - `muestra.mjs` arma una página que se toca, con piezas aprobadas. Imagen: `muestra.jpg`.
 - Formas: **1. Anota** (recomendada: la de "Anota dónde está tu dinero"), **2. Tarjetas** (como "Otro lugar") y **3. Charla** (como Gasté).
 - Falta: que escoja. Después, "No hay internet" con la misma forma.
+
+## El viaje por paradas (2027-01-02)
+
+Astrid prefiere el viaje que lleva poco a poco, donde la persona decide si seguir, y que la ventana se vea más Finko.
+
+- `paradas.mjs`, imagen `paradas.jpg`. Sin cuenta son 3 paradas; con cuenta, 4. "Hasta aquí" la deja parar y volver.
+- Aspectos: **1. Con Tino** (recomendado), **2. Tarjeta** y **3. Camino**.
+- Falta: que escoja el aspecto. Después, "No hay internet" con la misma forma.
