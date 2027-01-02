@@ -20,11 +20,11 @@
 
 ![La billetera sin el espacio estirado](billetera-sin-estirar.jpg)
 
-- **Un nombre largo va en dos renglones,** centrado, y el logo sube y se achica un poco para darle lugar. Solo si aun así no cabe, baja de tamaño la letra. Nunca se corta: probado hasta 30 letras, también sin espacios.
+- **Todos los logos del mismo tamaño,** con el nombre largo o corto: el nombre tiene siempre sitio para dos renglones y el logo va entre el chip y ese sitio, sin tocar ninguno. Un nombre que aun así no cabe baja de letra. Astrid pidió que no se monten en el chip ni cambien de tamaño.
 
 ![Efectivo: la de antes y tres formas](efectivo-cuero.jpg)
 
-![Nombres largos](nombres-largos.jpg)
+![Todos los logos iguales](logos-iguales.jpg)
 
 - **Sin "Cambiar de lugar":** no le convence. Mientras se escribe, los vecinos se asoman a los lados; tocarlos o deslizar lleva a ese lugar, listo para escribir, y lo escrito queda guardado. Falta su visto.
 
