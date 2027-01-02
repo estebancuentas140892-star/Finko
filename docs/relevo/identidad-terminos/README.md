@@ -59,3 +59,9 @@ Astrid escogió **Con Tino** y pidió: Tino con identidad según el lugar, o no 
 
 - Astrid pidió llevarlo. Está en "1 Primera impresión · Leer lo que aceptas", de día y de noche. Lo de Términos quedó rotulado "diseño anterior". La anterior, guardada en `project/antes/leer-lo-que-aceptas/`.
 - Falta su visto. Nada está en la app.
+
+### "No hay internet" (2027-01-02)
+
+- Astrid seguía viendo la de antes. En el lienzo ("Mejoras por decidir", "Sin internet, abre los términos") quedó con la forma del viaje: `viaje-finko.mjs` con `#sin-internet`, ícono Internet y TV apagado y "Intentar otra vez".
+- La anterior, en `project/antes/sin-internet/`. **Ojo:** esas dos imágenes las arma `scripts/lienzo/primera-impresion.mjs` desde la app: si se regenera "Mejoras por decidir", se vuelve a poner esta.
+- Falta su visto.

@@ -104,7 +104,7 @@ El repositorio es **público**. Nada de correos, claves, cifras reales de nadie,
 - Rama `claude/project-thread-jwwf7v`, ADR 347 y 366 (ver 381). Por probar: hablar (338), Registrar (324), Día a día (327).
 
 ### Privacidad y términos (cuenta de Astrid)
-- PR 303, rama `claude/project-thread-539ubl`. **En pausa** ([acá](relevo/privacidad-y-terminos.md)). [Identidad](relevo/identidad-terminos/README.md).
+- PR 303, rama `claude/project-thread-539ubl`. **En pausa** ([acá](relevo/privacidad-y-terminos.md)). [Identidad](relevo/identidad-terminos/README.md), en el lienzo.
 
 ### Registrar, por partes (cuenta de Astrid)
 - Sigue en `claude/project-thread-qj7g1a`. ADR 381, [plan](relevo/factura-al-final/README.md).
