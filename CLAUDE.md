@@ -86,7 +86,7 @@ Vigente desde 2026-07-25. Aplica a **toda respuesta en chat**, con cualquier int
 - Objetivo de longitud: **~60 % más corto** que el estándar anterior, sin perder información útil.
 - Al detectar que la respuesta se está alargando: detenerse y condensar antes de responder.
 
-**Prohibido cerrar la respuesta con:** prompt para la siguiente tarea, modelo recomendado, programa recomendado (Claude Code o Claude Design) o nivel de esfuerzo. Esas decisiones son del usuario. El bloque `Próximo paso` queda derogado como formato de cierre.
+**Prohibido cerrar la respuesta con:** prompt para la siguiente tarea, modelo recomendado, programa recomendado (Claude Code o Claude Design) o nivel de esfuerzo. Esas decisiones son del usuario; modelo y nivel los escoge Claude sin proponerlos ([tabla](docs/relevo/modelos.md)). El bloque `Próximo paso` queda derogado como formato de cierre.
 
 **Excepción:** documentación permanente (ADR, especificación, documentación técnica, entregable que queda en el repo). Ahí manda la plantilla del documento. El **reporte de cierre de tarea** (arriba en esta misma sección) conserva su estructura.
 
