@@ -93,3 +93,4 @@
 - Acostado, en el lienzo desde el 2 de enero (pedido suyo): monto arriba, números debajo, signos con "Borrar" y "Listo" a la derecha (acostado.jpg; el estilo usado, acostado-lienzo.css). La app todavía no lo tiene.
 - Pidió más identidad de Finko en el aviso de Deshacer: tres opciones en aviso-tres.html (recomendada, la 2). Falta que escoja. Cambiarlo afecta el aviso de toda la app (ADR 391).
 - Del aviso le gusta la billetera, sin botón en forma de píldora. Segunda ronda en aviso-tres.html (recomendada, la 1: el bolsillo es el botón). Falta que escoja.
+- Le quedó gustando la 2 (franja), con algo de la 3 (esquina). Tercera ronda en aviso-tres.html, opciones 4 a 7 (recomendada, la 5). Falta que escoja.
