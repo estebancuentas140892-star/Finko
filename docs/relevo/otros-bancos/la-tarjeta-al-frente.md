@@ -112,3 +112,5 @@ Astrid: "la billetera se sigue viendo igual" y "incluso el aviso que acabamos de
 - Aviso: billetera, paisaje y Deshacer en la esquina; con Repartirlo, dos botones (`aviso-mis-cuentas.diff`, sobre `cobros-diseno/tablero.mjs`). Lee `av.json` y `tj2.json`, sacados de `aviso-tres.html` y la muestra.
 - Quien vuelva a dibujar Mis cuentas desde main debe aplicar los dos, o se pierden.
 
+
+2 de enero, 6:45 a. m.: Astrid preguntó si las tarjetas estaban en el lienzo. No estaban: ya quedan en "1 Primera impresión", cuadro `P-tarjetas.dc.html` (`project/tarjetas/`), de día y de noche. "Agregar otro lugar" (casillas) queda como diseño anterior. El cuero de Mis cuentas se volvió a pegar sin una mancha.
