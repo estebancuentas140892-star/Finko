@@ -2,7 +2,7 @@
 
 > **Qué quiere lograr el usuario, y qué ya decidió.** Es la síntesis de lo que pidió. **Quien lo lee no le pide que lo repita.**
 > NO contiene: las reglas de diseño ([DISENO](DISENO.md)), cómo trabajamos ([METODO](METODO.md)) ni qué se hace hoy ([RELEVO](RELEVO.md)). Techo: 9 KB.
-> Revisado: 2026-12-28.
+> Revisado: 2027-01-02.
 
 **Contenido:** 1. Para qué existe. 2. Cómo sabemos que va bien. 3. Para qué sirve cada sección. 4. Lo que ya se descartó. 5. Qué está aprobado y qué falta. 6. Cómo leer lo que pide.
 
@@ -14,7 +14,7 @@
 
 - **Para cualquier persona,** sobre todo quien no sabe de finanzas y quien entra poco y lo deja a medias.
 - **Todo en un solo espacio:** cuentas, gastos, deudas, ahorro y lo que le deben se hablan entre sí. Esa es la ventaja de Finko.
-- **Gratis, sin internet, sin cuenta y sin conectarse al banco.** Solo servicios gratuitos y que se sostengan; pagar por algo lo aprueba el usuario.
+- **Gratis, sin internet, sin cuenta y sin conectarse al banco.** Solo servicios gratuitos que se sostengan; pagar, lo aprueba el usuario.
 - **Primero el teléfono,** iPhone y Android. El computador va después.
 
 ---
@@ -40,7 +40,7 @@ Una pantalla o una función está lista cuando cumple esto:
 
 **La regla de todas** ([DISENO](DISENO.md), sección 4): Inicio alerta, la sección guarda su historial y ahí se paga o se corrige, y el + anota lo nuevo.
 
-*En cursiva, lo que propone Claude y falta confirmar.* No se le pregunta aparte: al aprobar el diseño de esa sección queda sin cursiva.
+*En cursiva, lo que propone Claude y falta confirmar.* Se confirma al aprobar el diseño de esa sección.
 
 | Lugar | Qué responde | Qué va | Qué no va |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Una pantalla o una función está lista cuando cumple esto:
 | **Ajustes** | *¿Cómo quiero mi Finko?* | Nombre, valores al día, su información y la app | *Nada del día a día* |
 
 - **¿Reserva o meta?** Reserva es una compra que llega sola y se olvida; *meta, algo que la persona quiere lograr.*
-- En el código y en algunas fichas, Reservas se llama `apartados`, y Límites, `presupuesto`.
+- En el código, Reservas es `apartados`, y Límites, `presupuesto`.
 
 ---
 
@@ -92,6 +92,7 @@ No se vuelve a proponer. Si parece buena idea otra vez, se dice y decide él.
 | Preguntar el nivel al empezar | Todos empiezan en Principiante ([271](DECISIONS/271-primer-uso-nombre-y-donde-esta-tu-dinero.md)) |
 | Tino en la hamaca, guía de tres pasos, rachas, puntos | Fuera |
 | Cifras del dólar o la usura puestas a mano | De una fuente oficial que se actualice sola, o no van ([225](DECISIONS/225-inflacion-y-usura-al-dia.md)) |
+| Relieve suave, con cajas pálidas | Cada cosa con su color y sus puntas |
 
 ---
 
@@ -115,4 +116,4 @@ Ventana por ventana: [**APROBADO**](APROBADO.md). Una con `sin dibujo` tiene un 
 - Prefiere rehacer un dibujo a dejarlo regular.
 - Primero una muestra, no todo junto.
 
-**Se corrige el mismo día** en que decide algo que lo cambia: la síntesis, nunca su mensaje copiado.
+**Se corrige el día** que decide algo que lo cambia: la síntesis, no su mensaje.
